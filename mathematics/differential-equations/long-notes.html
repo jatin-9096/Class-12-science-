@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="differential-equations">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rationalised CBSE Class 12 Differential Equations: Order &amp;amp; Degree traps, Slope Field Simulator, Variable Separable, Homogeneous (y=vx vs x=vy) &amp;amp; Linear Integrating Factor DEs.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/differential-equations/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Differential Equations — Long Notes | Shorveer Notes">
+  <meta property="og:description" content="Rationalised CBSE Class 12 Differential Equations: Order &amp;amp; Degree traps, Slope Field Simulator, Variable Separable, Homogeneous (y=vx vs x=vy) &amp;amp; Linear Integrating Factor DEs.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/differential-equations/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Differential Equations — Long Notes | Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>CBSE Class 12 Mathematics · Chapter 09</span>
+      </div>
+      <h1>Differential Equations — Complete Theory &amp; Solver Guide</h1>
+      <p class="ch-hero-desc">Rationalised CBSE Class 12 Differential Equations: Order &amp;amp; Degree traps, Slope Field Simulator, Variable Separable, Homogeneous (y=vx vs x=vy) &amp;amp; Linear Integrating Factor DEs.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Class 12 Mathematics · Chapter 9 · Differential Equations):</strong> Exhaustive textbook coverage of Order &amp; Degree (polynomial-in-derivatives rule &amp; radical clearing), General vs Particular Solutions (parameter-count theorem &amp; initial value verification), Variable Separable &amp; Reducible Linear Substitutions ($ax + by + c = t$), Exponential Growth/Decay Word Problems, Homogeneous Differential Equations ($y = vx$ vs mandatory $x = vy$ swap rule), and First-Order Linear Differential Equations ($\frac{dy}{dx} + Py = Q$ &amp; $\frac{dx}{dy} + P_1 x = Q_1$) with Integrating Factor Proofs and Live Slope-Field Direction Simulator. <em>Rationalised NCERT Note:</em> Former Section 9.4 (Formation of Differential Equations by eliminating arbitrary constants) was DELETED from the current CBSE rationalised Class 12 curriculum!
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Differential Equations">
+        <span class="qj-title">Jump to Masterclass Topic</span>
+        <a href="#t1">9.1 Order, Degree &amp; Polynomial Traps</a>
+        <a href="#t2">9.2 General/Particular &amp; Slope Field Sim</a>
+        <a href="#t3">9.3 Variable Separable &amp; Reducible Forms</a>
+        <a href="#t4">9.4 Homogeneous DEs ($y=vx$ vs $x=vy$)</a>
+        <a href="#t5">9.5 Linear DEs &amp; Integrating Factor Proof</a>
+        <a href="#t6">9.6 Method Classifier &amp; Applied Word Models</a>
+      </nav>
+
+      <!-- TOPIC 9.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Sections 9.1 – 9.2 · Taxonomy, Order vs Degree Rules</span>
+        <h2>1. Order, Degree &amp; Why Transcendental Derivative Traps Break Degree</h2>
+        <p>Why are differential equations the core language of modern physics, biology, epidemiology, and aerospace guidance? Whenever a physical law links an unknown state function $y(x)$ to its own instantaneous rates of change $\frac{dy}{dx}, \frac{d^2y}{dx^2}, \dots$, we do not seek a single real number—we seek an entire <strong>function curve $y = \phi(x)$</strong> satisfying the rate relation identically across an interval! Mathematically, an <strong>ordinary differential equation (ODE)</strong> involves derivatives of one dependent variable ($y$) w.r.t. a single independent variable ($x$). Before solving any differential equation, CBSE 1-mark MCQs test two precise classification numbers:</p>
+        <ol>
+          <li><strong>Order of a Differential Equation (ALWAYS Defined!):</strong> Defined strictly as the order of the <strong>highest-order derivative</strong> appearing in the equation (e.g. $y', y'', y''' \implies$ order $1, 2, 3$). Every meaningful differential equation has a well-defined positive integer order $\ge 1$, regardless of radicals, logarithms, or trigonometric wrappers!</li>
+          <li><strong>Degree of a Differential Equation (Conditional Definition!):</strong> Defined ONLY when the differential equation—after clearing ALL fractional exponents, square roots, and negative derivative powers—takes the form of a <strong>pure polynomial equation in its derivatives</strong> $(y', y'', \dots, y^{(n)})$. When polynomial form holds cleanly, its <strong>degree</strong> equals the highest positive integer exponent attached strictly to the <em>highest-order derivative term</em>!</li>
+        </ol>
+
+        <h3>Three Crucial Degree Traps Guaranteed in Section A MCQs</h3>
+        <ul>
+          <li><strong>Trap 1 — Transcendental Wrapper Around a Derivative:</strong> If ANY derivative ($y'$, $y''$, etc.) sits trapped inside $\sin(\cdot)$, $\cos(\cdot)$, $e^{(\cdot)}$, $\ln(\cdot)$, or $\tan^{-1}(\cdot)$—for instance $y''' + y^2 + e^{y'} = 0$ or $\frac{d^2y}{dx^2} + \sin\left(\frac{dy}{dx}\right) = 0$—no algebraic manipulation can ever turn that term into a finite polynomial in $y'$, because $e^{y'} = 1 + y' + \frac{(y')^2}{2!} + \dots$ expands infinitely! Therefore <strong>Degree is NOT DEFINED</strong> (while Order remains $3$ and $2$ respectively)!</li>
+          <li><strong>Trap 2 — Transcendental Wrapper Around Pure $x$ or Pure $y$ Is FINE!:</strong> Beginners wrongly declare "Not Defined" on equations like $\frac{d^2y}{dx^2} + 5x\left(\frac{dy}{dx}\right)^3 + \sin(x) + e^y = 0$! Look closely: here $\sin(x)$ and $e^y$ wrap ONLY variables $x$ and $y$—ALL derivatives ($\frac{d^2y}{dx^2}, \frac{dy}{dx}$) appear purely polynomially! Hence this equation HAS Order $= 2$ and Degree $= 1$!</li>
+          <li><strong>Trap 3 — Radical / Fractional Exponents Must Be Cleared FIRST:</strong> Never read degree off $\left[1 + \left(\frac{dy}{dx}\right)^2\right]^{3/2} = k \frac{d^2y}{dx^2}$ directly! Square BOTH sides first to clear the $1/2$ fractional power: $\left[1 + \left(\frac{dy}{dx}\right)^2\right]^3 = k^2 \left(\frac{d^2y}{dx^2}\right)^2$. Now inspect the highest-order derivative $\frac{d^2y}{dx^2}$: its exponent is $\mathbf{2}$! Thus Order $= 2$, Degree $= \mathbf{2}$ (even though $y'$ carries exponent $6$!).</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flowchart for determining order and degree of differential equations including radical clearing and polynomial derivative test">
+              <rect x="210" y="12" width="300" height="38" rx="8" fill="var(--gold)" fill-opacity="0.2" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="360" y="35" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Step 1: Find Highest Derivative n ⇒ ORDER = n</text>
+
+              <line x1="360" y1="50" x2="360" y2="74" stroke="var(--ink)" stroke-width="1.8"/>
+              <rect x="175" y="74" width="370" height="38" rx="8" fill="var(--teal)" fill-opacity="0.12" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="360" y="97" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">Step 2: Can Radicals/Fractions Clear to Polynomial in {y', y'', ...}?</text>
+
+              <line x1="250" y1="112" x2="175" y2="144" stroke="var(--teal)" stroke-width="2"/>
+              <text x="192" y="130" fill="var(--teal)" font-size="11" font-weight="700">YES</text>
+              <rect x="28" y="144" width="295" height="52" rx="8" fill="var(--teal)" fill-opacity="0.14" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="175" y="166" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">DEGREE = Power of Highest Derivative y⁽ⁿ⁾</text>
+              <text x="175" y="184" text-anchor="middle" fill="var(--ink)" font-size="10.5">e.g. [1+(y')²]³/² = k y'' ⇒ (y'')² gives Deg = 2</text>
+
+              <line x1="470" y1="112" x2="545" y2="144" stroke="var(--rust)" stroke-width="2"/>
+              <text x="515" y="130" fill="var(--rust)" font-size="11" font-weight="700">NO</text>
+              <rect x="395" y="144" width="295" height="52" rx="8" fill="var(--rust)" fill-opacity="0.14" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="542" y="166" text-anchor="middle" fill="var(--rust)" font-size="11.5" font-weight="700">DEGREE = NOT DEFINED!</text>
+              <text x="542" y="184" text-anchor="middle" fill="var(--ink)" font-size="10.5">Trapped y' inside sin(y'), cos(y''), e^(y'), ln(y')</text>
+              <text x="18" y="206" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 9.1: Exact two-step protocol separating Order (always exists) from Degree (exists solely for equations polynomial in derivatives after clearing fractional roots).</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 9.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Section 9.3 · Solution Families &amp; Interactive Slope Field</span>
+        <h2>2. General vs Particular Solutions, Parameter Counts &amp; Live Slope Field Simulator</h2>
+        <p>What does it mean to verify or construct solutions of a differential equation? A function $y = \phi(x)$ is called a <strong>solution</strong> of a given ODE iff substituting $\phi(x), \phi'(x), \dots$ reduces the differential equation into an exact identity ($0 = 0$) across its domain! Notice the crucial structural count law:</p>
+        <ul>
+          <li><strong>General Solution (Primitive):</strong> A solution containing a number of <em>essential independent arbitrary constants</em> EQUAL strictly to the <strong>order $n$ of the differential equation</strong>! For instance, every first-order DE has exactly $1$ arbitrary constant ($C$), while every second-order DE has $2$ independent arbitrary constants ($A, B$). Watch out for merged-constant trick MCQs: how many truly arbitrary constants appear in $y = c_1 e^{x + c_2}$? Rewrite $y = (c_1 e^{c_2}) e^x = C e^x$—constants $c_1$ and $c_2$ merge into ONE single independent constant $C$!</li>
+          <li><strong>Particular Solution:</strong> Obtained cleanly from the general solution by assigning concrete numerical values to ALL arbitrary constants using initial conditions ($y(0) = 1$) or boundary coordinates! Consequently, how many arbitrary constants exist inside a <strong>particular solution</strong> of a 4th-order differential equation? <strong>ZERO ($0$)</strong>! (CBSE Section A traps students almost every year asking: *"Number of arbitrary constants in general vs particular solution of a differential equation of order 3/4"*—Answer: $3$ / $4$ in general, $\mathbf{0}$ in particular!).</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Integral curve family y = C e^kx generated by a first-order differential equation with one highlighted particular solution passing through (0, y0)">
+              <rect x="14" y="10" width="692" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">General Solution Family (y = C eˣ) vs Highlighted Particular Solution (C = 2)</text>
+              <line x1="76" y1="142" x2="644" y2="142" stroke="var(--muted)" stroke-width="1.3"/>
+              <line x1="280" y1="48" x2="280" y2="192" stroke="var(--muted)" stroke-width="1.3"/>
+              <!-- Family curves passing through x=280: y_axis center (280,142) -->
+              <path d="M 100 134 Q 260 128 520 76" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-dasharray="4 3"/>
+              <path d="M 100 124 Q 260 110 470 50" fill="none" stroke="var(--rust)" stroke-width="2.9"/>
+              <path d="M 100 150 Q 260 156 520 190" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-dasharray="4 3"/>
+              <path d="M 100 142 L 620 142" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <circle cx="280" cy="108" r="5" fill="var(--gold)" stroke="var(--rust)" stroke-width="2.2"/>
+              <text x="292" y="106" fill="var(--rust)" font-size="11" font-weight="700">Initial Pt (0, 2) ⇒ C = 2 Fixed!</text>
+              <text x="480" y="64" fill="var(--rust)" font-size="11.5" font-weight="700">Particular: y = 2eˣ (0 constants)</text>
+              <text x="530" y="96" fill="var(--muted)" font-size="11">C = 1</text>
+              <text x="530" y="182" fill="var(--muted)" font-size="11">C = −1</text>
+              <text x="530" y="136" fill="var(--plum)" font-size="10.5">C = 0 (Equilibrium y = 0)</text>
+              <text x="360" y="204" text-anchor="middle" fill="var(--muted)" font-size="10.5">General Solution stores n arbitrary constants (= Order); Particular Solution fixes ALL constants (0 left!)</text>
+              <text x="698" y="212" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 9.2: Infinite family of integral curves satisfying $dy/dx = y$ (General Solution $y = Ce^x$, 1 constant) pinned down cleanly onto a unique trajectory by initial condition $y(0) = 2$ (Particular Solution, 0 constants).</div>
+        </div>
+
+        <div class="sn-graph-sim" data-sim-type="slope-field-de"></div>
+
+        <h3>Geometric Intuition Behind Direction Fields &amp; Existence/Uniqueness of Integral Curves</h3>
+        <p>Notice what the interactive simulator above literally renders geometrically! A first-order differential equation written in explicit normal form $\frac{dy}{dx} = f(x, y)$ does NOT immediately hand you a closed coordinate curve $y(x)$—instead, at EVERY individual coordinate point $(x, y)$ in the $xy$-plane, it prescribes an exact <strong>local tangent direction slope</strong> $m = f(x, y)$! Drawing tiny tangent line segments of slope $f(x, y)$ across a lattice of grid points constructs a <strong>direction field (slope field)</strong>. Any smooth curve $y = \phi(x)$ drawn across that plane so that its tangent line touches the local arrow vector identically at EVERY point along its trajectory is called an <strong>integral curve (solution curve)</strong> of the differential equation!</p>
+        <p>Why does prescribing a single point $(x_0, y_0)$ pin down a UNIQUE particular solution out of the infinite general solution family? Geometrically, if $f(x, y)$ and $\frac{\partial f}{\partial y}$ remain continuous around $(x_0, y_0)$ (Picard–Lindelöf smoothness condition in higher calculus), no two distinct integral curves can EVER cross each other at $(x_0, y_0)$, because crossing would assign TWO conflicting tangent slopes to the exact same point $(x_0, y_0)$! Thus initial condition $y(x_0) = y_0$ selects precisely ONE smooth thread from the entire slope-field tapestry and fixes the arbitrary integration constant $C$ uniquely—dropping free arbitrary parameters from $n = 1$ in the general solution down cleanly to $0$ in the particular solution!</p>
+        <p><strong>How to Verify Solutions Without Ever Solving the Differential Equation:</strong> In many CBSE 2-mark and 3-mark assessment items, you are handed BOTH an explicit or implicit candidate relation (e.g. $y = \sqrt{a^2 - x^2}$ or $x + y = \tan^{-1} y$) AND a target differential equation ($x + y\frac{dy}{dx} = 0$ or $y^2 y' + y^2 + 1 = 0$), asked strictly to <em>verify</em> it! Never waste exam time re-integrating from scratch—simply differentiate the candidate equation w.r.t. $x$ implicitly as many times as the DE's order demands, solve cleanly for $y', y''$, substitute back into LHS and RHS simultaneously, and confirm both sides collapse to an identity across the stated domain!</p>
+
+        <div class="def-box">
+          <h3>Worked Examples 9.1 – 9.2 (Order/Degree Check &amp; Solution Verification Without Integrating)</h3>
+          <p><strong>Example 9.1 (Order &amp; Degree Quiz):</strong> Determine order and degree (if defined) of: (a) $\frac{d^4y}{dx^4} + \sin(y''') = 0$; (b) $\left(\frac{d^2y}{dx^2}\right)^2 + \cos\left(\frac{dy}{dx}\right) = 0$; (c) $y''' + 2(y'')^2 + y' = \sin x$.<br>
+          <strong>Solution:</strong> In (a), highest derivative is $y^{(4)} \implies$ Order $= \mathbf{4}$, while $\sin(y''')$ breaks polynomiality $\implies$ Degree $= \mathbf{\text{Not Defined}}$. In (b), Order $= \mathbf{2}$, while $\cos(y')$ breaks polynomiality $\implies$ Degree $= \mathbf{\text{Not Defined}}$. In (c), notice $\sin x$ wraps ONLY $x$ cleanly! Highest derivative $y'''$ carries exponent $1 \implies$ Order $= \mathbf{3}$, Degree $= \mathbf{1}$!</p>
+          <p><strong>Example 9.2 (Implicit Solution Verification):</strong> Verify that $x y = \ln y + C$ satisfies $\frac{dy}{dx} = \frac{y^2}{1 - xy}$ ($xy \neq 1$).<br>
+          <strong>Solution:</strong> Differentiate $xy = \ln y + C$ implicitly w.r.t. $x$ using Product Rule on $xy$: $x\frac{dy}{dx} + y = \frac{1}{y}\frac{dy}{dx}$. Group $\frac{dy}{dx}$ terms on one side cleanly: $\left(\frac{1}{y} - x\right)\frac{dy}{dx} = y \implies \frac{1 - xy}{y}\frac{dy}{dx} = y \implies \mathbf{\frac{dy}{dx} = \frac{y^2}{1 - xy}}$ verified identically!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 9.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">NCERT Section 9.4.1 · Separable Variables &amp; Real-World Modeling</span>
+        <h2>3. Variable Separable Equations, Linear Shift Substitution &amp; Population Models</h2>
+        <p>First-order equations factor cleanly into separated $x$-only and $y$-only factors whenever $\frac{dy}{dx} = f(x) g(y)$! Multiply/divide algebraically so ALL $y$-terms sit with $dy$ on LHS and ALL $x$-terms sit with $dx$ on RHS, then integrate BOTH sides simultaneously—attaching <strong>one combined constant $+C$</strong> (if both integrals yield logarithms like $\ln|y|$ and $\ln|x|$, write the integration constant cleverly as $\mathbf{\ln C}$ so exponentiating simplifies cleanly into $y = C x$ without awkward $e^C$ terms!):</p>
+        $$\frac{1}{g(y)}\,dy = f(x)\,dx \implies \int \frac{dy}{g(y)} = \int f(x)\,dx + C$$
+        <p><strong>Reducible Linear Argument Trick ($\frac{dy}{dx} = F(ax + by + c)$):</strong> When $x$ and $y$ couple linearly inside sine, tangent, or square powers—such as $\frac{dy}{dx} = \cos(x + y)$ or $\frac{dy}{dx} = (4x + y + 1)^2$—variables CANNOT separate directly! Substitute the combined linear block $\mathbf{t = ax + by + c}$ and differentiate w.r.t. $x$: $\frac{dt}{dx} = a + b\frac{dy}{dx} \implies \frac{dy}{dx} = \frac{1}{b}\left(\frac{dt}{dx} - a\right)$. Instantly $x$ and $y$ vanish cleanly leaving a 100% separable equation in $(t, x)$!</p>
+
+        <div class="def-box">
+          <h3>Worked Examples 9.3 – 9.5 (Variable Separable, Linear Shift $t=x+y$ &amp; Bank Growth Word Problem)</h3>
+          <p><strong>Example 9.3 (Symmetrical Trig Separable with Initial Value):</strong> Find the particular solution of $\frac{dy}{dx} = -4 x y^2$ given $y = 1$ when $x = 0$, and also solve $\cos\left(\frac{dy}{dx}\right) = a$ ($a \in \mathbb{R}$) given $y = 1$ at $x = 0$.<br>
+          <strong>Solution:</strong> Separate cleanly ($y \neq 0$): $\int y^{-2}\,dy = \int -4x\,dx \implies -\frac{1}{y} = -2x^2 + C$. At $(0, 1)$, $-1 = 0 + C \implies C = -1$. Hence $\frac{1}{y} = 2x^2 + 1 \implies \mathbf{y = \frac{1}{2x^2 + 1}}$! Second: solve derivative directly as constant $\frac{dy}{dx} = \cos^{-1} a \implies y = x\cos^{-1}a + C$. Plug $y(0)=1$: $C = 1 \implies \frac{y - 1}{x} = \cos^{-1} a \implies \mathbf{\cos\left(\frac{y - 1}{x}\right) = a}$!</p>
+          <p><strong>Example 9.4 (Linear Shift Substitution $\frac{dy}{dx} = \sin(x + y) + \cos(x + y)$):</strong><br>
+          <strong>Solution:</strong> Set $t = x + y \implies \frac{dt}{dx} = 1 + \frac{dy}{dx} \implies \frac{dt}{dx} - 1 = \sin t + \cos t \implies \int \frac{dt}{1 + \sin t + \cos t} = \int dx$! Apply half-angle identity $1 + \cos t = 2\cos^2(t/2)$ and $\sin t = 2\sin(t/2)\cos(t/2)$: denominator becomes $2\cos^2(t/2)\bigl(1 + \tan(t/2)\bigr)$, giving $\int \frac{\frac{1}{2}\sec^2(t/2)}{1 + \tan(t/2)}\,dt = \ln|1 + \tan\frac{x+y}{2}| = x + C$!</p>
+          <p><strong>Example 9.5 (NCERT Bank Principal Growth Model):</strong> In a bank, principal $P$ increases continuously at rate $r\%$ per year ($\frac{dP}{dt} = \frac{r}{100} P$). Find $r$ if ₹$100$ doubles itself in $10$ years ($\ln 2 = 0.6931$).<br>
+          <strong>Solution:</strong> Separate: $\int \frac{dP}{P} = \int \frac{r}{100}\,dt \implies \ln P = \frac{r t}{100} + C$. At $t=0, P=100 \implies C = \ln 100$, giving $\ln(P/100) = \frac{rt}{100}$. At $t = 10, P = 200$: $\ln 2 = \frac{10 r}{100} = 0.1 r \implies r = 10(0.6931) = \mathbf{6.931\%}$ per annum!</p>
+          <p><strong>Example 9.5B (Geometric Tangency &amp; Inverse-Slope Separable Curve):</strong> Find the equation of a curve passing through $(1, \frac{\pi}{4})$ such that at every point $(x, y)$ ($x &gt; 0$), the product of the slope of its tangent with $x^2 + y^2$—wait, let's solve a classic NCERT ratio problem: the slope of tangent at $(x, y)$ is given by $\frac{y - 1}{x^2 + x}$ ($x \neq 0, -1$), or $\left(x^3 + x^2 + x + 1\right)\frac{dy}{dx} = 2x^2 + x$ given $y = 1$ when $x = 0$!<br>
+          <strong>Solution:</strong> Factor cubic denominator cleanly first: $x^3 + x^2 + x + 1 = x^2(x + 1) + 1(x + 1) = (x + 1)(x^2 + 1)$! Separate directly as a pure integration in $x$:
+          $$\int dy = \int \frac{2x^2 + x}{(x + 1)(x^2 + 1)}\,dx$$
+          Apply Chapter 7 Partial Fractions: $\frac{2x^2 + x}{(x+1)(x^2+1)} = \frac{A}{x+1} + \frac{Bx + C}{x^2+1}$. Plug $x = -1$: $2 - 1 = 2A \implies A = \frac{1}{2}$. Equate $x^2$ coefficients: $A + B = 2 \implies B = \frac{3}{2}$. Equate constants ($x=0$): $A + C = 0 \implies C = -\frac{1}{2}$. Integrate termwise cleanly:
+          $$y = \frac{1}{2}\ln|x + 1| + \frac{3}{4}\ln(x^2 + 1) - \frac{1}{2}\tan^{-1} x + k$$
+          Substitute initial point $x = 0, y = 1$: all log and inverse-tangent terms vanish cleanly ($\ln 1 = 0, \tan^{-1} 0 = 0$), immediately yielding $k = 1$! Answer: $\mathbf{y = \frac{1}{4}\ln\bigl[(x+1)^2(x^2+1)^3\bigr] - \frac{1}{2}\tan^{-1} x + 1}$—notice how differential equations synthesize Partial Fractions and Limits straight into geometric curves!</p>
+        </div>
+
+        <h3>Watch Out for Missing Equilibrium Constants When Separating Variables</h3>
+        <p>Whenever separating $\frac{dy}{dx} = f(x) g(y)$ by dividing both sides by $g(y)$, remember mathematically we silently assumed $g(y) \neq 0$! Could $y = c$ satisfying $g(c) = 0$ also solve the original differential equation identically? Test $\frac{dy}{dx} = (y - 2)\cos x$: separating gives $\ln|y - 2| = \sin x + C \implies y = 2 \pm e^C e^{\sin x}$. Setting constant $K = \pm e^C \neq 0$ excludes $K = 0$ initially, YET plugging $y \equiv 2$ directly back into original ODE gives $0 = (2 - 2)\cos x = 0$ identically! Simply allowing arbitrary constant $K \in \mathbb{R}$ ($K = 0$ included!) seamlessly restores the equilibrium curve $y = 2$ without needing a separate singular-solution disclaimer on CBSE board papers.</p>
+      </article>
+
+      <!-- TOPIC 9.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">NCERT Section 9.4.2 · Homogeneous Scaling &amp; Crucial $x = vy$ Swap</span>
+        <h2>4. Homogeneous Differential Equations ($y = vx$ vs Mandatory $x = vy$ Swap!)</h2>
+        <p>A differential equation $\frac{dy}{dx} = F(x, y)$ is called <strong>homogeneous of degree $0$</strong> if scaling both coordinates uniformly $(x, y) \mapsto (\lambda x, \lambda y)$ leaves the slope field COMPLETELY UNCHANGED: $F(\lambda x, \lambda y) = \lambda^0 F(x, y) = F(x, y)$! Geometrically, every straight ray shooting out from the origin $(0, 0)$ carries identical tangent slope everywhere along that ray! Algebraically, every term inside numerator and denominator sums to the <em>exact same total polynomial degree</em> (e.g. $x^2 + xy - y^2$, or ratios $y/x$ and $x/y$).</p>
+        <p>Why does radial slope invariance guarantee that $y = v x$ (or $x = v y$) ALWAYS separates the resulting equation into $(v, x)$? Consider switching mentally from rectangular Cartesian $(x, y)$ to slope-ratio coordinate $v = y/x$: along any radial ray through the origin, angle $\theta = \tan^{-1} v$ stays constant while distance from the origin scales proportionally with $x$. By homogeneity, $F(x, vx) = F(1, v) = g(v)$ depends ONLY on ratio $v$ and drops every factor of $x$! Differentiating $y = vx$ by Product Rule produces $\frac{dy}{dx} = v + x\frac{dv}{dx}$, turning the ODE into $v + x\frac{dv}{dx} = g(v) \implies x\frac{dv}{dx} = g(v) - v$. Unless $g(v) = v$ (representing simple straight-line rays $y = Cx$), variables immediately separate into $\frac{dv}{g(v) - v} = \frac{dx}{x}$! Notice symmetrically that whenever $F$ simplifies naturally as $h(x/y)$ inside $\frac{dx}{dy}$, setting $x = vy$ separates $\frac{dv}{h(v) - v} = \frac{dy}{y}$ with zero extra effort!</p>
+
+        <div class="step-player" data-step-player data-title="Interactive Strategy: When to Choose y = vx vs Mandatory Swapped x = vy">
+          <div class="sp-step"><strong>Step 1 — Verify Homogeneity of Degree Zero ($F(\lambda x, \lambda y) = F(x, y)$) Explicitly:</strong> CBSE 3-mark and 5-mark rubrics award $1$ explicit mark just for demonstrating $F(\lambda x, \lambda y) = F(x, y)$ (or showing $F(x, y) = g(y/x)$)! Never skip writing this one-line homogeneity test!</div>
+          <div class="sp-step"><strong>Step 2 — Pick Substitution Orientation Smartly ($y = vx$ vs $x = vy$):</strong>
+          <br>• <strong>Standard Choice ($\mathbf{y = v x \implies \frac{dy}{dx} = v + x\frac{dv}{dx}}$):</strong> Use whenever equation isolates ratios cleanly as $y/x$, e.g. $\sin(y/x)$, $e^{y/x}$, or $(x^2 - y^2)dy = 2xy\,dx$.
+          <br>• <strong>MANDATORY SWAP CHOICE ($\mathbf{x = v y \implies \frac{dx}{dy} = v + y\frac{dv}{dy}}$):</strong> Whenever $x/y$ sits trapped inside transcendental wrappers like $\mathbf{e^{x/y}}$, $\mathbf{\cos(x/y)}$, or $\mathbf{\ln(x/y)}$ (for example $(1 + e^{x/y})dx + e^{x/y}(1 - \frac{x}{y})dy = 0$), rearranging to solve $\frac{dx}{dy}$ first and substituting $x = vy$ prevents non-integrable reciprocals!</div>
+          <div class="sp-step"><strong>Step 3 — Cancel $v$, Separate $(v, x)$ or $(v, y)$, Integrate &amp; Substitute Back:</strong> Separate cleanly into $\int \dots dv = \int \frac{dx}{x}$ (or $\frac{dy}{y}$), integrate, restore $v = y/x$ (or $v = x/y$), and plug boundary point $(x_0, y_0)$ if asked for Particular Solution!</div>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Homogeneous slope invariance along origin radial rays y/x = v and parallel-tangent solution family scaling">
+              <rect x="14" y="10" width="692" height="195" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--plum)" font-size="13" font-weight="700">Radial Ray Slope Invariance: F(λx, λy) = F(x, y) Along y = v·x</text>
+              <line x1="76" y1="172" x2="644" y2="172" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="160" y1="48" x2="160" y2="190" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Radial ray from origin (160, 172) at slope 0.45 -> (520, 172 - 360*0.45) = (520, 10)? Too steep! Let slope ~ 0.28 -> (560, 172 - 400*0.28 = 60) -->
+              <line x1="160" y1="172" x2="560" y2="60" stroke="var(--gold-dark)" stroke-width="2" stroke-dasharray="5 3"/>
+              <!-- Points at t=0.35 -> (300, 132.8), t=0.65 -> (420, 99.2), t=0.90 -> (520, 71.2) -->
+              <!-- Parallel tangent segments at these 3 points with exact identical slope -->
+              <line x1="274" y1="146" x2="326" y2="120" stroke="var(--teal)" stroke-width="2.6"/>
+              <line x1="394" y1="112" x2="446" y2="86" stroke="var(--teal)" stroke-width="2.6"/>
+              <line x1="494" y1="84" x2="546" y2="58" stroke="var(--teal)" stroke-width="2.6"/>
+              <circle cx="300" cy="133" r="4" fill="var(--rust)"/>
+              <circle cx="420" cy="99" r="4" fill="var(--rust)"/>
+              <circle cx="520" cy="71" r="4" fill="var(--rust)"/>
+              <text x="292" y="156" fill="var(--ink)" font-size="10.5" font-weight="700">(x, y)</text>
+              <text x="415" y="122" fill="var(--ink)" font-size="10.5" font-weight="700">(2x, 2y)</text>
+              <text x="528" y="88" fill="var(--ink)" font-size="10.5" font-weight="700">(3x, 3y)</text>
+              <text x="210" y="92" fill="var(--teal)" font-size="11.5" font-weight="700">ALL tangent dashes stay strictly parallel along y/x = v!</text>
+              <text x="360" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">Setting y = vx separates angle ratio v completely from radius scale x!</text>
+              <text x="698" y="200" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 9.3: Geometric hallmark of a Homogeneous DE: scaling points radially along $y = vx$ preserves slope $dy/dx$, so substituting $v = y/x$ collapses the equation to separated $(v, x)$ variables.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 9.6 – 9.7 (Standard $y=vx$ &amp; Mandatory $x=vy$ Exponential Proof)</h3>
+          <p><strong>Example 9.6 ($y = vx$ Trigonometry):</strong> Find particular solution of $\left[x\sin^2\left(\frac{y}{x}\right) - y\right]dx + x\,dy = 0$ passing through $(1, \frac{\pi}{4})$.<br>
+          <strong>Solution:</strong> Isolate $\frac{dy}{dx} = \frac{y - x\sin^2(y/x)}{x} = \frac{y}{x} - \sin^2\left(\frac{y}{x}\right)$ (clearly homogeneous degree $0$!). Put $y = vx \implies v + x\frac{dv}{dx} = v - \sin^2 v$. Cancel $v$ cleanly! $x\frac{dv}{dx} = -\sin^2 v \implies \int \csc^2 v\,dv = -\int \frac{dx}{x} \implies -\cot v = -\ln|x| + C \implies \cot\left(\frac{y}{x}\right) = \ln|x| + C$. At $(1, \pi/4)$: $\cot(\pi/4) = 1 = 0 + C \implies C = 1$, giving $\mathbf{\cot\left(\frac{y}{x}\right) = \ln|x| + 1}$!</p>
+          <p><strong>Example 9.7 (Mandatory $x = vy$ Swap!):</strong> Solve $\left(1 + e^{x/y}\right)dx + e^{x/y}\left(1 - \frac{x}{y}\right)dy = 0$.<br>
+          <strong>Solution:</strong> Spot $e^{x/y}$ immediately—isolate $\frac{dx}{dy} = \frac{-e^{x/y}(1 - x/y)}{1 + e^{x/y}}$! Substitute $\mathbf{x = v y \implies \frac{dx}{dy} = v + y\frac{dv}{dy}}$:
+          $$v + y\frac{dv}{dy} = \frac{-e^v(1 - v)}{1 + e^v} \implies y\frac{dv}{dy} = \frac{-e^v + v e^v - v - v e^v}{1 + e^v} = \frac{-(v + e^v)}{1 + e^v}$$
+          Invert &amp; separate $(v, y)$ cleanly: $\int \frac{1 + e^v}{v + e^v}\,dv = -\int \frac{dy}{y}$! Notice top $(1 + e^v)$ IS exact derivative of bottom $(v + e^v)$! Thus $\ln|v + e^v| + \ln|y| = \ln C \implies y(v + e^v) = C \implies \mathbf{x + y e^{x/y} = C}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 9.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">NCERT Section 9.4.3 · Linear Differential Equations &amp; IF Derivation</span>
+        <h2>5. First-Order Linear DEs ($\frac{dy}{dx} + Py = Q$ &amp; $\frac{dx}{dy} + P_1x = Q_1$)</h2>
+        <p>Whenever a first-order DE is linear in dependent variable $y$ and its derivative $\frac{dy}{dx}$ (no $y^2$, no $\sin y$, no $y\cdot y'$ product!), express it in canonical form by dividing through by any leading coefficient of $dy/dx$ FIRST (NEVER forget to divide the RHS and $y$-coefficient cleanly!):
+        $$\mathbf{\frac{dy}{dx} + P(x)\, y = Q(x)}$$
+        where $P(x)$ and $Q(x)$ are pure functions of $x$ alone (or constants).</p>
+
+        <div class="step-player" data-step-player data-title="Interactive Derivation: How the Integrating Factor (IF) Turns LHS into an Exact Product Derivative">
+          <div class="sp-step"><strong>Step 1 — Search for Multiplier $\mu(x)$ Making LHS Equal $\frac{d}{dx}(\mu(x) \cdot y)$:</strong> Multiply both sides by an unknown factor $\mu(x)$: $\mu \frac{dy}{dx} + (\mu P) y = \mu Q$. Compare LHS directly against Product Rule $\frac{d}{dx}(\mu y) = \mu\frac{dy}{dx} + \frac{d\mu}{dx} y$! Matching $y$-coefficients requires $\frac{d\mu}{dx} = \mu P(x)$.</div>
+          <div class="sp-step"><strong>Step 2 — Solve Separable $\frac{d\mu}{\mu} = P(x)\,dx$ to Obtain $\text{IF} = e^{\int P\,dx}$:</strong> Integrating gives $\ln \mu = \int P(x)\,dx \implies \mathbf{\text{IF} = e^{\int P(x)\,dx}}$ (no $+C$ inside IF, and watch carefully $e^{\ln f(x)} = f(x)$!). Check signs in $\int P\,dx$: e.g. $-\frac{2}{x} \implies e^{-2\ln x} = e^{\ln(x^{-2})} = \frac{1}{x^2}$, NEVER $-\frac{1}{x^2}$!</div>
+          <div class="sp-step"><strong>Step 3 — Collapse LHS to $\frac{d}{dx}(y \cdot \text{IF}) = Q \cdot \text{IF}$ &amp; Integrate Both Sides:</strong> Integrating directly produces the universal General Solution formula:
+          $$\mathbf{y \cdot (\text{IF}) = \int \bigl(Q(x) \cdot \text{IF}\bigr)\,dx + C}$$
+          Symmetrically, for flipped Type II equations $\frac{dx}{dy} + P_1(y)x = Q_1(y)$, compute $\text{IF} = e^{\int P_1(y)\,dy}$ and evaluate $\mathbf{x \cdot (\text{IF}) = \int Q_1(y)\cdot(\text{IF})\,dy + C}$!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 9.8 – 9.9 (Leading Coefficient Division &amp; Swapped $dx/dy$ Linear Type II)</h3>
+          <p><strong>Example 9.8 (Leading Term Trap &amp; Negative Log Simplification):</strong> Find particular solution of $x\ln x\frac{dy}{dx} + y = \frac{2}{x}\ln x$ given $y(e) = 0$ (or standard $(1+x^2)\frac{dy}{dx} + 2xy = \frac{1}{1+x^2}$ at $y(1)=0$).<br>
+          <strong>Solution (for $(1+x^2)$ form):</strong> Divide EVERY term cleanly by $(1+x^2)$ first! $\frac{dy}{dx} + \left(\frac{2x}{1+x^2}\right)y = \frac{1}{(1+x^2)^2}$. Identify $P = \frac{2x}{1+x^2}$, $Q = \frac{1}{(1+x^2)^2}$. Compute $\text{IF} = e^{\int \frac{2x}{1+x^2}dx} = e^{\ln(1+x^2)} = \mathbf{1 + x^2}$! Multiply &amp; collapse:
+          $$y(1+x^2) = \int \frac{1}{(1+x^2)^2}\cdot(1+x^2)\,dx = \int \frac{dx}{1+x^2} = \tan^{-1} x + C$$
+          Plug $x=1, y=0$: $0 = \frac{\pi}{4} + C \implies C = -\frac{\pi}{4} \implies \mathbf{y(1 + x^2) = \tan^{-1} x - \frac{\pi}{4}}$!</p>
+          <p><strong>Example 9.9 (Mandatory Type II Linear Switch $dx/dy$!):</strong> Solve $(1 + y^2)\,dx = (\tan^{-1} y - x)\,dy$.<br>
+          <strong>Solution:</strong> Notice $\tan^{-1} y$ is non-linear in $y$ while $x$ appears solely to power $1$! Rewrite solving $\frac{dx}{dy}$ cleanly:
+          $$\frac{dx}{dy} + \left(\frac{1}{1+y^2}\right)x = \frac{\tan^{-1} y}{1 + y^2}$$
+          Read $P_1(y) = \frac{1}{1+y^2}$ and $Q_1(y) = \frac{\tan^{-1} y}{1+y^2}$. Compute $\text{IF} = e^{\int \frac{dy}{1+y^2}} = \mathbf{e^{\tan^{-1} y}}$! Write solution:
+          $$x\, e^{\tan^{-1} y} = \int \tan^{-1} y \cdot \frac{e^{\tan^{-1} y}}{1+y^2}\,dy$$
+          Substitute $t = \tan^{-1} y \implies dt = \frac{dy}{1+y^2}$: integral $\int t e^t\,dt = e^t(t - 1) + C$! Therefore $\mathbf{x\, e^{\tan^{-1} y} = e^{\tan^{-1} y}(\tan^{-1} y - 1) + C}$, or dividing through: $x = \tan^{-1} y - 1 + C e^{-\tan^{-1} y}$!</p>
+        </div>
+
+        <h3>Exact Product-Rule Shortcuts &amp; Complementary + Particular Structure</h3>
+        <p>Observe the deeper algebraic anatomy hidden inside EVERY linear first-order solution $y(x) = \frac{1}{\text{IF}}\int Q\cdot\text{IF}\,dx + \frac{C}{\text{IF}}$! Notice how the solution splits cleanly into TWO meaningful physical components: first, $y_c(x) = \frac{C}{\text{IF}} = C e^{-\int P(x)\,dx}$ represents the <strong>complementary homogeneous transient response</strong> (satisfying $\frac{dy}{dx} + P y = 0$ completely when forcing term $Q = 0$); second, $y_p(x) = \frac{1}{\text{IF}}\int Q\cdot\text{IF}\,dx$ represents the <strong>forced steady-state response</strong> driven by external source $Q(x)$! Even better, look out for direct exact differentials BEFORE computing Integrating Factors mechanically: whenever an equation already displays $x\,dy + y\,dx$, rewrite it instantly as $d(xy)$! Similarly, $\frac{x\,dy - y\,dx}{x^2} = d\left(\frac{y}{x}\right)$, $\frac{y\,dx - x\,dy}{y^2} = d\left(\frac{x}{y}\right)$, and $\frac{x\,dy - y\,dx}{x^2 + y^2} = d\left(\tan^{-1}\frac{y}{x}\right)$! Recognizing exact product/quotient differentials collapses tough five-step problems in a single mental inspection—saving precious minutes during board exams while serving as a rock-solid double check alongside standard IF or Homogeneous methods! Furthermore, remember to verify logarithmic signs cleanly inside every Integrating Factor step: if $P(x) = -\frac{3x^2}{x^3 + 1}$, write $\int P(x)\,dx = -\ln|x^3 + 1| = \ln\left(\frac{1}{|x^3 + 1|}\right)$ BEFORE cancelling $e^{\ln(\cdot)}$, ensuring $\text{IF} = \frac{1}{x^3 + 1}$ stays strictly free of negative sign traps!</p>
+      </article>
+
+      <!-- TOPIC 9.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">Complete Method Decision Tree &amp; Board Optimization Problems</span>
+        <h2>6. Recognizing the Fastest Method in 5 Seconds + Applied Modeling Proofs</h2>
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Master flowchart to classify any first-order differential equation into Variable Separable, Homogeneous y=vx/x=vy, or Linear dy/dx or dx/dy">
+              <rect x="235" y="10" width="250" height="36" rx="8" fill="var(--gold)" fill-opacity="0.2" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="360" y="32" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">1st-Order DE Classifier: Look at dy/dx</text>
+
+              <!-- 3 Branches -->
+              <line x1="275" y1="46" x2="125" y2="82" stroke="var(--teal)" stroke-width="2"/>
+              <line x1="360" y1="46" x2="360" y2="82" stroke="var(--plum)" stroke-width="2"/>
+              <line x1="445" y1="46" x2="595" y2="82" stroke="var(--rust)" stroke-width="2"/>
+
+              <!-- Box 1: Separable -->
+              <rect x="18" y="82" width="214" height="114" rx="9" fill="var(--teal)" fill-opacity="0.12" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="125" y="104" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">1. Variable Separable</text>
+              <text x="125" y="124" text-anchor="middle" fill="var(--ink)" font-size="10.5">dy/dx = f(x)·g(y)</text>
+              <text x="125" y="142" text-anchor="middle" fill="var(--ink)" font-size="10.5">or F(ax + by + c)</text>
+              <text x="125" y="164" text-anchor="middle" fill="var(--muted)" font-size="10">Group y·dy = x·dx</text>
+              <text x="125" y="182" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="700">Fastest—Check FIRST!</text>
+
+              <!-- Box 2: Homogeneous -->
+              <rect x="252" y="82" width="216" height="114" rx="9" fill="var(--plum)" fill-opacity="0.12" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="360" y="104" text-anchor="middle" fill="var(--plum)" font-size="12" font-weight="700">2. Homogeneous (Deg 0)</text>
+              <text x="360" y="124" text-anchor="middle" fill="var(--ink)" font-size="10.5">Every term matches degree</text>
+              <text x="360" y="142" text-anchor="middle" fill="var(--ink)" font-size="10.5">Use y = vx (unless eˣ/ʸ!)</text>
+              <text x="360" y="164" text-anchor="middle" fill="var(--rust)" font-size="10" font-weight="700">See x/y inside trig/e → x = vy!</text>
+              <text x="360" y="182" text-anchor="middle" fill="var(--muted)" font-size="10">Separates into (v, x) cleanly</text>
+
+              <!-- Box 3: Linear -->
+              <rect x="488" y="82" width="214" height="114" rx="9" fill="var(--rust)" fill-opacity="0.12" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="595" y="104" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">3. Linear (y or x Deg 1)</text>
+              <text x="595" y="124" text-anchor="middle" fill="var(--ink)" font-size="10.5">dy/dx + P(x)y = Q(x)</text>
+              <text x="595" y="142" text-anchor="middle" fill="var(--ink)" font-size="10.5">OR dx/dy + P₁(y)x = Q₁(y)</text>
+              <text x="595" y="164" text-anchor="middle" fill="var(--rust)" font-size="10" font-weight="700">IF = exp(∫ P dx)</text>
+              <text x="595" y="182" text-anchor="middle" fill="var(--muted)" font-size="10">Divide leading coeff FIRST!</text>
+              <text x="698" y="212" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 9.4: Complete First-Order Differential Equation solver triage flowchart ensuring optimal variable setup before integrating.</div>
+        </div>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Explore Key Chapter 9 Solving Formulas &amp; Sign Simplifications below:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="Order &amp; Degree" data-meaning="Order = max derivative $n$; Degree = power of $y^{(n)}$ iff polynomial in all $y^{(k)}$" data-unit="Trapped y' ⇒ Not Defined" data-unit-label="Rule" data-note="Always clear roots/fractions first: [1+(y')²]³/² = ky'' gives Deg = 2!">Order vs Degree</button>
+            <button type="button" class="fe-chip" data-var="Constants Count" data-meaning="General Sol = Order $n$ constants; Particular Sol = $0$ constants" data-unit="Merge reducible c₁e^(x+c₂) → Ceˣ" data-unit-label="Trap" data-note="Watch dependent constants like c₁+c₂ or c₁e^c₂ counting as ONE parameter!">Arbitrary Const</button>
+            <button type="button" class="fe-chip" data-var="Homog y=vx / x=vy" data-meaning="$\frac{dy}{dx} = v + x\frac{dv}{dx}$ vs $\frac{dx}{dy} = v + y\frac{dv}{dy}$" data-unit="Use x = vy if eˣ/ʸ appears!" data-unit-label="Switch" data-note="Prove F(λx, λy) = F(x, y) explicitly on board papers for 1 guaranteed mark!">Homogeneous</button>
+            <button type="button" class="fe-chip" data-var="Linear Form I" data-meaning="$\frac{dy}{dx} + Py = Q \implies y\cdot \text{IF} = \int Q\cdot\text{IF}\,dx + C$" data-unit="IF = exp(∫ P dx)" data-unit-label="Formula" data-note="Check coeff of dy/dx = 1 BEFORE reading P(x) and Q(x)!">Linear dy/dx</button>
+            <button type="button" class="fe-chip" data-var="Linear Form II" data-meaning="$\frac{dx}{dy} + P_1 x = Q_1 \implies x\cdot \text{IF} = \int Q_1\cdot\text{IF}\,dy + C$" data-unit="IF = exp(∫ P₁ dy)" data-unit-label="Formula" data-note="Switch to dx/dy whenever equation stays degree 1 in x yet non-linear in y!">Linear dx/dy</button>
+            <button type="button" class="fe-chip" data-var="Exp–Log Simplifier" data-meaning="$e^{-\ln f(x)} = e^{\ln(1/f(x))} = \frac{1}{f(x)}$" data-unit="NEVER write −f(x)!" data-unit-label="Trap" data-note="Always move negative coefficient into exponent BEFORE cancelling e and ln!">IF Neg Log Rule</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 9.10 – 9.12 (Tricky Linear Conversions, Tangent Curve Geometry &amp; Orthogonal Linear Test)</h3>
+          <p><strong>Example 9.10 (Negative Cotangent Linear Trap + Particular Condition):</strong> Find particular solution of $\frac{dy}{dx} + y\cot x = 4x\csc x$ ($x \neq 0$) given $y(\pi/2) = 0$.<br>
+          <strong>Solution:</strong> Coefficient of $\frac{dy}{dx}$ is already $1$! Read $P(x) = \cot x$ and $Q(x) = 4x\csc x$. Compute Integrating Factor: $\text{IF} = e^{\int \cot x\,dx} = e^{\ln|\sin x|} = \mathbf{\sin x}$ (assuming $(0, \pi)$ around $\pi/2$). Multiply into formula:
+          $$y\sin x = \int (4x\csc x)\cdot(\sin x)\,dx = \int 4x\,dx = 2x^2 + C$$
+          Notice how $\csc x \cdot \sin x = 1$ magically collapses the RHS! Plug $x = \pi/2, y = 0$: $0 = 2\left(\frac{\pi^2}{4}\right) + C \implies C = -\frac{\pi^2}{2}$. Answer: $\mathbf{y\sin x = 2x^2 - \frac{\pi^2}{2}}$!</p>
+
+          <p><strong>Example 9.11 (Geometric Curve Equation — Tangent Slope Linked to Coordinates):</strong> Find the equation of a curve passing through $(0, 1)$ whose slope of tangent at any point $(x, y)$ equals the sum of its $x$-coordinate and product of its coordinates.<br>
+          <strong>Solution:</strong> Translate English word problem into ODE directly: slope of tangent $= \frac{dy}{dx} = x + x y = x(1 + y)$! Wait—look how cleanly it separates! $\int \frac{dy}{1 + y} = \int x\,dx \implies \ln|1 + y| = \frac{x^2}{2} + C$. Plug $(0, 1)$: $\ln 2 = 0 + C \implies C = \ln 2 \implies \ln\left(\frac{1 + y}{2}\right) = \frac{x^2}{2} \implies \mathbf{y = 2 e^{x^2/2} - 1}$!</p>
+
+          <p><strong>Example 9.12 (Dividing $dy/dx$ Coefficient + Negative Exponent IF Trap):</strong> Find particular solution of $(x^2 - 1)\frac{dy}{dx} + 2xy = \frac{2}{x^2 - 1}$ ($|x| &gt; 1$) or $(1 - x^2)\frac{dy}{dx} - xy = 1$, and explicitly compare solving $\frac{dy}{dx} + 2y\tan x = \sin x$ ($y=0$ at $x=\pi/3$).<br>
+          <strong>Solution (for trig linear equation):</strong> With $P = 2\tan x$, $\int 2\tan x\,dx = 2\ln|\sec x| = \ln(\sec^2 x)$, giving $\text{IF} = \mathbf{\sec^2 x}$! Multiply across:
+          $$y\sec^2 x = \int \sin x \cdot \sec^2 x\,dx = \int \sec x \tan x\,dx = \sec x + C$$
+          Plug $x = \pi/3, y = 0$: $0 = \sec(\pi/3) + C = 2 + C \implies C = -2$. Multiply cleanly by $\cos^2 x$: $\mathbf{y = \cos x - 2\cos^2 x}$! (Check derivative mentally: $y' = -\sin x + 4\cos x\sin x$; $y' + 2y\tan x = -\sin x + 4\cos x\sin x + 2\sin x - 4\cos x\sin x = \sin x$ — exact $100\%$ check!).</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 7 CBSE Chapter 9 Mistakes &amp; Quick Pre-Exam Self-Check</h3>
+          <ol>
+            <li><strong>Mistake 1 (Declaring Degree Exists When $y'$ Sits Inside $\sin / e / \ln$):</strong> Always verify polynomial structure across ALL derivatives before answering Degree!</li>
+            <li><strong>Mistake 2 (Reading Degree Before Squaring Away Fractional Powers):</strong> Clear $\sqrt{\dots}$ and $(\dots)^{3/2}$ completely before inspecting the exponent on highest-order derivative!</li>
+            <li><strong>Mistake 3 (Wrong Exponent Simplification in $\text{IF} = e^{-\ln x}$):</strong> Writing $e^{-\ln x} = -x$ instead of bringing $-1$ inside the log power: $e^{\ln(x^{-1})} = \mathbf{\frac{1}{x}}$!</li>
+            <li><strong>Mistake 4 (Forgetting to Divide Leading Coefficient Before Reading $P(x)$):</strong> In $x\frac{dy}{dx} + 2y = x^2$, reading $P(x) = 2$ instead of dividing by $x$ first ($P(x) = \frac{2}{x}$)!</li>
+            <li><strong>Mistake 5 (Sticking Stubbornly to $y=vx$ or $dy/dx$ When Swapped Form Finishes Instantly):</strong> Always switch to $x = vy$ for $e^{x/y}$, and switch to $\frac{dx}{dy} + P_1(y)x = Q_1(y)$ whenever $x$ appears solely linearly while $y$ sits inside $\tan^{-1}y$ or $y^2$!</li>
+            <li><strong>Mistake 6 (Miscounting Arbitrary Constants in Particular Solutions):</strong> Answering $n$ instead of $\mathbf{0}$ for number of arbitrary constants in a Particular Solution!</li>
+            <li><strong>Mistake 7 (Dropping $+C$ Before Multiplying/Dividing by $\text{IF}$):</strong> On RHS $y\cdot \text{IF} = \int Q\cdot\text{IF}\,dx + C$, the constant $+C$ MUST be divided by $\text{IF}$ (becoming $C/\text{IF}$!) if you isolate $y$ alone!</li>
+          </ol>
+          <p><strong>Rapid Self-Check:</strong> What is the Integrating Factor of $(1 - y^2)\frac{dx}{dy} + y x = a y$ ($|y| &lt; 1$), and what is the Integrating Factor of $\frac{dy}{dx} - \frac{2y}{x} = x^3$? Look cleanly: (1) Divide by $(1 - y^2)$ giving $P_1(y) = \frac{y}{1 - y^2} \implies \int \frac{y}{1-y^2}dy = -\frac{1}{2}\ln(1-y^2) \implies \text{IF} = \mathbf{\frac{1}{\sqrt{1 - y^2}}}$! (2) Put $P(x) = -\frac{2}{x} \implies \int -\frac{2}{x}dx = -2\ln|x| = \ln(x^{-2}) \implies \text{IF} = \mathbf{\frac{1}{x^2}}$!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 9.13 – 9.15 (Exact Homogeneous Reduction &amp; Complete Board Proofs)</h3>
+          <p><strong>Example 9.13 (Implicit Homogeneous Degree Test — Proving $(x^2 - y^2)\,dx + 2xy\,dy = 0$ &amp; Solving at $(1, 1)$):</strong> Show explicitly that $(x^2 - y^2)\,dx + 2xy\,dy = 0$ is homogeneous, solve its general equation, and find the particular curve through $(1, 1)$.<br>
+          <strong>Solution:</strong> Isolate $\frac{dy}{dx} = F(x, y) = \frac{y^2 - x^2}{2xy}$. Replace $(x, y) \mapsto (\lambda x, \lambda y)$ explicitly:
+          $$F(\lambda x, \lambda y) = \frac{(\lambda y)^2 - (\lambda x)^2}{2(\lambda x)(\lambda y)} = \frac{\lambda^2 (y^2 - x^2)}{\lambda^2 (2xy)} = \lambda^0 F(x, y) = F(x, y)$$
+          Hence $F$ is homogeneous of degree zero! Substitute $y = v x$ so $\frac{dy}{dx} = v + x\frac{dv}{dx}$:
+          $$v + x\frac{dv}{dx} = \frac{v^2 x^2 - x^2}{2 v x^2} = \frac{v^2 - 1}{2v} \implies x\frac{dv}{dx} = \frac{v^2 - 1}{2v} - v = \frac{v^2 - 1 - 2v^2}{2v} = -\frac{v^2 + 1}{2v}$$
+          Separate $(v, x)$ cleanly: $\int \frac{2v}{v^2 + 1}\,dv = -\int \frac{dx}{x}$. Because top $2v$ matches exact derivative of denominator $v^2 + 1$, integrate cleanly to $\ln(v^2 + 1) = -\ln|x| + \ln C \implies (v^2 + 1)x = C$. Restore $v = y/x$:
+          $$\left(\frac{y^2}{x^2} + 1\right)x = C \implies \mathbf{x^2 + y^2 = C x}$$
+          Notice geometrically this defines a family of circles tangent to the $y$-axis at the origin! Plugging initial point $(1, 1)$ gives $1^2 + 1^2 = C(1) \implies C = 2$, yielding exact particular circle $\mathbf{x^2 + y^2 - 2x = 0}$!</p>
+
+          <p><strong>Example 9.14 (Solving Coupled Linear ODE with Integration by Parts $\frac{dy}{dx} + y = \cos x - \sin x$ &amp; $(x + y + 1)\frac{dy}{dx} = 1$):</strong> Notice how flipping derivatives turns an apparently impossible non-linear equation $(x + y + 1)\frac{dy}{dx} = 1$ linear in one step! Taking reciprocals yields $\frac{dx}{dy} = x + y + 1 \implies \frac{dx}{dy} - x = y + 1$, which matches Linear Form II with $P_1(y) = -1$ and $Q_1(y) = y + 1$! Integrating Factor equals $\text{IF} = e^{\int (-1)dy} = e^{-y}$. Multiply cleanly:
+          $$x e^{-y} = \int (y + 1) e^{-y}\,dy$$
+          Apply Integration by Parts choosing $u = y + 1$, $v = e^{-y}$: $x e^{-y} = (y + 1)(-e^{-y}) - \int (1)(-e^{-y})\,dy = -(y + 1)e^{-y} - e^{-y} + C = -(y + 2)e^{-y} + C$. Multiplying both sides cleanly by $e^{+y}$ delivers $\mathbf{x = -(y + 2) + C e^y}$, equivalently $\mathbf{x + y + 2 = C e^y}$! Meanwhile, for $\frac{dy}{dx} + y = \cos x - \sin x$: $\text{IF} = e^x$, giving $y e^x = \int e^x(\cos x - \sin x)\,dx = \mathbf{e^x \cos x + C}$ directly via Chapter 7's $e^x[f(x)+f'(x)]$ cancellation law—so $\mathbf{y = \cos x + C e^{-x}}$!</p>
+
+          <p><strong>Example 9.15 (Complete Word-Problem Translation — Newton's Law of Cooling &amp; Orthogonal Curve Slope):</strong> A spherical raindrop or heated body cools in ambient room temperature $25^\circ\text{C}$ proportional to the temperature excess $(T - 25)$: $\frac{dT}{dt} = -k(T - 25)$ ($k &gt; 0$). Starting at $100^\circ\text{C}$ ($t=0$), it cools to $50^\circ\text{C}$ in $10$ minutes; find temperature at $t = 20$ minutes! Separate cleanly: $\int \frac{dT}{T - 25} = \int (-k)\,dt \implies \ln|T - 25| = -k t + C \implies T(t) - 25 = A e^{-kt}$. At $t=0$, $100 - 25 = 75 = A$. At $t=10$, $50 - 25 = 25 = 75 e^{-10k} \implies e^{-10k} = \frac{1}{3}$. Therefore at $t = 20$, $e^{-20k} = (e^{-10k})^2 = \frac{1}{9}$, giving $T(20) = 25 + 75\left(\frac{1}{9}\right) = 25 + 8.33 = \mathbf{33\frac{1}{3}^\circ\text{C}}$—solved completely using exact algebra without decimal rounding errors!</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../application-of-integrals/long-notes.html">← Ch 08: Application of Integrals</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../vector-algebra/long-notes.html">Ch 10: Vector Algebra →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

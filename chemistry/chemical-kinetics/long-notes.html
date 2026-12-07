@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="chemistry" data-chapter="chemical-kinetics">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exhaustive CBSE Class 12 notes on reaction rates, rate laws, order vs molecularity, integrated zero &amp; first-order calculus derivations, Arrhenius equation &amp; collision theory.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/chemistry/chemical-kinetics/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ch 03: Chemical Kinetics — Long Detailed Notes | Shorveer Notes">
+  <meta property="og:description" content="Exhaustive CBSE Class 12 notes on reaction rates, rate laws, order vs molecularity, integrated zero &amp; first-order calculus derivations, Arrhenius equation &amp; collision theory.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/chemistry/chemical-kinetics/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Ch 03: Chemical Kinetics — Long Detailed Notes | Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Chemistry</a>
+        <a href="../../mathematics/index.html">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>Class 12 · Chemistry · Unit 03 · Long Detailed Notes</span>
+      </div>
+      <h1><em>Chemical Kinetics</em> — NCERT Deep Notes</h1>
+      <p class="ch-hero-desc">Exhaustive CBSE Class 12 notes on reaction rates, rate laws, order vs molecularity, integrated zero &amp; first-order calculus derivations, Arrhenius equation &amp; collision theory.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Numericals</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Unit 3 · Chemical Kinetics):</strong> Covers Average &amp; Instantaneous Rate of Reaction, Factors Affecting Rate, Rate Law &amp; Rate Constant Units, Order vs Molecularity, Integrated Zero-Order &amp; First-Order Equations (including gas-phase pressure form &amp; $t_{1/2}$), Pseudo-First-Order Reactions, Arrhenius Equation ($E_a$ &amp; Catalyst Effect), and Collision Theory ($P Z_{AB} e^{-E_a/RT}$). All derivations step cleanly through calculus transformations without skipped steps.
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Chemical Kinetics">
+        <span class="qj-title">Jump to NCERT Topic</span>
+        <a href="#t1">3.1 Rate of Reaction</a>
+        <a href="#t2">3.2 Rate Law &amp; Units of k</a>
+        <a href="#t3">3.3 Order vs Molecularity</a>
+        <a href="#t4">3.4 Integrated Rate Laws</a>
+        <a href="#t5">3.5 Pseudo-First-Order</a>
+        <a href="#t6">3.6 Arrhenius Equation &amp; Catalyst</a>
+        <a href="#t7">3.7 Collision Theory</a>
+      </nav>
+
+      <!-- TOPIC 3.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Topic 3.1 · Reaction Rates</span>
+        <h2>1. Rate of a Chemical Reaction: Average vs Instantaneous Rate</h2>
+        <p>Chemical thermodynamics answers <em>whether</em> a reaction is feasible ($\Delta G &lt; 0$), whereas <strong>chemical kinetics</strong> investigates <em>how fast</em> it proceeds, how rate depends on concentration and temperature, and by what elementary sequence of steps molecules transform.</p>
+        <p>The <strong>rate of reaction</strong> measures the change in molar concentration of any reactant or product per unit time. Because reactant concentrations drop while product concentrations rise, a negative sign is prefixed to reactant terms so reaction rate is always reported as a <strong>positive quantity</strong>.</p>
+        <div class="formula-box">
+          <p>For a balanced reaction $a\,\text{A} + b\,\text{B} \longrightarrow c\,\text{C} + d\,\text{D}$:</p>
+          $$\text{Rate}_{\text{av}} = -\frac{1}{a}\frac{\Delta[\text{A}]}{\Delta t} = -\frac{1}{b}\frac{\Delta[\text{B}]}{\Delta t} = +\frac{1}{c}\frac{\Delta[\text{C}]}{\Delta t} = +\frac{1}{d}\frac{\Delta[\text{D}]}{\Delta t}$$
+          $$\text{Rate}_{\text{inst}} = \lim_{\Delta t \to 0}\text{Rate}_{\text{av}} = -\frac{1}{a}\frac{d[\text{A}]}{dt} = +\frac{1}{c}\frac{d[\text{C}]}{dt}$$
+        </div>
+        <ul>
+          <li><strong>SI / Practical Units:</strong> $\text{mol L}^{-1}\text{ s}^{-1}$ (or $\text{mol L}^{-1}\text{ min}^{-1}$); for gaseous reactions tracked via partial pressure, $\text{atm s}^{-1}$ or $\text{bar s}^{-1}$.</li>
+          <li><strong>Rate of Disappearance vs Overall Rate:</strong> Notice carefully that $\left(-\frac{d[\text{A}]}{dt}\right)$ is the <em>rate of disappearance of A</em>, whereas the overall <em>rate of reaction</em> divides that number by stoichiometric coefficient $a$. For $2\text{N}_2\text{O}_5 \to 4\text{NO}_2 + \text{O}_2$, $\text{NO}_2$ appears $4$ times as fast as $\text{O}_2$!</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 3.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Topic 3.2 · Rate Expression</span>
+        <h2>2. Factors Affecting Rate, Rate Law &amp; Units of Rate Constant ($k$)</h2>
+        <p>Reaction speed increases with: (1) higher reactant concentration (more collisions per second), (2) higher temperature (exponential surge in fraction of activated molecules), (3) presence of a positive catalyst (lower activation barrier), and (4) larger exposed surface area for heterogeneous solids/gases.</p>
+        <div class="def-box">
+          <h3>Rate Law (Rate Expression) &amp; Rate Constant ($k$)</h3>
+          <p>An experimentally determined equation relating reaction rate to molar concentrations of reactants raised to experimentally found powers ($\alpha, \beta$):</p>
+          $$\text{Rate} = k\,[\text{A}]^\alpha\,[\text{B}]^\beta, \qquad \text{Overall Order } n = \alpha + \beta$$
+          <p>Here $k$ is the <strong>rate constant</strong> (equal to the rate when every reactant concentration is $1\text{ mol L}^{-1}$). Exponents $\alpha$ and $\beta$ <em>may or may not</em> equal stoichiometric coefficients $a$ and $b$!</p>
+        </div>
+
+        <h3>Universal Unit Formula for Rate Constant ($k$) of Order $n$</h3>
+        <div class="formula-box">
+          $$k = \frac{\text{Rate}}{[\text{Conc.}]^n} = \frac{\text{mol L}^{-1}\text{ s}^{-1}}{(\text{mol L}^{-1})^n} = (\text{mol})^{1-n}\,(\text{L})^{n-1}\,\text{s}^{-1}$$
+        </div>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>Reaction Order ($n$)</th><th>Rate Law</th><th>Units of Rate Constant ($k$)</th><th>NCERT Examples</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Zero Order ($n = 0$)</strong></td><td>$\text{Rate} = k[R]^0 = k$</td><td>$\text{mol L}^{-1}\text{ s}^{-1}$</td><td>$2\text{NH}_3(g) \xrightarrow{\text{Pt, } 1130\text{ K}} \text{N}_2 + 3\text{H}_2$; $2\text{HI}$ on gold surface</td></tr>
+              <tr><td><strong>First Order ($n = 1$)</strong></td><td>$\text{Rate} = k[R]^1$</td><td>$\text{s}^{-1}$ (or $\text{min}^{-1}$)</td><td>$\text{H}_2\text{O}_2$ decomposition; $\text{N}_2\text{O}_5$ pyrolysis; radioactive decay</td></tr>
+              <tr><td><strong>Second Order ($n = 2$)</strong></td><td>$\text{Rate} = k[R]^2$</td><td>$\text{mol}^{-1}\text{ L s}^{-1}$</td><td>Saponification of ethyl acetate; $2\text{NO}_2 \to 2\text{NO} + \text{O}_2$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="practice-box">
+          <strong>How to Determine Reaction Order Using the Initial Rates Method:</strong> Measure initial reaction rates across multiple trials while varying only one reactant concentration at a time. For $A + B \to C$ obeying $\text{Rate} = k[A]^\alpha[B]^\beta$, compare two runs where $[B]$ is constant and $[A]$ doubles: if initial rate stays unchanged, $\alpha = 0$; if rate doubles, $\alpha = 1$; if rate quadruples, $\alpha = 2$. Next divide two runs where $[A]$ stays constant to solve for $\beta$. Notice carefully that doubling container pressure/volume in gas reactions alters ALL partial concentrations simultaneously, multiplying total rate by $2^{\alpha + \beta}$!
+        </div>
+      </article>
+
+      <!-- TOPIC 3.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">NCERT Topic 3.2.3 – 3.2.4 · Mechanism Distinction</span>
+        <h2>3. Order vs Molecularity of a Reaction</h2>
+        <p><strong>Elementary reactions</strong> take place in a single concerted step; <strong>complex reactions</strong> proceed through a sequence of elementary steps in which the slowest step acts as the <strong>rate-determining step (RDS)</strong> controlling the overall observed rate law.</p>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>Criterion</th><th>Order of Reaction ($n$)</th><th>Molecularity</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Definition</strong></td><td>Sum of powers of concentration terms in the experimental rate law ($\alpha + \beta$).</td><td>Total number of reacting species (atoms, ions, molecules) colliding simultaneously in an <em>elementary</em> step.</td></tr>
+              <tr><td><strong>Nature</strong></td><td>Strictly an <strong>experimental</strong> quantity; cannot be guessed from overall stoichiometry.</td><td>A <strong>theoretical</strong> concept deduced from the mechanism of a single elementary step.</td></tr>
+              <tr><td><strong>Allowed Values</strong></td><td>Can be zero, positive integer, negative, or fractional (e.g., $\text{CH}_3\text{CHO} \to \text{CH}_4 + \text{CO}$ has $n = 1.5$).</td><td>Must be a small positive integer ($1$ unimolecular, $2$ bimolecular, $3$ trimolecular); never $0$, negative, or fractional.</td></tr>
+              <tr><td><strong>Scope</strong></td><td>Applies to both elementary and complex reactions.</td><td>Meaningful ONLY for elementary reactions; undefined for overall multi-step complex reactions!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Multi-Step Reaction Mechanism &amp; Rate-Determining Step (Worked Explanation)</h3>
+        <p>Consider the decomposition of hydrogen peroxide in alkaline iodide medium: $2\text{H}_2\text{O}_2 \xrightarrow{\text{I}^-} 2\text{H}_2\text{O} + \text{O}_2$. Although the overall balanced equation displays stoichiometry $2$, experimentally $\text{Rate} = k[\text{H}_2\text{O}_2][\text{I}^-]$ (first order with respect to both $\text{H}_2\text{O}_2$ and catalyst $\text{I}^-$). This occurs via two elementary steps:</p>
+        <ul>
+          <li><strong>Step 1 (Slow — Rate-Determining Step):</strong> $\text{H}_2\text{O}_2 + \text{I}^- \longrightarrow \text{H}_2\text{O} + \text{IO}^-$ (molecularity $= 2$, rate governed cleanly by $\text{H}_2\text{O}_2$ and $\text{I}^-$ concentrations).</li>
+          <li><strong>Step 2 (Fast):</strong> $\text{H}_2\text{O}_2 + \text{IO}^- \longrightarrow \text{H}_2\text{O} + \text{I}^- + \text{O}_2$ (fast consumption of intermediate $\text{IO}^-$ does not bottleneck overall velocity).</li>
+        </ul>
+        <p>Similarly, thermal decomposition of $\text{N}_2\text{O}_5$ follows $\text{N}_2\text{O}_5 \xrightarrow{\text{slow}} \text{NO}_2 + \text{NO}_3$ followed by fast reaction with a second $\text{N}_2\text{O}_5$ molecule, yielding overall order $= 1$ despite coefficient $2$. And termolecular collisions (molecularity $= 3$, such as $2\text{NO} + \text{O}_2 \to 2\text{NO}_2$) are very rare because three independent gas molecules almost never strike the exact same spatial point at the exact same instant with proper energy and orientation; steps involving more than $3$ species virtually always break down into sequential bimolecular steps!</p>
+      </article>
+
+      <!-- TOPIC 3.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">NCERT Topic 3.3 · Integrated Calculus Proofs</span>
+        <h2>4. Integrated Rate Equations &amp; Half-Life ($t_{1/2}$)</h2>
+        <p>Differential rate laws express instantaneous rate, which is inconvenient for finding concentration after time $t$. Integrating the differential equation directly yields concentration-versus-time equations.</p>
+
+        <h3>(A) Zero-Order Reaction ($R \longrightarrow \text{Products}$)</h3>
+        <div class="step-player" data-step-player data-title="Calculus Derivation: Zero-Order Integrated Law &amp; Half-Life">
+          <div class="sp-step"><strong>Step 1 — Differential Rate Equation:</strong> Rate is independent of reactant concentration $[R]$:
+          $$-\frac{d[R]}{dt} = k\,[R]^0 = k \implies d[R] = -k\,dt$$</div>
+          <div class="sp-step"><strong>Step 2 — Integrate Without Skipping Constants:</strong> Integrate both sides cleanly:
+          $$\int d[R] = -k \int dt \implies [R] = -k t + I$$
+          where $I$ is the constant of integration.</div>
+          <div class="sp-step"><strong>Step 3 — Apply Initial Boundary Condition ($t = 0 \implies [R] = [R]_0$):</strong> Substitute $t = 0$: $[R]_0 = -k(0) + I \implies I = [R]_0$. Placing $I$ back gives the integrated equation:
+          $$[R] = -k t + [R]_0 \implies k = \frac{[R]_0 - [R]}{t}$$</div>
+          <div class="sp-step"><strong>Step 4 — Half-Life ($t_{1/2}$) &amp; Completion Time:</strong> At $t = t_{1/2}$, concentration halves to $[R] = \frac{[R]_0}{2}$:
+          $$t_{1/2} = \frac{[R]_0 - [R]_0/2}{k} = \frac{[R]_0}{2k}$$
+          Thus zero-order $t_{1/2}$ is <strong>directly proportional to initial concentration $[R]_0$</strong>! Setting $[R] = 0$ shows total completion occurs in finite time $t_{100\%} = \frac{[R]_0}{k} = 2\,t_{1/2}$.</div>
+        </div>
+
+        <h3>(B) First-Order Reaction ($R \longrightarrow \text{Products}$)</h3>
+        <div class="step-player" data-step-player data-title="Calculus Derivation: First-Order Integrated Law, Base-10 Form &amp; Half-Life">
+          <div class="sp-step"><strong>Step 1 — Separate Variables:</strong> Rate is proportional to the first power of reactant concentration:
+          $$-\frac{d[R]}{dt} = k[R] \implies \frac{d[R]}{[R]} = -k\,dt$$</div>
+          <div class="sp-step"><strong>Step 2 — Integrate Both Sides:</strong> Integrating $\frac{1}{[R]}\,d[R]$ gives natural logarithm $\ln[R]$:
+          $$\ln[R] = -k t + I$$</div>
+          <div class="sp-step"><strong>Step 3 — Solve Integration Constant $I$ at $t = 0$ ($[R] = [R]_0$):</strong> Setting $t=0$ yields $I = \ln[R]_0$. Substituting $I$ gives:
+          $$\ln[R] = -k t + \ln[R]_0 \implies \ln\frac{[R]_0}{[R]} = k t \implies [R] = [R]_0\,e^{-kt}$$</div>
+          <div class="sp-step"><strong>Step 4 — Convert to Common Log ($\log_{10}$) for Numericals:</strong> Using $\ln x = 2.303\log_{10} x$:
+          $$k = \frac{2.303}{t}\log_{10}\frac{[R]_0}{[R]}$$
+          Plot of $\log_{10}[R]$ vs $t$ is a downward straight line with slope $= -\frac{k}{2.303}$ and y-intercept $= \log_{10}[R]_0$.</div>
+          <div class="sp-step"><strong>Step 5 — Derive Half-Life ($t_{1/2}$) &amp; Check $[R]_0$ Independence:</strong> At $t = t_{1/2}$, $[R] = \frac{[R]_0}{2}$, so ratio $\frac{[R]_0}{[R]} = 2$:
+          $$t_{1/2} = \frac{2.303}{k}\log_{10}(2) = \frac{2.303 \times 0.3010}{k} = \frac{0.693}{k}$$
+          <strong>Notice $[R]_0$ cancels completely!</strong> Half-life of a first-order reaction is constant and independent of initial concentration, so $[R]$ approaches $0$ asymptotically ($t_{100\%} \to \infty$, while $t_{99.9\%} \approx 10\,t_{1/2}$!).</div>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Integrated rate graphs comparing zero-order and first-order concentration and log plots">
+              <!-- Graph 1: Zero order [R] vs t -->
+              <g transform="translate(20,16)">
+                <rect x="0" y="0" width="310" height="195" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="155" y="24" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">Zero Order: [R] vs t</text>
+                <line x1="45" y1="160" x2="275" y2="160" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="45" y1="160" x2="45" y2="42" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="45" y1="54" x2="245" y2="160" stroke="var(--teal)" stroke-width="3" class="svg-pulse"/>
+                <text x="200" y="92" fill="var(--teal)" font-size="12" font-weight="700">Slope = −k</text>
+                <text x="160" y="182" text-anchor="middle" fill="var(--muted)" font-size="11.5">t (reaches 0 at t = [R]₀/k)</text>
+              </g>
+              <!-- Graph 2: First order log[R] vs t -->
+              <g transform="translate(365,16)">
+                <rect x="0" y="0" width="310" height="195" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="155" y="24" text-anchor="middle" fill="var(--rust)" font-size="13" font-weight="700">First Order: log₁₀[R] vs t</text>
+                <line x1="45" y1="160" x2="275" y2="160" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="45" y1="160" x2="45" y2="42" stroke="var(--ink)" stroke-width="1.8"/>
+                <line x1="45" y1="54" x2="260" y2="146" stroke="var(--rust)" stroke-width="3" class="svg-pulse"/>
+                <text x="172" y="88" fill="var(--rust)" font-size="12" font-weight="700">Slope = −k / 2.303</text>
+                <text x="160" y="182" text-anchor="middle" fill="var(--muted)" font-size="11.5">t (t₁/₂ = 0.693/k, constant!)</text>
+              </g>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 3.1: Graphical diagnostic signatures distinguishing zero-order and first-order kinetics in CBSE exams.</div>
+        </div>
+
+        <h3>(C) Gas-Phase First-Order Pressure Derivation ($A(g) \longrightarrow B(g) + C(g)$)</h3>
+        <div class="deriv-steps">
+          <li>Let initial partial pressure of $A$ at $t=0$ be $p_i$ (while $p_B = p_C = 0$). After time $t$, suppose partial pressure of $A$ drops by $x$: remaining $p_A = p_i - x$, formed $p_B = x$, formed $p_C = x$.</li>
+          <li>Total measured vessel pressure at time $t$ is $p_t = p_A + p_B + p_C = (p_i - x) + x + x = p_i + x \implies x = p_t - p_i$.</li>
+          <li>Substitute $x$ into remaining reactant pressure: $p_A = p_i - (p_t - p_i) = 2p_i - p_t$.</li>
+          <li>Insert into integrated first-order formula:
+          $$k = \frac{2.303}{t}\log_{10}\left(\frac{p_i}{2p_i - p_t}\right)$$</li>
+        </div>
+      </article>
+
+      <!-- TOPIC 3.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">NCERT Topic 3.3.3 · Pseudo-First-Order</span>
+        <h2>5. Pseudo-First-Order Reactions</h2>
+        <p>A bimolecular reaction whose rate depends on two reactants can experimentally follow <strong>first-order kinetics</strong> whenever one reactant is taken in huge excess, keeping its concentration practically constant throughout the run:</p>
+        <ul>
+          <li><strong>Acid-Catalysed Hydrolysis of Ethyl Acetate:</strong> $\text{CH}_3\text{COOC}_2\text{H}_5 + \text{H}_2\text{O}\text{ (excess)} \xrightarrow{\text{H}^+} \text{CH}_3\text{COOH} + \text{C}_2\text{H}_5\text{OH}$. True rate $= k'[\text{CH}_3\text{COOC}_2\text{H}_5][\text{H}_2\text{O}]$. Since $[\text{H}_2\text{O}] \approx 55.5\text{ M}$ barely alters ($0.01\text{ mol}$ ester uses $0.01\text{ mol}$ out of $10\text{ mol}$ water), $k = k'[\text{H}_2\text{O}]$ stays constant and $\text{Rate} = k[\text{CH}_3\text{COOC}_2\text{H}_5]$ (order $= 1$, molecularity $= 2$).</li>
+          <li><strong>Inversion of Cane Sugar (Sucrose):</strong> $\text{C}_{12}\text{H}_{22}\text{O}_{11} + \text{H}_2\text{O}\text{ (excess)} \xrightarrow{\text{H}^+} \text{C}_6\text{H}_{12}\text{O}_6\text{ (Glucose)} + \text{C}_6\text{H}_{12}\text{O}_6\text{ (Fructose)}$. Initially sucrose is dextrorotatory ($+66.5^\circ$); upon hydrolysis equimolar glucose ($+52.5^\circ$) and fructose ($-92.4^\circ$) yield a net laevorotatory mixture, hence called "inversion of cane sugar."</li>
+        </ul>
+
+        <div class="practice-box">
+          <strong>Worked Example 3.0 (Stoichiometric Rate &amp; General Half-Life Scaling):</strong><br>
+          (a) For $2\text{N}_2\text{O}_5(g) \to 4\text{NO}_2(g) + \text{O}_2(g)$, if $[\text{N}_2\text{O}_5]$ drops from $2.33\text{ M}$ to $2.08\text{ M}$ in $184\text{ min}$, find the average rate of reaction and rate of formation of $\text{NO}_2$.<br>
+          <strong>Solution:</strong> $\text{Rate}_{\text{av}} = -\frac{1}{2}\frac{\Delta[\text{N}_2\text{O}_5]}{\Delta t} = -\frac{1}{2}\left(\frac{2.08 - 2.33}{184}\right) = \frac{0.25}{368} = 6.79 \times 10^{-4}\text{ mol L}^{-1}\text{ min}^{-1}$. Since $\frac{1}{4}\frac{\Delta[\text{NO}_2]}{\Delta t} = \text{Rate}_{\text{av}}$, formation rate of $\text{NO}_2 = 4 \times 6.79 \times 10^{-4} = 2.72 \times 10^{-3}\text{ mol L}^{-1}\text{ min}^{-1}$.<br>
+          (b) How does half-life $t_{1/2}$ depend on initial concentration $[R]_0$ for any general $n$-th order reaction? $t_{1/2} \propto [R]_0^{1-n}$ ($n=0 \implies t_{1/2} \propto [R]_0$; $n=1 \implies t_{1/2} \propto [R]_0^0 = \text{constant}$; $n=2 \implies t_{1/2} \propto 1/[R]_0$).
+        </div>
+      </article>
+
+      <!-- TOPIC 3.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">NCERT Topic 3.4 · Arrhenius &amp; Catalysis</span>
+        <h2>6. Temperature Dependence, Arrhenius Equation &amp; Catalyst Action</h2>
+        <p>For most homogeneous reactions, raising temperature by just $10^\circ\text{C}$ ($10\text{ K}$) roughly <strong>doubles or triples</strong> the rate constant ($Q_{10} = \frac{k_{T+10}}{k_T} \approx 2\text{–}3$). Svante Arrhenius explained why using molecular activation energy.</p>
+        <div class="formula-box">
+          $$k = A\,e^{-E_a / R T} \implies \ln k = \ln A - \frac{E_a}{R}\left(\frac{1}{T}\right) \implies \log_{10} k = \log_{10} A - \frac{E_a}{2.303\,R}\left(\frac{1}{T}\right)$$
+        </div>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-label">Interactive Formula Explorer · Arrhenius Terms &amp; Maxwell Curve</div>
+          <div class="fe-eq">$$k = A\,e^{-E_a / R T}$$</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="A (Pre-exponential Factor)" data-meaning="Arrhenius frequency factor proportional to collision frequency and steric orientation" data-unit="Same unit as rate constant k (s⁻¹ for 1st order)" data-note="Represents theoretical limit of k as T → ∞ or Ea → 0.">A</button>
+            <button type="button" class="fe-chip" data-var="Ea (Activation Energy)" data-meaning="Minimum extra kinetic energy reactants must acquire above average energy to cross the activated complex barrier" data-unit="J mol⁻¹ (convert kJ → ×1000 before using R = 8.314!)" data-note="Threshold Energy (Et) = Average reactant energy + Ea.">E_a</button>
+            <button type="button" class="fe-chip" data-var="e^(-Ea/RT) (Boltzmann Factor)" data-meaning="Fraction of colliding molecules possessing kinetic energy ≥ activation energy Ea" data-unit="Dimensionless fraction (0 to 1)" data-note="Area under Maxwell–Boltzmann kinetic energy distribution curve beyond Ea expands sharply with a 10 K rise!">e^{-Ea/RT}</button>
+          </div>
+          <div class="fe-readout">Select a variable above.</div>
+        </div>
+
+        <h3>Two-Temperature Arrhenius Form (Step-by-Step)</h3>
+        <div class="deriv-steps">
+          <li>Write logarithmic Arrhenius law at temperatures $T_1$ (constant $k_1$) and $T_2$ (constant $k_2$):
+          $\log_{10} k_1 = \log_{10} A - \frac{E_a}{2.303 R T_1}$ &nbsp;and&nbsp; $\log_{10} k_2 = \log_{10} A - \frac{E_a}{2.303 R T_2}$.</li>
+          <li>Subtract first from second ($\log_{10} A$ cancels, assuming $A$ and $E_a$ remain constant over small $\Delta T$):
+          $$\log_{10}\left(\frac{k_2}{k_1}\right) = \frac{E_a}{2.303\,R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) = \frac{E_a}{2.303\,R}\left(\frac{T_2 - T_1}{T_1 T_2}\right)$$</li>
+        </div>
+
+        <h3>How a Catalyst Accelerates Reactions (4 Board Points)</h3>
+        <ul>
+          <li>A catalyst provides an <strong>alternate reaction pathway</strong> with a <strong>lower activation energy $E_a$</strong>, allowing far more molecules to clear the energy hurdle simultaneously.</li>
+          <li><strong>Zero Thermodynamic Shift:</strong> A catalyst accelerates forward and backward rates identically, so it <strong>does NOT alter $\Delta_r H$, $\Delta_r G$, or equilibrium constant $K_c$</strong> — it simply helps a system attain equilibrium faster!</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maxwell-Boltzmann distribution curve at T and T+10 and Catalyst energy barrier lowering diagram">
+              <!-- Maxwell-Boltzmann T vs T+10 -->
+              <g transform="translate(20,16)">
+                <rect x="0" y="0" width="315" height="205" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="157" y="22" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">Maxwell–Boltzmann: T vs (T + 10 K)</text>
+                <line x1="40" y1="170" x2="290" y2="170" stroke="var(--ink)" stroke-width="1.6"/>
+                <line x1="40" y1="170" x2="40" y2="38" stroke="var(--ink)" stroke-width="1.6"/>
+                <path d="M 40 170 Q 95 45 140 120 Q 190 165 280 169" fill="none" stroke="var(--teal)" stroke-width="2.5"/>
+                <path d="M 40 170 Q 120 78 165 112 Q 225 155 285 167" fill="none" stroke="var(--rust)" stroke-width="2.5" class="svg-pulse"/>
+                <line x1="198" y1="45" x2="198" y2="170" stroke="var(--gold-dark)" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="204" y="58" fill="var(--gold-dark)" font-size="11.5" font-weight="700">Ea</text>
+                <text x="120" y="62" fill="var(--teal)" font-size="11" font-weight="700">T K</text>
+                <text x="180" y="96" fill="var(--rust)" font-size="11" font-weight="700">T+10 K (area doubles)</text>
+                <text x="165" y="190" text-anchor="middle" fill="var(--muted)" font-size="11">Kinetic Energy →</text>
+              </g>
+              <!-- Catalyst Potential Energy Profile -->
+              <g transform="translate(360,16)">
+                <rect x="0" y="0" width="315" height="205" rx="10" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+                <text x="157" y="22" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">Catalyst Lowers Ea (ΔH Unchanged)</text>
+                <line x1="40" y1="170" x2="290" y2="170" stroke="var(--ink)" stroke-width="1.6"/>
+                <line x1="40" y1="170" x2="40" y2="38" stroke="var(--ink)" stroke-width="1.6"/>
+                <path d="M 55 118 Q 145 25 225 145 L 275 145" fill="none" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="5 3"/>
+                <path d="M 55 118 Q 145 78 225 145 L 275 145" fill="none" stroke="var(--teal)" stroke-width="2.8" class="svg-pulse"/>
+                <text x="150" y="50" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">Uncatalysed (Ea)</text>
+                <text x="150" y="102" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">Catalysed (Ea,cat)</text>
+                <text x="165" y="190" text-anchor="middle" fill="var(--muted)" font-size="11">Reaction Coordinate →</text>
+              </g>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 3.2: Left — Raising $T$ by $10\text{ K}$ flattens the Boltzmann peak and nearly doubles molecules with $E \ge E_a$. Right — Catalyst lowers activation hump without altering reactant/product energy gap ($\Delta H$).</div>
+        </div>
+
+        <h3>Common Student Mistakes &amp; Physical Insights</h3>
+        <ul>
+          <li><strong>Why Rate Constant Doubles for Every $10\text{ K}$ Rise:</strong> It is NOT because collision frequency $Z_{AB}$ doubles (raising $T$ from $300\text{ K}$ to $310\text{ K}$ only increases $Z_{AB}$ by $\sim 1.7\%$!). Rather, the exponential Boltzmann factor $e^{-E_a/RT}$ surges roughly $2\times$ as the shaded tail beyond $E_a$ expands steeply.</li>
+          <li><strong>Interpreting Negative Activation Energy or $E_a = 0$:</strong> Radical recombination reactions ($\cdot\text{CH}_3 + \cdot\text{CH}_3 \to \text{C}_2\text{H}_6$) have essentially $E_a \approx 0$ (rate independent of $T$), whereas multi-step reactions with a fast exothermic pre-equilibrium occasionally display an apparent negative overall $E_a$.</li>
+          <li><strong>Activated Complex Theory Distinction:</strong> At the peak of the potential energy barrier sits an unstable transient species called the <strong>activated complex (transition state)</strong> with partial bonds and peak potential energy; it cannot be isolated as a stable intermediate, and it decomposes immediately either forward into products or backward into reactants.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 3.7 -->
+      <article class="topic-card" id="t7">
+        <span class="ch-badge">NCERT Topic 3.5 · Collision Theory</span>
+        <h2>7. Collision Theory of Chemical Reactions</h2>
+        <p>Developed by Max Trautz and William Lewis, treating molecules as hard spheres that must undergo <strong>effective collisions</strong> to produce products. Two barriers determine effectiveness:</p>
+        <ol>
+          <li><strong>Energy Barrier:</strong> Colliding pair must supply at least threshold energy ($E_a$).</li>
+          <li><strong>Orientation (Steric) Barrier:</strong> Molecules must collide in proper spatial alignment so reactive bonds can break and form cleanly (e.g., $\text{OH}^-$ must strike $\text{CH}_3\text{Br}$ on the back side opposite $\text{Br}$, not head-on into bromine!).</li>
+        </ol>
+        <div class="formula-box">
+          $$\text{Rate} = P \cdot Z_{AB} \cdot e^{-E_a / R T}$$
+          <p>where $Z_{AB}$ is total collision frequency ($\text{collisions s}^{-1}\text{ m}^{-3}$) and $P$ is the <strong>probability / steric factor</strong> accounting for proper molecular orientation.</p>
+        </div>
+        <div class="practice-box">
+          <strong>Worked Example 3.1 (Arrhenius Calculation):</strong> Rate constant of a reaction doubles when temperature rises from $298\text{ K}$ to $308\text{ K}$. Calculate $E_a$ ($R = 8.314\text{ J K}^{-1}\text{ mol}^{-1}$, $\log 2 = 0.3010$).<br>
+          <strong>Solution:</strong> $\log_{10}(2) = \frac{E_a}{2.303 \times 8.314}\left(\frac{308 - 298}{298 \times 308}\right) \implies 0.3010 = \frac{E_a}{19.147} \times \frac{10}{91784}$.<br>
+          $$E_a = \frac{0.3010 \times 19.147 \times 91784}{10} = 52{,}898\text{ J mol}^{-1} \approx 52.9\text{ kJ mol}^{-1}$$<br><br>
+          <strong>Topic Quick Practice:</strong><br>
+          1. A reaction is $50\%$ complete in $20\text{ min}$ and $75\%$ complete in $40\text{ min}$. Identify its order. <em>Ans:</em> Since consecutive equal halves each take $20\text{ min}$, $t_{1/2}$ is constant $\implies$ <strong>First Order</strong>!<br>
+          2. Write the unit of rate constant when $\text{Rate} = k[A]^{1/2}[B]^{3/2}$. <em>Ans:</em> Order $= 1/2 + 3/2 = 2 \implies \text{L mol}^{-1}\text{ s}^{-1}$.<br>
+          3. Compare the units of rate of reaction and rate constant $k$ for a zero-order vs first-order reaction. <em>Ans:</em> For zero order, both rate and $k$ share identical units ($\text{mol L}^{-1}\text{ s}^{-1}$); for first order, rate is $\text{mol L}^{-1}\text{ s}^{-1}$ while $k$ is purely $\text{s}^{-1}$.<br>
+          4. Why does powdering calcium carbonate accelerate its reaction with dilute hydrochloric acid? <em>Ans:</em> Finely dividing a solid drastically multiplies active surface area exposed to collisions per second without altering molar concentration inside the solid phase.
+        </div>
+        <div class="board-tip">
+          <strong>High-Yield CBSE Pitfall Alert:</strong> Never substitute percentage reacted ($x$) directly as remaining $[R]$ in $k = \frac{2.303}{t}\log\frac{[R]_0}{[R]}$! If a question states "$30\%$ decomposed in $40\text{ min}$", remaining concentration $[R]$ is $100 - 30 = 70$, giving ratio $\frac{100}{70}$, NOT $\frac{100}{30}$!
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../electrochemistry/long-notes.html">← Ch 02: Electrochemistry</a>
+      <a class="btn btn-dark" href="../index.html">Chemistry Index</a>
+      <a class="btn btn-gold" href="../d-and-f-block/long-notes.html">Ch 04: d- and f-Block Elements →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

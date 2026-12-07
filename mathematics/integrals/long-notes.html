@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="integrals">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rationalised CBSE Class 12 Integrals: Antiderivatives, Substitution, All 9 Special Standard Integrals, Partial Fractions, By Parts, FTC Riemann Simulator &amp;amp; King&#x27;s Property.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/integrals/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Integrals — Long Notes | Shorveer Notes">
+  <meta property="og:description" content="Rationalised CBSE Class 12 Integrals: Antiderivatives, Substitution, All 9 Special Standard Integrals, Partial Fractions, By Parts, FTC Riemann Simulator &amp;amp; King&#x27;s Property.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/integrals/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Integrals — Long Notes | Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>CBSE Class 12 Mathematics · Chapter 07</span>
+      </div>
+      <h1>Integrals — Complete Theory &amp; Integration Mastery</h1>
+      <p class="ch-hero-desc">Rationalised CBSE Class 12 Integrals: Antiderivatives, Substitution, All 9 Special Standard Integrals, Partial Fractions, By Parts, FTC Riemann Simulator &amp;amp; King&#x27;s Property.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Class 12 Mathematics · Chapter 7 · Integrals):</strong> Complete textbook-depth coverage of Indefinite Integration as Anti-Differentiation (parallel curve families $+C$), Standard Formula Architecture, Integration by Substitution &amp; Trigonometric Identities, All 9 Special Standard Integrals (Rational Quadratics &amp; Irrational Roots), Linear-over-Quadratic $(px+q)$ Splits, Partial Fractions Decomposition (with Proper/Improper Polynomial Division), Integration by Parts (ILATE, Cyclic $e^{ax}\sin bx$, and $e^x[f(x)+f'(x)]$), Fundamental Theorem of Calculus + Live Riemann Simulator, and All Definite Integral Properties ($P_0$–$P_7$, Modulus Splitting, King's Property, and Parity Reductions). <em>Rationalised Note:</em> Former Exercise 7.8 (Definite Integral as Limit of a Sum) was deleted from current CBSE board assessments.
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Integrals">
+        <span class="qj-title">Jump to Masterclass Topic</span>
+        <a href="#t1">7.1 Antiderivatives &amp; Standard Forms</a>
+        <a href="#t2">7.2 Substitution &amp; Trig Identities</a>
+        <a href="#t3">7.3 All 9 Special Standard Integrals</a>
+        <a href="#t4">7.4 Partial Fractions Decomposition</a>
+        <a href="#t5">7.5 Integration by Parts &amp; eˣ Law</a>
+        <a href="#t6">7.6 Definite Integrals, FTC &amp; King's Property</a>
+      </nav>
+
+      <!-- TOPIC 7.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Sections 7.1 – 7.2 · Inverse Differentiation &amp; Constant Family</span>
+        <h2>1. Indefinite Integration as Anti-Differentiation &amp; Complete Formula Matrix</h2>
+        <p>In differential calculus, we start with a known function $F(x)$ and differentiate it to discover its instantaneous rate of change $f(x) = F'(x)$. Integral calculus reverses that exact journey: given the rate function $f(x)$, find EVERY parent function $F(x)$ whose derivative equals $f(x)$ cleanly! Because the derivative of ANY arbitrary additive constant $C \in \mathbb{R}$ equals zero identically, adding $C$ to one particular antiderivative $F(x)$ generates infinitely many parallel vertical translates $y = F(x) + C$ sharing the exact same slope $f(x)$ at every coordinate $x$.</p>
+        <p>We express this entire infinite one-parameter family of curves compactly as the <strong>indefinite integral</strong> $\displaystyle \int f(x)\,dx = F(x) + C$, where $f(x)$ is the <em>integrand</em>, $x$ is the variable of integration, and $C$ is the arbitrary constant of integration. Geometrically, moving vertically up or down along the family $y = F(x) + C$ keeps all tangents along any vertical line $x = x_0$ strictly parallel! Two fundamental linearity rules permit breaking complicated sums apart before integrating:</p>
+        $$\int \bigl[k_1 f(x) \pm k_2 g(x)\bigr]\,dx = k_1 \int f(x)\,dx \pm k_2 \int g(x)\,dx$$
+        <p><strong>Crucial Product/Quotient Non-Distributivity Warning:</strong> Unlike differentiation, integration NEVER distributes across products or quotients! Specifically, $\int f(x)g(x)\,dx \neq \left(\int f\,dx\right)\left(\int g\,dx\right)$ and $\int \frac{f}{g}\,dx \neq \frac{\int f\,dx}{\int g\,dx}$! Whenever facing products or rational expressions, simplify algebraically (expand brackets, split numerators term-by-term over monomial denominators, apply polynomial long division, or invoke Substitution/Partial Fractions/Parts).</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Family of parallel antiderivative curves y = F(x) + C sharing identical tangent slopes at x = x0">
+              <rect x="14" y="10" width="692" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">Geometric Meaning of +C: Family of Parallel Antiderivatives y = F(x) + C</text>
+              <line x1="76" y1="168" x2="644" y2="168" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="210" y1="48" x2="210" y2="188" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Three parallel vertical shifts of parabola/cubic -->
+              <path d="M 110 174 Q 260 158 430 98" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 3"/>
+              <path d="M 110 144 Q 260 128 430 68" fill="none" stroke="var(--teal)" stroke-width="2.7"/>
+              <path d="M 110 114 Q 260 98 430 38" fill="none" stroke="var(--plum)" stroke-width="2" stroke-dasharray="5 3"/>
+              <!-- Vertical line x = x0 at x = 310 -->
+              <line x1="310" y1="48" x2="310" y2="174" stroke="var(--rust)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Parallel tangents at x = 310 -->
+              <line x1="255" y1="158" x2="375" y2="112" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <line x1="255" y1="128" x2="375" y2="82" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <line x1="255" y1="98" x2="375" y2="52" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <circle cx="310" cy="136" r="4" fill="var(--rust)"/>
+              <circle cx="310" cy="106" r="4" fill="var(--teal)"/>
+              <circle cx="310" cy="76" r="4" fill="var(--plum)"/>
+              <text x="310" y="186" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">x = x₀</text>
+              <text x="454" y="64" fill="var(--plum)" font-size="11.5" font-weight="700">y = F(x) + 2</text>
+              <text x="454" y="94" fill="var(--teal)" font-size="11.5" font-weight="700">y = F(x) + 0</text>
+              <text x="454" y="124" fill="var(--muted)" font-size="11.5" font-weight="700">y = F(x) − 2</text>
+              <text x="530" y="154" fill="var(--gold-dark)" font-size="11" font-weight="700">All tangents at x₀ are parallel: slope = f(x₀)!</text>
+              <text x="698" y="204" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 7.1: Shifting any particular antiderivative $F(x)$ vertically by $+C$ produces curves with identical tangent gradients everywhere along vertical lines $x = x_0$.</div>
+        </div>
+
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>Standard Integrand $f(x)$</th><th>Exact Antiderivative $\int f(x)\,dx$</th><th>Key Domain / Exam Trap</th></tr></thead>
+            <tbody>
+              <tr><td>$x^n$ ($n \neq -1$)</td><td>$\dfrac{x^{n+1}}{n+1} + C$</td><td>Also $(ax+b)^n$ divides by inner coefficient $a$!</td></tr>
+              <tr><td>$\frac{1}{x}$</td><td>$\ln|x| + C$</td><td>KEEP modulus $|x|$ so domain covers negative $x$ cleanly!</td></tr>
+              <tr><td>$e^x$, $a^x$ ($a&gt;0, a\neq 1$)</td><td>$e^x + C$, $\dfrac{a^x}{\ln a} + C$</td><td>Integration DIVIDES by $\ln a$ (differentiation multiplies!)</td></tr>
+              <tr><td>$\sin x$, $\cos x$</td><td>$-\cos x + C$, $\sin x + C$</td><td>Minus sits on cosine antiderivative ($\int\sin = -\cos$)!</td></tr>
+              <tr><td>$\sec^2 x$, $\csc^2 x$</td><td>$\tan x + C$, $-\cot x + C$</td><td>Pair $\sin^2 x$ &amp; $\cos^2 x$ convert via $\frac{1 \mp \cos 2x}{2}$!</td></tr>
+              <tr><td>$\sec x\tan x$, $\csc x\cot x$</td><td>$\sec x + C$, $-\csc x + C$</td><td>Remember $\tan^2 x = \sec^2 x - 1$ before integrating!</td></tr>
+              <tr><td>$\tan x$, $\cot x$</td><td>$\ln|\sec x| + C$, $\ln|\sin x| + C$</td><td>$\tan x$ also writes $-\ln|\cos x| + C$ identically.</td></tr>
+              <tr><td>$\sec x$, $\csc x$</td><td>$\ln|\sec x + \tan x| + C$, $\ln|\csc x - \cot x| + C$</td><td>Equivalently $\ln|\tan(\frac{\pi}{4}+\frac{x}{2})|$ and $\ln|\tan\frac{x}{2}|$!</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Derivations of Standard Trigonometric Antiderivatives &amp; Initial-Value Recovery</h3>
+        <p>Why do $\tan x$, $\cot x$, $\sec x$, and $\csc x$ all integrate into natural logarithms of trigonometric combinations? Every one of them drops directly out of $\int \frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C$! Specifically:</p>
+        <ul>
+          <li><strong>Derivation of $\int \tan x\,dx$ &amp; $\int \cot x\,dx$:</strong> Write $\tan x = \frac{\sin x}{\cos x}$. Setting $t = \cos x$ yields $dt = -\sin x\,dx$, giving $\int \frac{-dt}{t} = -\ln|\cos x| + C = \ln\left|\frac{1}{\cos x}\right| + C = \mathbf{\ln|\sec x| + C}$! Similarly, $\cot x = \frac{\cos x}{\sin x}$ puts numerator equal to exact derivative of denominator ($\sin x$), immediately giving $\mathbf{\ln|\sin x| + C}$!</li>
+          <li><strong>Signature CBSE Derivation of $\int \sec x\,dx$ &amp; $\int \csc x\,dx$:</strong> Multiply numerator and denominator of $\sec x$ cleanly by the auxiliary conjugate $(\sec x + \tan x)$:
+          $$\int \sec x\,dx = \int \frac{\sec x(\sec x + \tan x)}{\sec x + \tan x}\,dx = \int \frac{\sec^2 x + \sec x\tan x}{\sec x + \tan x}\,dx$$
+          Observe carefully: the derivative of denominator $(\sec x + \tan x)$ equals $\sec x\tan x + \sec^2 x$—matching the numerator identically! Putting $t = \sec x + \tan x$ gives $\int \frac{dt}{t} = \mathbf{\ln|\sec x + \tan x| + C}$! Half-angle tangent conversion confirms $\sec x + \tan x = \frac{1 + \sin x}{\cos x} = \tan\left(\frac{\pi}{4} + \frac{x}{2}\right)$ identically! Multiplying $\csc x$ similarly by $(\csc x - \cot x)$ yields $\mathbf{\ln|\csc x - \cot x| + C} = \ln\left|\tan\frac{x}{2}\right| + C$!</li>
+        </ul>
+
+        <div class="def-box">
+          <h3>Worked Example 7.0 — Algebraic Splitting &amp; Determining $+C$ from Initial Conditions</h3>
+          <p><strong>Problem:</strong> (a) Evaluate $\int \frac{x^3 + 3x + 4}{\sqrt{x}}\,dx$ ($x &gt; 0$). (b) Find the particular curve $y = f(x)$ whose slope obeys $f'(x) = 4x^3 - \frac{3}{x^4}$ and passes cleanly through $f(2) = 0$.<br>
+          <strong>Solution:</strong> In (a), split EVERY numerator term independently over the monomial denominator $x^{1/2}$ before applying power rules:
+          $$\int \left(x^{5/2} + 3x^{1/2} + 4x^{-1/2}\right)\,dx = \frac{x^{7/2}}{7/2} + 3\frac{x^{3/2}}{3/2} + 4\frac{x^{1/2}}{1/2} + C = \mathbf{\frac{2}{7}x^{7/2} + 2x^{3/2} + 8\sqrt{x} + C}$$
+          In (b), integrate slope $f'(x) = 4x^3 - 3x^{-4}$ first to recover the parallel family: $f(x) = x^4 - 3\frac{x^{-3}}{-3} + C = x^4 + \frac{1}{x^3} + C$. Impose the initial boundary condition $f(2) = 0$ to pin down the unique curve from the infinite family: $2^4 + \frac{1}{2^3} + C = 0 \implies 16 + \frac{1}{8} + C = 0 \implies C = -\frac{129}{8}$, yielding $\mathbf{f(x) = x^4 + \frac{1}{x^3} - \frac{129}{8}}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 7.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Section 7.3 · Substitution Method &amp; Trigonometric Transformations</span>
+        <h2>2. Integration by Substitution ($u = g(x)$) &amp; Classic NCERT Patterns</h2>
+        <p>Whenever an integrand contains BOTH a composite expression $g(x)$ AND its exact derivative multiple $g'(x)\,dx$, substituting $t = g(x)$ so that $dt = g'(x)\,dx$ collapses the complicated expression immediately into a basic integral $\int f(t)\,dt$! In particular, two monumental universal corollaries deserve instant memorisation:</p>
+        $$\int \frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C, \qquad \int [f(x)]^n f'(x)\,dx = \frac{[f(x)]^{n+1}}{n+1} + C \;\;(n \neq -1)$$
+        <p><strong>Linear-Scale Rule:</strong> If $\int f(x)\,dx = F(x) + C$, then substituting $t = ax + b$ directly yields $\int f(ax + b)\,dx = \frac{1}{a} F(ax + b) + C$! However, NEVER apply that division shortcut to non-linear inner arguments like $\sin(x^2)$ or $e^{x^2}$—such functions require an actual factor $2x$ outside or have no elementary antiderivative at all!</p>
+        <p><strong>Trigonometric Identity Toolkit (Eliminating Products &amp; Powers Before Integrating):</strong> NCERT Exercise 7.3 converts awkward trigonometric products and powers into elementary linear angles via four identities: (i) reduce $\sin^2 mx = \frac{1 - \cos 2mx}{2}$ and $\cos^2 mx = \frac{1 + \cos 2mx}{2}$ (apply twice sequentially for $\sin^4 x$ and $\cos^4 x$!); (ii) split $\sin^3 x$ either using triple-angle identity $\sin 3x = 3\sin x - 4\sin^3 x \implies \sin^3 x = \frac{3\sin x - \sin 3x}{4}$ or by peeling one $\sin x$ beside $dx$ to pair with $t = \cos x$; (iii) transform angle products using $2\sin A\cos B = \sin(A+B) + \sin(A-B)$, $2\cos A\cos B = \cos(A+B) + \cos(A-B)$, and $2\sin A\sin B = \cos(A-B) - \cos(A+B)$; and (iv) eliminate square roots under trigonometric angles via $\sqrt{1 - \cos x} = \sqrt{2}|\sin(x/2)|$ and $\sqrt{1 + \cos x} = \sqrt{2}|\cos(x/2)|$!</p>
+
+        <div class="def-box">
+          <h3>Worked Examples 7.1 – 7.4 (Must-Practice NCERT Exercise 7.2 &amp; 7.3 Patterns)</h3>
+          <p><strong>Example 7.1 (Symmetric Power Root):</strong> Evaluate $I = \int \frac{x^3 \sin(\tan^{-1}(x^4))}{1 + x^8}\,dx$.<br>
+          <strong>Solution:</strong> Spot inner argument $t = \tan^{-1}(x^4)$! Differentiating gives $dt = \frac{4x^3}{1 + (x^4)^2}\,dx = \frac{4x^3}{1 + x^8}\,dx \implies \frac{x^3\,dx}{1+x^8} = \frac{dt}{4}$. Substituting cleans the entire fraction: $I = \frac{1}{4}\int \sin t\,dt = -\frac{1}{4}\cos t + C = \mathbf{-\frac{1}{4}\cos\bigl(\tan^{-1}(x^4)\bigr) + C}$!</p>
+          <p><strong>Example 7.2 (The Classic $\frac{1}{1 + \tan x}$ Divide-and-Balance Integral):</strong> Evaluate $I = \int \frac{dx}{1 + \cot x}$ and $J = \int \frac{\sqrt{\tan x}}{\sin x \cos x}\,dx$.<br>
+          <strong>Solution:</strong> For $I$: convert $\cot x = \frac{\cos x}{\sin x}$ to obtain $\int \frac{\sin x}{\sin x + \cos x}\,dx$. Now balance numerator cleanly as $\frac{1}{2}\bigl[(\sin x + \cos x) + (\sin x - \cos x)\bigr]$! Splitting gives:
+          $$I = \frac{1}{2}\int 1\,dx - \frac{1}{2}\int \frac{\cos x - \sin x}{\sin x + \cos x}\,dx = \mathbf{\frac{x}{2} - \frac{1}{2}\ln|\sin x + \cos x| + C}$$
+          (Notice $\frac{d}{dx}(\sin x + \cos x) = \cos x - \sin x$!). For $J$: divide numerator &amp; denominator by $\cos^2 x$ (or multiply $\sec^2 x$ on top/bottom): $\frac{\sqrt{\tan x}}{\sin x\cos x} = \frac{\sqrt{\tan x}}{\frac{\sin x}{\cos x}\cdot \cos^2 x} = \frac{\sqrt{\tan x}\sec^2 x}{\tan x} = (\tan x)^{-1/2}\sec^2 x$. Put $t = \tan x \implies dt = \sec^2 x\,dx \implies J = \int t^{-1/2}dt = \mathbf{2\sqrt{\tan x} + C}$!</p>
+          <p><strong>Example 7.3 (Shifted Sine Product Denominator — Both Same vs Mixed Parity!):</strong> Evaluate $I = \int \frac{dx}{\sin(x - a)\sin(x - b)}$ ($a \neq b$).<br>
+          <strong>Solution:</strong> Multiply &amp; divide by constant $\sin(a - b)$! Observe carefully: $(x - b) - (x - a) = a - b$! Write numerator $\sin(a - b) = \sin\bigl[(x - b) - (x - a)\bigr]$ and expand $\sin(A - B) = \sin A\cos B - \cos A\sin B$:
+          $$I = \frac{1}{\sin(a-b)}\int \frac{\sin(x-b)\cos(x-a) - \cos(x-b)\sin(x-a)}{\sin(x-a)\sin(x-b)}\,dx = \frac{1}{\sin(a-b)}\int \bigl[\cot(x-a) - \cot(x-b)\bigr]\,dx$$
+          $$= \mathbf{\frac{1}{\sin(a - b)}\ln\left|\frac{\sin(x - a)}{\sin(x - b)}\right| + C}$$
+          <em>Parity Rule Remembered:</em> When denominator mixes SAME trig types ($\sin\cdot\sin$ or $\cos\cdot\cos$), insert $\sin(a-b)$ outside; when denominator mixes DIFFERENT types ($\sin(x-a)\cos(x-b)$), insert $\cos(a-b)$ outside and expand $\cos[(x-a)-(x-b)]$ so fractions cancel cleanly into $\tan/\cot$!</p>
+          <p><strong>Example 7.4 (Exponential Symmetric Trick $\frac{e^{2x} - 1}{e^{2x} + 1}$):</strong> Divide top and bottom by $e^x$! Then $\int \frac{e^x - e^{-x}}{e^x + e^{-x}}\,dx = \mathbf{\ln(e^x + e^{-x}) + C}$ in two steps because $(e^x + e^{-x})' = e^x - e^{-x}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 7.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">NCERT Section 7.4 &amp; 7.7 · Complete 9 Special Standard Integrals</span>
+        <h2>3. Master Table of All 9 Special Standard Integrals + $(px + q)$ Splitting</h2>
+        <p>NCERT Section 7.4 establishes SIX quadratic denominator integrals and Section 7.7 establishes THREE numerator square-root integrals. Every quadratic problem ($ax^2 + bx + c$) reduces to one of these exact 9 canonical templates simply by factoring out $a$ and <strong>completing the square</strong>!</p>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>No.</th><th>Standard Integral Form</th><th>Exact Antiderivative Formula ($+ C$)</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>$\displaystyle \int \frac{dx}{x^2 - a^2}$</td><td>$\dfrac{1}{2a} \ln\left|\dfrac{x - a}{x + a}\right| + C$</td></tr>
+              <tr><td>2</td><td>$\displaystyle \int \frac{dx}{a^2 - x^2}$</td><td>$\dfrac{1}{2a} \ln\left|\dfrac{a + x}{a - x}\right| + C$</td></tr>
+              <tr><td>3</td><td>$\displaystyle \int \frac{dx}{x^2 + a^2}$</td><td>$\dfrac{1}{a} \tan^{-1}\left(\dfrac{x}{a}\right) + C$</td></tr>
+              <tr><td>4</td><td>$\displaystyle \int \frac{dx}{\sqrt{x^2 - a^2}}$</td><td>$\ln\left|x + \sqrt{x^2 - a^2}\right| + C$</td></tr>
+              <tr><td>5</td><td>$\displaystyle \int \frac{dx}{\sqrt{a^2 - x^2}}$</td><td>$\sin^{-1}\left(\dfrac{x}{a}\right) + C$</td></tr>
+              <tr><td>6</td><td>$\displaystyle \int \frac{dx}{\sqrt{x^2 + a^2}}$</td><td>$\ln\left|x + \sqrt{x^2 + a^2}\right| + C$</td></tr>
+              <tr><td>7</td><td>$\displaystyle \int \sqrt{a^2 - x^2}\,dx$</td><td>$\dfrac{x}{2}\sqrt{a^2 - x^2} + \dfrac{a^2}{2}\sin^{-1}\left(\dfrac{x}{a}\right) + C$</td></tr>
+              <tr><td>8</td><td>$\displaystyle \int \sqrt{x^2 - a^2}\,dx$</td><td>$\dfrac{x}{2}\sqrt{x^2 - a^2} - \dfrac{a^2}{2}\ln\left|x + \sqrt{x^2 - a^2}\right| + C$</td></tr>
+              <tr><td>9</td><td>$\displaystyle \int \sqrt{x^2 + a^2}\,dx$</td><td>$\dfrac{x}{2}\sqrt{x^2 + a^2} + \dfrac{a^2}{2}\ln\left|x + \sqrt{x^2 + a^2}\right| + C$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Crucial Sign Discipline Between Forms 1–2 and Forms 7–9:</strong> Notice how Forms 7, 8, and 9 are essential in Chapter 8 (Area of Circles &amp; Ellipses uses Form 7 $\int\sqrt{a^2-x^2}\,dx$ directly!). Observe the sign before $\frac{a^2}{2}$ inside Forms 7–9 matches the sign of $a^2$ inside the square root! Whenever facing a linear numerator $\int \frac{px + q}{ax^2 + bx + c}\,dx$ or $\int \frac{px + q}{\sqrt{ax^2 + bx + c}}\,dx$, decompose numerator explicitly using constant multipliers $A$ and $B$:
+        $$px + q = A\cdot\frac{d}{dx}(ax^2 + bx + c) + B$$
+        Match coefficients of $x$ and constants to solve $A$ and $B$: the first integral integrates directly via $\ln|ax^2+bx+c|$ (or $2\sqrt{ax^2+bx+c}$), while the constant numerator $B$ uses completing-the-square into Forms 1–6!</p>
+
+        <h3>Proof Architecture of Form 7 ($\int\sqrt{a^2 - x^2}\,dx$) &amp; Completing-the-Square Protocol</h3>
+        <p>Why does $\int\sqrt{a^2 - x^2}\,dx$ combine an algebraic term $\frac{x}{2}\sqrt{a^2-x^2}$ with an inverse sine term $\frac{a^2}{2}\sin^{-1}(x/a)$? Geometrically, integrating $\sqrt{a^2 - x^2}$ from $0$ to $x$ computes the exact area of a circular sector plus a right triangle inside a circle of radius $a$! Algebraically, prove Form 7 in three clean CBSE lines using Integration by Parts with hidden unity factor $1$! Set $u = \sqrt{a^2 - x^2}$ and $v = 1$:
+        $$I = \sqrt{a^2 - x^2}\cdot x - \int \frac{-x}{\sqrt{a^2 - x^2}}\cdot x\,dx = x\sqrt{a^2 - x^2} + \int \frac{x^2}{\sqrt{a^2 - x^2}}\,dx$$
+        Rewrite numerator $x^2 = a^2 - (a^2 - x^2)$ cleanly inside the integral so it splits back into the original integral $I$:
+        $$I = x\sqrt{a^2 - x^2} + a^2\int\frac{dx}{\sqrt{a^2 - x^2}} - \int\sqrt{a^2 - x^2}\,dx = x\sqrt{a^2 - x^2} + a^2\sin^{-1}\left(\frac{x}{a}\right) - I$$
+        Transferring $-I$ across the equality gives $2I = x\sqrt{a^2 - x^2} + a^2\sin^{-1}(x/a) \implies I = \frac{x}{2}\sqrt{a^2 - x^2} + \frac{a^2}{2}\sin^{-1}\left(\frac{x}{a}\right) + C$! Notice identical logic proves Forms 8 and 9 in three lines as well!</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle trigonometric substitutions for square roots a squared minus x squared, a squared plus x squared, and x squared minus a squared">
+              <!-- Panel 1: sqrt(a^2 - x^2) -->
+              <rect x="14" y="10" width="222" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="125" y="34" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">√(a² − x²) ⇒ x = a sin θ</text>
+              <polygon points="55,152 195,152 195,72" fill="var(--teal)" fill-opacity="0.14" stroke="var(--teal)" stroke-width="2"/>
+              <text x="80" y="144" fill="var(--rust)" font-size="11" font-weight="700">θ</text>
+              <text x="120" y="104" fill="var(--ink)" font-size="11.5" font-weight="700">a</text>
+              <text x="202" y="114" fill="var(--teal)" font-size="11.5" font-weight="700">x</text>
+              <text x="125" y="168" text-anchor="middle" fill="var(--plum)" font-size="11" font-weight="700">√(a² − x²)</text>
+              <text x="125" y="192" text-anchor="middle" fill="var(--muted)" font-size="10.5">dx = a cos θ dθ, root = a cos θ</text>
+
+              <!-- Panel 2: sqrt(a^2 + x^2) -->
+              <rect x="249" y="10" width="222" height="200" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--plum)" font-size="12" font-weight="700">√(a² + x²) ⇒ x = a tan θ</text>
+              <polygon points="290,152 430,152 430,72" fill="var(--plum)" fill-opacity="0.14" stroke="var(--plum)" stroke-width="2"/>
+              <text x="315" y="144" fill="var(--rust)" font-size="11" font-weight="700">θ</text>
+              <text x="352" y="102" fill="var(--plum)" font-size="11" font-weight="700">√(a²+x²)</text>
+              <text x="437" y="114" fill="var(--ink)" font-size="11.5" font-weight="700">x</text>
+              <text x="360" y="168" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">a</text>
+              <text x="360" y="192" text-anchor="middle" fill="var(--muted)" font-size="10.5">dx = a sec²θ dθ, root = a sec θ</text>
+
+              <!-- Panel 3: sqrt(x^2 - a^2) -->
+              <rect x="484" y="10" width="222" height="200" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="595" y="34" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">√(x² − a²) ⇒ x = a sec θ</text>
+              <polygon points="525,152 665,152 665,72" fill="var(--rust)" fill-opacity="0.14" stroke="var(--rust)" stroke-width="2"/>
+              <text x="550" y="144" fill="var(--rust)" font-size="11" font-weight="700">θ</text>
+              <text x="590" y="104" fill="var(--ink)" font-size="11.5" font-weight="700">x</text>
+              <text x="671" y="114" fill="var(--plum)" font-size="10.5" font-weight="700">√(x²−a²)</text>
+              <text x="595" y="168" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">a</text>
+              <text x="595" y="192" text-anchor="middle" fill="var(--muted)" font-size="10.5">dx = a sec θ tan θ dθ, root = a tan θ</text>
+              <text x="698" y="210" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 7.3: Pythagorean reference right triangles connecting every irrational quadratic square root back to its canonical trigonometric substitution.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 7.4B — Completing the Square Under Irrational Root Numerator</h3>
+          <p><strong>Problem:</strong> Evaluate $I = \int \sqrt{3 - 2x - x^2}\,dx$ using Form 7.<br>
+          <strong>Solution:</strong> Factor minus sign cleanly from $x^2$ inside the radical FIRST before completing the square: $3 - 2x - x^2 = 3 - (x^2 + 2x) = 3 - \bigl[(x + 1)^2 - 1\bigr] = 4 - (x + 1)^2 = 2^2 - (x + 1)^2$. Notice $u = x + 1$ has $du = dx$! Apply Form 7 directly with $a = 2$ and variable $(x + 1)$:
+          $$I = \frac{x + 1}{2}\sqrt{3 - 2x - x^2} + \frac{4}{2}\sin^{-1}\left(\frac{x + 1}{2}\right) + C = \mathbf{\frac{x + 1}{2}\sqrt{3 - 2x - x^2} + 2\sin^{-1}\left(\frac{x + 1}{2}\right) + C}$$
+          Always check your algebraic square completion mentally by expanding $4 - (x^2 + 2x + 1) = 3 - 2x - x^2$—a quick check prevents sign slips inside square roots!</p>
+        </div>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Click any Special Integral Strategy below to verify Substitution &amp; CBSE Completion Pattern:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="(px+q)/(ax²+bx+c)" data-meaning="Split $px+q = A(2ax+b) + B$" data-unit="Log + Complete Square" data-unit-label="Outputs" data-note="Never apply Partial Fractions if denominator ax²+bx+c has negative discriminant!">Linear / Quad</button>
+            <button type="button" class="fe-chip" data-var="1/(a+b cos x)" data-meaning="Put $\cos x = \frac{1-t^2}{1+t^2},\; dx = \frac{2dt}{1+t^2}$ ($t=\tan\frac{x}{2}$)" data-unit="Also for sin x = 2t/(1+t²)" data-unit-label="Half-Angle" data-note="Converts linear trig denominators cleanly into pure quadratic rational dt!">Linear Trig Denom</button>
+            <button type="button" class="fe-chip" data-var="1/(a+b cos²x)" data-meaning="Divide top &amp; bottom by $\cos^2 x$, put $t = \tan x$" data-unit="Gives sec²x / quad(tan x)" data-unit-label="Quadratic" data-note="Works for a sin²x + b cos²x + c; NEVER use tan(x/2) on quadratic trigs!">Quad Trig Denom</button>
+            <button type="button" class="fe-chip" data-var="√(a²−x²) Definite" data-meaning="Area of Quarter Circle/Ellipse!" data-unit="Formula 7 + limits [0, a] = πa²/4" data-unit-label="Ch 8 Bridge" data-note="Direct shortcut check: ∫₀ᵃ √(a²−x²) dx = πa²/4 always!">Circle Integral</button>
+            <button type="button" class="fe-chip" data-var="∫ eˣ[f(x)+f'(x)]dx" data-meaning="$e^x f(x) + C$ (Instant Collapse!)" data-unit="Prove by Parts on eˣf(x) alone!" data-unit-label="Proof" data-note="Must inspect rational expressions like (x−1)/(x+1)² by splitting x = (x+1)−1!">eˣ Identity</button>
+            <button type="button" class="fe-chip" data-var="King's Rule" data-meaning="$\int_a^b f(x)\,dx = \int_a^b f(a+b-x)\,dx$" data-unit="Add 2I = ∫(f(x)+f(a+b−x))dx" data-unit-label="Method" data-note="Kills x in numerator or swaps sin ↔ cos inside [0, π/2]!">King Property</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+      </article>
+
+      <!-- TOPIC 7.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">NCERT Section 7.5 · Rational Algebraic Integration</span>
+        <h2>4. Partial Fractions Decomposition &amp; Three Signature NCERT Algebraic Tricks</h2>
+        <p>Partial fractions decompose complex rational functions $\frac{P(x)}{Q(x)}$ into elementary building blocks integrable via logs and $\tan^{-1}$. However, <strong>STEP 0 BEFORE EVERYTHING ELSE</strong> is checking polynomial degrees! Partial fractions apply ONLY to <strong>proper rational functions</strong> ($\deg P(x) &lt; \deg Q(x)$)! Whenever $\deg P(x) \ge \deg Q(x)$ (for instance $\frac{x^2 + 1}{x^2 - 5x + 6}$ or $\frac{x^3}{x^2 - 1}$), you MUST execute <strong>polynomial long division</strong> first to write $\frac{P(x)}{Q(x)} = T(x) + \frac{R(x)}{Q(x)}$ with $\deg R &lt; \deg Q$, and decompose ONLY the proper remainder fraction!</p>
+        <ol>
+          <li><strong>Distinct Linear Factors:</strong> $\dfrac{px + q}{(x - a)(x - b)} = \dfrac{A}{x - a} + \dfrac{B}{x - b}$ ($a \neq b$).</li>
+          <li><strong>Repeated Linear Factors:</strong> $\dfrac{px^2 + qx + r}{(x - a)^2(x - b)} = \dfrac{A}{x - a} + \dfrac{B}{(x - a)^2} + \dfrac{C}{x - b}$ (include ALL powers up to multiplicity!).</li>
+          <li><strong>Irreducible Quadratic Factor ($x^2 + bx + c$):</strong> $\dfrac{px^2 + qx + r}{(x - a)(x^2 + bx + c)} = \dfrac{A}{x - a} + \dfrac{Bx + C}{x^2 + bx + c}$ (write $Bx + C$ on numerator!).</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flowchart for integrating rational functions P(x)/Q(x): degree check, polynomial division, factorisation and integration">
+              <rect x="240" y="12" width="240" height="40" rx="8" fill="var(--gold)" fill-opacity="0.2" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="360" y="36" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Inspect Rational Fraction P(x) / Q(x)</text>
+
+              <line x1="295" y1="52" x2="180" y2="86" stroke="var(--rust)" stroke-width="2"/>
+              <text x="206" y="70" fill="var(--rust)" font-size="10.5" font-weight="700">deg P ≥ deg Q</text>
+              <rect x="40" y="86" width="245" height="48" rx="8" fill="var(--rust)" fill-opacity="0.12" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="162" y="108" text-anchor="middle" fill="var(--rust)" font-size="11.5" font-weight="700">Improper! Long Divide FIRST</text>
+              <text x="162" y="124" text-anchor="middle" fill="var(--ink)" font-size="10.5">P/Q = Quotient T(x) + Proper R(x)/Q(x)</text>
+
+              <line x1="425" y1="52" x2="538" y2="86" stroke="var(--teal)" stroke-width="2"/>
+              <text x="498" y="70" fill="var(--teal)" font-size="10.5" font-weight="700">deg P &lt; deg Q</text>
+              <rect x="415" y="86" width="265" height="48" rx="8" fill="var(--teal)" fill-opacity="0.12" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="548" y="108" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">Check Denominator Q(x)</text>
+              <text x="548" y="124" text-anchor="middle" fill="var(--ink)" font-size="10.5">Factor completely over ℝ</text>
+
+              <line x1="162" y1="134" x2="415" y2="162" stroke="var(--rust)" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <line x1="548" y1="134" x2="548" y2="152" stroke="var(--plum)" stroke-width="2"/>
+              <rect x="315" y="152" width="375" height="44" rx="8" fill="var(--plum)" fill-opacity="0.12" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="502" y="171" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="700">Match Partial Fraction / Completing-Square Template</text>
+              <text x="502" y="187" text-anchor="middle" fill="var(--ink)" font-size="10.5">Linear → ln|x−a|  |  Quadratic → tan⁻¹ + ln(x²+b)</text>
+              <text x="18" y="206" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 7.4: Complete decision flowchart preventing the #1 Partial Fractions error (applying decomposition to improper fractions before Polynomial Long Division).</div>
+        </div>
+
+        <div class="step-player" data-step-player data-title="Interactive Partial Fractions Protocol: Evaluating ∫ (px+q) / [(x−a)(x²+b)] dx">
+          <div class="sp-step"><strong>Step 1 — Verify Proper Fraction &amp; Factor Denominator:</strong> Confirm $\deg(\text{numerator}) &lt; \deg(\text{denominator})$ first (if not, divide out quotient polynomial $T(x)$). Factor quadratic factors cleanly if their discriminant $b^2 - 4ac \ge 0$; leave irreducible quadratics ($x^2 + 1, x^2 + 4$) intact!</div>
+          <div class="sp-step"><strong>Step 2 — Write Matching Coefficient Decomposition &amp; Solve Constants:</strong> Clear denominators completely to form a polynomial identity! Plug roots ($x = a$) directly to kill whole brackets instantaneously (Cover-Up Method), then equate coefficients of $x^2, x^1, x^0$ to solve remaining constants $B, C$.</div>
+          <div class="sp-step"><strong>Step 3 — Split Quadratic Fractions &amp; Integrate:</strong> Separate $\frac{Bx + C}{x^2 + k^2} = \frac{B}{2}\cdot\frac{2x}{x^2 + k^2} + \frac{C}{x^2 + k^2}$! The first yields $\frac{B}{2}\ln(x^2 + k^2)$, while the second yields $\frac{C}{k}\tan^{-1}\left(\frac{x}{k}\right)$—combining cleanly with $\ln|x - a|$ from linear terms!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 7.5 – 7.7 (Even-Power $x^2=y$ Trick, $x(x^n+1)$ &amp; $\frac{x^2 + 1}{x^4 + 1}$!)</h3>
+          <p><strong>Example 7.5 (Pure Even-Power Substitution Trick — DON'T Integrate Early!):</strong> Evaluate $I = \int \frac{x^2}{(x^2 + 1)(x^2 + 4)}\,dx$.<br>
+          <strong>Solution:</strong> Notice EVERY power of $x$ inside the integrand is even ($x^2$)! Temporarily put $x^2 = y$ SOLELY to split partial fractions algebraically (DO NOT change $dx$ to $dy$!):
+          $$\frac{y}{(y+1)(y+4)} = \frac{A}{y+1} + \frac{B}{y+4} \implies y = A(y+4) + B(y+1) \implies A = -\frac{1}{3},\; B = \frac{4}{3}$$
+          Restore $y = x^2$ inside the original $dx$ integral cleanly!
+          $$I = -\frac{1}{3}\int \frac{dx}{x^2 + 1} + \frac{4}{3}\int \frac{dx}{x^2 + 2^2} = \mathbf{-\frac{1}{3}\tan^{-1} x + \frac{2}{3}\tan^{-1}\left(\frac{x}{2}\right) + C}$$!</p>
+          <p><strong>Example 7.6 (Classic $n$-th Power Trick $\frac{1}{x(x^n + 1)}$):</strong> Evaluate $\int \frac{dx}{x(x^4 - 1)}$ (or general $x(x^n + 1)$).<br>
+          <strong>Solution:</strong> Multiply numerator AND denominator by $x^3$ (or $x^{n-1}$): $\int \frac{x^3\,dx}{x^4(x^4 - 1)}$! Now substitute $t = x^4 \implies dt = 4x^3\,dx$, collapsing it into $\frac{1}{4}\int \frac{dt}{t(t - 1)} = \frac{1}{4}\int\left(\frac{1}{t-1} - \frac{1}{t}\right)dt = \mathbf{\frac{1}{4}\ln\left|\frac{x^4 - 1}{x^4}\right| + C}$!</p>
+          <p><strong>Example 7.7 (Signature CBSE Challenge — Twin Divide-by-$x^2$ Integral $\int \frac{x^2 + 1}{x^4 + 1}\,dx$):</strong><br>
+          <strong>Solution:</strong> Divide numerator &amp; denominator evenly by $x^2$: $\int \frac{1 + \frac{1}{x^2}}{x^2 + \frac{1}{x^2}}\,dx$! Since top numerator has $1 + \frac{1}{x^2}$, complete denominator's square using the OPPOSITE sign $(x - \frac{1}{x})^2 + 2$ so its derivative $d(x - \frac{1}{x}) = (1 + \frac{1}{x^2})dx$ matches top identically! Put $t = x - \frac{1}{x}$:
+          $$I = \int \frac{dt}{t^2 + (\sqrt{2})^2} = \frac{1}{\sqrt{2}}\tan^{-1}\left(\frac{t}{\sqrt{2}}\right) + C = \mathbf{\frac{1}{\sqrt{2}}\tan^{-1}\left(\frac{x^2 - 1}{\sqrt{2}\, x}\right) + C}$$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 7.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">NCERT Section 7.6 · Product Integration, ILATE &amp; Cancellation Laws</span>
+        <h2>5. Integration by Parts, ILATE Order, Cyclic Return &amp; $e^x[f(x)+f'(x)]$ Law</h2>
+        <p>Integrating the Product Rule $(uv)' = u v' + v u'$ yields the <strong>Integration by Parts Formula</strong>—with $u$ chosen as first function (to be differentiated) and $v$ as second function (to be integrated):</p>
+        $$\int \underbrace{u}_{\text{1st}}\; \underbrace{v}_{\text{2nd}}\,dx = u\left(\int v\,dx\right) - \int \left[\frac{du}{dx} \cdot \left(\int v\,dx\right)\right]\,dx$$
+        <p>Select the first function $u$ from left to right using the classic <strong>ILATE</strong> priority ladder: <strong>I</strong>nverse Trig ($\sin^{-1}x, \tan^{-1}x$), <strong>L</strong>ogarithmic ($\ln x$), <strong>A</strong>lgebraic ($x^n$), <strong>T</strong>rigonometric ($\sin x, \cos x$), <strong>E</strong>xponential ($e^x$)! Notice WHY: I and L have no elementary standalone antiderivative formulas (we differentiate them instead, multiplying by hidden unity $v = 1$!). Notice three essential By-Parts masterpieces:</p>
+        <ul>
+          <li><strong>Unity Factor Trick:</strong> Integrate $\int \ln x\,dx = \int (\ln x)\cdot 1\,dx = x\ln x - \int \frac{1}{x}\cdot x\,dx = \mathbf{x\ln x - x + C}$, and $\int \tan^{-1} x\,dx = \mathbf{x\tan^{-1} x - \frac{1}{2}\ln(1 + x^2) + C}$!</li>
+          <li><strong>Exponential Cancellation Theorem ($\mathbf{\int e^x [f(x) + f'(x)]\,dx = e^x f(x) + C}$):</strong> Proof: expand $\int e^x f(x)\,dx + \int e^x f'(x)\,dx$, apply Integration by Parts ONLY on the first term choosing $u = f(x), v = e^x \implies e^x f(x) - \int e^x f'(x)\,dx + \int e^x f'(x)\,dx$—the second integral CANCELS IDENTICALLY to leave $\mathbf{e^x f(x) + C}$! (Show that 2-line proof inside 2-mark/3-mark subjective CBSE answers rather than quoting only the result!).</li>
+          <li><strong>Cyclic Return Integrals ($I = \int e^{ax}\sin bx\,dx$):</strong> Applying Integration by Parts TWICE returns the original integral $-k I$ on the RHS! Transfer $+k I$ onto the LHS carefully (NEVER lose $+C$ after dividing by $1 + k$!): $\int e^{ax}\sin bx\,dx = \frac{e^{ax}}{a^2 + b^2}(a\sin bx - b\cos bx) + C$ and $\int e^{ax}\cos bx\,dx = \frac{e^{ax}}{a^2 + b^2}(a\cos bx + b\sin bx) + C$.</li>
+        </ul>
+
+        <div class="def-box">
+          <h3>Worked Example 7.8 — Exponential Split Patterns ($\frac{x e^x}{(x + 1)^2}$ &amp; $\frac{2 + \sin 2x}{1 + \cos 2x} e^x$)</h3>
+          <p><strong>Problem:</strong> Evaluate $I = \int \frac{x e^x}{(x + 1)^2}\,dx$ and $J = \int e^x\left(\frac{2 + \sin 2x}{1 + \cos 2x}\right)\,dx$.<br>
+          <strong>Solution:</strong> For $I$: rewrite numerator $x = (x + 1) - 1$ to match denominator $(x+1)^2$:
+          $$I = \int e^x\left[\frac{1}{x + 1} + \left(-\frac{1}{(x+1)^2}\right)\right]dx$$
+          Here $f(x) = \frac{1}{x+1}$ has $f'(x) = -\frac{1}{(x+1)^2}$! Hence immediately $I = \mathbf{\frac{e^x}{x + 1} + C}$! For $J$: apply half-angle identities $1 + \cos 2x = 2\cos^2 x$ and $\sin 2x = 2\sin x\cos x$:
+          $$J = \int e^x\left(\frac{2 + 2\sin x\cos x}{2\cos^2 x}\right)\,dx = \int e^x\bigl(\sec^2 x + \tan x\bigr)\,dx = \mathbf{e^x \tan x + C}$$ (since $(\tan x)' = \sec^2 x$!).</p>
+          <p><strong>Example 7.8B (Full Derivation of Cyclic By-Parts Formula $\int e^{ax}\sin bx\,dx$ &amp; Algebraic Trick $\int \sin(\ln x)\,dx$):</strong> Why do examiners award 3 full marks only when intermediate cyclic steps are displayed explicitly? Integrate $I = \int e^{ax}\sin bx\,dx$ taking $u = \sin bx$ and $v = e^{ax}$: first pass yields $I = \frac{e^{ax}}{a}\sin bx - \frac{b}{a}\int e^{ax}\cos bx\,dx$. Keep the exact SAME trigonometric choice ($u_2 = \cos bx, v_2 = e^{ax}$) on the second pass (reversing choice undoes your progress cleanly back to $0 = 0$!):
+          $$I = \frac{e^{ax}}{a}\sin bx - \frac{b}{a}\left[\frac{e^{ax}}{a}\cos bx + \frac{b}{a}\int e^{ax}\sin bx\,dx\right] = \frac{e^{ax}}{a^2}(a\sin bx - b\cos bx) - \frac{b^2}{a^2} I$$
+          Move $-\frac{b^2}{a^2} I$ leftwards cleanly: $\left(1 + \frac{b^2}{a^2}\right) I = \frac{e^{ax}}{a^2}(a\sin bx - b\cos bx)$, giving $\mathbf{I = \frac{e^{ax}}{a^2 + b^2}(a\sin bx - b\cos bx) + C}$! Furthermore, look how substituting $t = \ln x$ ($x = e^t \implies dx = e^t dt$) inside $\int \sin(\ln x)\,dx$ instantly turns it into $\int e^t \sin t\,dt = \frac{x}{2}[\sin(\ln x) - \cos(\ln x)] + C$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 7.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">NCERT Sections 7.8 – 7.9 · Definite Calculus, Live Riemann Sim &amp; King's Rule</span>
+        <h2>6. Fundamental Theorem of Calculus, Live Simulator &amp; Definite Integral Properties ($P_0$–$P_7$)</h2>
+        <p>Unlike an indefinite integral (a family of functions), a <strong>definite integral</strong> $\int_a^b f(x)\,dx$ evaluates to a single definite scalar measuring the <strong>signed net area</strong> bounded between curve $y = f(x)$, the $x$-axis, and vertical ordinates $x = a$ and $x = b$ (areas above the $x$-axis contribute $+$, while dips below contribute $-$!). By the <strong>Second Fundamental Theorem of Calculus (FTC)</strong>, if $F$ is any antiderivative of continuous $f$ on $[a, b]$, then:</p>
+        $$\int_a^b f(x)\,dx = \bigl[F(x)\bigr]_a^b = F(b) - F(a)$$
+        <p><strong>Why Definite Integrals Need NO $+C$ &amp; How FTC Parts I &amp; II Unite Calculus:</strong> Why does the arbitrary integration constant $C$ vanish in every definite integral? Because choosing any alternative antiderivative $F(x) + C$ evaluates to $[F(b) + C] - [F(a) + C] = F(b) - F(a)$ identically—all $+C$ offsets cancel! Furthermore, <strong>First Fundamental Theorem of Calculus (FTC Part I)</strong> defines the cumulative <em>area-so-far function</em> $A(x) = \int_a^x f(t)\,dt$ for continuous $f$ on $[a, b]$ and proves $A'(x) = f(x)$ identically across $[a, b]$! Intuitively, nudging the right wall $x \to x + \Delta x$ adds a thin rectangular sliver of width $\Delta x$ and height $f(x)$, so $\frac{\Delta A}{\Delta x} \approx f(x)$, linking area accumulation directly back to slope differentiation! Notice two crucial practical consequences for CBSE assessments: first, $\int_a^b f(x)\,dx$ depends SOLELY on endpoints $a, b$ and function rule $f$, never on dummy letter $x$ vs $t$; second, whenever $f(x)$ changes sign or crosses $x$-axis inside $[a, b]$ (such as $\sin x$ over $[0, 2\pi]$!), definite integral computes NET signed cancellation ($\int_0^{2\pi}\sin x\,dx = 0$), whereas <em>geometric enclosed area</em> (Chapter 8!) always takes modulus $|f(x)|$ via Property $P_2$ ($\int_0^{2\pi}|\sin x|\,dx = 4$)!</p>
+        <p><strong>Golden Substitution Limit-Change Rule:</strong> Whenever performing a substitution $t = g(x)$ inside a definite integral $\int_a^b f(x)\,dx$, immediately convert the lower and upper limits into new limits $t_1 = g(a)$ and $t_2 = g(b)$! Once transformed into $t$, compute $[H(t)]_{g(a)}^{g(b)}$ directly without ever reverting back to $x$! Even if $t$ moves backwards ($t_2 &lt; t_1$), keep exact matching limits $(t_1 \text{ bottom}, t_2 \text{ top})$—or apply Property $P_1$ ($\int_A^B = -\int_B^A$) explicitly to flip signs cleanly without confusion!</p>
+
+        <div class="sn-graph-sim" data-sim-type="riemann-integral"></div>
+
+        <h3>The Complete 8 Properties of Definite Integrals ($P_0$ to $P_7$)</h3>
+        <ol>
+          <li><strong>$P_0$ Dummy Variable Invariance:</strong> $\int_a^b f(x)\,dx = \int_a^b f(t)\,dt$.</li>
+          <li><strong>$P_1$ Limit Reversal Flips Sign:</strong> $\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx$, and $\int_a^a f(x)\,dx = 0$.</li>
+          <li><strong>$P_2$ Interval Splitting:</strong> $\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$ (essential for $|x-k|$, $[x]$, and piecewise functions!).</li>
+          <li><strong>$P_3$ General Shift (King's General Form):</strong> $\mathbf{\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx}$.</li>
+          <li><strong>$P_4$ King's Property ($[0, a]$ Special Form):</strong> $\mathbf{\int_0^a f(x)\,dx = \int_0^a f(a - x)\,dx}$.</li>
+          <li><strong>$P_5$–$P_6$ Queen's Symmetry on $[0, 2a]$:</strong> $\int_0^{2a} f(x)\,dx = \int_0^a \bigl[f(x) + f(2a - x)\bigr]\,dx$. Hence if $f(2a - x) = f(x)$, integral doubles to $2\int_0^a f(x)\,dx$; if $f(2a - x) = -f(x)$, integral vanishes to $\mathbf{0}$!</li>
+          <li><strong>$P_7$ Even/Odd Parity on Symmetric $[-a, a]$:</strong> $\int_{-a}^a f(x)\,dx = \begin{cases} 2\int_0^a f(x)\,dx, &amp; \text{if } f(-x) = f(x) \text{ (Even)} \\ \mathbf{0}, &amp; \text{if } f(-x) = -f(x) \text{ (Odd)} \end{cases}$</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="King property f(x) vs f(a-x) horizontal mirror symmetry alongside odd function exact area cancellation on [-a, a]">
+              <!-- Left Panel: King's Property Mirror [0, a] -->
+              <rect x="14" y="10" width="336" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">King's Rule (P₄): ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a − x)dx</text>
+              <line x1="48" y1="168" x2="318" y2="168" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="72" y1="50" x2="72" y2="180" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="286" y1="50" x2="286" y2="180" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3"/>
+              <line x1="179" y1="52" x2="179" y2="178" stroke="var(--gold-dark)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <!-- f(x) asymmetric curve -->
+              <path d="M 72 140 C 125 60, 210 74, 286 122 L 286 168 L 72 168 Z" fill="var(--teal)" fill-opacity="0.16" stroke="var(--teal)" stroke-width="2.2"/>
+              <!-- Reflected f(a-x) -->
+              <path d="M 286 140 C 233 60, 148 74, 72 122" fill="none" stroke="var(--plum)" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="72" y="184" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">0</text>
+              <text x="179" y="184" text-anchor="middle" fill="var(--gold-dark)" font-size="10.5" font-weight="700">a/2 Mirror</text>
+              <text x="286" y="184" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">a</text>
+              <text x="182" y="202" text-anchor="middle" fill="var(--muted)" font-size="10.5">Reflecting left-to-right preserves exact enclosed area!</text>
+
+              <!-- Right Panel: Odd Function P7 on [-a, a] -->
+              <rect x="370" y="10" width="336" height="200" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Odd Function Parity (P₇): ∫₋ₐᵃ f(x)dx = 0</text>
+              <line x1="396" y1="115" x2="682" y2="115" stroke="var(--muted)" stroke-width="1.3"/>
+              <line x1="538" y1="48" x2="538" y2="184" stroke="var(--muted)" stroke-width="1.3"/>
+              <!-- Left negative area (-a to 0) -->
+              <path d="M 426 165 Q 482 165 538 115 L 426 115 Z" fill="var(--rust)" fill-opacity="0.2" stroke="var(--rust)" stroke-width="2"/>
+              <!-- Right positive area (0 to +a) -->
+              <path d="M 538 115 Q 594 65 650 65 L 650 115 Z" fill="var(--teal)" fill-opacity="0.2" stroke="var(--teal)" stroke-width="2"/>
+              <text x="478" y="142" text-anchor="middle" fill="var(--rust)" font-size="11.5" font-weight="700">− Area</text>
+              <text x="598" y="96" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">+ Area</text>
+              <text x="426" y="106" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">−a</text>
+              <text x="650" y="130" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">+a</text>
+              <text x="538" y="202" text-anchor="middle" fill="var(--muted)" font-size="10.5">Odd terms x⁵, sin⁵x, x cos x cancel to ZERO; Even terms double!</text>
+              <text x="698" y="210" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 7.2: Horizontal reflection across $x = a/2$ leaves integral unchanged (King's Rule $P_4$), while origin symmetry in odd functions causes signed areas on $[-a, 0]$ and $[0, a]$ to cancel identically.</div>
+        </div>
+
+        <div class="step-player" data-step-player data-title="Interactive 5-Mark Masterpiece: Exact Proof of ∫₀^(π/2) ln(sin x) dx = −(π/2) ln 2">
+          <div class="sp-step"><strong>Step 1 — Apply King's Rule ($P_4$) to Mirror Sine $\leftrightarrow$ Cosine:</strong> Call $I = \int_0^{\pi/2} \ln(\sin x)\,dx$. Replacing $x$ by $\frac{\pi}{2} - x$ yields $I = \int_0^{\pi/2} \ln\bigl(\sin(\frac{\pi}{2} - x)\bigr)\,dx = \int_0^{\pi/2} \ln(\cos x)\,dx$!</div>
+          <div class="sp-step"><strong>Step 2 — Add Both Integrals &amp; Double-Angle Log Condensation:</strong> Sum $I + I$:
+          $$2I = \int_0^{\pi/2} \bigl[\ln(\sin x) + \ln(\cos x)\bigr]\,dx = \int_0^{\pi/2} \ln\left(\frac{\sin 2x}{2}\right)\,dx = \int_0^{\pi/2}\ln(\sin 2x)\,dx - \int_0^{\pi/2} \ln 2\,dx$$</div>
+          <div class="sp-step"><strong>Step 3 — Substitute $t = 2x$ &amp; Invoke Queen's Symmetry ($P_5$):</strong> Notice $\int_0^{\pi/2}\ln(\sin 2x)\,dx$ becomes $\frac{1}{2}\int_0^\pi \ln(\sin t)\,dt$ (with $dt = 2dx$). Since $\sin(\pi - t) = \sin t$, Queen's rule $P_5$ doubles $[0, \pi]$ over $[0, \pi/2]$ cleanly: $\frac{1}{2}\cdot 2\int_0^{\pi/2}\ln(\sin t)\,dt = \mathbf{I}$! Substitute back into $2I = I - \frac{\pi}{2}\ln 2 \implies \mathbf{I = -\frac{\pi}{2}\ln 2}$!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 7.9 – 7.11 (Modulus Split, King's $x$-Elimination &amp; Rational Parity)</h3>
+          <p><strong>Example 7.9 (Modulus Splitting via $P_2$):</strong> Evaluate $\int_{-1}^2 |x^3 - x|\,dx$.<br>
+          <strong>Solution:</strong> Factor $x^3 - x = x(x - 1)(x + 1)$ to identify sign flips at $x = -1, 0, 1, 2$! Test intervals cleanly: on $[-1, 0]$, choosing $x = -1/2$ gives $(-1/8 + 1/2) &gt; 0$; on $[0, 1]$, choosing $x = 1/2$ gives $(1/8 - 1/2) &lt; 0$ (negate!); on $[1, 2]$, $(x^3 - x) &gt; 0$. Integrate three signed segments:
+          $$\int_{-1}^0 (x^3 - x)\,dx + \int_0^1 (x - x^3)\,dx + \int_1^2 (x^3 - x)\,dx = \left[\frac{x^4}{4}-\frac{x^2}{2}\right]_{-1}^0 + \left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1 + \left[\frac{x^4}{4}-\frac{x^2}{2}\right]_1^2 = \frac{1}{4} + \frac{1}{4} + \left(2 - (-\frac{1}{4})\right) = \mathbf{\frac{11}{4}}$!</p>
+          <p><strong>Example 7.10 (Signature CBSE 5-Mark $x$-Elimination Integral):</strong> Evaluate $I = \int_0^\pi \frac{x \sin x}{1 + \cos^2 x}\,dx$.<br>
+          <strong>Solution:</strong> Apply King's Rule $P_4$ ($x \mapsto \pi - x$): $I = \int_0^\pi \frac{(\pi - x)\sin(\pi - x)}{1 + \cos^2(\pi - x)}\,dx = \int_0^\pi \frac{(\pi - x)\sin x}{1 + \cos^2 x}\,dx$. Add $I + I$ so $x$ cancels completely!
+          $$2I = \pi \int_0^\pi \frac{\sin x}{1 + \cos^2 x}\,dx$$
+          Put $t = \cos x \implies dt = -\sin x\,dx$ (limits change cleanly: $x=0 \implies t=1$, $x=\pi \implies t=-1$):
+          $$2I = \pi \int_1^{-1} \frac{-dt}{1 + t^2} = \pi \int_{-1}^1 \frac{dt}{1 + t^2} = 2\pi \int_0^1 \frac{dt}{1+t^2} = 2\pi\left[\tan^{-1} t\right]_0^1 = 2\pi\left(\frac{\pi}{4}\right) = \frac{\pi^2}{2} \implies \mathbf{I = \frac{\pi^2}{4}}$!</p>
+          <p><strong>Example 7.11 (Greatest Integer Definite Split &amp; Odd Term Cancellation):</strong> Evaluate $\int_{-\pi/2}^{\pi/2} (x^3 + x\cos x + \tan^5 x + 1)\,dx$ and $\int_0^{2.5} [x]\,dx$.<br>
+          <strong>Solution:</strong> Notice $x^3$, $x\cos x$, and $\tan^5 x$ are ALL odd functions ($f(-x) = -f(x)$) on symmetric $[-\pi/2, \pi/2]$—so ALL THREE integrate to ZERO immediately by $P_7$! Only constant $1$ survives: $\int_{-\pi/2}^{\pi/2} 1\,dx = \mathbf{\pi}$! Second, split $[0, 2.5]$ at every integer: $\int_0^1 0\,dx + \int_1^2 1\,dx + \int_2^{2.5} 2\,dx = 0 + 1(1) + 2(0.5) = \mathbf{2}$!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 7 CBSE Chapter 7 Mistakes &amp; Quick Pre-Exam Self-Check</h3>
+          <ol>
+            <li><strong>Mistake 1 (Dropping $+C$ or Modulus $|x|$):</strong> Forgetting constant $+C$ in indefinite integrals or writing $\ln x$ instead of $\ln|x|$!</li>
+            <li><strong>Mistake 2 (Wrong Limit Swap on Definite Substitution):</strong> Substituting $t = \cos x$ inside $\int_0^{\pi/2}$ while leaving old limits $0$ to $\pi/2$ on the $dt$ integral—ALWAYS transform limits immediately ($1$ to $0$) when switching variable!</li>
+            <li><strong>Mistake 3 (Skipping Polynomial Division Before Partial Fractions):</strong> Applying $\frac{A}{x-1} + \frac{B}{x-2}$ blindly to improper fractions like $\frac{x^2}{x^2 - 3x + 2}$! Always check $\deg(\text{num}) &lt; \deg(\text{den})$ FIRST!</li>
+            <li><strong>Mistake 4 (Integrating Product / Quotient Factor-by-Factor):</strong> Attempting $\int u\cdot v\,dx = (\int u\,dx)(\int v\,dx)$ instead of Integration by Parts!</li>
+            <li><strong>Mistake 5 (Quadratic Trig $\tan(x/2)$ Mistake):</strong> Plugging half-angle $t = \tan(x/2)$ into $\int \frac{dx}{a\sin^2 x + b\cos^2 x}$ creates ugly degree-4 polynomials—divide top &amp; bottom by $\cos^2 x$ and use $t = \tan x$ instead!</li>
+            <li><strong>Mistake 6 (Mixing Form 1 vs Form 2 Signs):</strong> Writing $\ln|\frac{x+a}{x-a}|$ inside $\int\frac{dx}{x^2 - a^2}$ instead of $\frac{1}{2a}\ln|\frac{x-a}{x+a}|$! Remember: differentiate your result mentally in 3 seconds when unsure!</li>
+            <li><strong>Mistake 7 (Out-of-Syllabus Drill Waste):</strong> Spending revision time on deleted Exercise 7.8 Riemann Limit-of-Sum evaluations ($\lim_{n\to\infty} h \sum f(a+rh)$)!</li>
+          </ol>
+          <p><strong>Rapid Self-Check:</strong> What is $\int_{-1}^1 \sin^7 x \cos^4 x\,dx$, and what is $\int_0^{\pi/2} \frac{\sin^{2026} x}{\sin^{2026} x + \cos^{2026} x}\,dx$? Look instantly: integrand 1 is ODD on $[-1, 1] \implies \mathbf{0}$; integrand 2 applies King's rule $P_4$ adding $I + I = \int_0^{\pi/2} 1\,dx = \frac{\pi}{2} \implies \mathbf{\frac{\pi}{4}}$ in five seconds flat! Finally, practice the Fundamental Theorem of Calculus Part I connection as well: whenever asked to differentiate an integral whose upper limit varies cleanly with $x$, $A(x) = \int_a^x f(t)\,dt \implies A'(x) = f(x)$ directly without ever needing to integrate $f(t)$! Knowing both directions—differentiation undoing accumulation and integration accumulating rates—completes the conceptual bridge between Chapters 5, 6, 7, and 8 in CBSE Class 12 Mathematics.</p>
+          <p><strong>Example 7.12 (Bonus Integration Challenge — $\int \sqrt{\tan x}\,dx$ &amp; $\int \frac{dx}{\sin x + \cos x}$ Strategy):</strong> Always know the standard rationalising substitution for twin roots $\int (\sqrt{\tan x} + \sqrt{\cot x})\,dx$! Put $t^2 = \tan x \implies \sec^2 x\,dx = 2t\,dt \implies dx = \frac{2t\,dt}{1 + t^4}$. Adding $\sqrt{\tan x} + \sqrt{\cot x} = t + \frac{1}{t} = \frac{t^2 + 1}{t}$ cancels $t$ cleanly! Integral reduces straight to $\int \frac{2(t^2 + 1)}{t^4 + 1}\,dt$, which solves via our Twin Divide-by-$t^2$ biquadratic trick into $\mathbf{\sqrt{2}\tan^{-1}\left(\frac{\tan x - 1}{\sqrt{2\tan x}}\right) + C}$! Meanwhile, linear trigonometric denominators like $\int \frac{dx}{\sin x + \cos x}$ simplify effortlessly via auxiliary angle $\sin x + \cos x = \sqrt{2}\cos(x - \frac{\pi}{4})$ into $\frac{1}{\sqrt{2}}\int\sec(x - \frac{\pi}{4})\,dx = \mathbf{\frac{1}{\sqrt{2}}\ln\left|\sec\left(x - \frac{\pi}{4}\right) + \tan\left(x - \frac{\pi}{4}\right)\right| + C}$!</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../application-of-derivatives/long-notes.html">← Ch 06: Application of Derivatives</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../application-of-integrals/long-notes.html">Ch 08: Application of Integrals →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

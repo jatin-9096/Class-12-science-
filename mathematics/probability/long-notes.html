@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="probability">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exhaustive rationalised CBSE Class 12 Mathematics Chapter 13 Probability textbook notes covering conditional probability, independence proofs, total probability, Bayes&#x27; Theorem models, random variable mean, SVG diagrams &amp; interactive Bayes tree simulator.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/probability/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 13: Probability — Long Notes | Class 12 Maths">
+  <meta property="og:description" content="Exhaustive rationalised CBSE Class 12 Mathematics Chapter 13 Probability textbook notes covering conditional probability, independence proofs, total probability, Bayes&#x27; Theorem models, random variable mean, SVG diagrams &amp; interactive Bayes tree simulator.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/probability/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Chapter 13: Probability — Long Notes | Class 12 Maths</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>Mathematics · Chapter 13 · Unit VI (08 Marks)</span>
+      </div>
+      <h1>Chapter 13: Probability — <em>Bayesian &amp; Random Variable Notes</em></h1>
+      <p class="ch-hero-desc">Exhaustive rationalised CBSE Class 12 Mathematics Chapter 13 Probability textbook notes covering conditional probability, independence proofs, total probability, Bayes&#x27; Theorem models, random variable mean, SVG diagrams &amp; interactive Bayes tree simulator.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <nav class="toc-strip" aria-label="Chapter 13 sections">
+        <a href="#t1">13.1 Conditional Probability</a>
+        <a href="#t2">13.2 Multiplication &amp; Independence</a>
+        <a href="#t3">13.3 Total Probability Law</a>
+        <a href="#t4">13.4 Bayes' Theorem &amp; Tree Sim</a>
+        <a href="#t5">13.5 Random Variables &amp; Mean</a>
+        <a href="#t6">13.6 Formula Explorer &amp; 5M Drills</a>
+      </nav>
+
+      <div class="disclaimer-box">
+        <strong>CBSE Class 12 Rationalised NCERT Focus — Chapter 13 Probability (Unit VI · 08 Marks):</strong> Under the rationalised CBSE Class 12 NCERT syllabus, Unit VI carries a massive <strong>08 marks</strong> and examines strictly: (1) Conditional probability and its algebraic properties; (2) Multiplication theorem of probability; (3) Independent events and complement independence proofs; (4) Partition of a sample space, Law of Total Probability, and Bayes' Theorem (guaranteed 4-mark Case Study or 5-mark Section E backbone!); and (5) Discrete random variable probability distributions and their Mean $E(X) = \sum x_i p_i$. Note clearly: <strong>Variance $\operatorname{Var}(X)$, Standard Deviation $\sigma$, and Bernoulli Trials / Binomial Distribution have been DELETED</strong> from rationalised CBSE Class 12 and are clearly excluded so your revision stays 100% laser-focused!
+      </div>
+
+      <!-- TOPIC 13.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">Topic 13.1 · Conditional Probability &amp; Sample Space Reduction</span>
+        <h2>1. Conditional Probability $P(E \mid F)$: Theory, Axioms &amp; Venn Geometry</h2>
+        <p>In Class 11 Probability, events were measured against a fixed, untouched total sample space $S$. In real life, however, new partial information constantly arrives mid-experiment! Suppose you roll a fair six-sided die behind a screen, and a friend peeks and announces truthfully: <em>"The face showing is strictly an odd number!"</em> Suddenly, outcomes $\{2, 4, 6\}$ vanish from consideration. Your effective universe shrinks instantaneously from $S = \{1, 2, 3, 4, 5, 6\}$ down to the smaller conditioned universe $F = \{1, 3, 5\}$. Within this reduced equally likely world of $3$ faces, what is the updated chance of rolling a prime number $E = \{2, 3, 5\}$? Only the faces lying inside BOTH $E$ and $F$—namely $E \cap F = \{3, 5\}$—remain favourable out of $n(F) = 3$, giving updated probability $\frac{2}{3}$ rather than the unconditioned $\frac{3}{6} = \frac{1}{2}$!</p>
+
+        <div class="def-box">
+          <h3>Formal Definition of Conditional Probability</h3>
+          <p>Let $E$ and $F$ be two events associated with the same random experiment having sample space $S$, with $\mathbf{P(F) \neq 0}$ (actually $P(F) &gt; 0$). Then the <strong>conditional probability of event $E$ given that event $F$ has already occurred</strong>, denoted by $P(E \mid F)$, is defined by:</p>
+          $$P(E \mid F) = \frac{P(E \cap F)}{P(F)}, \qquad P(F) &gt; 0$$
+          <p>Equivalently, whenever all elementary sample points in finite sample space $S$ are <strong>equally likely</strong>, dividing numerator and denominator by $n(S)$ gives the powerful counting form:</p>
+          $$P(E \mid F) = \frac{n(E \cap F)}{n(F)}, \qquad n(F) &gt; 0$$
+        </div>
+
+        <p>Observe carefully why the condition $P(F) &gt; 0$ is mandatory: conditioning on an impossible zero-probability event makes division by zero meaningless! Furthermore, never confuse $P(E \mid F)$ with its reverse $P(F \mid E)$—this confusion is called the <em>prosecutor's fallacy</em>! Notice $P(E \mid F) = \frac{P(E \cap F)}{P(F)}$ rescales by $P(F)$, whereas $P(F \mid E) = \frac{P(E \cap F)}{P(E)}$ rescales by $P(E)$; they coincide ONLY when $P(E) = P(F)$ or $P(E \cap F) = 0$.</p>
+
+        <h3>1.1 Three Fundamental Axiomatic Properties of Conditional Probability (With Complete Proofs)</h3>
+        <p>Conditioning on a fixed non-empty event $F$ turns $P(\cdot \mid F)$ into a completely genuine probability measure restricted to $F$! Every standard Kolmogorov probability theorem therefore holds inside the conditioned world $F$, giving three critical NCERT board properties:</p>
+        <ol>
+          <li><strong>Property 1 (Bounds &amp; Certainty):</strong> For any event $E$ and sample space $S$ with $P(F) &gt; 0$, we have $\mathbf{P(S \mid F) = P(F \mid F) = 1}$ and $\mathbf{0 \le P(E \mid F) \le 1}$.<br>
+          <em>Proof:</em> $P(S \mid F) = \frac{P(S \cap F)}{P(F)} = \frac{P(F)}{P(F)} = 1$, and $P(F \mid F) = \frac{P(F \cap F)}{P(F)} = \frac{P(F)}{P(F)} = 1$. Next, since $\emptyset \subseteq E \cap F \subseteq F$, monotonicity of $P$ gives $0 \le P(E \cap F) \le P(F)$; dividing through by positive real number $P(F)$ yields $0 \le P(E \mid F) \le 1$ cleanly!</li>
+          <li><strong>Property 2 (Addition Theorem Under Conditioning):</strong> If $A$ and $B$ are any two events of sample space $S$ and $P(F) &gt; 0$, then:<br>
+          $$\mathbf{P\big((A \cup B) \mid F\big) = P(A \mid F) + P(B \mid F) - P\big((A \cap B) \mid F\big)}$$
+          <em>Proof:</em> By distributive law of sets, $(A \cup B) \cap F = (A \cap F) \cup (B \cap F)$. Applying the ordinary addition theorem to the two events $(A \cap F)$ and $(B \cap F)$ gives:<br>
+          $$P\big((A \cup B) \cap F\big) = P(A \cap F) + P(B \cap F) - P\big((A \cap F) \cap (B \cap F)\big) = P(A \cap F) + P(B \cap F) - P(A \cap B \cap F)$$
+          Dividing every single term throughout by $P(F) &gt; 0$ produces $P((A \cup B) \mid F) = P(A \mid F) + P(B \mid F) - P((A \cap B) \mid F)$ identically! In particular, when $A$ and $B$ are mutually exclusive (disjoint), $A \cap B = \emptyset$, simplifying cleanly to $P((A \cup B) \mid F) = P(A \mid F) + P(B \mid F)$.</li>
+          <li><strong>Property 3 (Complement Rule Under Conditioning — Huge Exam Shortcut!):</strong> For any event $E$ and $P(F) &gt; 0$:<br>
+          $$\mathbf{P(E' \mid F) = 1 - P(E \mid F)}$$
+          <em>Proof:</em> Since $E$ and $E'$ are disjoint and $E \cup E' = S$, substituting $A = E$ and $B = E'$ into Property 2 gives $P((E \cup E') \mid F) = P(E \mid F) + P(E' \mid F) - 0$. Because $P(S \mid F) = 1$, subtracting yields $P(E' \mid F) = 1 - P(E \mid F)$ immediately! (Alert: notice the bar sits over $E'$ on the <em>left</em> of the conditioning slash! In contrast, $P(E \mid F') \neq 1 - P(E \mid F)$ in general!)</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 13.1 · Venn Geometry of Conditional Probability &amp; Sample Space Reduction</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 250" role="img" aria-label="Venn diagram showing how conditioning on event F shrinks sample space S down to ellipse F and retains intersection E ∩ F">
+              <defs>
+                <marker id="arr13a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <polygon points="0 0, 7 3.5, 0 7" fill="var(--gold-dark)"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="700" height="250" fill="none"/>
+              <!-- Left Venn Universe S -->
+              <rect x="24" y="24" width="315" height="196" rx="10" fill="var(--muted)" fill-opacity="0.06" stroke="var(--ink)" stroke-width="1.8"/>
+              <text x="38" y="45" fill="var(--ink)" font-size="11.5" font-weight="700">Original Sample Space S</text>
+              <!-- Event E circle -->
+              <circle cx="145" cy="128" r="62" fill="var(--plum)" fill-opacity="0.16" stroke="var(--plum)" stroke-width="2.2"/>
+              <text x="108" y="92" fill="var(--plum)" font-size="12" font-weight="700">E</text>
+              <!-- Event F circle (Conditioning World!) -->
+              <circle cx="222" cy="128" r="62" fill="var(--teal)" fill-opacity="0.22" stroke="var(--teal)" stroke-width="2.6"/>
+              <text x="256" y="92" fill="var(--teal)" font-size="12" font-weight="700">F (Given)</text>
+              <!-- Highlight E ∩ F lens -->
+              <path d="M 183.5 79 A 62 62 0 0 1 183.5 177 A 62 62 0 0 1 183.5 79 Z" fill="var(--gold-dark)" fill-opacity="0.48" stroke="var(--gold-dark)" stroke-width="2"/>
+              <text x="183.5" y="132" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">E ∩ F</text>
+              <!-- Arrow to Conditioned View -->
+              <line x1="352" y1="122" x2="404" y2="122" stroke="var(--gold-dark)" stroke-width="2.4" marker-end="url(#arr13a)"/>
+              <text x="378" y="109" text-anchor="middle" fill="var(--gold-dark)" font-size="10.5" font-weight="700">Given F</text>
+              <!-- Right Conditioned View -->
+              <rect x="415" y="24" width="265" height="196" rx="10" fill="none" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="547" y="46" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">Reduced Universe = F Alone!</text>
+              <circle cx="515" cy="118" r="52" fill="var(--teal)" fill-opacity="0.22" stroke="var(--teal)" stroke-width="2.6"/>
+              <!-- Sub-sector E∩F inside F -->
+              <path d="M 515 118 L 515 66 A 52 52 0 0 1 560 144 Z" fill="var(--gold-dark)" fill-opacity="0.55" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="536" y="108" fill="var(--ink)" font-size="10.5" font-weight="700">E∩F</text>
+              <text x="488" y="138" fill="var(--teal)" font-size="10.5" font-weight="700">E'∩F</text>
+              <!-- Formulas -->
+              <text x="580" y="96" fill="var(--ink)" font-size="10.5" font-weight="700">Rescaled Ratio:</text>
+              <text x="576" y="118" fill="var(--gold-dark)" font-size="11.5" font-weight="700">P(E|F) = P(E∩F)/P(F)</text>
+              <text x="576" y="142" fill="var(--rust)" font-size="10.5" font-weight="700">P(E'|F) = 1 − P(E|F)</text>
+              <text x="547" y="198" text-anchor="middle" fill="var(--muted)" font-size="10.5">Everything outside F has probability ZERO once F occurs!</text>
+              <text x="692" y="242" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 13.1: Conditioning on $F$ discards $S \setminus F$ permanently and measures favourable sliver $E \cap F$ strictly as a fraction of the new reference universe $F$.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 13.1 (Family Two-Children Paradox &amp; Non-Standard Set Algebra Conditioning)</h3>
+          <p><strong>Part (a) Two-Children Family Conditioned on "Youngest" vs "At Least One":</strong> A couple has two children, with boys ($b$) and girls ($g$) equally likely across birth order $(b, b),\; (b, g),\; (g, b),\; (g, g)$ (writing older first, younger second). Find the probability that <em>both children are boys</em> ($E = \{(b,b)\}$) given:<br>
+          (i) $F_1$: the <strong>youngest child is a boy</strong>; versus (ii) $F_2$: <strong>at least one child is a boy</strong>!<br>
+          <strong>Solution:</strong><br>
+          (i) Conditioning on $F_1 = \{(b, b),\; (g, b)\}$ gives $n(F_1) = 2$ and $E \cap F_1 = \{(b, b)\}$ ($n = 1$), so $P(E \mid F_1) = \mathbf{\frac{1}{2}}$.<br>
+          (ii) Conditioning on $F_2 = \{(b, b),\; (b, g),\; (g, b)\}$ gives $n(F_2) = 3$ and $E \cap F_2 = \{(b, b)\}$ ($n = 1$), so $P(E \mid F_2) = \mathbf{\frac{1}{3}}$! Look how cleanly sample space reduction prevents intuition blunders!<br>
+          <strong>Part (b) Computing $P(E \mid F')$ From Given Marginals:</strong> Given $P(A) = 0.4,\; P(B) = 0.8,\; P(B \mid A) = 0.6$, find $P(A \mid B)$ and $P(A \cup B)$.<br>
+          <strong>Solution:</strong> First $P(A \cap B) = P(A)\,P(B \mid A) = 0.4 \times 0.6 = 0.24$. Next $P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0.24}{0.8} = \mathbf{0.3}$. Finally $P(A \cup B) = P(A) + P(B) - P(A \cap B) = 0.4 + 0.8 - 0.24 = \mathbf{0.96}$.</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 13.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">Topic 13.2 · Multiplication Theorem &amp; Independent Events</span>
+        <h2>2. Multiplication Theorem of Probability &amp; Independent Events</h2>
+        <p>Rearranging the defining equation $P(F \mid E) = \frac{P(E \cap F)}{P(E)}$ gives a remarkably useful way to calculate the joint probability of two sequential stages occurring one after another—especially in multi-stage card draws without replacement or quality inspections along an assembly chain.</p>
+
+        <div class="def-box">
+          <h3>Multiplication Theorem of Probability (Chain Rule)</h3>
+          <p>For any two events $E$ and $F$ with $P(E) &gt; 0$ and $P(F) &gt; 0$:</p>
+          $$P(E \cap F) = P(E)\,P(F \mid E) = P(F)\,P(E \mid F)$$
+          <p><strong>Extension to Three Sequential Events ($E, F, G$):</strong> Applying the formula iteratively gives the 3-stage chain rule:</p>
+          $$P(E \cap F \cap G) = P(E) \cdot P(F \mid E) \cdot P\big(G \mid (E \cap F)\big)$$
+        </div>
+
+        <p>Consider drawing $3$ cards successively <strong>without replacement</strong> from a standard shuffled deck of $52$ playing cards. What is the probability that the first two cards drawn are Kings and the third card drawn is an Ace? Using the chain rule without listing $\binom{52}{3}$ subsets: $P(K_1 \cap K_2 \cap A_3) = \frac{4}{52} \times \frac{3}{51} \times \frac{4}{50} = \frac{1}{13} \times \frac{1}{17} \times \frac{2}{25} = \frac{2}{5525}$! Notice how $P(K_2 \mid K_1)$ drops from $4/52$ down to $3/51$ because drawing the first King without replacement alters the deck remaining for the second draw!</p>
+
+        <h3>2.1 Independent Events vs Mutually Exclusive Events (Crucial Conceptual Distinction!)</h3>
+        <p>Now suppose instead we replace the first card and reshuffle thoroughly before drawing the second card, OR we roll two distinct dice $D_1$ and $D_2$. Here, knowing that event $E$ occurred gives <strong>zero information</strong> about whether event $F$ occurs: $P(F \mid E) = P(F)$ and $P(E \mid F) = P(E)$. Substituting $P(F \mid E) = P(F)$ directly into the Multiplication Theorem yields the exact algebraic characterization of statistical independence:</p>
+
+        <div class="def-box">
+          <h3>Definition &amp; Complete Algebra of Independent Events</h3>
+          <p>Two events $E$ and $F$ associated with the same random experiment are called <strong>independent</strong> if and only if:</p>
+          $$\mathbf{P(E \cap F) = P(E)\cdot P(F)}$$
+          <p><strong>Mutually Independent Three Events ($E, F, G$):</strong> Three events $E, F, G$ are completely (mutually) independent if and only if ALL FOUR equations hold simultaneously: (1) $P(E \cap F) = P(E)P(F)$, (2) $P(F \cap G) = P(F)P(G)$, (3) $P(E \cap G) = P(E)P(G)$, AND (4) $\mathbf{P(E \cap F \cap G) = P(E)P(F)P(G)}$! Warning: pairwise independence alone [(1)–(3)] does NOT imply triple product (4)!</p>
+        </div>
+
+        <p>Let us immediately resolve one of the single biggest student confusions in all of CBSE probability: <strong>Mutually Exclusive vs Independent Events!</strong> Students often conflate these terms verbally as meaning "separate" or "unrelated." Geometrically and algebraically, they are nearly <strong>exact opposites</strong> for events of non-zero probability!</p>
+        <ul>
+          <li><strong>Mutually Exclusive (Disjoint):</strong> Means $E \cap F = \emptyset \implies P(E \cap F) = 0$. Therefore, if $E$ occurs, $F$ is guaranteed <strong>NOT</strong> to occur ($P(F \mid E) = 0$)! Knowing $E$ happens completely determines $F$ fails—extreme negative dependence!</li>
+          <li><strong>Independent:</strong> Means $P(E \cap F) = P(E)\,P(F)$. If BOTH $P(E) &gt; 0$ and $P(F) &gt; 0$, then $P(E \cap F) = P(E)P(F) &gt; 0$, forcing $E$ and $F$ to <strong>overlap</strong>! Hence two non-zero probability events can NEVER be both mutually exclusive and independent simultaneously! (The sole degenerate exception occurs when $P(E) = 0$ or $P(F) = 0$.)</li>
+        </ul>
+
+        <div class="def-box">
+          <h3>CBSE Theorem — Complete Proofs of Complement Independence: $(E', F)$, $(E, F')$, and $(E', F')$</h3>
+          <p><strong>Theorem:</strong> If $E$ and $F$ are independent events, prove rigorously that (i) $E$ and $F'$, (ii) $E'$ and $F$, and (iii) $E'$ and $F'$ are ALSO pairs of independent events!<br>
+          <strong>Proof of (i) $E$ and $F'$:</strong> Notice $E$ splits cleanly into two mutually exclusive pieces: $E = (E \cap F) \cup (E \cap F')$ with $(E \cap F) \cap (E \cap F') = \emptyset$. Therefore:</p>
+          $$P(E) = P(E \cap F) + P(E \cap F') \implies P(E \cap F') = P(E) - P(E \cap F)$$
+          <p>Since $E$ and $F$ are independent, substitute $P(E \cap F) = P(E)\,P(F)$:</p>
+          $$P(E \cap F') = P(E) - P(E)\,P(F) = P(E)\big(1 - P(F)\big) = \mathbf{P(E)\,P(F')}$$
+          <p>Hence $E$ and $F'$ are strictly independent! Swapping roles of $E$ and $F$ identically proves (ii) $P(E' \cap F) = P(E')P(F)$.<br>
+          <strong>Proof of (iii) $E'$ and $F'$:</strong> Using De Morgan's Law, $(E' \cap F') = (E \cup F)'$, so:</p>
+          $$P(E' \cap F') = 1 - P(E \cup F) = 1 - \big[P(E) + P(F) - P(E \cap F)\big] = 1 - P(E) - P(F) + P(E)P(F)$$
+          <p>Factor cleanly by grouping: $1 - P(E) - P(F)[1 - P(E)] = \big(1 - P(E)\big)\big(1 - P(F)\big) = \mathbf{P(E')\,P(F')}$! This three-line proof is a prized 2–3 mark board derivation AND unlocks the essential <em>"At least one succeeds"</em> trick:</p>
+          $$P(\text{at least one of } E_1, E_2, \dots, E_n) = 1 - P(E_1' \cap E_2' \cap \dots \cap E_n') = \mathbf{1 - P(E_1')\,P(E_2')\cdots P(E_n')}$$
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 13.2 · Independent Overlap vs Mutually Exclusive Disjoint Venn Comparison</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 235" role="img" aria-label="Left panel showing mutually exclusive non-overlapping events E and F; right panel showing independent events whose overlap equals exact product P(E)P(F)">
+              <rect x="0" y="0" width="700" height="235" fill="none"/>
+              <!-- LEFT: Mutually Exclusive -->
+              <rect x="24" y="24" width="305" height="186" rx="8" fill="none" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="176" y="45" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">Mutually Exclusive Events (Disjoint)</text>
+              <circle cx="116" cy="118" r="46" fill="var(--plum)" fill-opacity="0.20" stroke="var(--plum)" stroke-width="2.2"/>
+              <circle cx="236" cy="118" r="46" fill="var(--teal)" fill-opacity="0.20" stroke="var(--teal)" stroke-width="2.2"/>
+              <text x="116" y="122" text-anchor="middle" fill="var(--plum)" font-size="13" font-weight="700">E</text>
+              <text x="236" y="122" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">F</text>
+              <text x="176" y="184" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">E∩F = ∅ ⇒ P(E∩F) = 0 ≠ P(E)P(F)</text>
+              <text x="176" y="200" text-anchor="middle" fill="var(--muted)" font-size="10">If P(E), P(F) &gt; 0, NEVER independent!</text>
+
+              <!-- RIGHT: Independent Overlap -->
+              <rect x="360" y="24" width="316" height="186" rx="8" fill="none" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="518" y="45" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">Independent Events (Proportional Overlap)</text>
+              <rect x="385" y="64" width="266" height="108" rx="6" fill="var(--muted)" fill-opacity="0.06" stroke="var(--ink)" stroke-width="1.2"/>
+              <!-- Proportional rectangle grid visual (Probability area model!) -->
+              <rect x="385" y="64" width="160" height="108" fill="var(--plum)" fill-opacity="0.16"/>
+              <rect x="385" y="64" width="266" height="58" fill="var(--teal)" fill-opacity="0.18"/>
+              <rect x="385" y="64" width="160" height="58" fill="var(--gold-dark)" fill-opacity="0.34" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="465" y="96" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">E∩F = P(E)·P(F)</text>
+              <text x="598" y="96" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">E'∩F</text>
+              <text x="465" y="150" text-anchor="middle" fill="var(--plum)" font-size="10.5" font-weight="700">E∩F'</text>
+              <text x="598" y="150" text-anchor="middle" fill="var(--muted)" font-size="10.5">E'∩F'</text>
+              <text x="518" y="188" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">Rectangle shares: P(E∩F)/P(F) = P(E) identically!</text>
+              <text x="518" y="203" text-anchor="middle" fill="var(--muted)" font-size="10">(E,F'), (E',F), (E',F') inherit independence automatically</text>
+              <text x="692" y="226" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 13.2: Mutually exclusive non-empty sets cannot overlap ($P=0$), whereas independent events slice the sample rectangle horizontally and vertically with exact product overlap $P(E)P(F)$.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 13.2 (Three Independent Problem Solvers &amp; Mutually Exclusive vs Independent Check)</h3>
+          <p><strong>Problem:</strong> Three students $A, B, C$ attempt to solve a JEE problem independently with probabilities $\frac{1}{2}, \frac{1}{3}, \frac{1}{4}$ respectively. Compute the probabilities that: (i) the problem is solved, and (ii) <strong>exactly ONE</strong> of them solves the problem.<br>
+          <strong>Solution:</strong> Note failures are independent with $P(A') = \frac{1}{2},\; P(B') = \frac{2}{3},\; P(C') = \frac{3}{4}$.<br>
+          <strong>(i) Problem Solved ($=$ At Least One Solves):</strong> Use complement independence cleanly:<br>
+          $$P(\text{solved}) = 1 - P(A' \cap B' \cap C') = 1 - P(A')P(B')P(C') = 1 - \left(\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{3}{4}\right) = 1 - \frac{1}{4} = \mathbf{\frac{3}{4}}$$
+          <strong>(ii) Exactly One Solves:</strong> Three mutually exclusive combinations exist: $(A \cap B' \cap C') \cup (A' \cap B \cap C') \cup (A' \cap B' \cap C)$. Summing products directly:<br>
+          $$P(\text{exactly 1}) = \left(\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{3}{4}\right) + \left(\frac{1}{2}\cdot\frac{1}{3}\cdot\frac{3}{4}\right) + \left(\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{1}{4}\right) = \frac{6 + 3 + 2}{24} = \mathbf{\frac{11}{24}}$$
+          Notice how much shorter Part (i) is using complements ($1 - \frac{1}{4}$) compared to adding all 7 non-empty combinations!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 13.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">Topic 13.3 · Partition of Sample Space &amp; Law of Total Probability</span>
+        <h2>3. Partition of a Sample Space &amp; Theorem of Total Probability</h2>
+        <p>Before updating backward probabilities with Bayes' Theorem, we must first master computing the overall forward probability of an observable final outcome $A$ that can arise through several competing mutually exclusive prior pathways (for example, choosing Bag 1 vs Bag 2 before drawing a red ball, or assembling laptops on Machine $M_1, M_2,$ or $M_3$ before encountering a defective unit).</p>
+
+        <div class="def-box">
+          <h3>Partition of Sample Space &amp; Law of Total Probability (Complete Derivation)</h3>
+          <p><strong>Definition (Partition):</strong> A finite collection of non-empty events $\{E_1, E_2, \dots, E_n\}$ is said to form a <strong>partition</strong> of sample space $S$ if three conditions hold simultaneously:</p>
+          <ol>
+            <li><strong>Pairwise Disjoint:</strong> $E_i \cap E_j = \emptyset$ for every $i \neq j$ (no two causes can happen simultaneously);</li>
+            <li><strong>Exhaustive:</strong> $E_1 \cup E_2 \cup \dots \cup E_n = S$ (one of the $E_i$'s MUST occur, so $\sum_{i=1}^n P(E_i) = 1$);</li>
+            <li><strong>Non-Zero Priors:</strong> $P(E_i) &gt; 0$ for every $i = 1, 2, \dots, n$.</li>
+          </ol>
+          <p><strong>Theorem of Total Probability:</strong> Let $\{E_1, E_2, \dots, E_n\}$ be a partition of $S$, and let $A$ be any arbitrary event associated with $S$. Then:</p>
+          $$\mathbf{P(A) = \sum_{i=1}^{n} P(E_i)\,P(A \mid E_i) = P(E_1)P(A \mid E_1) + P(E_2)P(A \mid E_2) + \dots + P(E_n)P(A \mid E_n)}$$
+          <p><strong>Three-Line Proof:</strong> Because $E_1 \cup E_2 \cup \dots \cup E_n = S$, intersecting event $A$ with $S$ decomposes $A$ identically into:</p>
+          $$A = A \cap S = A \cap (E_1 \cup E_2 \cup \dots \cup E_n) = (A \cap E_1) \cup (A \cap E_2) \cup \dots \cup (A \cap E_n)$$
+          <p>Since the $E_i$'s are pairwise disjoint, the slices $(A \cap E_i)$ are ALSO pairwise disjoint! Applying finite additivity gives $P(A) = \sum_{i=1}^n P(A \cap E_i)$. Finally, substituting the Multiplication Theorem $P(A \cap E_i) = P(E_i)\,P(A \mid E_i)$ into each term yields $\mathbf{P(A) = \sum_{i=1}^n P(E_i)P(A \mid E_i)}$!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 13.3 (Two-Stage Ball Transfer Problem — Pure Total Probability Without Bayes!)</h3>
+          <p><strong>Problem:</strong> Bag I contains $3$ Red and $4$ Black balls, while Bag II contains $5$ Red and $6$ Black balls. <em>One ball is drawn at random from Bag I and transferred unseen into Bag II</em>, and then a ball is drawn from Bag II. Find the total probability that the ball drawn from Bag II is Red.<br>
+          <strong>Step 1 (Define Partition at Intermediate Transfer Stage):</strong> Let $E_1 =$ transferred ball is Red, and $E_2 =$ transferred ball is Black. Since only Red or Black exists in Bag I, $\{E_1, E_2\}$ cleanly partitions the first transfer: $P(E_1) = \frac{3}{7}$ and $P(E_2) = \frac{4}{7}$ (notice $\frac{3}{7}+\frac{4}{7}=1$!).<br>
+          <strong>Step 2 (Compute Conditional Likelihoods for Final Event $A =$ Red from Bag II):</strong><br>
+          • If $E_1$ occurred (a Red ball arrived in Bag II), Bag II now holds $(5+1) = 6$ Red and $6$ Black ($12$ total), giving $P(A \mid E_1) = \frac{6}{12}$.<br>
+          • If $E_2$ occurred (a Black ball arrived in Bag II), Bag II now holds $5$ Red and $(6+1) = 7$ Black ($12$ total), giving $P(A \mid E_2) = \frac{5}{12}$.<br>
+          <strong>Step 3 (Sum All Pathways via Total Probability):</strong><br>
+          $$P(A) = P(E_1)P(A \mid E_1) + P(E_2)P(A \mid E_2) = \left(\frac{3}{7}\times\frac{6}{12}\right) + \left(\frac{4}{7}\times\frac{5}{12}\right) = \frac{18 + 20}{84} = \frac{38}{84} = \mathbf{\frac{19}{42}}$$
+          Look closely! In the Bayes' extension of this identical problem, the question asks: <em>"Given the ball drawn from Bag II WAS Red ($A$), what is the probability the transferred ball was Black ($E_2$)?"</em> Then you simply divide pathway 2 ($\frac{20}{84}$) by the total sum ($\frac{38}{84}$), yielding $\frac{20}{38} = \frac{10}{19}$ immediately!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 13.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">Topic 13.4 · Bayes' Theorem, Interactive Simulator &amp; Classic 5-Mark Templates</span>
+        <h2>4. Bayes' Theorem (Inverse Cause Updating) &amp; Complete Board Models</h2>
+        <p>Total Probability works <em>forward in time</em>: from known causes $E_i$ to total chance of effect $A$. <strong>Bayes' Theorem</strong> (named after 18th-century mathematician Rev. Thomas Bayes) reverses the arrow of inference! An observable effect $A$ has ALREADY happened (a patient tests positive, a factory item is defective, an Ace is drawn, an insurance claim arrives), and we want the updated <strong>posterior probability</strong> $P(E_k \mid A)$ that hidden cause $E_k$ was responsible.</p>
+
+        <div class="def-box">
+          <h3>Bayes' Theorem Statement &amp; Two-Line Proof</h3>
+          <p>Let $\{E_1, E_2, \dots, E_n\}$ be a partition of sample space $S$ with non-zero prior probabilities $P(E_i) &gt; 0$, and let $A$ be any observable event with $P(A) &gt; 0$. Then for every index $k \in \{1, 2, \dots, n\}$:</p>
+          $$P(E_k \mid A) = \frac{P(E_k)\,P(A \mid E_k)}{\sum_{i=1}^{n} P(E_i)\,P(A \mid E_i)}$$
+          <p><strong>Proof:</strong> By conditional probability definition, $P(E_k \mid A) = \frac{P(E_k \cap A)}{P(A)}$. Rewrite numerator via Multiplication Theorem as $P(E_k)P(A \mid E_k)$, and expand denominator via the Law of Total Probability as $\sum_{i=1}^n P(E_i)P(A \mid E_i)$! Notice the numerator is always literally <em>one single term copied straight out of the denominator sum</em>!</p>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 13.3 · Forward Probability Tree vs Backward Bayesian Branch Ratio</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 265" role="img" aria-label="Probability tree branching from root Start through partition E1, E2, E3 to event A, illustrating Bayes posterior ratio">
+              <defs>
+                <marker id="arr13b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <polygon points="0 0, 6 3, 0 6" fill="var(--ink)"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="700" height="265" fill="none"/>
+              <!-- Root node -->
+              <circle cx="52" cy="135" r="14" fill="var(--gold-dark)" fill-opacity="0.22" stroke="var(--gold-dark)" stroke-width="2"/>
+              <text x="52" y="139" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">Start</text>
+              <!-- Stage 1 Partition Branches -->
+              <line x1="66" y1="128" x2="188" y2="55" stroke="var(--teal)" stroke-width="2.2" marker-end="url(#arr13b)"/>
+              <line x1="66" y1="135" x2="188" y2="135" stroke="var(--plum)" stroke-width="2.2" marker-end="url(#arr13b)"/>
+              <line x1="66" y1="142" x2="188" y2="215" stroke="var(--rust)" stroke-width="2.2" marker-end="url(#arr13b)"/>
+              <text x="115" y="79" fill="var(--teal)" font-size="10.5" font-weight="700">P(E₁)</text>
+              <text x="122" y="128" fill="var(--plum)" font-size="10.5" font-weight="700">P(E₂)</text>
+              <text x="115" y="198" fill="var(--rust)" font-size="10.5" font-weight="700">P(E₃)</text>
+              <!-- Hypothesis Nodes E1, E2, E3 -->
+              <circle cx="204" cy="55" r="16" fill="var(--teal)" fill-opacity="0.20" stroke="var(--teal)" stroke-width="2"/>
+              <text x="204" y="59" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">E₁</text>
+              <circle cx="204" cy="135" r="16" fill="var(--plum)" fill-opacity="0.20" stroke="var(--plum)" stroke-width="2"/>
+              <text x="204" y="139" text-anchor="middle" fill="var(--plum)" font-size="11" font-weight="700">E₂</text>
+              <circle cx="204" cy="215" r="16" fill="var(--rust)" fill-opacity="0.20" stroke="var(--rust)" stroke-width="2"/>
+              <text x="204" y="219" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">E₃</text>
+              <!-- Stage 2 Likelihood Branches to Event A & A' -->
+              <line x1="220" y1="50" x2="345" y2="38" stroke="var(--teal)" stroke-width="2.4" marker-end="url(#arr13b)"/>
+              <line x1="220" y1="62" x2="345" y2="78" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <text x="280" y="34" fill="var(--teal)" font-size="10" font-weight="700">P(A|E₁)</text>
+
+              <line x1="220" y1="130" x2="345" y2="118" stroke="var(--plum)" stroke-width="2.4" marker-end="url(#arr13b)"/>
+              <line x1="220" y1="142" x2="345" y2="158" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <text x="280" y="114" fill="var(--plum)" font-size="10" font-weight="700">P(A|E₂)</text>
+
+              <line x1="220" y1="210" x2="345" y2="198" stroke="var(--rust)" stroke-width="2.4" marker-end="url(#arr13b)"/>
+              <line x1="220" y1="222" x2="345" y2="238" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <text x="280" y="194" fill="var(--rust)" font-size="10" font-weight="700">P(A|E₃)</text>
+
+              <!-- Outcome Leaves (Only Event A branches keep alive!) -->
+              <rect x="350" y="26" width="98" height="24" rx="5" fill="var(--teal)" fill-opacity="0.18" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="399" y="42" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">w₁ = P(E₁)P(A|E₁)</text>
+              <text x="366" y="82" fill="var(--muted)" font-size="9.5">A' (Discarded)</text>
+
+              <rect x="350" y="106" width="98" height="24" rx="5" fill="var(--plum)" fill-opacity="0.18" stroke="var(--plum)" stroke-width="1.5"/>
+              <text x="399" y="122" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">w₂ = P(E₂)P(A|E₂)</text>
+              <text x="366" y="162" fill="var(--muted)" font-size="9.5">A' (Discarded)</text>
+
+              <rect x="350" y="186" width="98" height="24" rx="5" fill="var(--rust)" fill-opacity="0.18" stroke="var(--rust)" stroke-width="1.5"/>
+              <text x="399" y="202" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">w₃ = P(E₃)P(A|E₃)</text>
+              <text x="366" y="242" fill="var(--muted)" font-size="9.5">A' (Discarded)</text>
+
+              <!-- Right Summary Card: Exact Bayes Formula -->
+              <rect x="466" y="34" width="218" height="190" rx="8" fill="none" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="575" y="58" text-anchor="middle" fill="var(--gold-dark)" font-size="12" font-weight="700">Inverse Bayes' Updating</text>
+              <text x="480" y="84" fill="var(--ink)" font-size="10.5">Once Event A is observed,</text>
+              <text x="480" y="101" fill="var(--muted)" font-size="10.5">ONLY paths w₁, w₂, w₃ survive!</text>
+              <text x="480" y="130" fill="var(--ink)" font-size="10.5" font-weight="700">Total Prob: P(A) = w₁ + w₂ + w₃</text>
+              <text x="480" y="158" fill="var(--teal)" font-size="11" font-weight="700">P(E₁ | A) = w₁ / (w₁ + w₂ + w₃)</text>
+              <text x="480" y="182" fill="var(--ink)" font-size="10">Check: P(E₁|A)+P(E₂|A)+P(E₃|A) = 1</text>
+              <text x="480" y="206" fill="var(--rust)" font-size="9.5" font-weight="700">Zero-Arithmetic-Error Tip: compute w₁, w₂, w₃</text>
+              <text x="480" y="219" fill="var(--rust)" font-size="9.5" font-weight="700">over SAME common denominator before dividing!</text>
+              <text x="692" y="256" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 13.3: Forward Total Probability sums all surviving pathway weights $w_i = P(E_i)P(A \mid E_i)$; Bayes' Theorem returns the proportional share $w_k / \sum w_i$ belonging to cause $E_k$.</div>
+        </div>
+
+        <div class="sn-graph-sim" data-sim-type="bayes-tree-sim"></div>
+
+        <div class="step-player" data-step-player>
+          <div class="sp-head"><span class="sp-title">Step Player 13.1 · 5-Mark Board Format for Bayes' Theorem (Medical False-Positive Paradox)</span><span class="sp-counter"></span></div>
+          <div class="sp-stage">
+            <div class="sp-step"><strong>Step 1 — State Events &amp; Partition Clearly (1 Mark):</strong> Population disease prevalence is $0.1\% = 0.001$. Define $E_1 =$ patient actually has disease ($P(E_1) = 0.001$) and $E_2 =$ patient is healthy ($P(E_2) = 0.999$). Define observed event $A =$ diagnostic screening test returns Positive.</div>
+            <div class="sp-step"><strong>Step 2 — List Sensitivity &amp; False-Positive Likelihoods (1 Mark):</strong> Test detects $99\%$ of true patients correctly: $P(A \mid E_1) = 0.99$. Test triggers $0.5\%$ false positives among healthy patients: $P(A \mid E_2) = 0.005$.</div>
+            <div class="sp-step"><strong>Step 3 — Compute Pathway Weights &amp; Total Probability (1.5 Marks):</strong><br>• Weight $w_1 = P(E_1)P(A \mid E_1) = 0.001 \times 0.99 = 0.00099$.<br>• Weight $w_2 = P(E_2)P(A \mid E_2) = 0.999 \times 0.005 = 0.004995$.<br>• Denominator $P(A) = 0.00099 + 0.004995 = 0.005985$.</div>
+            <div class="sp-step"><strong>Step 4 — Apply Bayes' Ratio &amp; Interpret (1.5 Marks):</strong><br>$P(E_1 \mid A) = \frac{0.00099}{0.005985} = \frac{990}{5985} = \frac{22}{133} \approx \mathbf{0.1654}$ ($16.5\%$). Even with a $99\%$ accurate test, a positive screen on a rare $0.1\%$ disease still implies less than $17\%$ true infection because healthy people outnumber patients $999:1$!</div>
+          </div>
+          <div class="sp-controls">
+            <button type="button" class="sp-btn sp-prev">← Prev</button>
+            <button type="button" class="sp-btn sp-next">Next Step →</button>
+          </div>
+        </div>
+
+        <div class="def-box">
+          <h3>Five Signature CBSE Bayes' Theorem Models (Complete Worked Solutions)</h3>
+          <p><strong>Model 1 (Factory Three-Machine Defect Audit — Asymmetric Partition):</strong> Bolts are manufactured by Machines $A, B, C$ producing $25\%,\; 35\%,\; 40\%$ of output; defect rates are $5\%,\; 4\%,\; 2\%$ respectively. One bolt drawn at random turns out defective. Find probability it came from Machine $B$.<br>
+          <strong>Solution:</strong> Partition: $P(E_1)=0.25,\; P(E_2)=0.35,\; P(E_3)=0.40$ ($\sum = 1.00$). Defect likelihoods: $P(D \mid E_1)=0.05,\; P(D \mid E_2)=0.04,\; P(D \mid E_3)=0.02$. Multiply directly in $10,000$-ths without messy decimals: $w_1 = 25 \times 5 = 125,\; w_2 = 35 \times 4 = 140,\; w_3 = 40 \times 2 = 80$. Sum $= 125 + 140 + 80 = 345$. Therefore $P(E_2 \mid D) = \frac{140}{345} = \mathbf{\frac{28}{69}}$!</p>
+
+          <p><strong>Model 2 (Card Lost Before Drawing Second Card — Classic 5-Marker!):</strong> From a full deck of $52$ cards, ONE card is lost ($E_1 =$ lost card is Diamond, $E_2 =$ lost card is NOT Diamond). From the remaining $51$ cards, <em>two cards are drawn together and BOTH are found to be Diamonds ($A$)</em>. Find probability the lost card was a Diamond!<br>
+          <strong>Solution:</strong> Priors: $P(E_1) = \frac{13}{52} = \frac{1}{4}$ and $P(E_2) = \frac{39}{52} = \frac{3}{4}$.<br>
+          • Under $E_1$ (a Diamond was lost), remaining $51$ cards contain $12$ Diamonds, so $P(A \mid E_1) = \frac{\binom{12}{2}}{\binom{51}{2}} = \frac{12 \times 11}{51 \times 50}$.<br>
+          • Under $E_2$ (a non-Diamond was lost), remaining $51$ cards still contain all $13$ Diamonds, so $P(A \mid E_2) = \frac{\binom{13}{2}}{\binom{51}{2}} = \frac{13 \times 12}{51 \times 50}$.<br>
+          Look at the golden Bayes cancellation trick: BOTH denominators contain $4 \times 51 \times 50$! Cancel it immediately:<br>
+          $$P(E_1 \mid A) = \frac{1 \cdot (12 \times 11)}{1 \cdot (12 \times 11) + 3 \cdot (13 \times 12)} = \frac{11}{11 + 39} = \frac{11}{50} = \mathbf{0.22}$$
+          Wait—double check that algebra! Dividing numerator and denominator by $12$: $\frac{11}{11 + 3(13)} = \frac{11}{11 + 39} = \frac{11}{50}$! Notice how cancelling common denominators BEFORE expanding $51 \times 50 = 2550$ prevents every single arithmetic mistake!</p>
+
+          <p><strong>Model 3 (Biased vs Fair vs Two-Headed Coins — Coin Toss Bayes):</strong> Given 3 identical-looking coins: Coin 1 is two-headed ($P(H)=1$), Coin 2 is biased with $P(H)=0.75$, Coin 3 is unbiased with $P(H)=0.5$. One coin is chosen uniformly and tossed, showing Head ($A$). Find probability it was the two-headed coin ($E_1$).<br>
+          <strong>Solution:</strong> Equal priors $P(E_1)=P(E_2)=P(E_3)=\frac{1}{3}$. Likelihoods: $1,\; \frac{3}{4},\; \frac{1}{2} = \frac{4}{4}, \frac{3}{4}, \frac{2}{4}$. Thus $P(E_1 \mid A) = \frac{4}{4 + 3 + 2} = \mathbf{\frac{4}{9}}$!</p>
+
+          <p><strong>Model 4 (Student Knows Answer vs Guesses MCQs):</strong> In answering an MCQ, a student either knows the answer ($P(E_1) = \frac{3}{4}$) or guesses ($P(E_2) = \frac{1}{4}$). Assuming a student who guesses answers correctly with probability $\frac{1}{4}$ (and knows $\implies 1$), find the probability the student KNEW the answer given they answered correctly ($A$).<br>
+          <strong>Solution:</strong> $w_1 = \frac{3}{4}\cdot 1 = \frac{12}{16}$, $w_2 = \frac{1}{4}\cdot\frac{1}{4} = \frac{1}{16}$. Hence $P(E_1 \mid A) = \frac{12}{12 + 1} = \mathbf{\frac{12}{13}}$!</p>
+
+          <p><strong>Model 5 (Witness Truthfulness Paradox — Die Roll Report!):</strong> A man is known to speak truth $3$ out of $4$ times ($P(E_1) = \frac{3}{4}$ true, $P(E_2) = \frac{1}{4}$ false). He throws a fair die and reports that it is a Six ($A$). Find the probability that it IS actually a Six!<br>
+          <strong>Solution:</strong> Careful! Let $E_1 =$ die actually showed Six ($P(E_1) = \frac{1}{6}$), $E_2 =$ die showed non-Six ($P(E_2) = \frac{5}{6}$). Report $A =$ "Man states Six":<br>
+          • If die IS Six ($E_1$), he reports "Six" iff he speaks truth $\implies P(A \mid E_1) = \frac{3}{4}$.<br>
+          • If die is NOT Six ($E_2$), he reports "Six" ONLY if he lies? Wait—in NCERT standard assumption, if he lies, he specifically claims one of the false reports, which NCERT models cleanly as $P(A \mid E_2) = \frac{1}{4}$ ("does not speak truth = reports Six when it isn't Six")! Note both CBSE marking schemes use $P(A \mid E_1) = \frac{3}{4}$ and $P(A \mid E_2) = \frac{1}{4}$, giving $P(E_1 \mid A) = \frac{\frac{1}{6}\cdot\frac{3}{4}}{\frac{1}{6}\cdot\frac{3}{4} + \frac{5}{6}\cdot\frac{1}{4}} = \frac{3}{3 + 5} = \mathbf{\frac{3}{8}}$! State clearly in your CBSE answer sheet: *"When it is not a six, reporting a six occurs when he lies, so $P(A \mid E_2) = 1 - \frac{3}{4} = \frac{1}{4}$"* to match the NCERT textbook solution verbatim!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 13.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">Topic 13.5 · Random Variables, Probability Distribution &amp; Mean E(X)</span>
+        <h2>5. Random Variables, Probability Distributions &amp; Expected Value (Mean)</h2>
+        <p>Often we care less about raw textual outcomes (such as "Head-Tail-Head" or "Ace-King") and more about a real numerical measurement attached to each outcome—for example, the <strong>number of Heads</strong>, the <strong>number of defective bulbs drawn</strong>, or the <strong>rupees won/lost</strong> in a game! A function $X : S \to \mathbb{R}$ mapping every outcome in sample space $S$ to a unique real number is called a <strong>Random Variable</strong>.</p>
+
+        <div class="def-box">
+          <h3>Probability Distribution Axioms &amp; Mean (Expectation) Formula</h3>
+          <p>Let discrete random variable $X$ take finite values $x_1, x_2, \dots, x_n$ with respective probabilities $p_i = P(X = x_i)$. This tabular pairing is a valid <strong>Probability Distribution</strong> if and only if TWO fundamental conditions hold:</p>
+          $$\text{(1)}\quad p_i &gt; 0 \text{ (or } p_i \ge 0\text{) for every } i, \qquad \text{and} \qquad \text{(2)}\quad \sum_{i=1}^{n} p_i = p_1 + p_2 + \dots + p_n = 1$$
+          <p><strong>Mean (Expected Value) of $X$, denoted by $\mu$ or $E(X)$:</strong></p>
+          $$\mu = E(X) = \sum_{i=1}^{n} x_i p_i = x_1 p_1 + x_2 p_2 + \dots + x_n p_n$$
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Rationalised Syllabus Alert (Excluded Topics):</strong> Under the updated CBSE Class 12 NCERT curriculum, <strong>Variance $\operatorname{Var}(X) = E(X^2) - [E(X)]^2$, Standard Deviation $\sigma_X = \sqrt{\operatorname{Var}(X)}$, and Bernoulli Trials / Binomial Distribution $P(X=r) = \binom{n}{r}p^r q^{n-r}$ have been REMOVED completely</strong>. Focus 100% on constructing valid probability distributions (both with and without replacement!), solving unknown normalization constants $k$, and computing exact Mean $E(X)$!
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 13.4 · Probability Mass Function $P(X=x_i)$ &amp; Balance-Point Mean $E(X)$</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 245" role="img" aria-label="Bar chart of number of Aces in 2 draws without replacement from 52 cards showing heights p(0), p(1), p(2) and fulcrum mean E(X)=2/13">
+              <defs>
+                <marker id="arr13c" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <polygon points="0 0, 6 3, 0 6" fill="var(--ink)"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="700" height="245" fill="none"/>
+              <!-- Axes Left Chart -->
+              <line x1="65" y1="190" x2="365" y2="190" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arr13c)"/>
+              <line x1="75" y1="205" x2="75" y2="26" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arr13c)"/>
+              <text x="372" y="194" fill="var(--ink)" font-size="11" font-weight="700">X (Aces)</text>
+              <text x="75" y="18" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">P(X)</text>
+              <!-- Bars: X=0 (188/221 = 0.851 -> 130px), X=1 (32/221 = 0.145 -> 24px), X=2 (1/221 = 0.0045 -> 6px) -->
+              <rect x="108" y="60" width="52" height="130" rx="4" fill="var(--teal)" fill-opacity="0.32" stroke="var(--teal)" stroke-width="2"/>
+              <text x="134" y="52" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">188/221</text>
+              <text x="134" y="207" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">X = 0</text>
+
+              <rect x="198" y="166" width="52" height="24" rx="4" fill="var(--plum)" fill-opacity="0.32" stroke="var(--plum)" stroke-width="2"/>
+              <text x="224" y="158" text-anchor="middle" fill="var(--plum)" font-size="10.5" font-weight="700">32/221</text>
+              <text x="224" y="207" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">X = 1</text>
+
+              <rect x="288" y="183" width="52" height="7" rx="2" fill="var(--rust)" fill-opacity="0.45" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="314" y="175" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">1/221</text>
+              <text x="314" y="207" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">X = 2</text>
+
+              <!-- Mean Fulcrum marker at X = 2/13 ≈ 0.154 between 0 and 1 -->
+              <polygon points="148,191 141,204 155,204" fill="var(--gold-dark)"/>
+              <text x="160" y="224" fill="var(--gold-dark)" font-size="10.5" font-weight="700">Fulcrum Mean μ = E(X) = 2/13 ≈ 0.154</text>
+
+              <!-- Right Computation Panel -->
+              <rect x="395" y="28" width="286" height="186" rx="8" fill="none" stroke="var(--border)" stroke-width="1.4"/>
+              <text x="538" y="52" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Check Normalization &amp; Mean (2 Aces)</text>
+              <text x="410" y="78" fill="var(--ink)" font-size="10.5">1. Non-negativity: every pᵢ ≥ 0 ✓</text>
+              <text x="410" y="99" fill="var(--ink)" font-size="10.5">2. Sum: (188 + 32 + 1) / 221 = 221/221 = 1 ✓</text>
+              <text x="410" y="128" fill="var(--gold-dark)" font-size="10.5" font-weight="700">3. Expected Value E(X) = Σ xᵢ pᵢ:</text>
+              <text x="418" y="148" fill="var(--ink)" font-size="10.5">= 0(188/221) + 1(32/221) + 2(1/221)</text>
+              <text x="418" y="168" fill="var(--teal)" font-size="11" font-weight="700">= 34 / 221 = 2 / 13 (Cleanly!)</text>
+              <text x="410" y="196" fill="var(--muted)" font-size="10">Linearity Note: E(X) = 2×(4/52) = 2/13 holds too!</text>
+              <text x="692" y="238" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 13.4: Probability distribution of $X =$ number of Aces drawn in 2 cards without replacement from $52$ cards, verifying $\sum p_i = 1$ and fulcrum center of mass $\mu = E(X) = \frac{2}{13}$.</div>
+        </div>
+
+        <div class="step-player" data-step-player>
+          <div class="sp-head"><span class="sp-title">Step Player 13.2 · Finding Constant $k$, Checking Distribution &amp; Computing $E(X)$</span><span class="sp-counter"></span></div>
+          <div class="sp-stage">
+            <div class="sp-step"><strong>Step 1 — Read Piecewise PMF Table:</strong> A random variable $X$ takes values $0, 1, 2, 3$ with probabilities $P(X=0)=k,\; P(X=1)=2k,\; P(X=2)=2k,\; P(X=3)=k$ (or say $0.1, k, 2k, 2k, k$). Let us use $P(X=x) = \{k \text{ if } x=0;\; 2k \text{ if } x=1;\; 3k \text{ if } x=2;\; 0 \text{ otherwise}\}$ or standard CBSE table: $X \in \{0, 1, 2, 3, 4\}$ with $P(X=0)=0.1,\; P(X=1)=k,\; P(X=2)=2k,\; P(X=3)=2k,\; P(X=4)=k$.</div>
+            <div class="sp-step"><strong>Step 2 — Enforce Normalization $\sum p_i = 1$:</strong> Sum all entries: $0.1 + k + 2k + 2k + k = 1 \implies 0.1 + 6k = 1 \implies 6k = 0.9 \implies \mathbf{k = 0.15}$! Check every entry sits inside $[0, 1]$: $0.1, 0.15, 0.30, 0.30, 0.15 \ge 0$ (sum $= 1.00$).</div>
+            <div class="sp-step"><strong>Step 3 — Compute Compound Events Quickly:</strong> Find $P(X \le 2) = 0.1 + 0.15 + 0.30 = \mathbf{0.55}$, and $P(X \ge 2) = 0.30 + 0.30 + 0.15 = \mathbf{0.75}$.</div>
+            <div class="sp-step"><strong>Step 4 — Compute Mean $E(X) = \sum x_i p_i$:</strong> $E(X) = 0(0.1) + 1(0.15) + 2(0.30) + 3(0.30) + 4(0.15) = 0 + 0.15 + 0.60 + 0.90 + 0.60 = \mathbf{2.25}$!</div>
+          </div>
+          <div class="sp-controls">
+            <button type="button" class="sp-btn sp-prev">← Prev</button>
+            <button type="button" class="sp-btn sp-next">Next Step →</button>
+          </div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 13.4 (Random Variable From Two-Die Rolls &amp; Two-Card Draws Without Replacement)</h3>
+          <p><strong>Part (a) Maximum Number on Two Dice:</strong> Two fair dice are thrown simultaneously. Let $X$ be the <strong>larger of the two numbers</strong> appearing ($X \in \{1,2,3,4,5,6\}$). Find the probability distribution and Mean $E(X)$.<br>
+          <strong>Solution:</strong> Out of $36$ equally likely ordered pairs $(a,b)$:<br>
+          • $X = 1$: $\{(1,1)\}$ ($1$ case $\implies p = \frac{1}{36}$).<br>
+          • $X = 2$: $\{(1,2),(2,1),(2,2)\}$ ($3$ cases $\implies p = \frac{3}{36}$).<br>
+          • $X = 3$: $5$ cases ($\frac{5}{36}$); $X = 4$: $7$ cases ($\frac{7}{36}$); $X = 5$: $9$ cases ($\frac{9}{36}$); $X = 6$: $11$ cases ($\frac{11}{36}$).<br>
+          Check sum: $\frac{1+3+5+7+9+11}{36} = \frac{36}{36} = 1$! Compute Mean directly:<br>
+          $$E(X) = \frac{1(1) + 2(3) + 3(5) + 4(7) + 5(9) + 6(11)}{36} = \frac{1 + 6 + 15 + 28 + 45 + 66}{36} = \mathbf{\frac{161}{36}} \approx 4.47$$
+          <strong>Part (b) Simultaneous vs With-Replacement Card Draw Trap:</strong> Notice carefully the wording in board questions! If $2$ cards are drawn <strong>simultaneously</strong> or <strong>successively WITHOUT replacement</strong>, probabilities follow combinations $\frac{\binom{4}{x}\binom{48}{2-x}}{\binom{52}{2}}$ (giving $188/221,\; 32/221,\; 1/221$ for Aces). If drawn <strong>successively WITH replacement</strong>, independent multiplication applies: $P(X=0) = \left(\frac{12}{13}\right)^2 = \frac{144}{169}$,\; $P(X=1) = 2\left(\frac{1}{13}\right)\left(\frac{12}{13}\right) = \frac{24}{169}$,\; $P(X=2) = \left(\frac{1}{13}\right)^2 = \frac{1}{169}$ — notice $\sum = \frac{169}{169} = 1$, and astonishingly $E(X) = 0 + \frac{24}{169} + \frac{2}{169} = \frac{26}{169} = \frac{2}{13}$ AGAIN! (Expected value stays $\frac{2}{13}$ both with and without replacement!)</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 13.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">Topic 13.6 · Formula Explorer, Case-Study Practice &amp; Top Board Pitfalls</span>
+        <h2>6. Complete Formula Explorer, 4M/5M Mastery &amp; Common Blunders</h2>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Click any Probability Law below to inspect Exact Formula, Conditions &amp; CBSE Trap Guard:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="Conditional P(E|F)" data-meaning="$P(E\mid F) = \dfrac{P(E\cap F)}{P(F)}$ ($P(F)&gt;0$)" data-unit="P(E'|F) = 1 − P(E|F)" data-unit-label="Identity" data-note="Conditioning shrinks sample space to F; never swap P(E|F) with P(F|E)!">Conditional</button>
+            <button type="button" class="fe-chip" data-var="Chain Rule" data-meaning="$P(E\cap F\cap G) = P(E)\,P(F\mid E)\,P(G\mid E\cap F)$" data-unit="Use for without-replacement draws" data-unit-label="Use" data-note="Denominator shrinks by 1 after each unreplaced draw!">Multiplication</button>
+            <button type="button" class="fe-chip" data-var="Independence" data-meaning="$P(E\cap F) = P(E)\cdot P(F)$" data-unit="Pairs (E',F), (E,F'), (E',F') stay indep!" data-unit-label="Theorem" data-note="At least one succeeds = 1 − Π P(Eᵢ')! Independent ≠ Mutually Exclusive!">Independent</button>
+            <button type="button" class="fe-chip" data-var="Total Probability" data-meaning="$P(A) = \sum_{i=1}^n P(E_i)\,P(A\mid E_i)$" data-unit="Requires Σ P(Eᵢ) = 1, disjoint Eᵢ" data-unit-label="Partition" data-note="Double check all partition priors sum strictly to 1 before multiplying!">Total Prob</button>
+            <button type="button" class="fe-chip" data-var="Bayes' Theorem" data-meaning="$P(E_k\mid A) = \dfrac{P(E_k)\,P(A\mid E_k)}{\sum_{i=1}^n P(E_i)\,P(A\mid E_i)}$" data-unit="Numerator = 1 term of denominator!" data-unit-label="Check" data-note="Cancel shared branch denominators first to avoid arithmetic mistakes!">Bayes' Rule</button>
+            <button type="button" class="fe-chip" data-var="PMF &amp; Mean E(X)" data-meaning="$p_i \ge 0,\; \sum p_i = 1;\quad \mu = E(X) = \sum x_i p_i$" data-unit="Variance &amp; Binomial DELETED" data-unit-label="Scope" data-note="Always sum probabilities to 1 FIRST when solving unknown constant k!">Random Var Mean</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 7 CBSE Chapter 13 Pitfalls &amp; Rapid Pre-Exam Checklist</h3>
+          <ol>
+            <li><strong>Mistake 1 (Confusing Mutually Exclusive with Independent):</strong> Writing $P(A \cup B) = P(A) + P(B)$ for independent events instead of $P(A)+P(B)-P(A)P(B)$, OR claiming disjoint events with positive probability are independent!</li>
+            <li><strong>Mistake 2 (Inverting Bayes Conditional $P(A \mid E_1)$ with Posterior $P(E_1 \mid A)$):</strong> Read the <em>"given that..."</em> / <em>"found to be..."</em> clause FIRST—that observed outcome sits on the RIGHT of the bar as $A$, and the hidden cause you are asked about sits on the LEFT as $E_k$!</li>
+            <li><strong>Mistake 3 (Conditioning Complement Position Mistake):</strong> Using $1 - P(E \mid F)$ to compute $P(E \mid F')$! Remember $1 - P(E \mid F) = P(E' \mid F)$ (complement on LEFT, NOT right!). To find $P(E \mid F')$, compute $\frac{P(E) - P(E \cap F)}{1 - P(F)}$!</li>
+            <li><strong>Mistake 4 (Forgetting Ordered Combinatorial Factor $2$ in Replacement Draws):</strong> When drawing two balls/cards <em>with replacement</em> and getting "1 Ace and 1 non-Ace", there are TWO orders $(A, N)$ and $(N, A)$, requiring factor $2$!</li>
+            <li><strong>Mistake 5 (Checking Only $k \ge 0$ Without Checking $\sum p_i = 1$ or Rejecting Negative Root of $k$):</strong> If $\sum p_i = 1$ yields a quadratic in $k$ (like $9k^2 + 8k - 1 = 0$), remember every $p_i$ MUST satisfy $0 \le p_i \le 1$, so discard negative $k$ immediately!</li>
+            <li><strong>Mistake 6 (Three-Event Pairwise Independence Misconception):</strong> Checking $P(A\cap B)=P(A)P(B)$, $P(B\cap C)=P(B)P(C)$, $P(A\cap C)=P(A)P(C)$ alone does NOT prove $A, B, C$ are mutually independent unless you ALSO prove $P(A\cap B\cap C) = P(A)P(B)P(C)$!</li>
+            <li><strong>Mistake 7 (Wasting Hours Studying Deleted Variance &amp; Binomial Distribution):</strong> Verify zero exam focus goes to $npq$ or $\binom{n}{r}p^r q^{n-r}$—invest that time deeply in Bayes' Case Studies and Ball-Transfer Total Probability trees!</li>
+          </ol>
+          <p><strong>Rapid 3-Question Self-Check:</strong> (1) If $P(A)=0.3,\; P(B)=0.4$ are independent, compute $P(A \cup B)$: $0.3 + 0.4 - 0.12 = \mathbf{0.58}$. (2) Two dice show sum $6$; find probability one die shows $4$: reduced $F = \{(1,5),(2,4),(3,3),(4,2),(5,1)\}$ ($5$ cases), with $(2,4),(4,2)$ favourable $\implies \mathbf{\frac{2}{5}}$. (3) Verify probabilities $P(X=0)=0.2,\; P(X=1)=0.5,\; P(X=2)=0.3$ yield $E(X) = 0 + 0.5 + 0.6 = \mathbf{1.1}$. Mastering these pillars secures all 08/08 marks in Unit VI!</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../linear-programming/long-notes.html">← Ch 12: Linear Programming</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../index.html">Mathematics Hub →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

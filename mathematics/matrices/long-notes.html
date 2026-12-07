@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="matrices">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="5,000+ word CBSE rationalised Class 12 masterclass covering order/trace, zero divisors, 2D matrix geometry simulator, transpose reversal, unique P+Q decomposition, and inverse theorems.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/matrices/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Matrices Long Notes | Class 12 Maths — Shorveer Notes">
+  <meta property="og:description" content="5,000+ word CBSE rationalised Class 12 masterclass covering order/trace, zero divisors, 2D matrix geometry simulator, transpose reversal, unique P+Q decomposition, and inverse theorems.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/matrices/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Matrices Long Notes | Class 12 Maths — Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>Class 12 Mathematics · Chapter 3</span>
+      </div>
+      <h1>Matrices — Ultra-Deep NCERT Masterclass</h1>
+      <p class="ch-hero-desc">5,000+ word CBSE rationalised Class 12 masterclass covering order/trace, zero divisors, 2D matrix geometry simulator, transpose reversal, unique P+Q decomposition, and inverse theorems.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Class 12 Mathematics · Chapter 3 · Matrices):</strong> Covers Order &amp; Construction, Matrix Taxonomy (Row, Column, Diagonal, Scalar, Identity, Zero, Triangular, Trace), Matrix Algebra &amp; Non-Commutativity ($AB \neq BA$), Zero-Divisors Surprise ($AB = O$), Matrix Polynomials, Linear Transformation Geometry ($2\times 2$ Matrices), Transpose &amp; Reversal Law $(AB)^T = B^T A^T$, Symmetric &amp; Skew-Symmetric Decomposition Theorem ($A = \frac{1}{2}(A+A^T) + \frac{1}{2}(A-A^T)$), Orthogonal/Idempotent/Involutory/Nilpotent Classifications, and Invertible Matrices (Uniqueness Proof &amp; $(AB)^{-1} = B^{-1}A^{-1}$). <em>Rationalised Note:</em> Elementary row/column transformation algorithms to compute $A^{-1}$ were removed from rationalised NCERT and replaced by adjoint/equation methods.
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Matrices">
+        <span class="qj-title">Jump to Masterclass Topic</span>
+        <a href="#t1">3.1 Order, Types &amp; Trace</a>
+        <a href="#t2">3.2 Algebra &amp; Zero-Divisors</a>
+        <a href="#t3">3.3 2D Linear Geometry Simulator</a>
+        <a href="#t4">3.4 Transpose &amp; Symmetric Theory</a>
+        <a href="#t5">3.5 Unique Decomposition Proof</a>
+        <a href="#t6">3.6 Invertible Matrices &amp; Special Powers</a>
+      </nav>
+
+      <!-- TOPIC 3.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Sections 3.1 – 3.2 · Taxonomy, Construction &amp; Trace</span>
+        <h2>1. Order, Construction of Elements, Equality &amp; Special Matrix Classes</h2>
+        <p>A <strong>matrix</strong> is a rectangular array of numbers or functions arranged horizontally in <strong>rows ($m$)</strong> and vertically in <strong>columns ($n$)</strong>. Written compactly as $A = [a_{ij}]_{m \times n}$, the entry $a_{ij}$ sits cleanly in row $i$ ($1 \le i \le m$) and column $j$ ($1 \le j \le n$). A matrix of order $m \times n$ stores exactly $mn$ scalar elements, and two matrices $A = [a_{ij}]$ and $B = [b_{ij}]$ are <strong>equal ($A = B$)</strong> iff: (i) they share identical order $m \times n$, and (ii) EVERY corresponding slot matches: $a_{ij} = b_{ij}$ for all $i, j$.</p>
+        <p><em>Possible Orders Counting Rule:</em> If a matrix holds $N$ elements, the total distinct matrix orders possible equals the number of ordered positive divisor factorisations $(m, n)$ satisfying $m \cdot n = N$! For example, $N = 12$ admits $6$ factorisations ($1\times 12, 12\times 1, 2\times 6, 6\times 2, 3\times 4, 4\times 3$), whereas prime $N = 7$ admits ONLY $2$ orders ($1\times 7$ and $7\times 1$).</p>
+
+        <h3>Complete Matrix Classification Hierarchy &amp; Structural Anatomy</h3>
+        <p>Why do mathematicians classify matrices into specialized families? Because structure unlocks exponential algebraic speedups: multiplying two arbitrary $1000 \times 1000$ dense matrices takes roughly $10^9$ operations, whereas multiplying two diagonal matrices takes merely $10^3$, and raising a nilpotent matrix to high powers collapses to zero in finite steps. Every rationalised NCERT problem tests how quickly you recognize structural invariants:</p>
+        <ol>
+          <li><strong>Row Matrix ($1 \times n$) &amp; Column Matrix ($m \times 1$):</strong> Only one row (e.g., $[2, -1, 5]_{1\times 3}$, representing a linear functional or price vector) vs only one column ($[x, y, z]^T_{3\times 1}$, representing a state vector or point in $\mathbb{R}^3$).</li>
+          <li><strong>Square Matrix ($n \times n$):</strong> Number of rows equals columns ($m = n$). Entries $a_{11}, a_{22}, \dots, a_{nn}$ form the <strong>principal (main) diagonal</strong>, while entries with $i + j = n + 1$ form the secondary (anti-)diagonal.</li>
+          <li><strong>Diagonal Matrix ($A = \operatorname{diag}(d_1, \dots, d_n)$):</strong> Square matrix where EVERY non-diagonal entry vanishes ($a_{ij} = 0$ whenever $i \neq j$). Diagonal entries themselves CAN also be zero! Example: $\begin{bmatrix}0 &amp; 0 \\ 0 &amp; 5\end{bmatrix}$ is strictly a diagonal matrix! A diagonal matrix of order $n$ has at most $n$ non-zero elements, so at least $n^2 - n$ elements MUST be zero. Diagonal matrices ALWAYS commute with each other: $\operatorname{diag}(a_1, \dots, a_n)\operatorname{diag}(b_1, \dots, b_n) = \operatorname{diag}(a_1 b_1, \dots, a_n b_n)$, making powers trivial: $D^k = \operatorname{diag}(d_1^k, \dots, d_n^k)$ and $D^{-1} = \operatorname{diag}(1/d_1, \dots, 1/d_n)$ (iff all $d_i \neq 0$).</li>
+          <li><strong>Scalar Matrix &amp; Identity Matrix ($I_n$):</strong> A diagonal matrix whose diagonal entries all equal a single scalar $k$ ($a_{ij} = k\delta_{ij}$, where Kronecker delta $\delta_{ij}=1$ if $i=j$, $0$ otherwise) is a <strong>scalar matrix</strong> ($k I_n$). Scalar matrices commute with EVERY square matrix of order $n$: $(kI_n)B = kB = B(kI_n)$. Setting $k = 1$ yields the <strong>Identity Matrix $I_n$</strong> (multiplicative identity: $AI_n = I_n A = A$); setting $k = 0$ gives Zero Square Matrix $O_n$.</li>
+          <li><strong>Triangular Matrices (Upper vs Lower):</strong> <em>Upper triangular</em> satisfies $a_{ij} = 0$ for all $i &gt; j$ (entries strictly below main diagonal vanish); <em>Lower triangular</em> satisfies $a_{ij} = 0$ for all $i &lt; j$ (entries above diagonal vanish). Minimum zeros guaranteed in an $n\times n$ triangular matrix $= \frac{n(n-1)}{2}$! Crucially, the product of two upper triangular matrices stays upper triangular, and the product of two lower triangular matrices stays lower triangular.</li>
+          <li><strong>Trace of a Square Matrix ($\operatorname{tr}(A)$) &amp; Cyclic Invariance:</strong> Sum of principal diagonal entries: $\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}$. Fundamental linear properties:
+          $$\operatorname{tr}(A + B) = \operatorname{tr}(A) + \operatorname{tr}(B), \qquad \operatorname{tr}(kA) = k\,\operatorname{tr}(A), \qquad \operatorname{tr}(AB) = \operatorname{tr}(BA)$$
+          Notice carefully $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ holds whenever $AB$ and $BA$ are both square (even when $A$ is $m \times n$, $B$ is $n \times m$, and $AB \neq BA$!), because $\sum_{i=1}^m \sum_{k=1}^n a_{ik}b_{ki} = \sum_{k=1}^n \sum_{i=1}^m b_{ki}a_{ik}$! As an immediate corollary, for ANY square matrix $A$, $\operatorname{tr}(A^T) = \operatorname{tr}(A)$, and for any $n\times n$ invertible matrix $P$, $\operatorname{tr}(P^{-1} A P) = \operatorname{tr}(A P P^{-1}) = \operatorname{tr}(A)$ (trace is invariant under change of basis!). Even more strikingly: can two matrices satisfy $AB - BA = I_n$? Take trace of both sides: $\operatorname{tr}(AB - BA) = \operatorname{tr}(AB) - \operatorname{tr}(BA) = 0 \neq n = \operatorname{tr}(I_n)$ — proving $AB - BA = I_n$ is IMPOSSIBLE for finite-dimensional matrices!</li>
+        </ol>
+
+        <div class="def-box">
+          <h3>Worked Examples 3.1 – 3.2 (Matrix Construction, Multi-Matrix Entry Counts &amp; Equality Trap)</h3>
+          <p><strong>Example 3.1:</strong> How many matrices of order $3 \times 3$ can be formed with each entry being either $0$ or $1$? How many of those are symmetric?<br>
+          <strong>Solution:</strong> A $3 \times 3$ matrix has $3 \times 3 = 9$ independent cells. With $2$ options per cell ($0$ or $1$), fundamental counting yields $2^9 = \mathbf{512}$ binary matrices! To be symmetric ($a_{ij}=a_{ji}$), we can freely choose the $3$ diagonal entries and the $3$ upper-triangular entries (total $\frac{3(4)}{2} = 6$ slots), forcing the $3$ lower entries to copy them; thus $2^6 = \mathbf{64}$ binary symmetric matrices exist!</p>
+          <p><strong>Example 3.2:</strong> Construct a $2 \times 3$ matrix $A = [a_{ij}]$ whose elements obey $a_{ij} = \frac{|i - 2j|}{2}$, and find $x, y, z$ if $\begin{bmatrix}x+y &amp; 2 \\ 5+z &amp; xy\end{bmatrix} = \begin{bmatrix}6 &amp; 2 \\ 5 &amp; 8\end{bmatrix}$.<br>
+          <strong>Solution:</strong> For $A$: row 1 ($i=1, j=1,2,3$) gives $a_{11} = \frac{|1-2|}{2} = \frac{1}{2}$, $a_{12} = \frac{|1-4|}{2} = \frac{3}{2}$, $a_{13} = \frac{|1-6|}{2} = \frac{5}{2}$; row 2 ($i=2$) gives $a_{21} = 0$, $a_{22} = 1$, $a_{23} = 2$:
+          $$A = \begin{bmatrix} 1/2 &amp; 3/2 &amp; 5/2 \\ 0 &amp; 1 &amp; 2 \end{bmatrix}_{2 \times 3}$$
+          For matrix equality: $5 + z = 5 \implies z = 0$; $x + y = 6$ and $xy = 8$ give quadratic $t^2 - 6t + 8 = 0 \implies (t-4)(t-2) = 0$. Therefore $(x, y, z) = (4, 2, 0)$ OR $(2, 4, 0)$—NEVER forget both symmetric pairs!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 3.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Section 3.3 · Matrix Algebra, Zero Divisors &amp; Cayley–Hamilton</span>
+        <h2>2. Matrix Multiplication, Non-Commutativity ($AB \neq BA$) &amp; Zero-Divisor Surprises</h2>
+        <p><strong>Addition &amp; Scalar Multiplication:</strong> Two matrices add or subtract ONLY when sharing the exact same order $m \times n$, acting component-wise: $(A \pm B)_{ij} = a_{ij} \pm b_{ij}$, and $(kA)_{ij} = k a_{ij}$. Addition is commutative and associative, with zero matrix $O$ acting as additive identity and $-A$ as additive inverse.</p>
+        <p><strong>Matrix Multiplication ($C = AB$):</strong> Product $AB$ is defined if and only if <strong>columns of $A$ equal rows of $B$</strong>! If $A$ has order $m \times p$ and $B$ has order $p \times n$, then product $C = AB$ acquires order $m \times n$, with $(i, j)$-th entry computed as the <em>dot product of row $i$ of $A$ with column $j$ of $B$</em>:
+        $$c_{ij} = \sum_{k=1}^{p} a_{ik} b_{kj} = a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{ip}b_{pj}$$
+        Total scalar multiplications executed for one $m \times p$ times $p \times n$ product equals $m \cdot p \cdot n$.</p>
+
+        <h3>Four Shocking Algebraic Departures from Ordinary Real Arithmetic</h3>
+        <ol>
+          <li><strong>Multiplication Fails Commutativity ($AB \neq BA$ Usually!):</strong> Even when $A$ and $B$ are square $n \times n$, generally $AB \neq BA$! Even worse, if $A$ is $2 \times 3$ and $B$ is $3 \times 4$, $AB$ exists ($2 \times 4$) while $BA$ is completely <em>undefined</em>! If $AB = BA$, $A$ and $B$ are said to <strong>commute</strong> (diagonal matrices of identical order always commute cleanly, as does $A$ with $I$ or $A^k$!).</li>
+          <li><strong>Zero-Divisors Exist ($AB = O \not\Rightarrow A = O \text{ or } B = O$!):</strong> In real algebra $ab = 0 \implies a=0 \lor b=0$. For matrices, two completely non-zero matrices can multiply to the Zero Matrix! Example:
+          $$A = \begin{bmatrix} 0 &amp; 2 \\ 0 &amp; 0 \end{bmatrix} \neq O, \quad B = \begin{bmatrix} 5 &amp; 7 \\ 0 &amp; 0 \end{bmatrix} \neq O \implies AB = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} = O$$
+          Notice ALSO $BA = \begin{bmatrix} 0 &amp; 10 \\ 0 &amp; 0 \end{bmatrix} \neq O$!</li>
+          <li><strong>Cancellation Law Fails ($AB = AC \not\Rightarrow B = C$):</strong> You CANNOT divide or cancel matrix $A$ from both sides unless $A$ is guaranteed <strong>invertible</strong> ($\det A \neq 0$)! When $\det A = 0$, distinct matrices $B \neq C$ yield $AB = AC$.</li>
+          <li><strong>Binomial Expansion Trap ($(A + B)^2 \neq A^2 + 2AB + B^2$ Unless $AB = BA$!):</strong> Always expand preserving factor order:
+          $$(A + B)^2 = (A + B)(A + B) = A^2 + AB + BA + B^2$$
+          It collapses to $A^2 + 2AB + B^2$ (and $(A+B)(A-B) = A^2 - B^2$) IF AND ONLY IF $A$ and $B$ commute ($AB = BA$)! Conversely, $(A + I)^2$ ALWAYS expands safely as $A^2 + 2A + I$ because $AI = IA = A$ commutes with every square matrix!</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matrix multiplication inner dimension conformation rule m x p times p x n yielding m x n and row-by-column dot product pattern">
+              <!-- Left Panel: Order Match -->
+              <rect x="14" y="12" width="336" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Order Conformation Rule: (m × p) · (p × n)</text>
+              <rect x="44" y="68" width="76" height="62" rx="6" fill="var(--teal)" fill-opacity="0.14" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="82" y="96" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">A</text>
+              <text x="82" y="116" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">m × p</text>
+              <text x="134" y="102" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700">×</text>
+              <rect x="148" y="68" width="76" height="62" rx="6" fill="var(--plum)" fill-opacity="0.14" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="186" y="96" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">B</text>
+              <text x="186" y="116" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="700">p × n</text>
+              <text x="238" y="102" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">=</text>
+              <rect x="252" y="68" width="76" height="62" rx="6" fill="var(--gold)" fill-opacity="0.22" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="290" y="96" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">C</text>
+              <text x="290" y="116" text-anchor="middle" fill="var(--gold-dark)" font-size="11.5" font-weight="700">m × n</text>
+              <path d="M 98 134 C 115 162, 155 162, 172 134" fill="none" stroke="var(--rust)" stroke-width="2"/>
+              <text x="135" y="176" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">Inner dims MUST equal (p = p)</text>
+              <text x="242" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">Outer dims give output (m × n)</text>
+
+              <!-- Right Panel: Row i dot Column j -->
+              <rect x="370" y="12" width="336" height="200" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Entry cᵢⱼ = (Row i of A) · (Col j of B)</text>
+              <rect x="392" y="56" width="84" height="92" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+              <rect x="394" y="76" width="80" height="20" fill="var(--rust)" fill-opacity="0.26" stroke="var(--rust)" stroke-width="1.3"/>
+              <text x="434" y="90" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Row i</text>
+              <text x="488" y="106" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">×</text>
+              <rect x="500" y="56" width="84" height="92" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+              <rect x="532" y="58" width="24" height="88" fill="var(--teal)" fill-opacity="0.26" stroke="var(--teal)" stroke-width="1.3"/>
+              <text x="544" y="106" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="700">Col j</text>
+              <text x="596" y="106" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">=</text>
+              <rect x="608" y="56" width="84" height="92" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+              <circle cx="650" cy="86" r="8" fill="var(--gold)" stroke="var(--rust)" stroke-width="1.6"/>
+              <text x="650" y="90" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">cᵢⱼ</text>
+              <text x="538" y="176" text-anchor="middle" fill="var(--ink)" font-size="11.5">cᵢⱼ = Σ aᵢₖ · bₖⱼ (Row first, Column second!)</text>
+              <text x="538" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">Always AB ≠ BA in general geometry</text>
+              <text x="698" y="218" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 3.1: Inner dimension cancellation rule $(m \times p)(p \times n) \to (m \times n)$ and dot-product indexing for each entry $c_{ij}$.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 3.3 – 3.4 (Rotation Matrix Induction &amp; Polynomial Evaluation via Cayley–Hamilton)</h3>
+          <p><strong>Example 3.3 (Classic NCERT Rotation Product &amp; Mathematical Induction):</strong> Let $R(\alpha) = \begin{bmatrix}\cos\alpha &amp; -\sin\alpha \\ \sin\alpha &amp; \cos\alpha\end{bmatrix}$. Show $R(\alpha)R(\beta) = R(\alpha + \beta)$ and deduce $[R(\theta)]^n = R(n\theta)$.<br>
+          <strong>Solution:</strong> Multiply directly:
+          $$R(\alpha)R(\beta) = \begin{bmatrix}\cos\alpha\cos\beta - \sin\alpha\sin\beta &amp; -(\sin\alpha\cos\beta + \cos\alpha\sin\beta) \\ \sin\alpha\cos\beta + \cos\alpha\sin\beta &amp; \cos\alpha\cos\beta - \sin\alpha\sin\beta\end{bmatrix} = \begin{bmatrix}\cos(\alpha+\beta) &amp; -\sin(\alpha+\beta) \\ \sin(\alpha+\beta) &amp; \cos(\alpha+\beta)\end{bmatrix} = R(\alpha+\beta)$$
+          Setting $\alpha = \beta = \theta$ gives $R(\theta)^2 = R(2\theta)$, and by induction $R(\theta)^n = \begin{bmatrix}\cos n\theta &amp; -\sin n\theta \\ \sin n\theta &amp; \cos n\theta\end{bmatrix}$!</p>
+          <p><strong>Example 3.4 (Polynomial $f(A)$ Verification):</strong> Given $A = \begin{bmatrix}3 &amp; 1 \\ -1 &amp; 2\end{bmatrix}$, show $A^2 - 5A + 7I = O$ and compute $A^3$ rapidly!<br>
+          <strong>Solution:</strong> Notice the shortcut (Cayley–Hamilton theorem for $2\times 2$!): EVERY $2\times 2$ matrix obeys $A^2 - \operatorname{tr}(A)\cdot A + \det(A)\cdot I = O$! Here $\operatorname{tr}(A) = 3+2 = 5$ and $\det(A) = 6 - (-1) = 7$, immediately predicting $A^2 - 5A + 7I = O$! Direct check: $A^2 = \begin{bmatrix}8 &amp; 5 \\ -5 &amp; 3\end{bmatrix}$, $5A = \begin{bmatrix}15 &amp; 5 \\ -5 &amp; 10\end{bmatrix}$, so $A^2 - 5A + 7I = \begin{bmatrix}8-15+7 &amp; 5-5+0 \\ -5+5+0 &amp; 3-10+7\end{bmatrix} = O$! Now reduce higher powers algebraically without direct multiplication: $A^2 = 5A - 7I \implies A^3 = 5A^2 - 7A = 5(5A - 7I) - 7A = 18A - 35I = \begin{bmatrix}19 &amp; 18 \\ -18 &amp; 1\end{bmatrix}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 3.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">Geometric Linear Algebra · 2D Vector Plane Simulator</span>
+        <h2>3. How Matrices Geometrically Transform Space (Rotations, Shears &amp; Reflections)</h2>
+        <p>Why do video games, GPS engines, and AI neural networks depend completely on matrices? Because a $2\times 2$ matrix $A = \begin{bmatrix}a &amp; b \\ c &amp; d\end{bmatrix}$ encodes an exact geometric transformation of every point $(x, y)^T$ in the Cartesian plane:
+        $$\begin{bmatrix}a &amp; b \\ c &amp; d\end{bmatrix}\begin{bmatrix}x \\ y\end{bmatrix} = x\begin{bmatrix}a \\ c\end{bmatrix} + y\begin{bmatrix}b \\ d\end{bmatrix}$$
+        Look at columns 1 and 2 cleanly: <strong>Column 1 $\begin{bmatrix}a \\ c\end{bmatrix}$ is where unit vector $\hat{i} = (1, 0)$ lands</strong>, while <strong>Column 2 $\begin{bmatrix}b \\ d\end{bmatrix}$ is where unit vector $\hat{j} = (0, 1)$ lands</strong>! Every unit square morphs into a parallelogram whose signed area equals the determinant $ad - bc$!</p>
+        <p>Look how cleanly matrix multiplication becomes <em>geometric composition</em>: rotating first by $\alpha$ ($R(\alpha)$) then reflecting across $y = x$ ($M = \begin{bmatrix}0 &amp; 1 \\ 1 &amp; 0\end{bmatrix}$) gives $M R(\alpha)$, whereas reflecting FIRST then rotating gives $R(\alpha) M$—two completely different geometric orientations, immediately explaining <strong>WHY $AB \neq BA$ physically</strong>!</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric transformation of the unit square under counter-clockwise rotation R(theta) versus horizontal shear matrix mapping">
+              <!-- Left Panel: Unit Square -> Rotated Square -->
+              <rect x="14" y="10" width="336" height="208" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="32" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Rotation R(30°): Preserves Area &amp; Angles (det = 1)</text>
+              <line x1="65" y1="175" x2="310" y2="175" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="145" y1="48" x2="145" y2="198" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Original unit square side=64: (145,175), (209,175), (209,111), (145,111) -->
+              <polygon points="145,175 209,175 209,111 145,111" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <!-- Rotated by 30 deg CCW: i'=(cos30,sin30)*64=(55.4, 32)->(200,143); j'=(-32, 55.4)->(113,120); i'+j'=(168,88) -->
+              <polygon points="145,175 200,143 168,88 113,120" fill="var(--teal)" fill-opacity="0.16" stroke="var(--teal)" stroke-width="2.2"/>
+              <line x1="145" y1="175" x2="200" y2="143" stroke="var(--rust)" stroke-width="2.4"/>
+              <line x1="145" y1="175" x2="113" y2="120" stroke="var(--plum)" stroke-width="2.4"/>
+              <text x="205" y="148" fill="var(--rust)" font-size="10.5" font-weight="700">T(î)</text>
+              <text x="86" y="118" fill="var(--plum)" font-size="10.5" font-weight="700">T(ĵ)</text>
+              <text x="182" y="206" text-anchor="middle" fill="var(--muted)" font-size="10.5">Area scale factor = cos²θ + sin²θ = 1</text>
+
+              <!-- Right Panel: Shear Transformation [[1, 1], [0, 1]] -->
+              <rect x="370" y="10" width="336" height="208" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="538" y="32" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Shear Matrix [[1, 1], [0, 1]]: Skew Parallelogram</text>
+              <line x1="410" y1="175" x2="676" y2="175" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="465" y1="48" x2="465" y2="198" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Original square side=64: (465,175), (529,175), (529,111), (465,111) -->
+              <polygon points="465,175 529,175 529,111 465,111" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <!-- Sheared: (465,175), (529,175), (593,111), (529,111) -->
+              <polygon points="465,175 529,175 593,111 529,111" fill="var(--gold)" fill-opacity="0.22" stroke="var(--plum)" stroke-width="2.2"/>
+              <line x1="465" y1="175" x2="529" y2="175" stroke="var(--rust)" stroke-width="2.4"/>
+              <line x1="465" y1="175" x2="529" y2="111" stroke="var(--plum)" stroke-width="2.4"/>
+              <text x="532" y="189" fill="var(--rust)" font-size="10.5" font-weight="700">î = (1,0)</text>
+              <text x="535" y="104" fill="var(--plum)" font-size="10.5" font-weight="700">T(ĵ) = (1,1)</text>
+              <text x="538" y="206" text-anchor="middle" fill="var(--muted)" font-size="10.5">det = 1 preserves exact area even while tilting!</text>
+              <text x="698" y="218" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 3.2: Columns of a matrix track exact transformed images of basis vectors $\hat{i}$ and $\hat{j}$; whenever $\det(A) = 0$, the area squashes onto a 1D line and $A^{-1}$ ceases to exist!</div>
+        </div>
+
+        <div class="sn-graph-sim" data-sim-type="matrix-transform"></div>
+
+        <h3>Composition of Transformations &amp; Four Canonical Geometric Operators</h3>
+        <p>Why must matrix multiplication read RIGHT-TO-LEFT when composing two linear maps $T_2(T_1(\vec{v}))$? Apply transformation $A$ first to column vector $\vec{v}$, producing $A\vec{v}$; next apply transformation $B$ to that output, yielding $B(A\vec{v}) = (BA)\vec{v}$ by matrix associativity! Consequently, <strong>the rightmost matrix acts FIRST geometrically</strong>, while the leftmost matrix acts LAST. Study the four benchmark $2\times 2$ linear operators plotted below across NCERT &amp; entrance geometry:</p>
+        <ul>
+          <li><strong>Pure Counter-Clockwise Rotation $R(\theta) = \begin{bmatrix}\cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta\end{bmatrix}$:</strong> Maps $\hat{i} \mapsto (\cos\theta, \sin\theta)$ and $\hat{j} \mapsto (-\sin\theta, \cos\theta)$. Since $\det R(\theta) = \cos^2\theta + \sin^2\theta = 1$ and $R(\theta)^T R(\theta) = I$, rotations are pure isometries preserving ALL distances, angles, and signed areas.</li>
+          <li><strong>Reflection across Line $y = x\tan\alpha$:</strong> Described by $H(\alpha) = \begin{bmatrix}\cos 2\alpha &amp; \sin 2\alpha \\ \sin 2\alpha &amp; -\cos 2\alpha\end{bmatrix}$. Notice $\det H(\alpha) = -1$ (orientation reverses—a clockwise clock face turns counter-clockwise!) and $H(\alpha)^2 = I$ (applying any mirror reflection twice returns you identically home!). Specifically, $\alpha = 0$ reflects across $x$-axis ($\operatorname{diag}(1,-1)$), $\alpha = \pi/4$ swaps axes across $y=x$ ($\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}$).</li>
+          <li><strong>Orthogonal Projection onto $x$-axis $P_x = \begin{bmatrix}1 &amp; 0 \\ 0 &amp; 0\end{bmatrix}$:</strong> Projects every point $(x, y)$ vertically down onto $(x, 0)$. Notice $P_x^2 = P_x$ (<strong>idempotent</strong>: projecting an already-projected point on the $x$-axis changes nothing!) and $\det P_x = 0$ (infinitely many vertical points collapse to one point, so $P_x$ CANNOT be inverted!).</li>
+          <li><strong>Nilpotent Shear-Collapse Operator $N = \begin{bmatrix}0 &amp; 1 \\ 0 &amp; 0\end{bmatrix}$:</strong> Notice $N\hat{i} = \vec{0}$ while $N\hat{j} = \hat{i}$, so applying $N$ twice gives $N^2 = O$! Every non-zero vector collapses completely to the origin within two steps.</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reflection across y=x reversing orientation versus singular rank-1 collapse onto a line when det(A) = 0">
+              <rect x="14" y="10" width="336" height="205" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="182" y="32" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Reflection M = [[0, 1], [1, 0]] (det = −1, M² = I)</text>
+              <line x1="70" y1="176" x2="306" y2="176" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="145" y1="46" x2="145" y2="196" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="85" y1="205" x2="275" y2="48" stroke="var(--gold-dark)" stroke-width="1.6" stroke-dasharray="5 3"/>
+              <text x="278" y="54" fill="var(--gold-dark)" font-size="10.5" font-weight="700">y = x</text>
+              <polygon points="145,176 235,176 205,126" fill="var(--teal)" fill-opacity="0.16" stroke="var(--teal)" stroke-width="2"/>
+              <text x="208" y="166" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">Original Δ</text>
+              <polygon points="145,176 145,86 195,116" fill="var(--rust)" fill-opacity="0.18" stroke="var(--rust)" stroke-width="2"/>
+              <text x="166" y="114" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Reflected Δ'</text>
+              <text x="182" y="204" text-anchor="middle" fill="var(--muted)" font-size="10.5">Orientation flips; trace = 0, involutory M² = I</text>
+
+              <rect x="370" y="10" width="336" height="205" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="538" y="32" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Singular Matrix [[2, 4], [1, 2]] (det = 0 ⇒ Non-Invertible!)</text>
+              <line x1="406" y1="176" x2="682" y2="176" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="465" y1="48" x2="465" y2="196" stroke="var(--muted)" stroke-width="1.2"/>
+              <rect x="465" y="116" width="60" height="60" fill="var(--gold)" fill-opacity="0.18" stroke="var(--gold-dark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="415" y1="201" x2="655" y2="81" stroke="var(--rust)" stroke-width="3.2"/>
+              <circle cx="525" cy="146" r="4.5" fill="var(--teal)"/>
+              <circle cx="585" cy="116" r="4.5" fill="var(--plum)"/>
+              <text x="535" y="160" fill="var(--teal)" font-size="10.5" font-weight="700">T(î)=(2,1)</text>
+              <text x="592" y="128" fill="var(--plum)" font-size="10.5" font-weight="700">T(ĵ)=(4,2)=2T(î)</text>
+              <text x="538" y="204" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Entire 2D plane squashes onto 1D line y = x/2 ⇒ No A⁻¹!</text>
+              <text x="698" y="216" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 3.2B: Mirror reflection $M$ flips signed area ($\det M = -1$) while preserving magnitudes; singular matrix columns $(2,1)$ and $(4,2)$ lie linearly dependent on one line ($\det = 0$), destroying invertibility!</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 3.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">NCERT Sections 3.5 – 3.6 · Transpose &amp; Symmetry Laws</span>
+        <h2>4. Transpose of a Matrix, Symmetric vs Skew-Symmetric Matrices &amp; Counting</h2>
+        <p>Interchanging all rows and columns of $A = [a_{ij}]_{m \times n}$ produces its <strong>transpose $A^T$ (or $A'$)</strong> of order $n \times m$, defined strictly slot-by-slot via $(A^T)_{ij} = a_{ji}$. Four core properties hold universally across conforming orders:</p>
+        <ol>
+          <li><strong>Involution:</strong> $(A^T)^T = A$.</li>
+          <li><strong>Linearity:</strong> $(A \pm B)^T = A^T \pm B^T$ and $(kA)^T = k A^T$.</li>
+          <li><strong>Reversal Law of Product Transpose:</strong> $\mathbf{(AB)^T = B^T A^T}$ (NOT $A^T B^T$!). Proof check: if $A$ is $m \times p$ and $B$ is $p \times n$, $(AB)^T$ has order $n \times m$, whose $(i, j)$ entry equals $(AB)_{ji} = \sum_k a_{jk} b_{ki} = \sum_k (B^T)_{ik} (A^T)_{kj} = (B^T A^T)_{ij}$! Extending inductively to $r$ matrices reverses the full chain: $(A_1 A_2 \cdots A_r)^T = A_r^T \cdots A_2^T A_1^T$.</li>
+        </ol>
+
+        <h3>Symmetric vs Skew-Symmetric Matrices &amp; Two Mandatory Proofs</h3>
+        <ul>
+          <li><strong>Symmetric Matrix ($A^T = A$):</strong> A square matrix satisfying $a_{ji} = a_{ij}$ for all $i, j$ (mirror symmetry across main diagonal). How many independent entries build an $n \times n$ symmetric matrix? Main diagonal ($n$) + upper triangle ($\frac{n(n-1)}{2}$) $= \mathbf{\frac{n(n+1)}{2}}$ independent choices!</li>
+          <li><strong>Skew-Symmetric Matrix ($A^T = -A$):</strong> A square matrix satisfying $a_{ji} = -a_{ij}$ for all $i, j$. How many independent entries build an $n \times n$ skew-symmetric matrix? Strictly upper triangle ONLY $= \mathbf{\frac{n(n-1)}{2}}$ choices (since diagonal is forced zero!).</li>
+          <li><strong>Theorem 1 (All Main Diagonal Elements of Skew-Symmetric Matrix MUST Equal Zero!):</strong> Put $j = i$ inside $a_{ji} = -a_{ij} \implies a_{ii} = -a_{ii} \implies 2 a_{ii} = 0 \implies \mathbf{a_{ii} = 0}$ for every $1 \le i \le n$! Therefore $\operatorname{tr}(A) = 0$ always for skew-symmetric $A$.</li>
+          <li><strong>Odd-Order Skew-Symmetric Determinant Rule (Bridge to Ch 4!):</strong> For any skew-symmetric matrix $A$ of <strong>odd order $n$</strong> (like $3\times 3$), $\det(A) = \det(A^T) = \det(-A) = (-1)^n \det(A) = -\det(A) \implies 2\det(A) = 0 \implies \mathbf{\det(A) = 0}$ identically!</li>
+          <li><strong>Sandwich Symmetric Theorem ($B^T A B$):</strong> For ANY matrix $B$ conforming with square $A$: if $A$ is symmetric, $(B^T A B)^T = B^T A^T (B^T)^T = B^T A B$ is <strong>symmetric</strong>; if $A$ is skew-symmetric, $(B^T A B)^T = -B^T A B$ is <strong>skew-symmetric</strong>! Also $A A^T$ and $A^T A$ are ALWAYS symmetric for ANY rectangular matrix $A$!</li>
+          <li><strong>Commutator &amp; Anti-Commutator of Two Symmetric Matrices ($A, B$ symmetric):</strong> Check $(AB \pm BA)^T = B^T A^T \pm A^T B^T = BA \pm AB$: hence <strong>$AB + BA$ is ALWAYS symmetric</strong>, while <strong>$AB - BA$ is ALWAYS skew-symmetric</strong>! Consequently, product $AB$ itself is symmetric IF AND ONLY IF $AB = BA$!</li>
+        </ul>
+
+        <div class="def-box">
+          <h3>Worked Example 3.5 — Power Parity on Skew-Symmetric Matrices ($A^2, A^3, \dots$)</h3>
+          <p><strong>Problem:</strong> If $A$ is skew-symmetric ($A^T = -A$), prove that even powers ($A^2, A^4, A^{2k}$) are symmetric while odd powers ($A^3, A^5, A^{2k+1}$) remain skew-symmetric!<br>
+          <strong>Solution:</strong> Compute transpose using reversal law $(A^m)^T = (A^T)^m$:
+          $$(A^m)^T = (-A)^m = (-1)^m A^m = \begin{cases} +A^m \text{ (Symmetric)}, &amp; m \text{ even} \\ -A^m \text{ (Skew-Symmetric)}, &amp; m \text{ odd} \end{cases}$$</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 3.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">Mandatory NCERT Theorem · Unique Decomposition $P + Q$</span>
+        <h2>5. Theorem: Unique Decomposition into Symmetric + Skew-Symmetric Parts</h2>
+        <p><strong>Theorem (CBSE 3-Mark/5-Mark Favourite):</strong> Every square matrix $A$ can be expressed <strong>uniquely</strong> as the sum of a symmetric matrix $P$ and a skew-symmetric matrix $Q$:</p>
+        $$A = \underbrace{\frac{1}{2}(A + A^T)}_{P\text{ (Symmetric)}} + \underbrace{\frac{1}{2}(A - A^T)}_{Q\text{ (Skew-Symmetric)}}$$
+
+        <div class="step-player" data-step-player data-title="Interactive CBSE Proof Protocol: Existence &amp; Uniqueness of A = P + Q Decomposition">
+          <div class="sp-step"><strong>Step 1 — Construct &amp; Verify Existence Identity:</strong> Define $P = \frac{1}{2}(A + A^T)$ and $Q = \frac{1}{2}(A - A^T)$. Immediately adding both matrices recovers $P + Q = \frac{1}{2}(A + A^T + A - A^T) = \frac{1}{2}(2A) = A$!</div>
+          <div class="sp-step"><strong>Step 2 — Prove $P$ Is Symmetric and $Q$ Is Skew-Symmetric:</strong> Apply transpose rules cleanly:
+          $$P^T = \frac{1}{2}(A + A^T)^T = \frac{1}{2}(A^T + (A^T)^T) = \frac{1}{2}(A^T + A) = P \quad\text{(Symmetric!)}$$
+          $$Q^T = \frac{1}{2}(A - A^T)^T = \frac{1}{2}(A^T - (A^T)^T) = \frac{1}{2}(A^T - A) = -Q \quad\text{(Skew-Symmetric!)}$$</div>
+          <div class="sp-step"><strong>Step 3 — Prove Uniqueness (Crucial Marks-Scoring Step!):</strong> Suppose another valid representation exists: $A = R + S$, where $R$ is symmetric ($R^T = R$) and $S$ is skew-symmetric ($S^T = -S$). Take transpose across the whole equation:
+          $$A^T = (R + S)^T = R^T + S^T = R - S$$
+          Now solve the simultaneous matrix system $A = R + S$ and $A^T = R - S$: adding yields $2R = A + A^T \implies R = \frac{1}{2}(A + A^T) = P$, and subtracting yields $2S = A - A^T \implies S = \frac{1}{2}(A - A^T) = Q$! Hence the decomposition $A = P + Q$ is <strong>100% unique</strong>!</div>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visual symmetry diagram of a 3x3 symmetric matrix with mirror entries, skew-symmetric matrix with zero diagonal, and A = P + Q decomposition">
+              <!-- Panel 1: Symmetric -->
+              <rect x="14" y="12" width="222" height="190" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="125" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Symmetric P = ½(A + Aᵀ)</text>
+              <rect x="50" y="50" width="150" height="106" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+              <line x1="56" y1="56" x2="194" y2="150" stroke="var(--gold-dark)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="75" y="76" fill="var(--gold-dark)" font-size="13" font-weight="700">d₁</text>
+              <text x="125" y="108" fill="var(--gold-dark)" font-size="13" font-weight="700">d₂</text>
+              <text x="175" y="140" fill="var(--gold-dark)" font-size="13" font-weight="700">d₃</text>
+              <text x="125" y="76" fill="var(--teal)" font-size="12.5" font-weight="700">+x</text><text x="75" y="108" fill="var(--teal)" font-size="12.5" font-weight="700">+x</text>
+              <text x="175" y="76" fill="var(--plum)" font-size="12.5" font-weight="700">+y</text><text x="75" y="140" fill="var(--plum)" font-size="12.5" font-weight="700">+y</text>
+              <text x="175" y="108" fill="var(--rust)" font-size="12.5" font-weight="700">+z</text><text x="125" y="140" fill="var(--rust)" font-size="12.5" font-weight="700">+z</text>
+              <text x="125" y="182" text-anchor="middle" fill="var(--muted)" font-size="11">Mirror signs equal: pⱼᵢ = +pᵢⱼ</text>
+
+              <!-- Panel 2: Skew-Symmetric -->
+              <rect x="249" y="12" width="222" height="190" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Skew-Symmetric Q = ½(A − Aᵀ)</text>
+              <rect x="285" y="50" width="150" height="106" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+              <text x="310" y="76" fill="var(--rust)" font-size="13.5" font-weight="700">0</text>
+              <text x="360" y="108" fill="var(--rust)" font-size="13.5" font-weight="700">0</text>
+              <text x="410" y="140" fill="var(--rust)" font-size="13.5" font-weight="700">0</text>
+              <text x="360" y="76" fill="var(--teal)" font-size="12.5" font-weight="700">+a</text><text x="310" y="108" fill="var(--teal)" font-size="12.5" font-weight="700">−a</text>
+              <text x="410" y="76" fill="var(--plum)" font-size="12.5" font-weight="700">+b</text><text x="310" y="140" fill="var(--plum)" font-size="12.5" font-weight="700">−b</text>
+              <text x="410" y="108" fill="var(--gold-dark)" font-size="12.5" font-weight="700">+c</text><text x="360" y="140" fill="var(--gold-dark)" font-size="12.5" font-weight="700">−c</text>
+              <text x="360" y="182" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">Main diagonal ALWAYS ZERO!</text>
+
+              <!-- Panel 3: Special Square Classes -->
+              <rect x="484" y="12" width="222" height="190" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="595" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Special Matrix Power Signatures</text>
+              <text x="500" y="70" fill="var(--teal)" font-size="12" font-weight="700">Idempotent: A² = A</text>
+              <text x="500" y="96" fill="var(--rust)" font-size="12" font-weight="700">Involutory: A² = I (⇒ A⁻¹ = A)</text>
+              <text x="500" y="122" fill="var(--plum)" font-size="12" font-weight="700">Nilpotent: Aᵏ = O (for some k)</text>
+              <text x="500" y="148" fill="var(--gold-dark)" font-size="12" font-weight="700">Orthogonal: AAᵀ = I (⇒ A⁻¹ = Aᵀ)</text>
+              <text x="595" y="182" text-anchor="middle" fill="var(--muted)" font-size="11">All preserve clean algebraic shortcuts!</text>
+              <text x="698" y="208" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 3.3: Structural anatomy of symmetric vs skew-symmetric matrices (noting forced zero diagonal in $Q$) alongside key special power classes.</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 3.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">NCERT Section 3.7 &amp; Special Inverses · Proofs &amp; Explorer</span>
+        <h2>6. Invertible Matrices, Theorem Proofs &amp; Special Matrix Power Laws</h2>
+        <p>A square matrix $A$ of order $n$ is called <strong>invertible</strong> iff there exists another square matrix $B$ of the exact same order $n$ satisfying $AB = BA = I_n$. Such $B$ is denoted $A^{-1}$ (rectangular matrices CANNOT have two-sided inverses!).</p>
+        <ol>
+          <li><strong>Theorem 3 (Uniqueness of Inverse Proof — Exact NCERT 2-Mark Proof!):</strong> Suppose square matrix $A$ possesses TWO inverses $B$ and $C$. Then $AB = BA = I$ and $AC = CA = I$. Evaluate $B$ via $I$:
+          $$B = B I = B(A C) = (B A) C = I C = C$$
+          Hence $B = C$, proving any invertible matrix has strictly ONE unique inverse!</li>
+          <li><strong>Theorem 4 (Reversal Law for Product Inverses Proof):</strong> If $A$ and $B$ are invertible square matrices of the same order, then $AB$ is invertible and $\mathbf{(AB)^{-1} = B^{-1} A^{-1}}$! Proof: multiply left by $(B^{-1} A^{-1})$ using associativity:
+          $$(AB)(B^{-1} A^{-1}) = A(B B^{-1})A^{-1} = A I A^{-1} = A A^{-1} = I$$
+          And symmetrically $(B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1} I B = B^{-1} B = I$! Extending inductively gives $(A_1 A_2 \cdots A_k)^{-1} = A_k^{-1} \cdots A_2^{-1} A_1^{-1}$.</li>
+          <li><strong>Additional Core Inverse Identities:</strong> $(A^{-1})^{-1} = A$; $(kA)^{-1} = \frac{1}{k} A^{-1}$ ($k \neq 0$); $(A^T)^{-1} = (A^{-1})^T$ (thus the inverse of a symmetric matrix stays symmetric!); and $(A^m)^{-1} = (A^{-1})^m$.</li>
+          <li><strong>Special Matrix Families Quick Guide:</strong>
+          <ul>
+            <li><strong>Orthogonal Matrix ($A A^T = A^T A = I$):</strong> Instantly implies $A^{-1} = A^T$ and $\det(A) = \pm 1$! Every rotation matrix $R(\theta)$ is orthogonal!</li>
+            <li><strong>Idempotent ($A^2 = A$):</strong> Higher powers collapse $A^n = A$ ($\forall n \ge 1$); note $(I - A)^2 = I - 2A + A^2 = I - A$ is idempotent too!</li>
+            <li><strong>Involutory ($A^2 = I$):</strong> Every self-inverse matrix ($A^{-1} = A$), e.g. reflection across $y = x$, satisfies $(I+A)(I-A) = O$.</li>
+            <li><strong>Nilpotent ($A^k = O$):</strong> Note strictly upper-triangular matrices with zero diagonal satisfy $A^n = O$, making $(I - A)^{-1} = I + A + A^2 + \dots + A^{k-1}$ via finite geometric sum!</li>
+          </ul></li>
+        </ol>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Inspect any Matrix Law below to verify exact order conformance, reversal condition &amp; determinant consequence:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="(AB)ᵀ" data-meaning="$B^T A^T$ (Strictly REVERSES order)" data-unit="(n × m) when AB is (m × n)" data-unit-label="Order" data-note="Valid for all conforming rectangular matrices too!">Transpose (AB)ᵀ</button>
+            <button type="button" class="fe-chip" data-var="(AB)⁻¹" data-meaning="$B^{-1} A^{-1}$ (Strictly REVERSES order)" data-unit="Both A, B square invertible" data-unit-label="Condition" data-note="Socks-and-shoes rule: undo B first, then A!">Inverse (AB)⁻¹</button>
+            <button type="button" class="fe-chip" data-var="A = P + Q" data-meaning="$P=\frac{1}{2}(A+A^T)$ sym + $Q=\frac{1}{2}(A-A^T)$ skew" data-unit="Any square matrix A" data-unit-label="Condition" data-note="Unique decomposition; main diagonal of Q is all zero!">P + Q Split</button>
+            <button type="button" class="fe-chip" data-var="Skew Diagonal" data-meaning="$a_{ii} = 0$ identically; odd order has $\det(A) = 0$" data-unit="tr(A) = 0 always" data-unit-label="Property" data-note="n(n−1)/2 independent upper-triangle elements.">Skew Matrix</button>
+            <button type="button" class="fe-chip" data-var="Polynomial A⁻¹" data-meaning="Solve $A^2 - 5A + 7I = O \implies A^{-1} = \frac{1}{7}(5I - A)$" data-unit="Constant c ≠ 0 required" data-unit-label="Condition" data-note="Fastest inverse extraction without computing adjoints!">Poly Inverse</button>
+            <button type="button" class="fe-chip" data-var="Orthogonal A" data-meaning="$A A^T = A^T A = I \implies A^{-1} = A^T$" data-unit="det(A) = ±1" data-unit-label="Property" data-note="Row & column vectors form orthonormal unit bases.">Orthogonal</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 3.6 – 3.9 (Inverse via Matrix Equation, Idempotent Binomial Trick &amp; Commuting System)</h3>
+          <p><strong>Example 3.6 (Extracting $A^{-1}$ from a Matrix Polynomial Equation):</strong> Given $A = \begin{bmatrix}3 &amp; 1 \\ -1 &amp; 2\end{bmatrix}$ satisfies $A^2 - 5A + 7I = O$, deduce $A^{-1}$ cleanly without computing adjoint!<br>
+          <strong>Solution:</strong> Isolate $7I = 5A - A^2$. Post-multiply (or pre-multiply) every term carefully by $A^{-1}$ (note $\det(A)=7\neq 0$ guarantees existence):
+          $$7 I A^{-1} = 5 A A^{-1} - A^2 A^{-1} \implies 7 A^{-1} = 5 I - A \implies A^{-1} = \frac{1}{7}(5I - A) = \frac{1}{7}\begin{bmatrix}5-3 &amp; 0-1 \\ 0-(-1) &amp; 5-2\end{bmatrix} = \frac{1}{7}\begin{bmatrix}2 &amp; -1 \\ 1 &amp; 3\end{bmatrix}$$</p>
+          <p><strong>Example 3.7 (Simplifying Higher Binomial Matrix Powers $(I + A)^3 - 7A$):</strong> If $A$ is idempotent ($A^2 = A$), simplify $(I + A)^3 - 7A$.<br>
+          <strong>Solution:</strong> Because $I$ and $A$ commute, $(I + A)^3 = I^3 + 3I^2A + 3IA^2 + A^3$. Since $A^2 = A \implies A^3 = A^2 \cdot A = A \cdot A = A$, substitute cleanly: $(I + A)^3 - 7A = I + 3A + 3A + A - 7A = \mathbf{I}$!</p>
+          <p><strong>Example 3.8 (Solving Linear Matrix Equations $X A = B$):</strong> Find matrix $X$ satisfying $X \begin{bmatrix}1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6\end{bmatrix} = \begin{bmatrix}-7 &amp; -8 &amp; -9 \\ 2 &amp; 4 &amp; 6\end{bmatrix}$.<br>
+          <strong>Solution:</strong> ALWAYS deduce order of unknown matrix $X$ FIRST! Here RHS is $2 \times 3$ and right factor is $2 \times 3$, so $X$ MUST have order $2 \times 2$! Set $X = \begin{bmatrix}a &amp; b \\ c &amp; d\end{bmatrix}$:
+          $$\begin{bmatrix}a+4b &amp; 2a+5b &amp; 3a+6b \\ c+4d &amp; 2c+5d &amp; 3c+6d\end{bmatrix} = \begin{bmatrix}-7 &amp; -8 &amp; -9 \\ 2 &amp; 4 &amp; 6\end{bmatrix}$$
+          From row 1: $a + 4b = -7$ and $2a + 5b = -8 \implies b = -2, a = 1$ (check 3rd slot: $3(1)+6(-2) = -9$ matches!). From row 2: $c + 4d = 2, 2c + 5d = 4 \implies d = 0, c = 2$ (check $3(2)+0=6$ matches!). Hence $X = \mathbf{\begin{bmatrix}1 &amp; -2 \\ 2 &amp; 0\end{bmatrix}}$!</p>
+          <p><strong>Example 3.9 (Symmetric Word Problem — Real-Life Matrix Finance):</strong> A trust fund invests ₹$30{,}000$ across two bond types paying $5\%$ and $7\%$ annual interest. Represent using matrix multiplication how to split it to earn ₹$1{,}800$ total interest.<br>
+          <strong>Solution:</strong> Set investment row $I = [x,\; 30000 - x]_{1 \times 2}$ and annual rate column $R = \begin{bmatrix}0.05 \\ 0.07\end{bmatrix}_{2 \times 1}$. Total interest $= I \cdot R = [0.05x + 0.07(30000 - x)] = [1800] \implies 2100 - 0.02x = 1800 \implies x = \text{₹}15{,}000$ in each bond ($15{,}000$ and $15{,}000$)!</p>
+          <p><strong>Example 3.10 (Principle of Mathematical Induction on Upper-Triangular Binomial Matrix):</strong> Let $A = \begin{bmatrix}a &amp; b \\ 0 &amp; a\end{bmatrix}$. Prove by induction that for ALL $n \in \mathbb{N}$, $A^n = \begin{bmatrix}a^n &amp; n a^{n-1} b \\ 0 &amp; a^n\end{bmatrix}$.<br>
+          <strong>Solution:</strong> Split $A = aI + N$ where $N = \begin{bmatrix}0 &amp; b \\ 0 &amp; 0\end{bmatrix}$ satisfies $N^2 = O$! Base case $n=1$: $A^1 = \begin{bmatrix}a &amp; 1\cdot a^0 b \\ 0 &amp; a\end{bmatrix} = A$ holds trivially. Assume $A^k = \begin{bmatrix}a^k &amp; k a^{k-1} b \\ 0 &amp; a^k\end{bmatrix}$ is true for some integer $k \ge 1$. Multiply $A^{k+1} = A^k \cdot A$:
+          $$A^{k+1} = \begin{bmatrix}a^k &amp; k a^{k-1} b \\ 0 &amp; a^k\end{bmatrix}\begin{bmatrix}a &amp; b \\ 0 &amp; a\end{bmatrix} = \begin{bmatrix}a^{k+1} + 0 &amp; a^k b + k a^k b \\ 0 + 0 &amp; 0 + a^{k+1}\end{bmatrix} = \begin{bmatrix}a^{k+1} &amp; (k+1) a^k b \\ 0 &amp; a^{k+1}\end{bmatrix}$$
+          Notice how writing $A = aI + N$ explains WHY only two binomial terms survive: $N^2 = N^3 = \dots = O$!</p>
+          <p><strong>Example 3.11 (Constructive Proof — All Matrices Commuting with a Distinct-Entry Diagonal Matrix Are Diagonal!):</strong> Let $D = \begin{bmatrix}1 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 3\end{bmatrix}$ and suppose $B = [b_{ij}]_{3\times 3}$ commutes with $D$ ($DB = BD$). Show $B$ MUST be a diagonal matrix!<br>
+          <strong>Solution:</strong> Compute $(i,j)$-th entries on both sides: $(DB)_{ij} = d_i b_{ij}$ (here $d_1=1, d_2=2, d_3=3$) whereas $(BD)_{ij} = b_{ij} d_j$. Equating gives $(d_i - d_j) b_{ij} = 0$ for all $1 \le i, j \le 3$. Whenever $i \neq j$, the distinct diagonal entries guarantee $d_i - d_j \neq 0$, forcing $\mathbf{b_{ij} = 0}$ identically for EVERY off-diagonal entry! Thus $B = \operatorname{diag}(b_{11}, b_{22}, b_{33})$!</p>
+          <p><strong>Example 3.12 (Symmetric + Skew Decomposition Numerical Walkthrough):</strong> Express $A = \begin{bmatrix}6 &amp; -2 &amp; 2 \\ -2 &amp; 3 &amp; -1 \\ 2 &amp; -1 &amp; 3\end{bmatrix}$ as $P + Q$ where $P$ is symmetric and $Q$ is skew-symmetric.<br>
+          <strong>Solution:</strong> Take transpose $A^T = \begin{bmatrix}6 &amp; -2 &amp; 2 \\ -2 &amp; 3 &amp; -1 \\ 2 &amp; -1 &amp; 3\end{bmatrix} = A$! Because $A$ is already symmetric, $P = \frac{1}{2}(A + A^T) = A$ and $Q = \frac{1}{2}(A - A^T) = O$ (the zero matrix, which is uniquely both symmetric AND skew-symmetric simultaneously!). Now test asymmetric $M = \begin{bmatrix}3 &amp; 5 \\ 1 &amp; -1\end{bmatrix}$: $M^T = \begin{bmatrix}3 &amp; 1 \\ 5 &amp; -1\end{bmatrix}$, yielding $P = \frac{1}{2}(M+M^T) = \begin{bmatrix}3 &amp; 3 \\ 3 &amp; -1\end{bmatrix}$ (mirrors equal $+3$) and $Q = \frac{1}{2}(M-M^T) = \begin{bmatrix}0 &amp; 2 \\ -2 &amp; 0\end{bmatrix}$ (zero diagonal, opposite off-diagonals $+2, -2$). Adding $P + Q = \begin{bmatrix}3+0 &amp; 3+2 \\ 3-2 &amp; -1+0\end{bmatrix} = M$ verifies perfection!</p>
+          <p><strong>Example 3.13 (Symmetric Commutator Inverse &amp; Real-World Graph Adjacency Power):</strong> Suppose $A$ is a $3 \times 3$ symmetric invertible matrix. Prove rigorously that $A^{-1}$ is ALWAYS symmetric as well, and explain what $(A^2)_{ij}$ counts when $A$ is an unweighted graph adjacency matrix.<br>
+          <strong>Solution:</strong> Begin with the defining inverse identity $A A^{-1} = I$. Take transpose of both sides and apply the transpose reversal law $(XY)^T = Y^T X^T$:
+          $$(A A^{-1})^T = I^T \implies (A^{-1})^T A^T = I$$
+          Because $A$ is symmetric ($A^T = A$), substitute $A^T = A$ to get $(A^{-1})^T A = I$. Now post-multiply both sides on the right by $A^{-1}$:
+          $$(A^{-1})^T (A A^{-1}) = I A^{-1} \implies (A^{-1})^T I = A^{-1} \implies (A^{-1})^T = A^{-1}$$
+          Hence the inverse of any symmetric invertible matrix is ALWAYS symmetric! Similarly, if $A$ is a symmetric adjacency matrix of an undirected road network where $a_{ij} = 1$ denotes a direct highway from city $i$ to city $j$ ($0$ otherwise), then entry $(A^2)_{ij} = \sum_{k=1}^n a_{ik} a_{kj}$ counts the EXACT total number of $2$-hop travel routes from city $i$ to city $j$ via every intermediate hub $k$—illustrating why symmetric powers drive network analytics, PageRank, and Markov chains worldwide!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 8 CBSE Matrix Mistakes, Rationalised Scope &amp; Rapid Diagnostic</h3>
+          <ol>
+            <li><strong>Mistake 1 (Forgetting Reversal):</strong> Writing $(AB)^T = A^T B^T$ or $(AB)^{-1} = A^{-1}B^{-1}$ instead of REVERSING factors ($B^T A^T$ and $B^{-1} A^{-1}$)!</li>
+            <li><strong>Mistake 2 (Invalid Binomial Expansion):</strong> Expanding $(A + B)^2 = A^2 + 2AB + B^2$ when $AB \neq BA$ — always write $A^2 + AB + BA + B^2$ first, then inspect commutation!</li>
+            <li><strong>Mistake 3 (False Zero-Product Inference):</strong> Assuming $AB = O \implies A = O$ or $B = O$ (non-zero singular matrices act as zero-divisors!).</li>
+            <li><strong>Mistake 4 (Halved Proofs):</strong> Omitting the uniqueness proof ($A = R + S \implies A^T = R - S \implies R = P, S = Q$) when asked *"Express $A$ uniquely as symmetric + skew-symmetric"*.</li>
+            <li><strong>Mistake 5 (Swapped Dimension Index):</strong> Writing order $3 \times 2$ instead of $2 \times 3$ (ALWAYS read <strong>Rows horizontal FIRST, Columns vertical SECOND</strong>: $R \times C$!).</li>
+            <li><strong>Mistake 6 (Scalar Inverse Confusion):</strong> Writing $(kA)^{-1} = k A^{-1}$ instead of $\frac{1}{k} A^{-1}$! Remember scalars invert numerically alongside the matrix.</li>
+            <li><strong>Mistake 7 (Symmetric Equality Root Drop):</strong> Dropping swapped solutions like $(x, y) = (2, 4)$ alongside $(4, 2)$ when solving $x+y=6, xy=8$ from matrix equality!</li>
+            <li><strong>Mistake 8 (Out-of-Syllabus Drill Waste):</strong> Spending board exam prep time on deleted Elementary Row/Column Operations ($A = I A \to R_i \leftrightarrow R_j$) to compute $A^{-1}$—under CBSE Rationalised NCERT, find $A^{-1}$ strictly via matrix polynomial identities in Ch 3 or via $\operatorname{adj}(A)/\det(A)$ in Ch 4!</li>
+          </ol>
+          <p><strong>Comprehensive Self-Check Drill:</strong> (1) If $A$ and $B$ are symmetric of order $3$, prove whether $AB - BA$ is symmetric or skew-symmetric: $(AB - BA)^T = B^T A^T - A^T B^T = BA - AB = -(AB - BA) \implies$ <em>Skew-symmetric!</em> (2) If $A = \begin{bmatrix}0 &amp; 1 \\ 1 &amp; 0\end{bmatrix}$, evaluate $A^{2026}$: $A^2 = I \implies A^{2026} = (A^2)^{1013} = \mathbf{I}$! (3) Find the maximum number of distinct entries in a $4 \times 4$ symmetric matrix: diagonal ($4$) + upper triangle ($\frac{4 \times 3}{2} = 6$) $= \mathbf{10}$! (4) How many $3\times 3$ matrices have entries from $\{-1, 0, 1\}$ with all diagonal elements equal to $0$? Only $6$ off-diagonal slots vary freely $\implies 3^6 = \mathbf{729}$ matrices (and if ALSO skew-symmetric, only $3$ upper slots vary freely $\implies 3^3 = \mathbf{27}$)! (5) If $A$ satisfies $A^2 - 3A + I = O$, find $A^{-1}$ directly: multiplying by $A^{-1}$ yields $A - 3I + A^{-1} = O \implies \mathbf{A^{-1} = 3I - A}$!</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../inverse-trigonometric-functions/long-notes.html">← Ch 02: Inverse Trigonometric Functions</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../determinants/long-notes.html">Ch 04: Determinants →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

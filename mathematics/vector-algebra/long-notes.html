@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="vector-algebra">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rationalised CBSE Class 12 Vector Algebra: Section formula, Direction cosines (l²+m²+n²=1), Live 2D Vector Simulator, Dot projections, Cross product normals &amp;amp; geometric areas.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/vector-algebra/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vector Algebra — Long Notes | Shorveer Notes">
+  <meta property="og:description" content="Rationalised CBSE Class 12 Vector Algebra: Section formula, Direction cosines (l²+m²+n²=1), Live 2D Vector Simulator, Dot projections, Cross product normals &amp;amp; geometric areas.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/vector-algebra/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Vector Algebra — Long Notes | Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>CBSE Class 12 Mathematics · Chapter 10</span>
+      </div>
+      <h1>Vector Algebra — Complete Theory &amp; Interactive Lab</h1>
+      <p class="ch-hero-desc">Rationalised CBSE Class 12 Vector Algebra: Section formula, Direction cosines (l²+m²+n²=1), Live 2D Vector Simulator, Dot projections, Cross product normals &amp;amp; geometric areas.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Class 12 Mathematics · Chapter 10 · Vector Algebra):</strong> Strictly aligned with rationalised NCERT Sections 10.1 – 10.6 covering Scalars vs Vectors, Taxonomy (Unit, Equal, Collinear, Coinitial, Negative), Triangle &amp; Parallelogram Laws of Addition, Interactive 2D Vector Operations Simulator, Components, Direction Ratios &amp; Direction Cosines ($l^2 + m^2 + n^2 = 1$ derivation), Section Formula (Internal &amp; External Division Proofs), Scalar (Dot) Product &amp; Scalar vs Vector Projections, Vector (Cross) Product &amp; Right-Hand Rule, Perpendicular Unit Vector Proofs, Geometric Areas (Triangle &amp; Parallelogram via Adjacent Sides vs Diagonals), and Lagrange's Identity. <em>Rationalised Note:</em> Former Supplementary Material (Scalar Triple Product $[\vec{a}\;\vec{b}\;\vec{c}]$ and volume of parallelepiped) was REMOVED from current Class 12 CBSE assessments!
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Vector Algebra">
+        <span class="qj-title">Jump to Masterclass Topic</span>
+        <a href="#t1">10.1 Vector Foundations &amp; Addition</a>
+        <a href="#t2">10.2 Components &amp; Direction Cosines</a>
+        <a href="#t3">10.3 Section Formula &amp; Collinearity</a>
+        <a href="#t4">10.4 Interactive Vector Simulator</a>
+        <a href="#t5">10.5 Scalar (Dot) Product &amp; Projections</a>
+        <a href="#t6">10.6 Vector (Cross) Product &amp; Areas</a>
+      </nav>
+
+      <!-- TOPIC 10.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Sections 10.1 – 10.4 · Fundamentals &amp; Vector Addition Geometry</span>
+        <h2>1. Scalars vs Vectors, Classification Hierarchy &amp; Addition Laws</h2>
+        <p>Physical quantities split cleanly into two distinct mathematical categories: a <strong>scalar</strong> (such as mass, temperature, distance, energy, or real number magnitude) is completely specified by a single real numerical value plus an appropriate measurement unit, whereas a <strong>vector</strong> (such as displacement, velocity, acceleration, force, torque, or electric field) requires BOTH a non-negative <strong>magnitude</strong> (length) AND a definite spatial <strong>direction</strong>! Geometrically, a directed line segment $\vec{AB}$ starts at initial point (tail) $A$ and ends at terminal point (tip/head) $B$, carrying magnitude $|\vec{AB}| = AB$.</p>
+        <p>Because free vectors are defined strictly by magnitude and direction (rather than fixed spatial anchors—so parallel arrows of equal length represent the exact same vector!), classify every vector species cleanly before solving CBSE conceptual questions:</p>
+        <ol>
+          <li><strong>Zero (Null) Vector ($\vec{0}$):</strong> Coincident initial and terminal points ($|\vec{0}| = 0$) with <em>indeterminate direction</em> (often chosen orthogonal to every vector identically!).</li>
+          <li><strong>Unit Vector ($\hat{a}$):</strong> Vector of exact unit length $|\hat{a}| = 1$. Every non-zero vector $\vec{a}$ builds its unit direction vector via scaling: $\mathbf{\hat{a} = \frac{\vec{a}}{|\vec{a}|}}$, and multiplying by desired scalar magnitude $k$ yields a vector of length $k$ along $\vec{a}$ as $k\hat{a}$!</li>
+          <li><strong>Equal Vectors ($\vec{a} = \vec{b}$):</strong> Share BOTH exact equal magnitudes AND exact identical directions regardless of starting position in space (equal corresponding $\hat{i}, \hat{j}, \hat{k}$ components).</li>
+          <li><strong>Collinear / Parallel Vectors ($\vec{b} = \lambda\vec{a}$):</strong> Two vectors parallel to the exact same support line—even if they have unequal lengths or <em>opposite directions</em> ($\lambda &lt; 0$)! Crucially: "collinear vectors" in vector algebra NEVER implies lying on one single literal line, only staying parallel to a common straight line!</li>
+          <li><strong>Coinitial Vectors:</strong> Two or more vectors originating from a shared starting anchor point $O$.</li>
+        </ol>
+
+        <h3>Triangle Law, Parallelogram Law &amp; Closed Polygon Vector Sum</h3>
+        <p>How do two displacements combine? By the <strong>Triangle Law of Vector Addition</strong>, placing the tail of vector $\vec{b}$ onto the tip of $\vec{a}$ produces resultant $\vec{a} + \vec{b}$ pointing cleanly from the tail of $\vec{a}$ directly to the tip of $\vec{b}$. Equivalently, placing $\vec{a}$ and $\vec{b}$ coinitially along adjacent edges of a parallelogram (<strong>Parallelogram Law</strong>) creates TWO geometric diagonals: the main forward diagonal from common corner $O$ equals $\mathbf{\vec{a} + \vec{b}}$, while the transverse diagonal equals $\mathbf{\vec{b} - \vec{a}}$ (or $\vec{a} - \vec{b}$ depending on tip!). Consequently, for ANY closed triangle $ABC$, walking all three directed edges continuously around the loop yields zero net displacement: $\vec{AB} + \vec{BC} + \vec{CA} = \vec{0}$!</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle and Parallelogram law of vector addition showing diagonals a+b and b-a plus Section Formula internal division proof">
+              <!-- Left Panel: Parallelogram Law Diagonals -->
+              <rect x="14" y="10" width="336" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Parallelogram Law: Both Diagonals (a+b &amp; b−a)</text>
+              <!-- O=(78, 166), A=(218, 166), C=(138, 76), B=(278, 76) -->
+              <polygon points="78,166 218,166 278,76 138,76" fill="var(--teal)" fill-opacity="0.1" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="78" y1="166" x2="218" y2="166" stroke="var(--ink)" stroke-width="2.5"/>
+              <polygon points="218,166 209,162 209,170" fill="var(--ink)"/>
+              <line x1="78" y1="166" x2="138" y2="76" stroke="var(--plum)" stroke-width="2.5"/>
+              <polygon points="138,76 130,82 137,87" fill="var(--plum)"/>
+              <line x1="78" y1="166" x2="278" y2="76" stroke="var(--teal)" stroke-width="2.4"/>
+              <polygon points="278,76 268,77 272,84" fill="var(--teal)"/>
+              <line x1="218" y1="166" x2="138" y2="76" stroke="var(--rust)" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="148" y="182" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">a</text>
+              <text x="98" y="114" fill="var(--plum)" font-size="11" font-weight="700">b</text>
+              <text x="206" y="106" fill="var(--teal)" font-size="11.5" font-weight="700">d₁ = a + b</text>
+              <text x="196" y="142" fill="var(--rust)" font-size="11" font-weight="700">d₂ = b − a</text>
+              <text x="182" y="202" text-anchor="middle" fill="var(--muted)" font-size="10.5">AB = Position(B) − Position(A) = b − a ALWAYS!</text>
+
+              <!-- Right Panel: Section Formula -->
+              <rect x="370" y="10" width="336" height="200" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Section Formula Proof: R Splits AB in Ratio m : n</text>
+              <circle cx="430" cy="170" r="4" fill="var(--ink)"/>
+              <text x="415" y="176" fill="var(--ink)" font-size="11" font-weight="700">O</text>
+              <!-- A=(485, 72), B=(668, 126), R at m:n = 2:1 -> (607, 108) -->
+              <line x1="430" y1="170" x2="485" y2="72" stroke="var(--teal)" stroke-width="2.2"/>
+              <line x1="430" y1="170" x2="668" y2="126" stroke="var(--teal)" stroke-width="2.2"/>
+              <line x1="430" y1="170" x2="607" y2="108" stroke="var(--rust)" stroke-width="2.5"/>
+              <line x1="485" y1="72" x2="668" y2="126" stroke="var(--ink)" stroke-width="2.4"/>
+              <circle cx="485" cy="72" r="4" fill="var(--teal)"/>
+              <circle cx="668" cy="126" r="4" fill="var(--teal)"/>
+              <circle cx="607" cy="108" r="4.5" fill="var(--gold)" stroke="var(--rust)" stroke-width="2"/>
+              <text x="485" y="62" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">A(a)</text>
+              <text x="676" y="128" fill="var(--teal)" font-size="10.5" font-weight="700">B(b)</text>
+              <text x="615" y="96" fill="var(--rust)" font-size="11" font-weight="700">R(r)</text>
+              <text x="545" y="84" fill="var(--ink)" font-size="10.5" font-weight="700">m</text>
+              <text x="642" y="112" fill="var(--ink)" font-size="10.5" font-weight="700">n</text>
+              <text x="538" y="198" text-anchor="middle" fill="var(--plum)" font-size="11" font-weight="700">r = (m·b + n·a) / (m + n) [Internal]  |  (mb − na)/(m − n) [Ext]</text>
+              <text x="698" y="208" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 10.1: Parallelogram diagonals encoding vector sum and position-difference displacement ($\vec{AB} = \vec{b} - \vec{a}$), alongside Section Formula internal vs external cross-weighting.</div>
+        </div>
+
+        <h3>Algebraic Properties of Vector Addition &amp; Scalar Multiplication</h3>
+        <p>Why does vector algebra mirror elementary arithmetic cleanly in linear combinations while diverging in multiplication? Every set of 3D geometric vectors forms a real vector space obeying eight foundational axioms: (1) Commutativity $\vec{a} + \vec{b} = \vec{b} + \vec{a}$ (opposite corners of a parallelogram arrive at identical sum); (2) Associativity $(\vec{a} + \vec{b}) + \vec{c} = \vec{a} + (\vec{b} + \vec{c})$ (adding vectors cleanly by summing coordinates component-wise); (3) Additive Identity $\vec{a} + \vec{0} = \vec{a}$; (4) Additive Inverse $\vec{a} + (-\vec{a}) = \vec{0}$ (where $-\vec{a}$ keeps identical length while rotating direction $180^\circ$); (5) Scalar scaling $\lambda(\mu\vec{a}) = (\lambda\mu)\vec{a}$ multiplying magnitude uniformly by $|\lambda|$ (reversing arrow tip iff $\lambda &lt; 0$); and (6) Both Distributive Laws $k(\vec{a} + \vec{b}) = k\vec{a} + k\vec{b}$ and $(k + m)\vec{a} = k\vec{a} + m\vec{a}$! Notice also a vital uniqueness theorem for coplanar non-collinear vectors: if $\vec{a}$ and $\vec{b}$ are any two non-zero, non-collinear vectors, then ANY linear combination $x\vec{a} + y\vec{b} = \vec{0}$ immediately forces BOTH scalar weights $\mathbf{x = 0}$ and $\mathbf{y = 0}$! Equivalently, if $x_1\vec{a} + y_1\vec{b} = x_2\vec{a} + y_2\vec{b}$, then $x_1 = x_2$ and $y_1 = y_2$—guaranteeing unique coordinate representation in every 2D basis plane!</p>
+      </article>
+
+      <!-- TOPIC 10.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Section 10.5 · Rectangular Components, Direction Ratios &amp; Direction Cosines</span>
+        <h2>2. Position Vectors, Rectangular Basis $(\hat{i}, \hat{j}, \hat{k})$ &amp; Proof of $l^2 + m^2 + n^2 = 1$</h2>
+        <p>Fixing an origin $O(0, 0, 0)$ in three-dimensional Cartesian space allows EVERY point $P(x, y, z)$ to be encoded uniquely by its <strong>position vector</strong> $\vec{r} = \vec{OP} = x\hat{i} + y\hat{j} + z\hat{k}$, where $\hat{i}, \hat{j}, \hat{k}$ are unit vectors pointing along the positive $x, y, z$ coordinate axes respectively. Applying Pythagoras across the 3D rectangular cuboid gives exact Euclidean length $|\vec{r}| = \sqrt{x^2 + y^2 + z^2}$! Whenever joining any two spatial points $P(x_1, y_1, z_1)$ to $Q(x_2, y_2, z_2)$, remember the tip-minus-tail subtraction rule:</p>
+        $$\vec{PQ} = \vec{OQ} - \vec{OP} = (x_2 - x_1)\hat{i} + (y_2 - y_1)\hat{j} + (z_2 - z_1)\hat{k}$$
+
+        <h3>Direction Angles $(\alpha, \beta, \gamma)$, Direction Cosines $(l, m, n)$ &amp; Direction Ratios $(a, b, c)$</h3>
+        <p>Let position vector $\vec{r} = a\hat{i} + b\hat{j} + c\hat{k}$ make directed positive angles $\alpha, \beta, \gamma \in [0, \pi]$ with the positive $x$-axis, $y$-axis, and $z$-axis respectively! Projecting $\vec{r}$ cleanly onto each coordinate axis yields $a = |\vec{r}|\cos\alpha$, $b = |\vec{r}|\cos\beta$, and $c = |\vec{r}|\cos\gamma$. The three numbers $(a, b, c)$ are called <strong>Direction Ratios (DRs)</strong>—any non-zero multiple $(ka, kb, kc)$ represents the exact same line direction! Conversely, dividing by vector length $|\vec{r}| = \sqrt{a^2+b^2+c^2}$ defines the unique normalized <strong>Direction Cosines (DCs)</strong>:</p>
+        $$l = \cos\alpha = \frac{a}{\sqrt{a^2+b^2+c^2}}, \qquad m = \cos\beta = \frac{b}{\sqrt{a^2+b^2+c^2}}, \qquad n = \cos\gamma = \frac{c}{\sqrt{a^2+b^2+c^2}}$$
+        <p><strong>Fundamental Trigonometric Sum Identity (Guaranteed 1-Mark Proof!):</strong> Notice immediately that unit vector $\hat{r} = \frac{\vec{r}}{|\vec{r}|} = l\hat{i} + m\hat{j} + n\hat{k}$ has magnitude $1$! Squaring components yields $\mathbf{l^2 + m^2 + n^2 = 1}$, equivalently $\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1$, and rewriting $\cos^2\theta = 1 - \sin^2\theta$ yields the classic CBSE identity $\mathbf{\sin^2\alpha + \sin^2\beta + \sin^2\gamma = 2}$! Notice carefully: Direction Cosines of a <em>directed vector</em> are unique, whereas a <em>line</em> without orientation carries two opposite signs $\pm(l, m, n)$! Also, a vector <em>equally inclined to all three axes</em> ($\alpha = \beta = \gamma$) forces $3l^2 = 1 \implies \mathbf{l = m = n = \pm\frac{1}{\sqrt{3}}}$!</p>
+        <p><strong>How Direction Ratios Bridge Straight Into Chapter 11 Three-Dimensional Geometry:</strong> Notice why Direction Cosines and Direction Ratios occupy the exact junction between Vector Algebra (Chapter 10) and 3D Line Equations (Chapter 11)! Suppose you know that a spatial robot arm moves $k$ millimetres along an unscaled direction vector with Direction Ratios $(a, b, c) = (2, -1, 2)$. First normalize $(a, b, c)$ by length $\sqrt{2^2 + (-1)^2 + 2^2} = 3$ to obtain unique Direction Cosines $(l, m, n) = \left(\frac{2}{3}, -\frac{1}{3}, \frac{2}{3}\right)$. Immediately multiplying $k$ by $(l, m, n)$ yields exact spatial coordinates $(x, y, z) = (kl, km, kn)$ along the arm! Moreover, can ANY three arbitrary numbers like $(1/\sqrt{2}, 1/\sqrt{2}, 1/\sqrt{2})$ act as Direction Cosines? Always check the sum of squares first: $\frac{1}{2} + \frac{1}{2} + \frac{1}{2} = \frac{3}{2} \neq 1$, proving geometrically NO line in Euclidean 3D space can simultaneously make $45^\circ$ angles with ALL THREE coordinate axes ($x, y, z$)! Every valid direction cosine triple must satisfy $l^2 + m^2 + n^2 = 1$ identically, and every pair of vectors satisfies $|\vec{r}| = \sqrt{x^2 + y^2 + z^2}$ with scalar components $x, y, z$ vs vector components $x\hat{i}, y\hat{j}, z\hat{k}$ (always distinguish *"scalar components"*—plain real numbers—from *"vector components"* carrying basis unit hats $\hat{i}, \hat{j}, \hat{k}$ when reading Section A MCQs!).</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D rectangular cuboid box displaying position vector r making direction angles alpha, beta, gamma with axes satisfying l^2+m^2+n^2=1">
+              <rect x="14" y="10" width="692" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">3D Position Vector r = xî + yĵ + zk̂ &amp; Direction Cosines l² + m² + n² = 1</text>
+              <!-- 3D Isometric Origin O=(260, 152) -->
+              <line x1="260" y1="152" x2="155" y2="192" stroke="var(--ink)" stroke-width="1.8"/> <!-- +x axis -->
+              <line x1="260" y1="152" x2="455" y2="152" stroke="var(--ink)" stroke-width="1.8"/> <!-- +y axis -->
+              <line x1="260" y1="152" x2="260" y2="52" stroke="var(--ink)" stroke-width="1.8"/>  <!-- +z axis -->
+              <text x="144" y="194" fill="var(--ink)" font-size="11.5" font-weight="700">X</text>
+              <text x="464" y="156" fill="var(--ink)" font-size="11.5" font-weight="700">Y</text>
+              <text x="260" y="45" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">Z</text>
+              <!-- Cuboid: dx=(-65, +24), dy=(+145, 0), dz=(0, -76) -->
+              <!-- Back face & bottom face dashed -->
+              <polygon points="260,152 405,152 340,176 195,176" fill="var(--teal)" fill-opacity="0.08" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <polygon points="260,76 405,76 340,100 195,100" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <line x1="195" y1="176" x2="195" y2="100" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="405" y1="152" x2="405" y2="76" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="340" y1="176" x2="340" y2="100" stroke="var(--teal)" stroke-width="1.6"/>
+              <!-- Vector r from O(260,152) to P(340,100) -->
+              <line x1="260" y1="152" x2="340" y2="100" stroke="var(--rust)" stroke-width="3"/>
+              <polygon points="340,100 330,101 334,109" fill="var(--rust)"/>
+              <circle cx="340" cy="100" r="4" fill="var(--rust)"/>
+              <text x="348" y="96" fill="var(--rust)" font-size="11.5" font-weight="700">P(x, y, z)</text>
+              <!-- Angle arcs to axes -->
+              <text x="220" y="156" fill="var(--plum)" font-size="11" font-weight="700">α</text>
+              <text x="315" y="144" fill="var(--teal)" font-size="11" font-weight="700">β</text>
+              <text x="275" y="114" fill="var(--gold-dark)" font-size="11" font-weight="700">γ</text>
+              <!-- Right side summary -->
+              <text x="565" y="88" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">l = x/|r| = cos α</text>
+              <text x="565" y="110" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="700">m = y/|r| = cos β</text>
+              <text x="565" y="132" text-anchor="middle" fill="var(--gold-dark)" font-size="11.5" font-weight="700">n = z/|r| = cos γ</text>
+              <text x="565" y="162" text-anchor="middle" fill="var(--rust)" font-size="11.5" font-weight="700">Unit Vector r̂ = lî + mĵ + nk̂</text>
+              <text x="360" y="204" text-anchor="middle" fill="var(--muted)" font-size="10.5">Note also sin²α + sin²β + sin²γ = 2 identically for every vector!</text>
+              <text x="698" y="208" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 10.2: Orthogonal cuboid projections relating coordinates $(x, y, z)$, direction cosines $(\cos\alpha, \cos\beta, \cos\gamma)$, and unit direction vector $\hat{r}$.</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 10.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">NCERT Section 10.5 · Section Formula Derivation &amp; Triangle Side Tests</span>
+        <h2>3. Section Formula Proofs, Collinearity &amp; Verifying Right-Angled Triangles</h2>
+        <p><strong>Proof of Internal Section Formula:</strong> Let point $R(\vec{r})$ split segment $AB$ internally in ratio $m : n$ ($\vec{AR} : \vec{RB} = m : n$). Then $n\vec{AR} = m\vec{RB} \implies n(\vec{r} - \vec{a}) = m(\vec{b} - \vec{r})$. Regrouping $\vec{r}$ on LHS yields $(m + n)\vec{r} = m\vec{b} + n\vec{a} \implies \mathbf{\vec{r} = \frac{m\vec{b} + n\vec{a}}{m + n}}$! Swapping $-n$ for $+n$ gives external division $\mathbf{\vec{r} = \frac{m\vec{b} - n\vec{a}}{m - n}}$ ($m \neq n$), while $m=n=1$ yields midpoint $\frac{\vec{a} + \vec{b}}{2}$ and centroid of $\Delta ABC$ gives $\frac{\vec{a}+\vec{b}+\vec{c}}{3}$!</p>
+
+        <h3>Three Fundamental Geometric Theorems Derived from Position Vectors</h3>
+        <ol>
+          <li><strong>Theorem 1 — Why All Three Medians of ANY Triangle Meet at One Point ($2 : 1$ Centroid Proof):</strong> Let vertices $A, B, C$ carry position vectors $\vec{a}, \vec{b}, \vec{c}$. Midpoint $D$ of side $BC$ sits at $\frac{\vec{b} + \vec{c}}{2}$. Consider the point $G$ dividing median $AD$ internally in ratio $2 : 1$ from vertex $A$: applying Section Formula gives $\vec{OG} = \frac{2\left(\frac{\vec{b}+\vec{c}}{2}\right) + 1(\vec{a})}{2 + 1} = \mathbf{\frac{\vec{a} + \vec{b} + \vec{c}}{3}}$! Because this final expression is completely symmetric in $\vec{a}, \vec{b}, \vec{c}$, dividing median $BE$ or $CF$ in ratio $2 : 1$ lands on the EXACT SAME point $G$—proving concurrency of medians in three effortless lines!</li>
+          <li><strong>Theorem 2 — Symmetric Linear Collinearity Criterion ($x\vec{a} + y\vec{b} + z\vec{c} = \vec{0},\; x + y + z = 0$):</strong> Suppose three non-zero scalars $x, y, z$ satisfy BOTH $x\vec{a} + y\vec{b} + z\vec{c} = \vec{0}$ and $x + y + z = 0$. Isolating $z = -(x + y)$ and substituting yields $x\vec{a} + y\vec{b} - (x+y)\vec{c} = \vec{0} \implies \vec{c} = \frac{x\vec{a} + y\vec{b}}{x + y}$, proving directly by Section Formula that point $C$ lies collinearly on line $AB$ dividing it in ratio $y : x$!</li>
+          <li><strong>Theorem 3 — Midpoint Connector Theorem:</strong> Joining the midpoints $P, Q$ of sides $AB, AC$ in $\Delta ABC$ produces displacement $\vec{PQ} = \frac{\vec{a}+\vec{c}}{2} - \frac{\vec{a}+\vec{b}}{2} = \frac{1}{2}(\vec{c} - \vec{b}) = \mathbf{\frac{1}{2}\vec{BC}}$, proving vectorially in one subtraction that segment $PQ$ is parallel to base $BC$ and equals half its length!</li>
+        </ol>
+
+        <div class="def-box">
+          <h3>Worked Examples 10.1 – 10.3 (Right-Angle Verification, Equi-Inclined Vector &amp; Unit Scaling)</h3>
+          <p><strong>Example 10.1 (Checking Right-Angled Triangle Given Position Vectors):</strong> Show that points $A(2\hat{i}-\hat{j}+\hat{k}),\; B(\hat{i}-3\hat{j}-5\hat{k}),\; C(3\hat{i}-4\hat{j}-4\hat{k})$ form vertices of a right-angled triangle!<br>
+          <strong>Solution:</strong> Compute ALL three edge displacement vectors cleanly using tip-minus-tail:
+          $$\vec{AB} = -\hat{i} - 2\hat{j} - 6\hat{k}, \qquad \vec{BC} = 2\hat{i} - \hat{j} + \hat{k}, \qquad \vec{AC} = \hat{i} - 3\hat{j} - 5\hat{k}$$
+          Check two instant conditions (either Pythagoras $|\vec{AB}|^2 = |\vec{BC}|^2 + |\vec{AC}|^2$ OR Dot Product $= 0$!): compute $\vec{BC} \cdot \vec{AC} = (2)(1) + (-1)(-3) + (1)(-5) = 2 + 3 - 5 = \mathbf{0}$! Equivalently $|\vec{AB}|^2 = 1 + 4 + 36 = 41$, while $|\vec{BC}|^2 + |\vec{AC}|^2 = 6 + 35 = 41$! Both confirm right angle at vertex $C$!</p>
+          <p><strong>Example 10.2 (Vector Sum Scaled to Exact Magnitude):</strong> Find a vector of magnitude $5$ units parallel to the resultant of $\vec{a} = 2\hat{i} + 3\hat{j} - \hat{k}$ and $\vec{b} = \hat{i} - 2\hat{j} + \hat{k}$.<br>
+          <strong>Solution:</strong> Resultant $\vec{c} = \vec{a} + \vec{b} = 3\hat{i} + \hat{j} + 0\hat{k}$, with length $|\vec{c}| = \sqrt{9 + 1} = \sqrt{10}$. Unit vector $\hat{c} = \frac{3\hat{i} + \hat{j}}{\sqrt{10}}$. Scale cleanly by $\pm 5$ (watch: "parallel" can mean either $\pm$, though NCERT commonly picks $+5\hat{c}$!): $\mathbf{\frac{15}{\sqrt{10}}\hat{i} + \frac{5}{\sqrt{10}}\hat{j}}$.</p>
+          <p><strong>Example 10.3 (Proving Three Vectors Are Collinear Using Ratios):</strong> Show points $A(1, -2, -8),\; B(5, 0, -2),\; C(11, 3, 7)$ are collinear and find the ratio in which $B$ divides $AC$.<br>
+          <strong>Solution:</strong> $\vec{AB} = 4\hat{i} + 2\hat{j} + 6\hat{k}$ and $\vec{BC} = 6\hat{i} + 3\hat{j} + 9\hat{k}$. Notice $\vec{BC} = \frac{3}{2}\vec{AB}$, proving parallel direction with common anchor point $B$—hence $A, B, C$ lie on one single straight line! Since $|\vec{AB}| : |\vec{BC}| = 2 : 3$, point $B$ divides segment $AC$ internally in ratio $\mathbf{2 : 3}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 10.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">Interactive Vector Lab · Real-Time Angle, Sum &amp; Dot/Cross Canvas</span>
+        <h2>4. Interactive Vector Operations, Angle &amp; Projection Simulator</h2>
+        <p>Experiment live below with two plane vectors $\vec{a}$ and $\vec{b}$! Watch how sliding components updates $|\vec{a}|, |\vec{b}|$, resultant parallelogram $\vec{a} + \vec{b}$, signed angle $\theta$, scalar dot product $\vec{a}\cdot\vec{b}$, signed 2D cross area $a_x b_y - a_y b_x$, and orthogonal projection shadow of $\vec{a}$ onto $\vec{b}$ instantaneously in real time!</p>
+
+        <div class="sn-graph-sim" data-sim-type="vector-2d-ops"></div>
+
+        <h3>Exact Derivations of Triangle Inequality, Cauchy–Schwarz &amp; Vector Law of Cosines</h3>
+        <p>Why does the Dot Product unite Euclidean plane geometry with algebraic coordinates seamlessly? Consider ANY triangle with two coinitial edge vectors $\vec{a}, \vec{b}$ spanning opposite third side $\vec{c} = \vec{a} - \vec{b}$. Compute the squared length of $\vec{c}$ using self-dot product distributivity:
+        $$|\vec{a} - \vec{b}|^2 = (\vec{a} - \vec{b})\cdot(\vec{a} - \vec{b}) = \vec{a}\cdot\vec{a} - 2(\vec{a}\cdot\vec{b}) + \vec{b}\cdot\vec{b} = |\vec{a}|^2 + |\vec{b}|^2 - 2|\vec{a}||\vec{b}|\cos\theta$$
+        Look at that single line: that IS the classical <strong>Law of Cosines ($c^2 = a^2 + b^2 - 2ab\cos\theta$)</strong> proved universally in ONE line! Furthermore, notice that $|\cos\theta| \le 1$ immediately implies the landmark <strong>Cauchy–Schwarz Inequality</strong> $|\vec{a}\cdot\vec{b}| \le |\vec{a}|\,|\vec{b}|$ (turning into strict equality iff $\theta = 0$ or $\pi$, meaning $\vec{a}$ and $\vec{b}$ are collinear!). Substituting $\vec{a}\cdot\vec{b} \le |\vec{a}||\vec{b}|$ back into $|\vec{a}+\vec{b}|^2 = |\vec{a}|^2 + |\vec{b}|^2 + 2\vec{a}\cdot\vec{b}$ immediately proves $|\vec{a}+\vec{b}|^2 \le (|\vec{a}| + |\vec{b}|)^2 \implies \mathbf{|\vec{a} + \vec{b}| \le |\vec{a}| + |\vec{b}|}$ (**Triangle Inequality**): the shortest path between any two points in space is always a straight single vector rather than a two-step detour!</p>
+      </article>
+
+      <!-- TOPIC 10.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">NCERT Section 10.6.1 · Scalar (Dot) Product &amp; Projection Laws</span>
+        <h2>5. Scalar (Dot) Product, Orthogonality, Projections &amp; Dot-Squaring Identities</h2>
+        <p>Given any two non-zero vectors $\vec{a}, \vec{b}$ separated by angle $\theta \in [0, \pi]$, their <strong>scalar (dot) product</strong> produces a <em>real scalar number</em> combining component overlap:</p>
+        $$\vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\theta = a_1 b_1 + a_2 b_2 + a_3 b_3$$
+        <p>Notice three huge geometric superpowers unlocked immediately by the Dot Product:</p>
+        <ol>
+          <li><strong>Angle Between Vectors:</strong> $\cos\theta = \dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}$ ($\theta = 0$ same direction; $\theta = \pi$ opposite; acute if $\vec{a}\cdot\vec{b} &gt; 0$; obtuse if $\vec{a}\cdot\vec{b} &lt; 0$).</li>
+          <li><strong>Exact Perpendicularity Test:</strong> Two non-zero vectors satisfy $\vec{a} \perp \vec{b}$ if and only if $\mathbf{\vec{a}\cdot\vec{b} = 0}$! Hence orthonormal basis pairs satisfy $\hat{i}\cdot\hat{i} = \hat{j}\cdot\hat{j} = \hat{k}\cdot\hat{k} = 1$, while mixed pairs vanish ($\hat{i}\cdot\hat{j} = 0$).</li>
+          <li><strong>Scalar vs Vector Projection (HUGE CBSE Distinction!):</strong> When shining a flashlight perpendicular to $\vec{b}$, the signed shadow length cast by $\vec{a}$ along $\vec{b}$ equals $|\vec{a}|\cos\theta$:
+          $$\text{Scalar Projection of }\vec{a}\text{ on }\vec{b} = \mathbf{\frac{\vec{a} \cdot \vec{b}}{|\vec{b}|} = \vec{a} \cdot \hat{b}}, \qquad \text{Vector Projection of }\vec{a}\text{ on }\vec{b} = \mathbf{\left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b} = (\vec{a}\cdot\hat{b})\hat{b}}$$
+          Look carefully at denominator order! Students lose marks weekly dividing by $|\vec{a}|$ instead of the vector being projected ONTO ($|\vec{b}|$), or returning a scalar when prompted specifically for the <em>projection vector</em>!</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scalar vs Vector projection of a onto b alongside right-hand cross product normal vector n and parallelogram area">
+              <!-- Left Panel: Projection -->
+              <rect x="14" y="10" width="336" height="195" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Projection of Vector a ONTO Vector b</text>
+              <line x1="56" y1="158" x2="312" y2="158" stroke="var(--ink)" stroke-width="2.4"/>
+              <polygon points="312,158 302,153 302,163" fill="var(--ink)"/>
+              <!-- Vector a from (56,158) to (198, 72) -->
+              <line x1="56" y1="158" x2="198" y2="72" stroke="var(--plum)" stroke-width="2.6"/>
+              <polygon points="198,72 188,73 192,81" fill="var(--plum)"/>
+              <!-- Perpendicular drop from (198,72) to (198,158) -->
+              <line x1="198" y1="72" x2="198" y2="158" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Vector projection on b -->
+              <line x1="56" y1="158" x2="198" y2="158" stroke="var(--rust)" stroke-width="4.2"/>
+              <text x="115" y="104" fill="var(--plum)" font-size="11.5" font-weight="700">a</text>
+              <text x="276" y="150" fill="var(--ink)" font-size="11.5" font-weight="700">b</text>
+              <text x="86" y="148" fill="var(--ink)" font-size="11" font-weight="700">θ</text>
+              <text x="128" y="176" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Scalar = (a·b)/|b|  |  Vec = ((a·b)/|b|²)b</text>
+              <text x="182" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">Orthogonal component = a − proj_b(a) ⊥ b!</text>
+
+              <!-- Right Panel: Cross Product Normal n -->
+              <rect x="370" y="10" width="336" height="195" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Cross Product a × b: Perpendicular Normal &amp; Area</text>
+              <!-- Base parallelogram (445,152) -> (575,152) -> (632,108) -> (502,108) -->
+              <polygon points="445,152 575,152 632,108 502,108" fill="var(--gold)" fill-opacity="0.22" stroke="var(--plum)" stroke-width="1.6"/>
+              <line x1="445" y1="152" x2="575" y2="152" stroke="var(--ink)" stroke-width="2.4"/>
+              <line x1="445" y1="152" x2="502" y2="108" stroke="var(--teal)" stroke-width="2.4"/>
+              <!-- Normal up (445,152) -> (445, 58) -->
+              <line x1="445" y1="152" x2="445" y2="58" stroke="var(--rust)" stroke-width="2.8"/>
+              <polygon points="445,58 440,67 450,67" fill="var(--rust)"/>
+              <text x="454" y="68" fill="var(--rust)" font-size="11.5" font-weight="700">a × b (⊥ to both!)</text>
+              <text x="515" y="168" fill="var(--ink)" font-size="11" font-weight="700">a</text>
+              <text x="466" y="124" fill="var(--teal)" font-size="11" font-weight="700">b</text>
+              <text x="546" y="135" text-anchor="middle" fill="var(--plum)" font-size="10.5" font-weight="700">Area = |a × b|</text>
+              <text x="538" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">Unit perpendiculars: ±(a × b) / |a × b|; Notice b × a = −(a × b)!</text>
+              <text x="698" y="200" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 10.3: Orthogonal projection of $\vec{a}$ onto $\vec{b}$ via Dot Product, alongside Right-Hand perpendicular normal and parallelogram area via Cross Product.</div>
+        </div>
+
+        <div class="step-player" data-step-player data-title="Signature CBSE 3-Mark Protocol: Solving |a + b + c|² &amp; Pairwise Dot Sums">
+          <div class="sp-step"><strong>Step 1 — Rewrite Magnitude Squares as Self-Dot Products ($\mathbf{|\vec{u}|^2 = \vec{u}\cdot\vec{u}}$):</strong> Never struggle taking coordinates when vectors are abstract! Whenever given unit or equal magnitudes with $\vec{a} + \vec{b} + \vec{c} = \vec{0}$ (or $|\vec{a} + \vec{b}| = |\vec{a} - \vec{b}|$), immediately square using self-dot!</div>
+          <div class="sp-step"><strong>Step 2 — Expand Symmetrically Using Distributivity &amp; Commutativity:</strong> Take dot of $(\vec{a} + \vec{b} + \vec{c})$ with itself:
+          $$0 = |\vec{a}+\vec{b}+\vec{c}|^2 = |\vec{a}|^2 + |\vec{b}|^2 + |\vec{c}|^2 + 2(\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a})$$</div>
+          <div class="sp-step"><strong>Step 3 — Solve Requested Sum or Angle Cleanly:</strong> For unit vectors ($|\vec{a}|=|\vec{b}|=|\vec{c}|=1$), substituting $1+1+1=3$ instantly gives $\mathbf{\vec{a}\cdot\vec{b} + \vec{b}\cdot\vec{c} + \vec{c}\cdot\vec{a} = -\frac{3}{2}}$! And if $|\vec{a} + \vec{b}| = |\vec{a} - \vec{b}|$, squaring both sides collapses to $4\vec{a}\cdot\vec{b} = 0 \implies \vec{a} \perp \vec{b}$ in two lines!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 10.4 – 10.6 (Perpendicular Orthogonality Parameter, Mutual Zero Sum &amp; Unit Sum Angle)</h3>
+          <p><strong>Example 10.4 (Orthogonal Component Decomposition &amp; Projection):</strong> If $\vec{a} = 2\hat{i}+2\hat{j}+3\hat{k}$, $\vec{b} = -\hat{i}+2\hat{j}+\hat{k}$, $\vec{c} = 3\hat{i}+\hat{j}$, find $\lambda$ so $\vec{a} + \lambda\vec{b}$ is perpendicular to $\vec{c}$, AND find vector projection of $\vec{a}$ on $\vec{b}$.<br>
+          <strong>Solution:</strong> Form $\vec{a} + \lambda\vec{b} = (2-\lambda)\hat{i} + (2+2\lambda)\hat{j} + (3+\lambda)\hat{k}$. Take dot with $\vec{c} = 3\hat{i} + \hat{j} + 0\hat{k}$ equal to $0$: $3(2-\lambda) + 1(2+2\lambda) + 0 = 0 \implies 8 - \lambda = 0 \implies \mathbf{\lambda = 8}$! Next compute $\vec{a}\cdot\vec{b} = -2 + 4 + 3 = 5$ and $|\vec{b}|^2 = 1 + 4 + 1 = 6$: Scalar projection $= \mathbf{\frac{5}{\sqrt{6}}}$, while Vector projection $= \frac{5}{6}(-\hat{i}+2\hat{j}+\hat{k}) = \mathbf{-\frac{5}{6}\hat{i} + \frac{5}{3}\hat{j} + \frac{5}{6}\hat{k}}$!</p>
+          <p><strong>Example 10.5 (Mutual Perpendicularity to $\vec{b}+\vec{c}$):</strong> Three vectors $\vec{a}, \vec{b}, \vec{c}$ satisfy $|\vec{a}|=3, |\vec{b}|=4, |\vec{c}|=5$ and each one is perpendicular to the sum of the other two! Find $|\vec{a}+\vec{b}+\vec{c}|$.<br>
+          <strong>Solution:</strong> Hypotheses state $\vec{a}\cdot(\vec{b}+\vec{c}) = 0$, $\vec{b}\cdot(\vec{c}+\vec{a}) = 0$, and $\vec{c}\cdot(\vec{a}+\vec{b}) = 0$. Adding all three gives $2(\vec{a}\cdot\vec{b}+\vec{b}\cdot\vec{c}+\vec{c}\cdot\vec{a}) = 0$! Hence $|\vec{a}+\vec{b}+\vec{c}|^2 = 3^2 + 4^2 + 5^2 + 0 = 9+16+25 = 50 \implies \mathbf{|\vec{a}+\vec{b}+\vec{c}| = 5\sqrt{2}}$!</p>
+          <p><strong>Example 10.6 (Sum of Two Unit Vectors Stays Unit!):</strong> If $\hat{a} + \hat{b} = \hat{c}$ where all three are unit vectors, find angle between $\hat{a}$ and $\hat{b}$.<br>
+          <strong>Solution:</strong> Square $|\hat{a}+\hat{b}|^2 = |\hat{c}|^2$: $1 + 1 + 2(1)(1)\cos\theta = 1 \implies 2\cos\theta = -1 \implies \cos\theta = -\frac{1}{2} \implies \mathbf{\theta = \frac{2\pi}{3}\; (120^\circ)}$!</p>
+        </div>
+
+        <h3>Physical Applications &amp; Orthogonal Projection Identity</h3>
+        <p>Why do engineering mechanics and computer graphics depend heavily on projections and dot products? First, mechanical <strong>Work Done ($W$)</strong> by a constant force $\vec{F}$ displacing an object along displacement $\vec{d}$ equals $W = \vec{F}\cdot\vec{d} = |\vec{F}||\vec{d}|\cos\theta$ (zero work whenever force acts strictly perpendicular to motion, such as centripetal gravity on circular satellites!). Second, splitting any vector $\vec{a}$ relative to a reference axis direction $\vec{b}$ produces a canonical orthogonal decomposition: $\vec{a} = \vec{a}_\parallel + \vec{a}_\perp$, where parallel component $\vec{a}_\parallel = \left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b}$ acts along the Gram–Schmidt axis and residual perpendicular component $\vec{a}_\perp = \vec{a} - \vec{a}_\parallel$ automatically satisfies $\vec{a}_\perp \cdot \vec{b} = \vec{a}\cdot\vec{b} - \frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}|\vec{b}|^2 = 0$ identically! This exact orthogonal subtraction builds orthonormal coordinate frames in 3D rendering engines, drone attitude sensors, and Principal Component Analysis (PCA) data science pipelines worldwide.</p>
+        <p>Additionally, observe a vital conceptual contrast between Dot and Cross cancellation laws in abstract vector algebra: if $\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}$ for non-zero $\vec{a}$, can you cancel $\vec{a}$ to deduce $\vec{b} = \vec{c}$? No—it proves ONLY $\vec{a} \perp (\vec{b} - \vec{c})$! Likewise, if $\vec{a}\times\vec{b} = \vec{a}\times\vec{c}$, cancelling $\vec{a}$ fails because equality only proves $\vec{a} \parallel (\vec{b} - \vec{c})$ ($\vec{b} - \vec{c} = \lambda\vec{a}$)! Remarkably, however, if BOTH $\vec{a}\cdot\vec{b} = \vec{a}\cdot\vec{c}$ AND $\vec{a}\times\vec{b} = \vec{a}\times\vec{c}$ hold simultaneously for non-zero $\vec{a}$, then vector difference $\vec{b} - \vec{c}$ would have to be BOTH perpendicular AND parallel to $\vec{a}$—forcing $\vec{b} - \vec{c} = \vec{0} \implies \mathbf{\vec{b} = \vec{c}}$ uniquely!</p>
+      </article>
+
+      <!-- TOPIC 10.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">NCERT Section 10.6.2 · Vector (Cross) Product, Areas &amp; Lagrange's Identity</span>
+        <h2>6. Vector (Cross) Product, Determinant Rule, Geometric Areas &amp; Vector Decomposition</h2>
+        <p>Whereas the Dot Product builds a scalar, the <strong>vector (cross) product</strong> $\vec{a} \times \vec{b}$ builds a NEW vector perpendicular to BOTH $\vec{a}$ and $\vec{b}$ according to the Right-Hand Thumb Rule:</p>
+        $$\vec{a} \times \vec{b} = |\vec{a}|\,|\vec{b}|\sin\theta\;\hat{n}, \qquad \text{calculated in 3D via determinant } \vec{a}\times\vec{b} = \begin{vmatrix} \hat{i} &amp; \hat{j} &amp; \hat{k} \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{vmatrix}$$
+        <p>Observe four fundamental algebraic and geometric consequences essential for CBSE board papers:</p>
+        <ul>
+          <li><strong>Anti-Commutativity &amp; Self-Zero Rule:</strong> $\mathbf{\vec{b} \times \vec{a} = -(\vec{a} \times \vec{b})}$, and $\vec{a} \times \vec{a} = \vec{0}$! Cyclic basis products run clockwise: $\hat{i}\times\hat{j} = \hat{k}$, $\hat{j}\times\hat{k} = \hat{i}$, $\hat{k}\times\hat{i} = \hat{j}$ (reversing swaps sign, while $\hat{i}\times\hat{i}=\hat{j}\times\hat{j}=\hat{k}\times\hat{k}=\vec{0}$!).</li>
+          <li><strong>Parallel / Collinear Condition:</strong> Two non-zero vectors are parallel/collinear iff $\mathbf{\vec{a} \times \vec{b} = \vec{0}}$ (useful along with proportional components $a_1/b_1 = a_2/b_2 = a_3/b_3$).</li>
+          <li><strong>Unit Vectors Perpendicular to BOTH $\vec{a}$ and $\vec{b}$ (Also $\vec{a}+\vec{b}$ and $\vec{a}-\vec{b}$):</strong> Equal $\mathbf{\pm \frac{\vec{a} \times \vec{b}}{|\vec{a} \times \vec{b}|}}$! Note BOTH $+$ and $-$ normals exist perpendicular to any plane—check whether question prompts *"a unit vector"* vs *"ALL unit vectors"*!</li>
+          <li><strong>Three Exact Geometric Area Formulas (Read Carefully: Sides vs Diagonals!):</strong>
+            <br>• <strong>Triangle with adjacent edge vectors $\vec{a}, \vec{b}$:</strong> $\text{Area} = \mathbf{\frac{1}{2}|\vec{a} \times \vec{b}|}$. Given 3 vertices $A, B, C$: compute adjacent vectors from one corner first ($\frac{1}{2}|\vec{AB} \times \vec{AC}|$, NEVER raw $\vec{OA} \times \vec{OB}$!).
+            <br>• <strong>Parallelogram with ADJACENT sides $\vec{a}, \vec{b}$:</strong> $\text{Area} = \mathbf{|\vec{a} \times \vec{b}|}$ (NO $\frac{1}{2}$!).
+            <br>• <strong>Parallelogram with DIAGONALS $\vec{d}_1, \vec{d}_2$:</strong> $\text{Area} = \mathbf{\frac{1}{2}|\vec{d}_1 \times \vec{d}_2|}$! (Proof: $\vec{d}_1 = \vec{a}+\vec{b}, \vec{d}_2 = \vec{b}-\vec{a} \implies |\vec{d}_1 \times \vec{d}_2| = |(\vec{a}+\vec{b})\times(\vec{b}-\vec{a})| = |2\vec{a}\times\vec{b}| = 2\text{Area}$!).</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Area comparison: Triangle half cross product vs Parallelogram adjacent sides |a x b| vs Parallelogram diagonals half |d1 x d2|">
+              <!-- Panel 1: Triangle ABC -->
+              <rect x="14" y="10" width="222" height="195" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="125" y="34" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">Triangle ΔABC Area</text>
+              <polygon points="48,154 202,154 114,68" fill="var(--teal)" fill-opacity="0.18" stroke="var(--teal)" stroke-width="2.2"/>
+              <text x="38" y="166" fill="var(--ink)" font-size="11" font-weight="700">A</text>
+              <text x="206" y="166" fill="var(--ink)" font-size="11" font-weight="700">B</text>
+              <text x="114" y="59" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">C</text>
+              <text x="125" y="182" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">½ |AB × AC|</text>
+
+              <!-- Panel 2: Parallelogram Adjacent Sides -->
+              <rect x="249" y="10" width="222" height="195" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--plum)" font-size="12" font-weight="700">Parallelogram (Sides a, b)</text>
+              <polygon points="282,154 402,154 438,76 318,76" fill="var(--plum)" fill-opacity="0.16" stroke="var(--plum)" stroke-width="2.2"/>
+              <text x="342" y="168" fill="var(--ink)" font-size="11" font-weight="700">a</text>
+              <text x="288" y="114" fill="var(--ink)" font-size="11" font-weight="700">b</text>
+              <text x="360" y="182" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="700">NO ½! Area = |a × b|</text>
+
+              <!-- Panel 3: Parallelogram Diagonals -->
+              <rect x="484" y="10" width="222" height="195" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="595" y="34" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">Parallelogram (Diags d₁, d₂)</text>
+              <polygon points="518,154 638,154 674,76 554,76" fill="var(--gold)" fill-opacity="0.16" stroke="var(--muted)" stroke-width="1.6"/>
+              <line x1="518" y1="154" x2="674" y2="76" stroke="var(--rust)" stroke-width="2.3"/>
+              <line x1="638" y1="154" x2="554" y2="76" stroke="var(--teal)" stroke-width="2.3"/>
+              <text x="615" y="98" fill="var(--rust)" font-size="10.5" font-weight="700">d₁</text>
+              <text x="572" y="102" fill="var(--teal)" font-size="10.5" font-weight="700">d₂</text>
+              <text x="595" y="182" text-anchor="middle" fill="var(--rust)" font-size="11.5" font-weight="700">Area = ½ |d₁ × d₂|</text>
+              <text x="698" y="200" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 10.4: Exact visual comparison preventing the #1 Ch 10 area blunder ($\frac{1}{2}$ factor applies to Triangles AND Diagonal-specified Parallelograms, NOT adjacent-side Parallelograms!).</div>
+        </div>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Click any Key Vector Algebra Law below to inspect Formula, Condition &amp; Lagrange Bridge:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="Direction Cosines" data-meaning="$l^2 + m^2 + n^2 = 1$ ($\sum \sin^2\alpha = 2$)" data-unit="Unit vector = lî + mĵ + nk̂" data-unit-label="Proof" data-note="Equally inclined axes give l = m = n = ±1/√3.">DC Identity</button>
+            <button type="button" class="fe-chip" data-var="Scalar vs Vector Proj" data-meaning="Scalar: $\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|}$; Vector: $\left(\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|^2}\right)\vec{b}$" data-unit="Project ONTO b → |b| bottom" data-unit-label="Order" data-note="Divide strictly by magnitude of the target vector b, never a!">Projections</button>
+            <button type="button" class="fe-chip" data-var="Unit ⊥ Normal" data-meaning="$\pm \dfrac{\vec{a} \times \vec{b}}{|\vec{a} \times \vec{b}|}$" data-unit="Orthogonal to BOTH a &amp; b" data-unit-label="Rule" data-note="Multiply by scalar λ to obtain any required magnitude λ!">Normal Vector</button>
+            <button type="button" class="fe-chip" data-var="Lagrange Identity" data-meaning="$|\vec{a} \times \vec{b}|^2 + (\vec{a} \cdot \vec{b})^2 = |\vec{a}|^2 |\vec{b}|^2$" data-unit="Proves via sin²θ + cos²θ = 1!" data-unit-label="Identity" data-note="Instantly links |a×b| to |a·b| without finding angle θ!">Dot-Cross Link</button>
+            <button type="button" class="fe-chip" data-var="Area (Sides vs Diag)" data-meaning="Triangle: $\frac{1}{2}|\vec{AB}\times\vec{AC}|$; Para Sides: $|\vec{a}\times\vec{b}|$; Para Diags: $\frac{1}{2}|\vec{d}_1\times\vec{d}_2|$" data-unit="Always positive scalar" data-unit-label="Measure" data-note="Check carefully whether problem specifies adjacent edges or diagonals!">Areas Summary</button>
+            <button type="button" class="fe-chip" data-var="Basis Magnitude Σ" data-meaning="$|\vec{a}\times\hat{i}|^2 + |\vec{a}\times\hat{j}|^2 + |\vec{a}\times\hat{k}|^2 = 2|\vec{a}|^2$" data-unit="Evaluate a₁² + a₂² + a₃² twice!" data-unit-label="MCQ Trick" data-note="Also: (a·î)î + (a·ĵ)ĵ + (a·k̂)k̂ = a identically!">Component Sum</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 10.7 – 10.10 (Cross Condition Vector Find, Decomposing Parallel + Perpendicular, Lagrange &amp; Diagonals)</h3>
+          <p><strong>Example 10.7 (Signature CBSE 5-Mark Unknown Vector $\vec{d}$ Solving $\vec{d} \perp \vec{a}, \vec{b}$ &amp; $\vec{d}\cdot\vec{c} = 15$):</strong> Let $\vec{a} = \hat{i}+4\hat{j}+2\hat{k}$, $\vec{b} = 3\hat{i}-2\hat{j}+7\hat{k}$, $\vec{c} = 2\hat{i}-\hat{j}+4\hat{k}$. Find a vector $\vec{d}$ perpendicular to BOTH $\vec{a}$ and $\vec{b}$, and satisfying $\vec{c}\cdot\vec{d} = 15$.<br>
+          <strong>Solution:</strong> Because $\vec{d} \perp \vec{a}$ AND $\vec{d} \perp \vec{b}$, $\vec{d}$ MUST be parallel to cross product $\vec{a}\times\vec{b}$! Compute $\vec{a}\times\vec{b} = \begin{vmatrix}\hat{i}&amp;\hat{j}&amp;\hat{k}\\1&amp;4&amp;2\\3&amp;-2&amp;7\end{vmatrix} = 32\hat{i} - 1\hat{j} - 14\hat{k}$. Set $\vec{d} = \lambda(32\hat{i} - \hat{j} - 14\hat{k})$. Enforce $\vec{c}\cdot\vec{d} = 15$:
+          $$\lambda\bigl[2(32) + (-1)(-1) + 4(-14)\bigr] = 15 \implies \lambda(64 + 1 - 56) = 15 \implies 9\lambda = 15 \implies \lambda = \frac{5}{3}$$
+          Therefore $\mathbf{\vec{d} = \frac{5}{3}(32\hat{i} - \hat{j} - 14\hat{k})}$ (way faster and cleaner than solving $3\times 3$ linear equations in $d_1, d_2, d_3$!).</p>
+
+          <p><strong>Example 10.8 (Splitting $\vec{\beta} = \vec{\beta}_1 + \vec{\beta}_2$ Into Parallel &amp; Perpendicular Parts!):</strong> Express $\vec{\beta} = 2\hat{i}+\hat{j}-3\hat{k}$ as $\vec{\beta}_1 + \vec{\beta}_2$ where $\vec{\beta}_1 \parallel \vec{\alpha}$ ($\vec{\alpha} = 3\hat{i}-\hat{j}$) and $\vec{\beta}_2 \perp \vec{\alpha}$.<br>
+          <strong>Solution:</strong> Since $\vec{\beta}_1 \parallel \vec{\alpha}$, $\vec{\beta}_1$ is literally the vector projection of $\vec{\beta}$ onto $\vec{\alpha}$! Put $\vec{\beta}_1 = \lambda\vec{\alpha} = 3\lambda\hat{i} - \lambda\hat{j}$. Then $\vec{\beta}_2 = \vec{\beta} - \vec{\beta}_1 = (2 - 3\lambda)\hat{i} + (1 + \lambda)\hat{j} - 3\hat{k}$. Enforce $\vec{\beta}_2\cdot\vec{\alpha} = 0$: $3(2 - 3\lambda) - 1(1 + \lambda) + 0 = 0 \implies 5 - 10\lambda = 0 \implies \lambda = \frac{1}{2}$. Hence $\mathbf{\vec{\beta}_1 = \frac{3}{2}\hat{i} - \frac{1}{2}\hat{j}}$ and $\mathbf{\vec{\beta}_2 = \frac{1}{2}\hat{i} + \frac{3}{2}\hat{j} - 3\hat{k}}$ (check sum $= \vec{\beta}$ and dot $= 0$!).</p>
+
+          <p><strong>Example 10.9 (Lagrange's Identity Quick Solver):</strong> Two vectors $\vec{a}, \vec{b}$ satisfy $|\vec{a}| = 10, |\vec{b}| = 2$, and $\vec{a}\cdot\vec{b} = 12$. Find $|\vec{a} \times \vec{b}|$!<br>
+          <strong>Solution:</strong> Apply Lagrange's Identity $|\vec{a}\times\vec{b}|^2 + (\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2$: $|\vec{a}\times\vec{b}|^2 + 12^2 = 10^2 \cdot 2^2 = 400 \implies |\vec{a}\times\vec{b}|^2 = 400 - 144 = 256 \implies \mathbf{|\vec{a}\times\vec{b}| = 16}$!</p>
+
+          <p><strong>Example 10.10 (Triangle &amp; Diagonal Parallelogram Combined):</strong> Find area of $\Delta ABC$ with vertices $A(1, 1, 2), B(2, 3, 5), C(1, 5, 5)$ AND find area of parallelogram whose diagonals are $\vec{d}_1 = 3\hat{i}+\hat{j}-2\hat{k}$ and $\vec{d}_2 = \hat{i}-3\hat{j}+4\hat{k}$.<br>
+          <strong>Solution:</strong> First $\vec{AB} = \hat{i}+2\hat{j}+3\hat{k}$ and $\vec{AC} = 0\hat{i}+4\hat{j}+3\hat{k}$. Cross $\vec{AB}\times\vec{AC} = (6-12)\hat{i} - (3-0)\hat{j} + (4-0)\hat{k} = -6\hat{i} - 3\hat{j} + 4\hat{k} \implies \text{Area}(\Delta ABC) = \frac{1}{2}\sqrt{36+9+16} = \mathbf{\frac{\sqrt{61}}{2}\text{ sq units}}$. Second, diagonals cross $\vec{d}_1\times\vec{d}_2 = -2\hat{i}-14\hat{j}-10\hat{k} \implies \text{Area} = \frac{1}{2}\sqrt{4+196+100} = \frac{1}{2}\sqrt{300} = \mathbf{5\sqrt{3}\text{ sq units}}$!</p>
+
+          <p><strong>Example 10.11 (Vector Derivation of Law of Sines &amp; Cosine of Angle Between Diagonals of a Cube!):</strong> First, in any triangle $\Delta ABC$ with directed side vectors $\vec{a} + \vec{b} + \vec{c} = \vec{0}$ (walking around all three sides), take the cross product of $\vec{a}+\vec{b}+\vec{c}=\vec{0}$ first with $\vec{a}$ and then with $\vec{b}$! Crossing with $\vec{a}$ yields $\vec{a}\times\vec{a} + \vec{a}\times\vec{b} + \vec{a}\times\vec{c} = \vec{0} \implies \vec{a}\times\vec{b} = \vec{c}\times\vec{a}$; crossing with $\vec{b}$ gives $\vec{a}\times\vec{b} = \vec{b}\times\vec{c}$! Equal vectors carry identical magnitudes: $|\vec{a}\times\vec{b}| = |\vec{b}\times\vec{c}| = |\vec{c}\times\vec{a}| \implies ab\sin(\pi - C) = bc\sin(\pi - A) = ca\sin(\pi - B)$. Dividing evenly by $abc$ immediately proves the classical <strong>Sine Rule</strong> $\mathbf{\frac{\sin A}{a} = \frac{\sin B}{b} = \frac{\sin C}{c}}$! Second, find the angle between ANY two main diagonals of a unit cube: orient corner at origin along axes giving one diagonal $\vec{d}_1 = \hat{i} + \hat{j} + \hat{k}$ and adjacent main diagonal $\vec{d}_2 = -\hat{i} + \hat{j} + \hat{k}$. Their dot product evaluates to $\vec{d}_1\cdot\vec{d}_2 = -1 + 1 + 1 = 1$, while $|\vec{d}_1| = |\vec{d}_2| = \sqrt{3}$, delivering exact angle $\mathbf{\cos\theta = \frac{1}{3} \implies \theta = \cos^{-1}\left(\frac{1}{3}\right)}$!</p>
+
+          <p><strong>Example 10.12 (Symmetric Component Extraction via $\vec{a} = (\vec{a}\cdot\hat{i})\hat{i} + \dots$ &amp; Coplanar Condition via Vectors):</strong> Show geometrically why four points $A, B, C, D$ lie inside a common flat plane without using deleted scalar triple product notation, AND verify angle-bisector direction between $\hat{a}$ and $\hat{b}$! Notice: two vectors $\vec{a}$ and $\vec{b}$ form an equilateral rhombus whenever normalized to equal length ($\hat{a}$ and $\hat{b}$)! Because the diagonal of any rhombus bisects its vertex angle symmetrically, the direction bisecting the internal angle between ANY two vectors $\vec{a}$ and $\vec{b}$ is given cleanly by summing their unit vectors: $\mathbf{\hat{a} + \hat{b}}$ (while $\hat{a} - \hat{b}$ bisects the exterior angle perpendicularly)! Finally, when testing whether three displacement vectors $\vec{u} = \vec{AB}, \vec{v} = \vec{AC}, \vec{w} = \vec{AD}$ lie inside one plane without triple products, check directly whether $\vec{w} = \alpha\vec{u} + \beta\vec{v}$ has consistent real solutions $(\alpha, \beta)$ across all three $\hat{i}, \hat{j}, \hat{k}$ components—directly verifying whether $\vec{AD}$ stays inside the 2D span of $\vec{AB}$ and $\vec{AC}$!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 7 CBSE Chapter 10 Mistakes &amp; Quick Pre-Exam Self-Check</h3>
+          <ol>
+            <li><strong>Mistake 1 (Dropping $\frac{1}{2}$ on Diagonals vs Keeping $\frac{1}{2}$ on Sides):</strong> Adjacent sides of parallelogram give $|\vec{a}\times\vec{b}|$ (NO $\frac{1}{2}$); Diagonals give $\frac{1}{2}|\vec{d}_1\times\vec{d}_2|$!</li>
+            <li><strong>Mistake 2 (Cross-Multiplying Position Vectors Directly for Triangle Area):</strong> Given vertices $A, B, C$, NEVER take $\frac{1}{2}|\vec{OA}\times\vec{OB}|$—ALWAYS form displacement sides $\vec{AB} = \vec{OB}-\vec{OA}$ and $\vec{AC} = \vec{OC}-\vec{OA}$ from one vertex first!</li>
+            <li><strong>Mistake 3 (Wrong Denominator in Projection of $\vec{a}$ on $\vec{b}$):</strong> Always divide by $|\vec{b}|$ (scalar proj) or $|\vec{b}|^2$ (vector proj)—whichever vector appears AFTER *"on"* or *"along"*!</li>
+            <li><strong>Mistake 4 (Forgetting Negative Middle Sign in $3\times 3$ Cross Product Determinant):</strong> Always place MINUS before $\hat{j}$: $\hat{i}(\dots) \mathbf{- \hat{j}}(\dots) + \hat{k}(\dots)$!</li>
+            <li><strong>Mistake 5 (Confusing $\vec{a}\times\vec{b} = \vec{b}\times\vec{a}$):</strong> Cross product is anti-commutative ($\vec{b}\times\vec{a} = -\vec{a}\times\vec{b}$) and $\vec{a}\times\vec{b} = \vec{0}$ means parallel/zero, NOT $\vec{a}=\vec{b}$!</li>
+            <li><strong>Mistake 6 (Writing Unit Perpendicular as Only Positive):</strong> When finding a unit vector perpendicular to both $\vec{a}$ and $\vec{b}$ (or $\vec{a}+\vec{b}$ &amp; $\vec{a}-\vec{b}$), remember $\pm\frac{\vec{u}\times\vec{v}}{|\vec{u}\times\vec{v}|}$!</li>
+            <li><strong>Mistake 7 (Mixing Dot Squaring Inside Abstract Proofs):</strong> Never write $(\vec{a}\cdot\vec{b})^2 = |\vec{a}|^2|\vec{b}|^2$ (equality fails unless angle is $0$ or $\pi$—remember $|\vec{a}\cdot\vec{b}| \le |\vec{a}||\vec{b}|$ Cauchy–Schwarz inequality!).</li>
+          </ol>
+          <p><strong>Rapid Self-Check:</strong> Simplify $\hat{i}\cdot(\hat{j}\times\hat{k}) + \hat{j}\cdot(\hat{i}\times\hat{k}) + \hat{k}\cdot(\hat{i}\times\hat{j})$ and compute $|\vec{a}\times\hat{i}|^2 + |\vec{a}\times\hat{j}|^2 + |\vec{a}\times\hat{k}|^2$ when $|\vec{a}| = 3$. Look immediately: (1) $\hat{j}\times\hat{k}=\hat{i}$ ($\to 1$), $\hat{i}\times\hat{k}=-\hat{j}$ ($\to -1$), $\hat{i}\times\hat{j}=\hat{k}$ ($\to +1$): sum $= 1 - 1 + 1 = \mathbf{1}$! (2) $(a_2^2+a_3^2)+(a_1^2+a_3^2)+(a_1^2+a_2^2) = 2|\vec{a}|^2 = 2(9) = \mathbf{18}$!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 10.13 – 10.14 (Geometric Proof of Cross-Product Diagonals &amp; Dot–Cross Inequality Mastery)</h3>
+          <p><strong>Example 10.13 (Complete Proof Why Parallelogram Area from Diagonals Has $\frac{1}{2}$ Factor &amp; Testing Parallelogram vs Rhombus vs Rectangle):</strong> Prove rigorously that if $\vec{d}_1$ and $\vec{d}_2$ represent the diagonal vectors of a parallelogram with adjacent edge vectors $\vec{a}$ and $\vec{b}$, then enclosed Area $= \frac{1}{2}|\vec{d}_1 \times \vec{d}_2|$. Furthermore, test whether four points $P(1, 2, -1)$, $Q(3, 0, 1)$, $R(2, 5, 3)$, $S(0, 7, 1)$ form a parallelogram, rectangle, or rhombus!<br>
+          <strong>Solution:</strong> By the Parallelogram Law of vector addition, forward diagonal equals $\vec{d}_1 = \vec{a} + \vec{b}$ and backward diagonal equals $\vec{d}_2 = \vec{b} - \vec{a}$! Take their vector cross product carefully using distributivity and anti-commutativity ($\vec{b}\times\vec{a} = -\vec{a}\times\vec{b}$):
+          $$\vec{d}_1 \times \vec{d}_2 = (\vec{a} + \vec{b}) \times (\vec{b} - \vec{a}) = \vec{a}\times\vec{b} - (\vec{a}\times\vec{a}) + (\vec{b}\times\vec{b}) - \vec{b}\times\vec{a} = \vec{a}\times\vec{b} - \vec{0} + \vec{0} + \vec{a}\times\vec{b} = 2(\vec{a} \times \vec{b})$$
+          Taking Euclidean magnitude on both sides produces $|\vec{d}_1 \times \vec{d}_2| = 2|\vec{a} \times \vec{b}| = 2(\text{Area}) \implies \mathbf{\text{Area} = \frac{1}{2}|\vec{d}_1 \times \vec{d}_2|}$! Now test $P, Q, R, S$: $\vec{PQ} = (3-1)\hat{i} + (0-2)\hat{j} + (1+1)\hat{k} = 2\hat{i} - 2\hat{j} + 2\hat{k}$, and $\vec{SR} = (2-0)\hat{i} + (5-7)\hat{j} + (3-1)\hat{k} = 2\hat{i} - 2\hat{j} + 2\hat{k}$! Since opposite edge vectors satisfy $\vec{PQ} = \vec{SR}$, $PQRS$ is 100% a parallelogram! Check adjacent angle dot product with $\vec{PS} = -\hat{i} + 5\hat{j} + 2\hat{k}$: $\vec{PQ}\cdot\vec{PS} = -2 - 10 + 4 = -8 \neq 0$ (not a rectangle!), and $|\vec{PQ}| = \sqrt{12} \neq \sqrt{30} = |\vec{PS}|$ (not a rhombus!). Therefore $PQRS$ is strictly an oblique parallelogram of area $|\vec{PQ}\times\vec{PS}| = |-14\hat{i}-6\hat{j}+8\hat{k}| = \mathbf{2\sqrt{74}\text{ sq units}}$!</p>
+
+          <p><strong>Example 10.14 (Mechanical Torque Application &amp; Zero-Condition Equivalence Proof):</strong> In rigid-body rotational mechanics, torque $\vec{\tau} = \vec{r} \times \vec{F}$ measures twisting tendency around pivot $O$. Find torque around point $A(1, -1, 2)$ produced by force $\vec{F} = 2\hat{i} - 3\hat{j} + 4\hat{k}$ acting at point $B(3, 2, -1)$, AND verify when $\vec{a}\times\vec{b} = \vec{c}\times\vec{d}$ with $\vec{a}\times\vec{c} = \vec{b}\times\vec{d}$ forces $\vec{a} - \vec{d}$ parallel to $\vec{b} - \vec{c}$!<br>
+          <strong>Solution:</strong> First compute moment arm vector from pivot $A$ to application point $B$: $\vec{r} = \vec{AB} = (3-1)\hat{i} + (2+1)\hat{j} + (-1-2)\hat{k} = 2\hat{i} + 3\hat{j} - 3\hat{k}$. Compute determinant cross product: $\vec{\tau} = \vec{r}\times\vec{F} = (12 - 9)\hat{i} - (8 + 6)\hat{j} + (-6 - 6)\hat{k} = \mathbf{3\hat{i} - 14\hat{j} - 12\hat{k}}$ (with torque magnitude $\sqrt{9 + 196 + 144} = \sqrt{349}$). Second, evaluate $(\vec{a} - \vec{d}) \times (\vec{b} - \vec{c})$ by expanding carefully:
+          $$(\vec{a} - \vec{d})\times(\vec{b} - \vec{c}) = (\vec{a}\times\vec{b}) - (\vec{a}\times\vec{c}) - (\vec{d}\times\vec{b}) + (\vec{d}\times\vec{c})$$
+          Apply anti-commutativity $-\vec{d}\times\vec{b} = +\vec{b}\times\vec{d}$ and $+\vec{d}\times\vec{c} = -\vec{c}\times\vec{d}$: substituting the two given equalities $\vec{a}\times\vec{b} = \vec{c}\times\vec{d}$ and $\vec{a}\times\vec{c} = \vec{b}\times\vec{d}$ cancels every pair identically to $\vec{0}$, proving $\vec{a} - \vec{d} \parallel \vec{b} - \vec{c}$! Notice how mastering both algebraic cancellations and geometric normal products ensures rapid, confident accuracy on every Section B, C, and E board exam question in Vector Algebra, while preparing the complete algebraic toolkit needed seamlessly in Chapter 11 Three-Dimensional Geometry for line equations, skew-line shortest distances, and perpendicular intersections!</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../differential-equations/long-notes.html">← Ch 09: Differential Equations</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../three-dimensional-geometry/long-notes.html">Ch 11: Three-Dimensional Geometry →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

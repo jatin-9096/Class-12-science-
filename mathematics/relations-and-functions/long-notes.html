@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="relations-and-functions">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="5,000+ word CBSE rationalised Class 12 masterclass with formal quantifier proofs, vacuous edge cases, Equivalence Partition Theorem, 5 exact SVG plots, and 2 live interactive Horizontal Line Test &amp; Bijection simulators.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/relations-and-functions/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Relations and Functions Long Notes | Class 12 Maths — Shorveer Notes">
+  <meta property="og:description" content="5,000+ word CBSE rationalised Class 12 masterclass with formal quantifier proofs, vacuous edge cases, Equivalence Partition Theorem, 5 exact SVG plots, and 2 live interactive Horizontal Line Test &amp; Bijection simulators.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/relations-and-functions/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Relations and Functions Long Notes | Class 12 Maths — Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>Class 12 Mathematics · Chapter 1</span>
+      </div>
+      <h1>Relations and Functions — Ultra-Deep NCERT Masterclass</h1>
+      <p class="ch-hero-desc">5,000+ word CBSE rationalised Class 12 masterclass with formal quantifier proofs, vacuous edge cases, Equivalence Partition Theorem, 5 exact SVG plots, and 2 live interactive Horizontal Line Test &amp; Bijection simulators.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Class 12 Mathematics · Chapter 1 · Relations and Functions):</strong> Strictly aligned with CBSE rationalised NCERT Sections 1.1–1.3: Cartesian Products, Types of Relations (Empty, Universal, Identity, Reflexive, Symmetric, Transitive), Vacuous Truth &amp; Edge Cases, Equivalence Relations, Complete Proof of the Equivalence Class Partition Theorem, Congruence Modulo $n$, $\mathbb{N} \times \mathbb{N}$ Ordered-Pair Relations, Functions (One–One / Injective, Many–One, Onto / Surjective, Into, Bijective), Domain &amp; Codomain Restriction Methods, Finite-Set Pigeonhole Theorem, and Exact Combinatorial Counting Formulas. <em>Rationalised Note:</em> Composition of Functions, Invertibility Exercises, and Binary Operations were deleted by NCERT/CBSE and are excluded from board exam scope.
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Relations and Functions">
+        <span class="qj-title">Jump to Masterclass Topic</span>
+        <a href="#t1">1.1 Set Foundations &amp; Quantifiers</a>
+        <a href="#t2">1.2 Edge Cases &amp; Matrix/Digraph View</a>
+        <a href="#t3">1.3 Equivalence &amp; Partition Proof</a>
+        <a href="#t4">1.4 Orders &amp; N×N Tuple Proofs</a>
+        <a href="#t5">1.5 Function Taxonomy &amp; Simulator</a>
+        <a href="#t6">1.6 Bijective Domain Cuts &amp; Explorer</a>
+        <a href="#t7">1.7 Finite vs Infinite Pigeonhole</a>
+        <a href="#t8">1.8 Counting Derivations &amp; Drill</a>
+      </nav>
+
+      <!-- TOPIC 1.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Sections 1.1 – 1.2 · Set-Theoretic Foundations</span>
+        <h2>1. Ordered Pairs, Cartesian Products, Binary Relations &amp; Quantifiers</h2>
+        <p>Mathematics formalises relationships between objects using sets of ordered tuples. Unlike an unordered pair $\{a, b\}$ where $\{a, b\} = \{b, a\}$, an <strong>ordered pair $(a, b)$</strong> attaches strict priority to slot position: $(a, b) = (c, d) \iff a = c \text{ and } b = d$. Thus $(1, 2) \neq (2, 1)$ whenever $1 \neq 2$.</p>
+        <p>Given two non-empty sets $A$ and $B$, their <strong>Cartesian product</strong> is the complete collection of ordered pairs drawn from $A$ first and $B$ second:
+        $$A \times B = \{(a, b) : a \in A \;\text{and}\; b \in B\}$$
+        If $A$ has finite cardinality $|A| = p$ and $B$ has cardinality $|B| = q$, every first coordinate admits $p$ choices and every second coordinate admits $q$ choices independently, producing $|A \times B| = pq$. Since every subset of a set of size $k$ can be formed in $2^k$ ways (including or excluding each element independently), the total number of subsets of $A \times B$—and therefore the total number of binary relations from $A$ to $B$—equals $2^{pq}$.</p>
+        <p>A <strong>binary relation $R$ from set $A$ to set $B$</strong> is simply any subset $R \subseteq A \times B$. When $B = A$, we say $R \subseteq A \times A$ is a <strong>relation on set $A$</strong>. For any pair $(a, b) \in R$, we write $a R b$ (read "$a$ is $R$-related to $b$"); when $(a, b) \notin R$, we write $a \not R b$. Three sets immediately accompany any relation $R$ from $A$ to $B$:</p>
+        <ul>
+          <li><strong>Domain of $R$:</strong> $\operatorname{Dom}(R) = \{a \in A : \exists\, b \in B \text{ such that } (a, b) \in R\}$ — the set of all first coordinates appearing in $R$. Clearly $\operatorname{Dom}(R) \subseteq A$.</li>
+          <li><strong>Range of $R$:</strong> $\operatorname{Range}(R) = \{b \in B : \exists\, a \in A \text{ such that } (a, b) \in R\}$ — the set of all second coordinates appearing in $R$. Clearly $\operatorname{Range}(R) \subseteq B$.</li>
+          <li><strong>Codomain of $R$:</strong> The entire destination set $B$ itself, regardless of which elements actually participate in pairs of $R$. Notice carefully that $\operatorname{Range}(R)$ is always a subset of the codomain, never the reverse.</li>
+        </ul>
+
+        <h3>Formal Quantifier Classification of Relations on a Non-Empty Set $A$</h3>
+        <p>CBSE proofs expect exact universal ($\forall$) and existential ($\exists$) quantifier logic—not vague intuition. Suppose $A \neq \phi$ and $R \subseteq A \times A$:</p>
+        <ol>
+          <li><strong>Empty (Void) Relation ($\phi$):</strong> $R = \phi \subset A \times A$. No element of $A$ is related to any element of $A$. For example, if $A$ is the set of all students in a boys' school and $R = \{(a, b) : a \text{ is sister of } b\}$, then $R = \phi$.</li>
+          <li><strong>Universal Relation ($A \times A$):</strong> Every element of $A$ relates to every element of $A$. For example, on real numbers $R = \{(a, b) \in \mathbb{R}^2 : |a - b| \ge 0\} = \mathbb{R} \times \mathbb{R}$, because absolute value is always non-negative. Both $\phi$ and $A \times A$ are termed <em>trivial relations</em>.</li>
+          <li><strong>Identity Relation ($I_A$):</strong> Defined uniquely as $I_A = \{(a, a) : a \in A\}$. Every element relates exclusively to itself and to no other element. Note $|I_A| = |A| = n$.</li>
+          <li><strong>Reflexive Relation:</strong> $R$ is reflexive on $A$ iff $\forall\, a \in A,\; (a, a) \in R$. Algebraically, $I_A \subseteq R$. Failing at even a <strong>single</strong> element $x_0 \in A$ with $(x_0, x_0) \notin R$ kills reflexivity across the whole set.</li>
+          <li><strong>Symmetric Relation:</strong> $R$ is symmetric iff $\forall\, a, b \in A,\; (a, b) \in R \implies (b, a) \in R$. Algebraically, $R = R^{-1}$, where the inverse relation $R^{-1} = \{(b, a) : (a, b) \in R\}$.</li>
+          <li><strong>Transitive Relation:</strong> $R$ is transitive iff $\forall\, a, b, c \in A,\; \bigl[(a, b) \in R \;\text{and}\; (b, c) \in R\bigr] \implies (a, c) \in R$. Every two-step path $a \to b \to c$ inside $R$ demands the direct chord $a \to c$ inside $R$.</li>
+        </ol>
+
+        <div class="def-box">
+          <h3>Worked Example 1.1 — Quantifier Audit on a Small Explicit Finite Set</h3>
+          <p><strong>Problem:</strong> Let $A = \{1, 2, 3, 4\}$ and $R = \{(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (1, 3), (3, 1)\}$. Determine domain, range, and check whether $R$ is reflexive, symmetric, transitive, or identity.</p>
+          <p><strong>Step-by-Step Solution:</strong><br>
+          (1) <em>Domain &amp; Range:</em> All four elements $1, 2, 3, 4$ appear in both positions, so $\operatorname{Dom}(R) = \operatorname{Range}(R) = \{1, 2, 3, 4\} = A$.<br>
+          (2) <em>Identity Check:</em> Since $(1, 2) \in R$ with $1 \neq 2$, $R \neq I_A$ (NOT identity).<br>
+          (3) <em>Reflexivity Check:</em> $I_A = \{(1,1), (2,2), (3,3), (4,4)\} \subseteq R$, so $R$ is <strong>Reflexive</strong>.<br>
+          (4) <em>Symmetry Check:</em> Diagonal pairs reverse to themselves; $(1,2)\leftrightarrow(2,1)$ and $(1,3)\leftrightarrow(3,1)$ are both paired in $R$, so $R$ is <strong>Symmetric</strong>.<br>
+          (5) <em>Transitivity Check:</em> Look for composable non-diagonal chains! Consider $(2, 1) \in R$ and $(1, 3) \in R$. For transitivity, we require $(2, 3) \in R$. However, $(2, 3) \notin R$! Likewise $(3, 1) \in R$ and $(1, 2) \in R$ fail because $(3, 2) \notin R$. Hence $R$ is <strong>NOT Transitive</strong> (and therefore NOT an equivalence relation).</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 1.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Edge Cases · Matrix Representation &amp; Vacuous Logic</span>
+        <h2>2. Subtle Edge Cases, Digraphs, Boolean Matrices &amp; Vacuous Truth Traps</h2>
+        <p>Why do students frequently lose marks in 1-mark MCQs and Assertion–Reason questions on Chapter 1? Almost always because they replace mathematical implication ($P \implies Q$) with everyday intuition! Let us dissect every edge case rigorously.</p>
+        <h3>(A) The Truth-Table Law Behind Symmetry &amp; Transitivity</h3>
+        <p>In propositional logic, the conditional statement $P \implies Q$ evaluates to <strong>FALSE ONLY when $P$ is TRUE and $Q$ is FALSE</strong>. Whenever hypothesis $P$ is FALSE, the implication $P \implies Q$ is automatically <strong>TRUE (called vacuously true)</strong>! Apply this ironclad law directly:</p>
+        <ul>
+          <li><strong>Why Empty Relation $\phi$ on $A = \{1, 2, 3\}$ Is Symmetric and Transitive, Yet Never Reflexive:</strong><br>
+          <em>Reflexive?</em> Demands $\forall\, a \in A,\; (a, a) \in \phi$. Pick $a = 1 \in A$: $(1, 1) \notin \phi$! Note there is NO conditional "if" inside reflexivity when $A \neq \phi$—all $(a, a)$ must unconditionally exist! Hence $\phi$ is <strong>NOT reflexive</strong> whenever $A \neq \phi$. (Strictly speaking, on the empty set $A = \phi$ itself, $\phi$ becomes vacuously reflexive too, though CBSE defines relations strictly on <em>non-empty</em> sets $A \neq \phi$.)<br>
+          <em>Symmetric?</em> Hypothesis $P$: "$(a, b) \in \phi$". Since $\phi$ holds zero pairs, $P$ is ALWAYS FALSE. Thus $P \implies Q$ is <strong>vacuously TRUE</strong>! Hence $\phi$ IS <strong>symmetric</strong>.<br>
+          <em>Transitive?</em> Hypothesis $P$: "$(a, b) \in \phi \land (b, c) \in \phi$". Again $P$ is ALWAYS FALSE, making $P \implies Q$ <strong>vacuously TRUE</strong>! Hence $\phi$ IS <strong>transitive</strong>!</li>
+          <li><strong>Isolated Edge Transitivity Trap ($R = \{(1, 2)\}$ on $A = \{1, 2, 3\}$):</strong><br>
+          Is $R = \{(1, 2)\}$ reflexive? No. Symmetric? No, $(2, 1) \notin R$. Is $R$ <strong>transitive</strong>? Let us hunt for a counterexample pair $(a, b) \in R$ and $(b, c) \in R$ where $(a, c) \notin R$. The only candidate for $(a, b)$ is $(1, 2)$, fixing $b = 2$. To trigger the chain hypothesis, we now require SOME pair $(2, c) \in R$. No pair in $R$ begins with $2$! Because no counterexample triple $(a, b, c)$ exists, transitivity CANNOT fail—so <strong>any single-pair non-loop relation $R = \{(a, b)\}$ is vacuously transitive</strong>!</li>
+          <li><strong>Two Disjoint Pairs Trap ($R = \{(1, 2), (3, 4)\}$ on $A = \{1, 2, 3, 4\}$):</strong> Since neither end-element ($2$ or $4$) matches either start-element ($1$ or $3$), zero composable paths exist—making $R$ <strong>vacuously transitive</strong> too! Contrast with $R' = \{(1, 2), (2, 1)\}$: here $1 \to 2 \to 1$ IS a valid chain with $a = 1, b = 2, c = 1$, requiring $(1, 1) \in R'$. Since $(1, 1) \notin R'$, $R'$ is <strong>symmetric yet NOT transitive</strong>!</li>
+          <li><strong>Identity Relation vs Reflexive Relation vs Minimal Equivalence:</strong> Every identity relation $I_A$ is simultaneously reflexive, symmetric, and transitive—making $I_A$ the <strong>smallest equivalence relation</strong> on $A$ ($|I_A| = n$), whereas the universal relation $A \times A$ is the <strong>largest equivalence relation</strong> ($n^2$ pairs). Notice a relation can be reflexive without being identity ($R = I_A \cup \{(1,2)\}$).</li>
+          <li><strong>Symmetry vs Antisymmetry Pitfall:</strong> A relation is <em>antisymmetric</em> if $(a, b) \in R \land (b, a) \in R \implies a = b$ (e.g., $\le$ on $\mathbb{R}$). Never say "if $R$ is not symmetric, it must be antisymmetric"! Example: $R = \{(1,2), (2,1), (2,3)\}$ fails symmetry (no $(3,2)$) AND fails antisymmetry ($(1,2),(2,1)$ with $1 \neq 2$). Meanwhile $I_A$ is uniquely <strong>BOTH symmetric AND antisymmetric</strong>!</li>
+        </ul>
+
+        <h3>(B) Boolean Adjacency Matrix &amp; Directed Graph Fingerprints</h3>
+        <p>For a finite set $A = \{a_1, \dots, a_n\}$, build an $n \times n$ matrix $M = [m_{ij}]$ where $m_{ij} = 1$ if $(a_i, a_j) \in R$ and $0$ otherwise, or draw a directed graph (digraph) with vertices $a_1, \dots, a_n$ and arrows $a_i \to a_j$:</p>
+        <ul>
+          <li><strong>Reflexive:</strong> Every diagonal cell equals $1$ ($m_{ii} = 1$) $\iff$ Every vertex carries a <strong>self-loop</strong>!</li>
+          <li><strong>Symmetric:</strong> Matrix equals its transpose ($M = M^T$, i.e., $m_{ij} = m_{ji}$) $\iff$ Every edge between distinct vertices is <strong>bidirectional</strong> ($a_i \leftrightarrow a_j$)!</li>
+          <li><strong>Transitive:</strong> Wherever $a_i \to a_j \to a_k$ appears, the shortcut arrow $a_i \to a_k$ appears (and $M^2$ Boolean-contained in $M$).</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Directed graph comparison illustrating reflexive self-loops, symmetric bidirectional pairs, transitive closure triangle, and broken transitivity counterexample">
+              <!-- Panel 1: Reflexive & Symmetric -->
+              <rect x="12" y="12" width="222" height="210" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="123" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Reflexive + Symmetric Digraph</text>
+              <circle cx="72" cy="116" r="18" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="72" y="121" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">1</text>
+              <circle cx="174" cy="116" r="18" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="174" y="121" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">2</text>
+              <circle cx="72" cy="84" r="11" fill="none" stroke="var(--gold-dark)" stroke-width="1.6"/>
+              <circle cx="174" cy="84" r="11" fill="none" stroke="var(--gold-dark)" stroke-width="1.6"/>
+              <line x1="92" y1="110" x2="154" y2="110" stroke="var(--teal)" stroke-width="2" class="svg-flow"/>
+              <line x1="154" y1="122" x2="92" y2="122" stroke="var(--teal)" stroke-width="2" class="svg-flow"/>
+              <text x="123" y="164" text-anchor="middle" fill="var(--muted)" font-size="11">Gold loops = Reflexive (a,a)</text>
+              <text x="123" y="182" text-anchor="middle" fill="var(--muted)" font-size="11">Two-way links = Symmetric</text>
+              <text x="123" y="202" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">Matrix M = Mᵀ, Diag = 1</text>
+
+              <!-- Panel 2: Vacuous Transitivity {(1,2)} -->
+              <rect x="249" y="12" width="222" height="210" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Vacuous Transitive: {(1,2)}</text>
+              <circle cx="295" cy="116" r="18" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="295" y="121" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">1</text>
+              <circle cx="375" cy="116" r="18" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="375" y="121" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">2</text>
+              <circle cx="436" cy="116" r="18" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="436" y="121" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="700">3</text>
+              <line x1="315" y1="116" x2="352" y2="116" stroke="var(--plum)" stroke-width="2.2"/>
+              <polygon points="355,116 347,112 347,120" fill="var(--plum)"/>
+              <text x="360" y="164" text-anchor="middle" fill="var(--ink)" font-size="11.5">No arrow leaves vertex 2!</text>
+              <text x="360" y="182" text-anchor="middle" fill="var(--muted)" font-size="11">Chain (1,2) &amp; (2,c) never forms</text>
+              <text x="360" y="202" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="700">⇒ Transitive AUTOMATICALLY</text>
+
+              <!-- Panel 3: Broken Transitivity -->
+              <rect x="486" y="12" width="222" height="210" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="597" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Fails Transitivity Counterexample</text>
+              <circle cx="535" cy="138" r="17" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="535" y="143" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">1</text>
+              <circle cx="597" cy="70" r="17" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="597" y="75" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">2</text>
+              <circle cx="659" cy="138" r="17" fill="none" stroke="var(--ink)" stroke-width="1.8"/><text x="659" y="143" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">3</text>
+              <line x1="548" y1="124" x2="584" y2="84" stroke="var(--teal)" stroke-width="2"/>
+              <line x1="610" y1="84" x2="646" y2="124" stroke="var(--teal)" stroke-width="2"/>
+              <line x1="554" y1="138" x2="640" y2="138" stroke="var(--rust)" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="597" y="156" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">Missing (1, 3) ∉ R!</text>
+              <text x="597" y="182" text-anchor="middle" fill="var(--muted)" font-size="11">(1,2)∈R ∧ (2,3)∈R</text>
+              <text x="597" y="200" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">⇒ NOT Transitive</text>
+              <text x="700" y="229" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 1.1: Visual digraph anatomy of relations—self-loops capture reflexivity, paired bidirectional edges capture symmetry, and absent two-step paths make single edges vacuously transitive.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 1.2 — Constructing Asymmetric, Partial-Property Finite Relations</h3>
+          <p><strong>Problem:</strong> On $A = \{1, 2, 3\}$, construct minimal explicit relations satisfying: (a) Symmetric ONLY (neither reflexive nor transitive); (b) Reflexive &amp; Transitive, yet NOT symmetric; (c) Symmetric &amp; Transitive, yet NOT reflexive.</p>
+          <p><strong>Step-by-Step Solution:</strong><br>
+          (a) Take $R_1 = \{(1, 2), (2, 1)\}$. Missing $(1,1)$ destroys reflexivity AND also breaks transitivity because $(1,2) \in R_1$ and $(2,1) \in R_1$ require $(1,1) \in R_1$!<br>
+          (b) Take $R_2 = \{(1,1), (2,2), (3,3), (1,2)\}$. All diagonal pairs make it reflexive; $(1,2)$ has no $(2,1)$ so NOT symmetric; notice $(1,1),(1,2)\implies(1,2)$ and $(1,2),(2,2)\implies(1,2)$, so it IS transitive!<br>
+          (c) <em>Classic Misconception Warning!</em> Many students wrongly guess symmetric + transitive forces reflexivity by $a R b \land b R a \implies a R a$! That argument fails whenever some element $x_0 \in A$ relates to <em>nothing at all</em>! Take $R_3 = \{(1, 1), (2, 2), (1, 2), (2, 1)\}$ (leaving $3$ isolated!). Clearly symmetric &amp; transitive (an equivalence on $\{1,2\}$), yet $(3, 3) \notin R_3 \implies$ NOT reflexive on $\{1,2,3\}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 1.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">NCERT Theorem &amp; Partition Algebra · Congruence Modulo n</span>
+        <h2>3. Equivalence Relations, Modulo $n$ Arithmetic &amp; Partition Theorem Proof</h2>
+        <p>A relation $R$ on a non-empty set $A$ is called an <strong>equivalence relation</strong> iff $R$ satisfies all three axioms simultaneously: <strong>Reflexive, Symmetric, and Transitive</strong>. Equivalence relations formalise the idea of elements sharing a common attribute ("same remainder", "same line slope", "same circle radius", "same parity").</p>
+
+        <h3>Standard Benchmark 1: Congruence Modulo $n$ on $\mathbb{Z}$</h3>
+        <p>Fix a positive integer $n \in \mathbb{Z}^+$. Define $R = \{(a, b) \in \mathbb{Z} \times \mathbb{Z} : n \text{ divides } (a - b)\}$, denoted algebraically as $a \equiv b \pmod n$:</p>
+        <ul>
+          <li><strong>Reflexive:</strong> Pick arbitrary $a \in \mathbb{Z}$. Then $a - a = 0 = 0 \cdot n$. Because $0 \in \mathbb{Z}$, $n$ divides $(a - a)$ cleanly, giving $(a, a) \in R$ for all $a \in \mathbb{Z}$.</li>
+          <li><strong>Symmetric:</strong> Suppose $(a, b) \in R$. By definition, $a - b = k n$ for some integer $k \in \mathbb{Z}$. Multiplying by $-1$ produces $b - a = (-k)n$. Since $-k \in \mathbb{Z}$, $n$ divides $(b - a)$, so $(b, a) \in R$.</li>
+          <li><strong>Transitive:</strong> Suppose $(a, b) \in R$ and $(b, c) \in R$. Then there exist $k_1, k_2 \in \mathbb{Z}$ such that $a - b = k_1 n$ and $b - c = k_2 n$. Adding both equations eliminates $b$:
+          $$a - c = (a - b) + (b - c) = (k_1 + k_2)n$$
+          Since $\mathbb{Z}$ is closed under addition, $k_1 + k_2 \in \mathbb{Z}$, proving $n \mid (a - c) \implies (a, c) \in R$.</li>
+        </ul>
+
+        <h3>The Fundamental Theorem on Equivalence Classes &amp; Disjoint Partitions</h3>
+        <p>Given an equivalence relation $R$ on $A$ and an element $a \in A$, the <strong>equivalence class of $a$</strong> is the subset $[a] = \{x \in A : (x, a) \in R\}$. Let us write out the four-part formal theorem proving equivalence relations and partitions of $A$ are two faces of the exact same mathematical coin:</p>
+        <ol>
+          <li><strong>Every Class Is Non-Empty &amp; Union Covers $A$:</strong> By reflexivity, $\forall\, a \in A,\; (a, a) \in R \implies a \in [a]$. Hence every $[a] \neq \phi$, and since $[a] \subseteq A$ while $a \in [a]$, taking union over all $a \in A$ returns $A = \bigcup_{a \in A} [a]$.</li>
+          <li><strong>Characterization of Equal Classes ($[a] = [b] \iff (a, b) \in R$):</strong><br>
+          <em>($\implies$)</em> Assume $[a] = [b]$. Since $a \in [a]$, we have $a \in [b]$, which by definition means $(a, b) \in R$.<br>
+          <em>($\Longleftarrow$)</em> Assume $(a, b) \in R$. Take any $x \in [a]$; then $(x, a) \in R$. Combined with $(a, b) \in R$, transitivity gives $(x, b) \in R \implies x \in [b]$, so $[a] \subseteq [b]$. By symmetry, $(a, b) \in R \implies (b, a) \in R$; taking any $y \in [b]$ gives $(y, b) \in R$ and $(b, a) \in R \implies (y, a) \in R \implies y \in [a]$, proving $[b] \subseteq [a]$. Together, $[a] = [b]$.</li>
+          <li><strong>Mutual Disjointness Dichotomy:</strong> Let $a, b \in A$ be arbitrary. Either $[a] \cap [b] = \phi$, OR $[a] \cap [b] \neq \phi$. Suppose $[a] \cap [b] \neq \phi$, so there exists at least one common element $c \in [a] \cap [b]$. Then $(c, a) \in R$ and $(c, b) \in R$. Symmetry flips $(c, a) \in R$ to $(a, c) \in R$; transitivity stitches $(a, c) \in R$ and $(c, b) \in R$ into $(a, b) \in R$. By part (2), $(a, b) \in R \implies [a] = [b]$! Thus distinct equivalence classes share ZERO overlap.</li>
+          <li><strong>Converse Reconstruction (Partitions Build Equivalences):</strong> Conversely, any decomposition $A = A_1 \cup A_2 \cup \dots$ into pairwise disjoint non-empty subsets uniquely defines an equivalence relation $R = \bigcup_i (A_i \times A_i)$ (putting $(x, y) \in R$ iff $x, y$ occupy the same cell $A_i$).</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Partition of integers modulo 3 into three disjoint equivalence classes alongside concentric equivalence circle classes centred at origin">
+              <!-- Left Panel: Z mod 3 -->
+              <rect x="14" y="12" width="340" height="220" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="184" y="34" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">Partition of ℤ under 3 | (a − b)</text>
+              <rect x="28" y="48" width="96" height="162" rx="8" fill="none" stroke="var(--rust)" stroke-width="1.5"/>
+              <text x="76" y="70" text-anchor="middle" fill="var(--rust)" font-size="13" font-weight="700">[0]</text>
+              <text x="76" y="96" text-anchor="middle" fill="var(--ink)" font-size="11.5">..., −6, −3,</text>
+              <text x="76" y="116" text-anchor="middle" fill="var(--ink)" font-size="11.5">0, 3, 6, 9, ...</text>
+              <text x="76" y="154" text-anchor="middle" fill="var(--muted)" font-size="10.5">3k form</text>
+              <text x="76" y="196" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">[0] ∩ [1] = ∅</text>
+
+              <rect x="136" y="48" width="96" height="162" rx="8" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="184" y="70" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">[1]</text>
+              <text x="184" y="96" text-anchor="middle" fill="var(--ink)" font-size="11.5">..., −5, −2,</text>
+              <text x="184" y="116" text-anchor="middle" fill="var(--ink)" font-size="11.5">1, 4, 7, 10, ...</text>
+              <text x="184" y="154" text-anchor="middle" fill="var(--muted)" font-size="10.5">3k + 1 form</text>
+              <text x="184" y="196" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">⋃[i] = ℤ</text>
+
+              <rect x="244" y="48" width="96" height="162" rx="8" fill="none" stroke="var(--plum)" stroke-width="1.5"/>
+              <text x="292" y="70" text-anchor="middle" fill="var(--plum)" font-size="13" font-weight="700">[2]</text>
+              <text x="292" y="96" text-anchor="middle" fill="var(--ink)" font-size="11.5">..., −4, −1,</text>
+              <text x="292" y="116" text-anchor="middle" fill="var(--ink)" font-size="11.5">2, 5, 8, 11, ...</text>
+              <text x="292" y="154" text-anchor="middle" fill="var(--muted)" font-size="10.5">3k + 2 form</text>
+              <text x="292" y="196" text-anchor="middle" fill="var(--plum)" font-size="10.5" font-weight="700">[4] = [1] = [−2]</text>
+
+              <!-- Right Panel: Geometric Concentric Equivalence Circles OP1 = OP2 -->
+              <rect x="366" y="12" width="340" height="220" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="536" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Geometric Classes: R = {(P,Q) : OP = OQ}</text>
+              <line x1="420" y1="128" x2="652" y2="128" stroke="var(--line)" stroke-width="1.2"/>
+              <line x1="536" y1="50" x2="536" y2="206" stroke="var(--line)" stroke-width="1.2"/>
+              <circle cx="536" cy="128" r="24" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <circle cx="536" cy="128" r="46" fill="none" stroke="var(--teal)" stroke-width="2" class="svg-pulse"/>
+              <circle cx="536" cy="128" r="68" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="5 3"/>
+              <circle cx="536" cy="128" r="3" fill="var(--ink)"/>
+              <circle cx="576" cy="105" r="4" fill="var(--teal)"/>
+              <text x="584" y="102" fill="var(--teal)" font-size="11" font-weight="700">P₀</text>
+              <circle cx="513" cy="168" r="4" fill="var(--teal)"/>
+              <text x="488" y="178" fill="var(--teal)" font-size="11" font-weight="700">Q ∈ [P₀]</text>
+              <text x="536" y="218" text-anchor="middle" fill="var(--muted)" font-size="11">[P₀] = Concentric Circle through P₀</text>
+              <text x="698" y="238" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 1.2: Both algebraic congruence modulo $n$ and geometric equal-distance relations slice their ambient space cleanly into disjoint equivalence classes!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 1.3 — Finding Equivalence Classes for Remainder &amp; Absolute Value Relations</h3>
+          <p><strong>Problem:</strong> Let $A = \{x \in \mathbb{Z} : 0 \le x \le 12\}$ and $R = \{(a, b) \in A \times A : |a - b| \text{ is a multiple of } 4\}$. Prove $R$ is an equivalence relation and write out EVERY equivalence class partitioning $A$.</p>
+          <p><strong>Step-by-Step Solution:</strong><br>
+          (1) <em>Reflexive:</em> $|a - a| = 0 = 4 \cdot 0$ is a multiple of $4$ for all $a \in A \implies (a,a)\in R$.<br>
+          (2) <em>Symmetric:</em> $|a - b| = 4k \implies |b - a| = |-(a - b)| = |a - b| = 4k \implies (b,a)\in R$.<br>
+          (3) <em>Transitive:</em> Remember $|a - b|$ being a multiple of $4$ means $(a - b)$ itself equals $\pm 4k_1$ (an integer multiple of $4$)! Thus if $a - b = 4m$ and $b - c = 4n$ ($m, n \in \mathbb{Z}$), adding gives $a - c = 4(m + n) \implies |a - c| = 4|m + n|$, a multiple of $4$!<br>
+          (4) <em>Four Disjoint Classes inside $[0, 12]$:</em><br>
+          $[0] = \{0, 4, 8, 12\}$, &nbsp;$[1] = \{1, 5, 9\}$, &nbsp;$[2] = \{2, 6, 10\}$, &nbsp;$[3] = \{3, 7, 11\}$. Note $[4] = [0], [9] = [1]$, and their union covers all 13 integers in $A$ with zero overlap!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 1.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">CBSE 5-Mark Proofs · Order Failures &amp; N×N Tuple Equivalences</span>
+        <h2>4. Order Relation Counterexamples ($a \le b^2, a \le b^3$) &amp; Ordered-Pair Proofs on $\mathbb{N} \times \mathbb{N}$</h2>
+        <p>Two of the highest-weightage CBSE board proof genres in Chapter 1 test (a) disproving tricky inequality relations on $\mathbb{R}$ using deliberate rational or negative numbers, and (b) proving rational-style equivalence relations defined on pairs of natural numbers $\mathbb{N} \times \mathbb{N}$.</p>
+
+        <div class="def-box">
+          <h3>Worked Example 1.4 — Why Testing Only Positive Integers Fails on $a \le b^2$ and $a \le b^3$</h3>
+          <p><strong>Problem:</strong> Examine $R_1 = \{(a, b) \in \mathbb{R}^2 : a \le b^2\}$ and $R_2 = \{(a, b) \in \mathbb{R}^2 : a \le b^3\}$ for reflexivity, symmetry, and transitivity.</p>
+          <p><strong>Why Intending Only Integers Causes Mistakes:</strong> Every integer $n \in \mathbb{Z}$ satisfies $n \le n^2$! A hasty student checking $n = 0, 1, 2, -3$ mistakenly concludes $R_1$ is reflexive. Always test proper fractions inside $(0, 1)$ (and negative improper fractions in $(-1, 0)$ for odd powers!):</p>
+          <ul>
+            <li><strong>Reflexivity Failure:</strong> For $R_1$, test $a = \frac{1}{2} \in \mathbb{R}$: $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$, and $\frac{1}{2} \not\le \frac{1}{4}$. For $R_2$, test $a = \frac{1}{2}$: $\frac{1}{2} \not\le \frac{1}{8}$ (or $a = -2$: $-2 \not\le -8$!). Hence neither is reflexive.</li>
+            <li><strong>Symmetry Failure:</strong> Pick $(1, 3) \in R_1, R_2$ ($1 \le 9$ and $1 \le 27$), yet $(3, 1) \notin R_1, R_2$ since $3 \not\le 1$.</li>
+            <li><strong>Transitivity Failure:</strong> Build a falling chain where squares/cubes barely hold at the first step and collapse by the final step! For $R_1$ ($a \le b^2$): choose <strong>$(5, 3)$</strong> and <strong>$(3, 2)$</strong> (or $(2, -2)$ and $(-2, -1)$). Verify $5 \le 3^2 = 9$ (True) and $3 \le 2^2 = 4$ (True), yet $5 \not\le 2^2 = 4$! For $R_2$ ($a \le b^3$): choose <strong>$(10, 3)$</strong> and <strong>$(3, 2)$</strong>: $10 \le 27$ and $3 \le 8$, yet $10 \not\le 8$! (Tip: For $a \le b^2$, $(3, -2), (-2, 1)$ doesn't work because $(-2) \le 1^2 = 1$ holds yet $3 \not\le 1^2 = 1$ ALSO fails—Wait: $(2, -2), (-2, -1)$ OR $(5, 3), (3, 2)$ are crystal clear and impossible to miscalculate!).</li>
+          </ul>
+        </div>
+
+        <div class="step-player" data-step-player data-title="Interactive CBSE 5-Mark Proof: Tuple Equivalence (a, b) R (c, d) ⇔ ad(b + c) = bc(a + d)">
+          <div class="sp-step"><strong>Problem Statement &amp; Idea:</strong> On $A = \mathbb{N} \times \mathbb{N}$, define $(a, b) R (c, d) \iff ad(b + c) = bc(a + d)$. Notice how cross-multiplying products hides harmonic/reciprocal fractions! Since $a, b, c, d \in \mathbb{N}$ are strictly positive ($abcd \neq 0$), divide both sides cleanly by $abcd$:
+          $$\frac{ad(b + c)}{abcd} = \frac{bc(a + d)}{abcd} \implies \frac{b + c}{bc} = \frac{a + d}{ad} \implies \frac{1}{c} + \frac{1}{b} = \frac{1}{d} + \frac{1}{a} \implies \frac{1}{a} - \frac{1}{b} = \frac{1}{c} - \frac{1}{d}$$</div>
+          <div class="sp-step"><strong>Step 1 — Reflexivity Proof:</strong> Let $(a, b) \in \mathbb{N} \times \mathbb{N}$ be arbitrary. Clearly $ab(b + a) = ba(a + b)$ holds identically by commutativity of multiplication and addition of natural numbers. Hence $(a, b) R (a, b)$ $\implies$ $R$ is <strong>Reflexive</strong>!</div>
+          <div class="sp-step"><strong>Step 2 — Symmetry Proof:</strong> Suppose $(a, b) R (c, d)$, so $ad(b + c) = bc(a + d)$. Swap left and right sides and reorder factors commutatively: $cb(d + a) = da(c + b)$. Comparing with our definition $(c, d) R (a, b)$ shows exact match! Hence $R$ is <strong>Symmetric</strong>!</div>
+          <div class="sp-step"><strong>Step 3 — Transitivity Proof (Full Marks Justification):</strong> Suppose $(a, b) R (c, d)$ and $(c, d) R (e, f)$. Dividing each condition by non-zero products $abcd$ and $cdef$ respectively yields:
+          $$\frac{1}{a} - \frac{1}{b} = \frac{1}{c} - \frac{1}{d} \quad \text{and} \quad \frac{1}{c} - \frac{1}{d} = \frac{1}{e} - \frac{1}{f}$$
+          By equality transitivity in $\mathbb{Q}$, $\frac{1}{a} - \frac{1}{b} = \frac{1}{e} - \frac{1}{f} \implies \frac{b - a}{ab} = \frac{f - e}{ef}$? Wait: cross-keep $\frac{1}{e} + \frac{1}{b} = \frac{1}{f} + \frac{1}{a} \implies \frac{b + e}{be} = \frac{a + f}{af} \implies af(b + e) = be(a + f)$. Hence $(a, b) R (e, f)$! Thus $R$ is an <strong>Equivalence Relation</strong>!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 1.5 — Three Additional Classic Relation Types on Numbers &amp; Geometry</h3>
+          <ol>
+            <li><strong>Difference Bound $|a - b| \le 1$ on $\mathbb{R}$:</strong> Reflexive ($|a-a|=0\le 1$) and Symmetric ($|a-b|=|b-a|$), yet <strong>NOT transitive</strong>: take $(1, 2)$ and $(2, 3)$ where $|1-2|=1, |2-3|=1$, yet $|1-3| = 2 &gt; 1$!</li>
+            <li><strong>Divisibility Relation $a \mid b$ on $\mathbb{N}$:</strong> Reflexive ($a \mid a$), Transitive ($b = ak_1 \land c = bk_2 \implies c = a(k_1 k_2)$), yet <strong>NOT symmetric</strong> ($2 \mid 4$, yet $4 \nmid 2$). Note on $\mathbb{N}$ it IS antisymmetric!</li>
+            <li><strong>Sum Parity Tuple $(a,b)R(c,d) \iff a+d = b+c$ on $\mathbb{N}\times\mathbb{N}$:</strong> Equivalent to $a - b = c - d$ (used in abstract algebra to construct negative integers $\mathbb{Z}$!). Here equivalence class $[(2, 5)] = \{(x, y) \in \mathbb{N}^2 : x - y = -3\} = \{(1, 4), (2, 5), (3, 6), \dots\}$.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- TOPIC 1.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">NCERT Section 1.3 · Function Taxonomy, Line Tests &amp; Live Simulator</span>
+        <h2>5. Functions: Injectivity, Surjectivity, Line Tests &amp; Interactive Simulator</h2>
+        <p>A relation $f \subseteq A \times B$ graduates into a <strong>function (mapping) $f : A \to B$</strong> if and only if every element $x \in A$ connects to <strong>exactly one</strong> element $y = f(x) \in B$. Two quick axioms govern function existence: (i) <em>Exhaustive domain:</em> no element in $A$ sits idle without an outgoing arrow; (ii) <em>Single image:</em> no element $x \in A$ splits into two distinct outputs $y_1 \neq y_2$ (Vertical Line Test on $\mathbb{R} \to \mathbb{R}$: every vertical line $x = k$ cuts the curve at most once within $\operatorname{Dom}(f)$).</p>
+
+        <h3>Analytical Definitions &amp; Proof Strategies</h3>
+        <ul>
+          <li><strong>One–One (Injective) Function:</strong> Distinct inputs yield distinct outputs: $\forall\, x_1, x_2 \in A,\; x_1 \neq x_2 \implies f(x_1) \neq f(x_2)$. Because proving inequality is harder algebraically than solving equations, always prove the <strong>contrapositive</strong>:
+          $$\text{Assume } f(x_1) = f(x_2) \;\xrightarrow{\text{algebra}}\; \text{deduce } x_1 = x_2 \text{ ONLY!}$$
+          <em>Disproof Strategy (Many–One):</em> Exhibit ONE explicit numeric pair $x_1 \neq x_2 \in A$ sharing $f(x_1) = f(x_2)$! Notice if $f(x_1) = f(x_2)$ factors as $(x_1 - x_2)\cdot G(x_1, x_2) = 0$, check whether $G(x_1, x_2) = 0$ possesses any real solutions inside domain $A$! Example: on $\mathbb{N}$, $x^2 + x + 1$ yields $(x_1 - x_2)(x_1 + x_2 + 1) = 0$; since $x_1 + x_2 + 1 \ge 3 &gt; 0$, only $x_1 = x_2$ survives (Injective!), whereas on $\mathbb{Z}$, $x_1 = -2, x_2 = 1$ gives $-2 + 1 + 1 = 0 \implies f(-2) = f(1) = 3$ (Many–One!).</li>
+          <li><strong>Calculus Strictly Monotonic Test (Fast Board Checker):</strong> If a differentiable function $f$ on an open/closed interval $I$ satisfies either $f'(x) &gt; 0$ throughout $I$ OR $f'(x) &lt; 0$ throughout $I$ (touching $0$ at most at isolated stationary inflection points like $f(x)=x^3$ at $0$), $f$ is strictly monotonic and guaranteed <strong>one–one</strong> on $I$! Never rely solely on calculus if a domain has gaps (e.g. $f(x)=1/x$)!</li>
+          <li><strong>Onto (Surjective) Function:</strong> Every codomain member must be hit: $\forall\, y \in B,\; \exists\, x \in A \text{ such that } f(x) = y \iff \operatorname{Range}(f) = \operatorname{Codomain}(B)$. If $\operatorname{Range}(f) \subsetneq B$, $f$ is an <strong>Into</strong> function.</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exact Cartesian plots comparing y = x^2 (many-one into), y = x^3 (bijective), y = |x| (many-one into), and y = x/(1+|x|) (one-one into with horizontal asymptotes y = +-1)">
+              <!-- Panel 1: y = x^2 (origin 95, 112; sx=26, sy=16) -->
+              <rect x="12" y="10" width="166" height="252" rx="8" fill="none" stroke="var(--rust)" stroke-width="1.6"/>
+              <text x="95" y="28" text-anchor="middle" fill="var(--rust)" font-size="11.5" font-weight="700">f(x) = x² (ℝ → ℝ)</text>
+              <line x1="25" y1="120" x2="165" y2="120" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="95" y1="38" x2="95" y2="180" stroke="var(--muted)" stroke-width="1.2"/>
+              <polyline points="43,40 56,72 69,96 82,114 95,120 108,114 121,96 134,72 147,40" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+              <line x1="32" y1="72" x2="158" y2="72" stroke="var(--rust)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <circle cx="56" cy="72" r="3.5" fill="var(--rust)"/><circle cx="134" cy="72" r="3.5" fill="var(--rust)"/>
+              <line x1="32" y1="152" x2="158" y2="152" stroke="var(--plum)" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <text x="95" y="202" text-anchor="middle" fill="var(--ink)" font-size="10.5">y = 3 hits twice (±√3)</text>
+              <text x="95" y="220" text-anchor="middle" fill="var(--ink)" font-size="10.5">y &lt; 0 never hit</text>
+              <text x="95" y="242" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">Many-One &amp; Into</text>
+
+              <!-- Panel 2: y = x^3 (origin 271, 118; sx=30, sy=9) -->
+              <rect x="188" y="10" width="166" height="252" rx="8" fill="none" stroke="var(--teal)" stroke-width="1.6"/>
+              <text x="271" y="28" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">f(x) = x³ (ℝ → ℝ)</text>
+              <line x1="201" y1="118" x2="341" y2="118" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="271" y1="38" x2="271" y2="188" stroke="var(--muted)" stroke-width="1.2"/>
+              <polyline points="211,190 226,148 241,127 256,119 271,118 286,117 301,109 316,88 331,46" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+              <line x1="204" y1="88" x2="338" y2="88" stroke="var(--teal)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <circle cx="316" cy="88" r="3.5" fill="var(--teal)"/>
+              <text x="271" y="206" text-anchor="middle" fill="var(--ink)" font-size="10.5">Strictly increasing!</text>
+              <text x="271" y="222" text-anchor="middle" fill="var(--ink)" font-size="10.5">Range = (−∞, ∞) = ℝ</text>
+              <text x="271" y="242" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">BIJECTIVE (1–1 &amp; Onto)</text>
+
+              <!-- Panel 3: y = |x| (origin 447, 136; sx=22, sy=22) -->
+              <rect x="364" y="10" width="166" height="252" rx="8" fill="none" stroke="var(--plum)" stroke-width="1.6"/>
+              <text x="447" y="28" text-anchor="middle" fill="var(--plum)" font-size="11.5" font-weight="700">f(x) = |x| (ℝ → ℝ)</text>
+              <line x1="377" y1="136" x2="517" y2="136" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="447" y1="40" x2="447" y2="180" stroke="var(--muted)" stroke-width="1.2"/>
+              <polyline points="381,70 447,136 513,70" fill="none" stroke="var(--plum)" stroke-width="2.2"/>
+              <line x1="382" y1="92" x2="512" y2="92" stroke="var(--rust)" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <circle cx="403" cy="92" r="3.5" fill="var(--rust)"/><circle cx="491" cy="92" r="3.5" fill="var(--rust)"/>
+              <text x="447" y="202" text-anchor="middle" fill="var(--ink)" font-size="10.5">f(−2) = f(2) = 2</text>
+              <text x="447" y="220" text-anchor="middle" fill="var(--ink)" font-size="10.5">Range = [0, ∞) ≠ ℝ</text>
+              <text x="447" y="242" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">Neither 1–1 Nor Onto</text>
+
+              <!-- Panel 4: y = x/(1+|x|) (origin 623, 114; sx=16, sy=46) -->
+              <rect x="540" y="10" width="168" height="252" rx="8" fill="none" stroke="var(--gold-dark)" stroke-width="1.6"/>
+              <text x="624" y="28" text-anchor="middle" fill="var(--gold-dark)" font-size="11.5" font-weight="700">f(x) = x/(1+|x|)</text>
+              <line x1="552" y1="114" x2="696" y2="114" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="624" y1="42" x2="624" y2="186" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="552" y1="68" x2="696" y2="68" stroke="var(--rust)" stroke-width="1.1" stroke-dasharray="4 3"/>
+              <line x1="552" y1="160" x2="696" y2="160" stroke="var(--rust)" stroke-width="1.1" stroke-dasharray="4 3"/>
+              <text x="562" y="64" fill="var(--rust)" font-size="9.5" font-weight="700">y=+1</text>
+              <text x="562" y="172" fill="var(--rust)" font-size="9.5" font-weight="700">y=−1</text>
+              <polyline points="560,151 576,148 592,145 608,137 624,114 640,91 656,83 672,80 688,77" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+              <text x="624" y="202" text-anchor="middle" fill="var(--ink)" font-size="10.5">Asymptotes y = ±1</text>
+              <text x="624" y="220" text-anchor="middle" fill="var(--ink)" font-size="10.5">Bijective on ℝ → (−1,1)</text>
+              <text x="624" y="242" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">Strictly 1–1; Into ℝ</text>
+              <text x="702" y="270" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 1.3: Visual Atlas of four flagship NCERT Class 12 functions comparing Horizontal Line intersections and horizontal bounding asymptotes $y = \pm 1$.</div>
+        </div>
+
+        <div class="sn-graph-sim" data-sim-type="horizontal-line-test"></div>
+
+        <div class="def-box">
+          <h3>Worked Example 1.6 — Classic $\mathbb{R} \to \mathbb{R}$ Non-Bijections (Signum &amp; Greatest Integer)</h3>
+          <p><strong>Problem:</strong> Prove carefully why neither $f(x) = [x]$ (Greatest Integer Function) nor $g(x) = \operatorname{sgn}(x)$ on $\mathbb{R} \to \mathbb{R}$ is injective or surjective.</p>
+          <p><strong>Step-by-Step Solution:</strong><br>
+          (a) For $f(x) = [x]$: Pick $x_1 = 1.2$ and $x_2 = 1.9$. Both lie in $[1, 2)$, giving $[1.2] = 1 = [1.9]$ while $1.2 \neq 1.9$ $\implies$ <strong>Not One–One (Many–One)</strong>. Next, $[x]$ always outputs integers ($\operatorname{Range}(f) = \mathbb{Z}$), so $y = 0.5 \in \mathbb{R}$ has zero real pre-image solving $[x] = 0.5$ $\implies$ <strong>Not Onto (Into)</strong>.<br>
+          (b) For Signum $g(x) = \frac{|x|}{x}$ ($x \neq 0$) and $0$ at $x=0$: Every positive input yields $1$ ($g(2) = g(7) = 1 \implies$ Many–One), and $\operatorname{Range}(g) = \{-1, 0, 1\} \subsetneq \mathbb{R}$ misses $y = 2$ ($\implies$ Into).</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 1.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">NCERT &amp; Board Bijection Design · Rational &amp; Restricted Parabolas</span>
+        <h2>6. Converting Non-Bijections into Bijections via Domain &amp; Codomain Cuts</h2>
+        <p>In both CBSE Class 12 Calculus and Chapter 2 (Inverse Trigonometric Functions!), we continually convert Many–One Into maps into clean Bijections using a twin recipe: (1) <strong>Shrink the Domain</strong> to a maximal interval on which $f$ runs strictly monotonically (eliminating repeat heights for injectivity); (2) <strong>Shrink the Codomain</strong> to match the exact $\operatorname{Range}(f)$ (guaranteeing surjectivity). Notice that $\sin x$ fails injectivity across $\mathbb{R}$, yet cutting Domain to $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ and Codomain to $[-1, 1]$ creates a flawless bijection—laying the entire logical foundation of $\sin^{-1} x$!</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Domain-cut quadratic f(x) = (3x+1)^2 - 6 restricted to [0, infinity) -> [-5, infinity) alongside rectangular hyperbola f(x) = (x-2)/(x-3) with asymptotes x = 3 and y = 1">
+              <!-- Left Panel: f(x) = (3x+1)^2 - 6 (origin at x=170, y=135; sx=80, sy=12) -->
+              <rect x="14" y="12" width="336" height="226" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Restricted Parabola: f(x) = 9x² + 6x − 5</text>
+              <line x1="36" y1="135" x2="328" y2="135" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="170" y1="44" x2="170" y2="218" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Full left part x in [-1.0, 0] dashed, Vertex (-1/3, -6) -> (143.3, 207); (0,-5)->(170,195); (0.5, 0.25)->(210,132); (0.8, 5.56)->(234,68); (1.0,10)->(250,15->clamp 50) -->
+              <polyline points="90,135 106,171 122,195 143,207 170,195" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <polyline points="170,195 190,168 210,132 226,95 240,56" fill="none" stroke="var(--teal)" stroke-width="2.6"/>
+              <circle cx="170" cy="195" r="4" fill="var(--rust)"/>
+              <text x="180" y="198" fill="var(--rust)" font-size="10.5" font-weight="700">(0, −5) Start of ℝ₊</text>
+              <circle cx="143" cy="207" r="3.5" fill="var(--plum)"/>
+              <text x="86" y="218" fill="var(--plum)" font-size="10">Vertex (−1/3, −6)</text>
+              <text x="242" y="88" fill="var(--teal)" font-size="10.5" font-weight="700">Active Branch [0, ∞)</text>
+
+              <!-- Right Panel: Rational Hyperbola f(x) = (x-2)/(x-3) (origin at x=465, y=145; sx=22, sy=22) -->
+              <rect x="370" y="12" width="336" height="226" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Bilinear Hyperbola: f(x) = (x − 2)/(x − 3)</text>
+              <line x1="386" y1="145" x2="686" y2="145" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="465" y1="44" x2="465" y2="218" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Vertical asymptote x = 3 -> 465 + 66 = 531; Horizontal asymptote y = 1 -> 145 - 22 = 123 -->
+              <line x1="531" y1="44" x2="531" y2="218" stroke="var(--rust)" stroke-width="1.4" stroke-dasharray="5 4"/>
+              <line x1="386" y1="123" x2="686" y2="123" stroke="var(--rust)" stroke-width="1.4" stroke-dasharray="5 4"/>
+              <text x="535" y="56" fill="var(--rust)" font-size="10.5" font-weight="700">x = 3 excluded</text>
+              <text x="394" y="117" fill="var(--rust)" font-size="10.5" font-weight="700">y = 1 excluded</text>
+              <!-- Left branch: (-2, 0.8)->(421,127), (0, 0.67)->(465,130), (2, 0)->(509,145), (2.5, -1)->(520,167), (2.75, -3)->(525.5,211) -->
+              <polyline points="400,127 443,129 465,130 487,134 509,145 520,167 526,211" fill="none" stroke="var(--plum)" stroke-width="2.3"/>
+              <!-- Right branch: (3.25, 5)->(536.5,35-clamp 46), (3.5, 3)->(542,79), (4, 2)->(553,101), (5, 1.5)->(575,112), (7, 1.25)->(619,117.5), (9, 1.17)->(663,119) -->
+              <polyline points="537,46 542,79 553,101 575,112 619,118 663,119" fill="none" stroke="var(--plum)" stroke-width="2.3"/>
+              <text x="698" y="232" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 1.4: Left—Cutting $f(x) = 9x^2+6x-5$ to $x \ge 0$ forces monotonicity on the ascending right branch; Right—Removing vertical asymptote $x=3$ and horizontal asymptote $y=1$ turns $f(x)=\frac{x-2}{x-3}$ into an exact bijection!</div>
+        </div>
+
+        <div class="sn-graph-sim" data-sim-type="bijection-explorer"></div>
+
+        <div class="step-player" data-step-player data-title="Interactive CBSE Board Proof Protocol: 4-Step Bijectivity of f(x) = (x − 2)/(x − 3)">
+          <div class="sp-step"><strong>Setup:</strong> Let $A = \mathbb{R} - \{3\}$, $B = \mathbb{R} - \{1\}$, and $f : A \to B$ defined by $f(x) = \frac{x - 2}{x - 3}$. Why are $3$ and $1$ punched out? Because $x = 3$ causes zero division (vertical asymptote), while $y = 1$ is never reached since $\frac{x-2}{x-3} = 1 \implies -2 = -3$ (horizontal asymptote)!</div>
+          <div class="sp-step"><strong>Step 1 — Injectivity ($f(x_1) = f(x_2) \implies x_1 = x_2$):</strong> Take arbitrary $x_1, x_2 \in A$ with $f(x_1) = f(x_2)$. Then:
+          $$\frac{x_1 - 2}{x_1 - 3} = \frac{x_2 - 2}{x_2 - 3} \implies x_1 x_2 - 3x_1 - 2x_2 + 6 = x_1 x_2 - 3x_2 - 2x_1 + 6 \implies x_1 = x_2$$
+          Notice no extra roots appear $\implies$ $f$ is strictly <strong>One–One</strong>!</div>
+          <div class="sp-step"><strong>Step 2 — Algebraic Inversion for $x$:</strong> Let $y \in B = \mathbb{R} - \{1\}$ be any target value. Solve $y = \frac{x - 2}{x - 3}$ for $x$:
+          $$xy - 3y = x - 2 \implies x(y - 1) = 3y - 2 \implies x = \frac{3y - 2}{y - 1}$$
+          Division by $y - 1$ is strictly valid because $y \in B \implies y \neq 1$.</div>
+          <div class="sp-step"><strong>Step 3 — Mandatory Domain Membership Proof ($x \in A$):</strong> Always verify $x \neq 3$! Assume for contradiction $\frac{3y - 2}{y - 1} = 3 \implies 3y - 2 = 3y - 3 \implies -2 = -3$, impossible! Thus $x \in \mathbb{R} - \{3\} = A$ for every $y \in B$.</div>
+          <div class="sp-step"><strong>Step 4 — Verification Identity ($f(x) = y$):</strong> Plug $x = \frac{3y-2}{y-1}$ back into $f$:
+          $$f(x) = \frac{\frac{3y-2}{y-1} - 2}{\frac{3y-2}{y-1} - 3} = \frac{3y - 2 - 2y + 2}{3y - 2 - 3y + 3} = \frac{y}{1} = y$$
+          Hence every $y \in B$ possesses a unique pre-image $x \in A$, completing the <strong>Bijective proof</strong>!</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 1.7 -->
+      <article class="topic-card" id="t7">
+        <span class="ch-badge">Set Theory Theorem · Finite Pigeonhole vs Infinite Counterexamples</span>
+        <h2>7. Finite-Set Pigeonhole Theorem vs Infinite Set Surprises</h2>
+        <p><strong>Theorem:</strong> Let $A$ be a <em>finite</em> non-empty set ($|A| = n$) and let $f : A \to A$ be any function mapping $A$ back to itself. Then: <strong>$f$ is one–one if and only if $f$ is onto!</strong></p>
+        <p><strong>Rigorous Proof:</strong> Since $|A| = n$, write $A = \{a_1, a_2, \dots, a_n\}$. If $f$ is one–one, the $n$ image elements $f(a_1), f(a_2), \dots, f(a_n)$ are pairwise distinct subsets inside $A$. Because $A$ contains only $n$ elements total, a subset of $n$ distinct elements of $A$ MUST equal all of $A$—that is, $\operatorname{Range}(f) = A$ (onto!). Conversely, suppose $f$ is onto, so $\operatorname{Range}(f) = A$ contains $n$ distinct elements. Since there are only $n$ elements in domain $A$ supplying arrows to hit all $n$ distinct elements of $A$, no two domain elements can collide onto the same target (otherwise at most $n - 1$ distinct targets could be hit!). Hence $f$ MUST be one–one!</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Contrast between finite set A -> A where injectivity forces surjectivity versus infinite natural numbers where f(n)=2n is one-one yet misses odd numbers">
+              <!-- Left Panel: Finite A={1,2,3} -->
+              <rect x="14" y="12" width="336" height="190" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Finite Set A → A (|A| = 3): 1–1 ⇔ Onto</text>
+              <ellipse cx="95" cy="112" rx="34" ry="52" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+              <ellipse cx="269" cy="112" rx="34" ry="52" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+              <circle cx="95" cy="82" r="3.5" fill="var(--teal)"/><circle cx="95" cy="112" r="3.5" fill="var(--teal)"/><circle cx="95" cy="142" r="3.5" fill="var(--teal)"/>
+              <circle cx="269" cy="82" r="3.5" fill="var(--teal)"/><circle cx="269" cy="112" r="3.5" fill="var(--teal)"/><circle cx="269" cy="142" r="3.5" fill="var(--teal)"/>
+              <line x1="99" y1="82" x2="265" y2="112" stroke="var(--teal)" stroke-width="1.8"/>
+              <line x1="99" y1="112" x2="265" y2="142" stroke="var(--teal)" stroke-width="1.8"/>
+              <line x1="99" y1="142" x2="265" y2="82" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="186" text-anchor="middle" fill="var(--muted)" font-size="11">3 distinct arrows cover all 3 targets cleanly</text>
+
+              <!-- Right Panel: Infinite N -> N, f(n) = 2n -->
+              <rect x="370" y="12" width="336" height="190" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Infinite Set ℕ → ℕ: f(n) = 2n (1–1, NOT Onto!)</text>
+              <text x="440" y="64" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">Domain ℕ</text>
+              <text x="635" y="64" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">Codomain ℕ</text>
+              <text x="440" y="88" text-anchor="middle" fill="var(--ink)" font-size="11.5">1</text>
+              <text x="440" y="114" text-anchor="middle" fill="var(--ink)" font-size="11.5">2</text>
+              <text x="440" y="140" text-anchor="middle" fill="var(--ink)" font-size="11.5">3</text>
+              <text x="635" y="80" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">1 (missed!)</text>
+              <text x="635" y="100" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">2</text>
+              <text x="635" y="120" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">3 (missed!)</text>
+              <text x="635" y="140" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">4</text>
+              <text x="635" y="160" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">6</text>
+              <line x1="452" y1="84" x2="620" y2="96" stroke="var(--teal)" stroke-width="1.6"/>
+              <line x1="452" y1="110" x2="620" y2="136" stroke="var(--teal)" stroke-width="1.6"/>
+              <line x1="452" y1="136" x2="620" y2="156" stroke="var(--teal)" stroke-width="1.6"/>
+              <text x="538" y="186" text-anchor="middle" fill="var(--rust)" font-size="11">All odd integers in ℕ remain unmapped!</text>
+              <text x="698" y="196" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 1.5: On finite sets ($A \to A$), $1\text{–}1$ and onto are logically equivalent; on infinite sets ($\mathbb{N} \to \mathbb{N}$), injective shifts can skip infinitely many targets ($2n$), and onto maps can collapse pairs ($f(1)=f(2)=1$)!</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 1.8 -->
+      <article class="topic-card" id="t8">
+        <span class="ch-badge">Combinatorial Derivations &amp; Mastery · Counting Formulas</span>
+        <h2>8. Exact Counting Proofs: Relations, Bell Partitions &amp; Functions</h2>
+        <p>Questions asking exact counts of symmetric relations, equivalence relations containing specific pairs, injective mappings, or surjective mappings appear almost every year in Section A/B/D of CBSE exams. Rather than memorising blind powers of $2$, derive each count from its grid matrix on $|A| = n,\; |B| = m$:</p>
+        <ol>
+          <li><strong>Total Relations on $A$:</strong> Matrix $M$ has $n^2$ independent entries (each $0$ or $1$) $\implies \mathbf{2^{n^2}}$.</li>
+          <li><strong>Reflexive Relations on $A$:</strong> All $n$ main-diagonal entries $(a_i, a_i)$ are forced to $1$; remaining $n^2 - n$ off-diagonal entries stay free $\implies \mathbf{2^{n^2 - n}}$.</li>
+          <li><strong>Symmetric Relations on $A$:</strong> Choose upper triangle + diagonal ($n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2}$ entries freely), and lower triangle mirrors them automatically ($m_{ji} = m_{ij}$) $\implies \mathbf{2^{n(n+1)/2}}$.</li>
+          <li><strong>Reflexive AND Symmetric Relations on $A$:</strong> Force the $n$ diagonal entries to $1$, leaving only $\frac{n(n-1)}{2}$ strictly upper-triangular pair choices $\implies \mathbf{2^{n(n-1)/2}}$.</li>
+          <li><strong>Antisymmetric Relations on $A$ (HOTS Derivation):</strong> Each of the $n$ diagonal entries can be $0$ or $1$ ($2^n$ ways). For each unordered pair $\{i, j\}$ ($i &lt; j$), entries $(m_{ij}, m_{ji})$ can be $(0,0), (1,0),$ or $(0,1)$—strictly forbidding $(1,1)$ ($3$ choices per pair across $\binom{n}{2}$ pairs!) $\implies \mathbf{2^n \cdot 3^{n(n-1)/2}}$.</li>
+          <li><strong>Equivalence Relations on $A$ (Bell Numbers $B_n$):</strong> Equal to the number of unordered set partitions of $n$ elements! Computed recursively via $B_{n+1} = \sum_{k=0}^{n} \binom{n}{k} B_k$ starting with $B_0 = 1$: $B_1 = 1,\; B_2 = 2,\; B_3 = 5,\; B_4 = 15,\; B_5 = 52$.</li>
+          <li><strong>Total, Injective, Surjective &amp; Bijective Functions $f : A \to B$ ($|A|=n, |B|=m$):</strong>
+          <ul>
+            <li><em>Total functions:</em> Every one of $n$ inputs chooses any of $m$ targets $\implies \mathbf{m^n}$.</li>
+            <li><em>One–One (Injective):</em> First input chooses $m$, second chooses $m - 1$, ..., $n$-th chooses $m - n + 1 \implies \mathbf{{^mP_n} = \frac{m!}{(m-n)!}}$ when $m \ge n$, and $\mathbf{0}$ whenever $m &lt; n$.</li>
+            <li><em>Onto (Surjective):</em> By Inclusion–Exclusion (total maps minus maps missing at least one element of $B$): $\mathbf{\sum_{k=0}^{m} (-1)^k \binom{m}{k} (m - k)^n}$ when $n \ge m$, and $\mathbf{0}$ whenever $n &lt; m$. Two vital special cases: if $m = 2$, count $= \mathbf{2^n - 2}$; if $n = m + 1$, count $= \binom{m+1}{2} m!$.</li>
+            <li><em>Bijective:</em> Requires BOTH $m \ge n$ and $n \ge m$, so $n = m \implies \mathbf{n!}$ (and $0$ whenever $m \neq n$).</li>
+          </ul></li>
+        </ol>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Click any combinatorial parameter below ($|A|=n,\; |B|=m$) to inspect its proof logic &amp; sample numeric check:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="Total Relations (n × n)" data-meaning="$2^{n^2}$ matrix choices (all $n^2$ entries independent)" data-unit="2^(n^2)" data-unit-label="Formula" data-note="For n=3: 2^9 = 512 relations.">Total Relations</button>
+            <button type="button" class="fe-chip" data-var="Reflexive Relations" data-meaning="$n$ diagonal cells fixed at $1$; $n^2 - n$ off-diagonal cells free" data-unit="2^(n^2 - n)" data-unit-label="Formula" data-note="For n=3: 2^6 = 64 reflexive relations.">Reflexive</button>
+            <button type="button" class="fe-chip" data-var="Symmetric Relations" data-meaning="$n$ diagonal + $n(n-1)/2$ upper pairs = $n(n+1)/2$ free bits" data-unit="2^(n(n+1)/2)" data-unit-label="Formula" data-note="For n=3: 2^6 = 64 symmetric relations.">Symmetric</button>
+            <button type="button" class="fe-chip" data-var="Reflexive &amp; Symmetric" data-meaning="Diagonal locked at $1$; only $n(n-1)/2$ symmetric edge couples free" data-unit="2^(n(n-1)/2)" data-unit-label="Formula" data-note="For n=3: 2^3 = 8.">Refl + Sym</button>
+            <button type="button" class="fe-chip" data-var="Antisymmetric Relations" data-meaning="Diagonal: $2^n$; each unordered couple $\{i,j\}$ picks $(0,0),(1,0),(0,1)$" data-unit="2^n · 3^(n(n-1)/2)" data-unit-label="Formula" data-note="For n=2: 4 × 3 = 12 antisymmetric relations.">Antisymmetric</button>
+            <button type="button" class="fe-chip" data-var="Equivalence (Bell B_n)" data-meaning="Number of partitions of $n$ items: $B_1=1, B_2=2, B_3=5, B_4=15, B_5=52$" data-unit="B_n (Bell Number)" data-unit-label="Formula" data-note="Subsets grouped into mutually disjoint non-empty cliques.">Equivalence</button>
+            <button type="button" class="fe-chip" data-var="Injective Maps A → B" data-meaning="Permutations ${^mP_n}$ when $m \ge n$; else $0$ by Pigeonhole Principle" data-unit="P(m, n) for m >= n" data-unit-label="Formula" data-note="From 3 inputs to 5 outputs: 5×4×3 = 60 injective maps.">One-One Maps</button>
+            <button type="button" class="fe-chip" data-var="Surjective Maps A → B" data-meaning="Inclusion–Exclusion $\sum_{k=0}^m (-1)^k \binom{m}{k}(m-k)^n$ ($0$ if $n &lt; m$)" data-unit="IE Sum / 2^n - 2 (m=2)" data-unit-label="Formula" data-note="From 4 inputs onto 2 outputs: 2^4 − 2 = 14 onto maps.">Onto Maps</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 1.7 – 1.8 (Inclusion–Exclusion &amp; Constrained Equivalence Counting)</h3>
+          <p><strong>Example 1.7:</strong> Find the number of surjective functions from $A = \{1, 2, 3, 4\}$ ($n=4$) onto $B = \{a, b, c\}$ ($m=3$).<br>
+          <strong>Solution:</strong> Apply Inclusion–Exclusion for $n=4, m=3$:
+          $$\sum_{k=0}^{3} (-1)^k \binom{3}{k} (3 - k)^4 = \binom{3}{0}3^4 - \binom{3}{1}2^4 + \binom{3}{2}1^4 - \binom{3}{3}0^4 = 81 - 3(16) + 3(1) - 0 = 81 - 48 + 3 = \mathbf{36}$$
+          <em>Cross-check via partition sizes:</em> Only one partition shape divides 4 objects onto 3 labelled targets without empties: $(2, 1, 1)$. Pick which target gets 2 objects ($3$ ways) $\times$ pick which 2 of the 4 inputs collide ($\binom{4}{2} = 6$ ways) $\times$ assign remaining 2 inputs to remaining 2 targets ($2! = 2$ ways) $= 3 \times 6 \times 2 = \mathbf{36}$!</p>
+          <p><strong>Example 1.8:</strong> On $A = \{1, 2, 3, 4\}$, how many equivalence relations contain BOTH $(1, 2)$ and $(2, 3)$?<br>
+          <strong>Solution:</strong> By transitivity, $(1,2)$ and $(2,3)$ lock $1, 2, 3$ together inside one equivalence class $\{1, 2, 3\}$! Only element $4$ remains free to either stay in its own singleton class $\{\{1,2,3\}, \{4\}\}$ OR merge into the giant class $\{\{1,2,3,4\}\}$. Hence exactly <strong>2</strong> equivalence relations exist!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 6 Common Student Mistakes &amp; Self-Check Drill</h3>
+          <ol>
+            <li><strong>Mistake 1:</strong> Omitting explicit proof that the solved $x$ belongs to Domain $A$ in rational onto proofs (loses 1 step mark in CBSE evaluation).</li>
+            <li><strong>Mistake 2:</strong> Declaring $a \le b^2$ reflexive because $1 \le 1^2, 2 \le 2^2$—always test fractions in $(0, 1)$!</li>
+            <li><strong>Mistake 3:</strong> Calling $R = \{(1, 2)\}$ non-transitive because "there is no $c$"—missing chain elements makes transitivity vacuously TRUE!</li>
+            <li><strong>Mistake 4:</strong> Thinking symmetric + transitive forces reflexive—element $3$ left totally unrelated breaks reflexivity while maintaining S &amp; T!</li>
+            <li><strong>Mistake 5:</strong> Treating $L_1 \perp L_2$ as transitive ($L_1 \perp L_2 \land L_2 \perp L_3 \implies L_1 \parallel L_3$, NOT perpendicular in a plane!).</li>
+            <li><strong>Mistake 6:</strong> Solving $f(x_1) = f(x_2)$ by cancelling $x_1^2 = x_2^2 \implies x_1 = x_2$ without inspecting domain sign ($x_1 = \pm x_2$ on $\mathbb{R}$, valid ONLY on $\mathbb{R}_+$!).</li>
+          </ol>
+          <p><strong>Self-Check Drill:</strong> (1) How many reflexive relations on $\{1,2\}$? <em>Ans: $2^{4-2}=4$.</em> (2) On $\mathbb{R}\to\mathbb{R}$, is $f(x)=2x+|x|$ injective? <em>Ans: For $x \ge 0$, $f(x)=3x$; for $x&lt;0$, $f(x)=x$; both pieces have positive slopes ($3$ and $1$) meeting continuously at $0$, so it is strictly increasing across all $\mathbb{R}$ $\implies$ <strong>Bijective</strong>!</em></p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../index.html">← Mathematics Hub</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../inverse-trigonometric-functions/long-notes.html">Ch 02: Inverse Trigonometric Functions →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

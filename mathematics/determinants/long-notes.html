@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="determinants">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masterclass CBSE Class 12 Determinants: expansion &amp;amp; Sarrus rule, triangle area &amp;amp; collinearity simulator, minors/cofactors, adjoint power laws, matrix inverse &amp;amp; AX=B linear systems.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/determinants/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Determinants — Long Notes | Shorveer Notes">
+  <meta property="og:description" content="Masterclass CBSE Class 12 Determinants: expansion &amp;amp; Sarrus rule, triangle area &amp;amp; collinearity simulator, minors/cofactors, adjoint power laws, matrix inverse &amp;amp; AX=B linear systems.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/determinants/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Determinants — Long Notes | Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>CBSE Class 12 Mathematics · Chapter 04</span>
+      </div>
+      <h1>Determinants — Complete Theory &amp; Interactive Proofs</h1>
+      <p class="ch-hero-desc">Masterclass CBSE Class 12 Determinants: expansion &amp;amp; Sarrus rule, triangle area &amp;amp; collinearity simulator, minors/cofactors, adjoint power laws, matrix inverse &amp;amp; AX=B linear systems.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Class 12 Mathematics · Chapter 4 · Determinants):</strong> Covers Determinants of Order $1, 2, 3$ (Laplace Cofactor Expansion &amp; Sarrus Rule), Geometric Signed Area &amp; Triangle Area Formula, Collinearity &amp; Line Equations via Determinants, Minors &amp; Cofactors ($a_{i1}A_{j1} + \dots = \delta_{ij}\det A$), Adjoint of a Square Matrix &amp; Complete Power/Determinant Identities ($|kA|=k^n|A|$, $|\operatorname{adj}A|=|A|^{n-1}$, $|\operatorname{adj}(\operatorname{adj}A)|=|A|^{(n-1)^2}$, $\operatorname{adj}(AB)=\operatorname{adj}B\,\operatorname{adj}A$), Matrix Inverse ($A^{-1}=\frac{1}{|A|}\operatorname{adj}A$), and Consistency/Solution of Linear Systems $AX = B$ (Martin's Matrix Method &amp; $(\operatorname{adj}A)B$ Test). <em>Rationalised NCERT Note:</em> Exercise 4.2 (Evaluation proofs using Elementary Row/Column Determinant Properties) was removed from rationalised Class 12 board syllabus; however, foundational multiplicative laws ($|AB|=|A||B|$, $|kA|=k^n|A|$, $|A^T|=|A|$) remain essential everywhere in adjoint and inverse problems!
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Determinants">
+        <span class="qj-title">Jump to Masterclass Topic</span>
+        <a href="#t1">4.1 Determinant Expansion &amp; Scaling</a>
+        <a href="#t2">4.2 Triangle Area &amp; Live Simulator</a>
+        <a href="#t3">4.3 Minors, Cofactors &amp; Zero-Row Law</a>
+        <a href="#t4">4.4 Adjoint Identities &amp; Proofs</a>
+        <a href="#t5">4.5 Invertibility &amp; Matrix Inverse</a>
+        <a href="#t6">4.6 Systems AX = B &amp; Word Problems</a>
+      </nav>
+
+      <!-- TOPIC 4.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Section 4.1 – 4.2 · Definition, Expansion &amp; Scalar Scaling</span>
+        <h2>1. Determinant of a Square Matrix, Cofactor Expansion &amp; $|kA| = k^n |A|$</h2>
+        <p>Unlike a matrix—which is simply an ordered table of numbers possessing no numerical "value"—every <strong>square matrix</strong> $A = [a_{ij}]_{n \times n}$ over $\mathbb{R}$ maps uniquely to a single real scalar called its <strong>determinant</strong>, written $\det(A)$ or $|A|$ (note $|A|$ denotes determinant, NEVER absolute value—determinants can easily be negative or zero!). Rectangular matrices do NOT have determinants.</p>
+
+        <h3>Recursive Definition Across Orders 1, 2, and 3</h3>
+        <ol>
+          <li><strong>Order $1 \times 1$:</strong> If $A = [a_{11}]$, then $|A| = a_{11}$ itself (so $|[-5]| = -5$, NOT $+5$!).</li>
+          <li><strong>Order $2 \times 2$:</strong> If $A = \begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix}$, then $|A| = a_{11}a_{22} - a_{12}a_{21}$ (principal diagonal product minus anti-diagonal product). Geometrically, $|A|$ equals the <em>signed area</em> of the parallelogram spanned by its two column (or row) vectors!</li>
+          <li><strong>Order $3 \times 3$ (Laplace Expansion Along Any Row or Column):</strong> Multiply every element along your chosen row $i$ (or column $j$) by its alternating checkerboard sign $(-1)^{i+j}$ and the determinant of the $2\times 2$ submatrix remaining after deleting row $i$ and column $j$. Expanding along Row 1:
+          $$\begin{vmatrix} a_{11} &amp; a_{12} &amp; a_{13} \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{vmatrix} = +a_{11}\begin{vmatrix}a_{22}&amp;a_{23}\a_{32}&amp;a_{33}\end{vmatrix} - a_{12}\begin{vmatrix}a_{21}&amp;a_{23}\a_{31}&amp;a_{33}\end{vmatrix} + a_{13}\begin{vmatrix}a_{21}&amp;a_{22}\a_{31}&amp;a_{32}\end{vmatrix}$$
+          <strong>Exam Speed Pro-Tip:</strong> Expanding along ANY row or ANY column always evaluates to the EXACT SAME determinant! Therefore, <strong>always scan for the row or column containing the MOST ZEROS</strong> before expanding—each zero eliminates an entire $2\times 2$ minor instantly!</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Checkerboard sign pattern for 3x3 Laplace expansion and Sarrus diagonal product rule">
+              <!-- Left Panel: Checkerboard Sign Pattern -->
+              <rect x="14" y="10" width="320" height="205" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="174" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">3×3 Expansion Sign Checkerboard (−1)ⁱ⁺ʲ</text>
+              <rect x="84" y="52" width="180" height="120" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+              <line x1="144" y1="52" x2="144" y2="172" stroke="var(--muted)" stroke-width="1.1"/>
+              <line x1="204" y1="52" x2="204" y2="172" stroke="var(--muted)" stroke-width="1.1"/>
+              <line x1="84" y1="92" x2="264" y2="92" stroke="var(--muted)" stroke-width="1.1"/>
+              <line x1="84" y1="132" x2="264" y2="132" stroke="var(--muted)" stroke-width="1.1"/>
+              <text x="114" y="78" text-anchor="middle" fill="var(--teal)" font-size="18" font-weight="700">+</text>
+              <text x="174" y="78" text-anchor="middle" fill="var(--rust)" font-size="18" font-weight="700">−</text>
+              <text x="234" y="78" text-anchor="middle" fill="var(--teal)" font-size="18" font-weight="700">+</text>
+              <text x="114" y="118" text-anchor="middle" fill="var(--rust)" font-size="18" font-weight="700">−</text>
+              <text x="174" y="118" text-anchor="middle" fill="var(--teal)" font-size="18" font-weight="700">+</text>
+              <text x="234" y="118" text-anchor="middle" fill="var(--rust)" font-size="18" font-weight="700">−</text>
+              <text x="114" y="158" text-anchor="middle" fill="var(--teal)" font-size="18" font-weight="700">+</text>
+              <text x="174" y="158" text-anchor="middle" fill="var(--rust)" font-size="18" font-weight="700">−</text>
+              <text x="234" y="158" text-anchor="middle" fill="var(--teal)" font-size="18" font-weight="700">+</text>
+              <text x="174" y="198" text-anchor="middle" fill="var(--muted)" font-size="11">Always pick row/column with most zeros!</text>
+
+              <!-- Right Panel: Sarrus Diagram -->
+              <rect x="350" y="10" width="356" height="205" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="528" y="34" text-anchor="middle" fill="var(--plum)" font-size="12.5" font-weight="700">Sarrus Shortcut (Valid ONLY for 3×3 Matrices!)</text>
+              <!-- Grid of 5 cols x 3 rows -->
+              <text x="410" y="74" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₁₁</text>
+              <text x="462" y="74" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₁₂</text>
+              <text x="514" y="74" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₁₃</text>
+              <text x="572" y="74" text-anchor="middle" fill="var(--muted)" font-size="13">a₁₁</text>
+              <text x="624" y="74" text-anchor="middle" fill="var(--muted)" font-size="13">a₁₂</text>
+
+              <text x="410" y="112" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₂₁</text>
+              <text x="462" y="112" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₂₂</text>
+              <text x="514" y="112" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₂₃</text>
+              <text x="572" y="112" text-anchor="middle" fill="var(--muted)" font-size="13">a₂₁</text>
+              <text x="624" y="112" text-anchor="middle" fill="var(--muted)" font-size="13">a₂₂</text>
+
+              <text x="410" y="150" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₃₁</text>
+              <text x="462" y="150" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₃₂</text>
+              <text x="514" y="150" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">a₃₃</text>
+              <text x="572" y="150" text-anchor="middle" fill="var(--muted)" font-size="13">a₃₁</text>
+              <text x="624" y="150" text-anchor="middle" fill="var(--muted)" font-size="13">a₃₂</text>
+
+              <!-- Positive down-right lines -->
+              <line x1="416" y1="78" x2="508" y2="146" stroke="var(--teal)" stroke-width="2" stroke-opacity="0.65"/>
+              <line x1="468" y1="78" x2="566" y2="146" stroke="var(--teal)" stroke-width="2" stroke-opacity="0.65"/>
+              <line x1="520" y1="78" x2="618" y2="146" stroke="var(--teal)" stroke-width="2" stroke-opacity="0.65"/>
+              <!-- Negative up-right lines -->
+              <line x1="416" y1="146" x2="508" y2="78" stroke="var(--rust)" stroke-width="2" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+              <line x1="468" y1="146" x2="566" y2="78" stroke="var(--rust)" stroke-width="2" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+              <line x1="520" y1="146" x2="618" y2="78" stroke="var(--rust)" stroke-width="2" stroke-dasharray="4 3" stroke-opacity="0.7"/>
+
+              <text x="528" y="176" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">(+) Down-right diagonals − (−) Up-right diagonals</text>
+              <text x="528" y="198" text-anchor="middle" fill="var(--rust)" font-size="10.5">Repeat cols 1 &amp; 2 cleanly for numeric MCQ checks!</text>
+              <text x="698" y="216" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 4.1: Standard $3\times 3$ Laplace sign checkerboard $(-1)^{i+j}$ alongside the Rule of Sarrus (fast mental verification tool exclusively valid for order $3\times 3$).</div>
+        </div>
+
+        <h3>Critical Determinant Scaling &amp; Multiplicative Laws (Must Memorise!)</h3>
+        <p>Four core rules govern how determinants respond to matrix algebra and appear repeatedly in 1-mark MCQs and 3-mark proofs:</p>
+        <ul>
+          <li><strong>Scalar Multiplication Law ($\mathbf{|kA| = k^n |A|}$ for order $n \times n$):</strong> Why does $k$ pick up exponent $n$ instead of $1$? Because multiplying matrix $A$ by scalar $k$ multiplies ALL $n$ rows (and all $n$ columns) by $k$ simultaneously! Pulling out one factor $k$ per row pulls out $k \cdot k \cdots k = \mathbf{k^n}$! Example: For a $3\times 3$ matrix with $|A| = 5$, $|2A| = 2^3 \cdot 5 = \mathbf{40}$ (NEVER $2 \times 5 = 10$!).</li>
+          <li><strong>Product Determinant Law ($\mathbf{|AB| = |A|\cdot |B|}$):</strong> Determinant distributes smoothly across square matrix products of identical order! Consequently, $|A^m| = |A|^m$, $|AB| = |BA|$ (even when $AB \neq BA$!), and $|A B C| = |A||B||C|$.</li>
+          <li><strong>Transpose &amp; Inverse Determinant Rules:</strong> $\mathbf{|A^T| = |A|}$ (rows and columns play identical roles), and for any invertible matrix ($|A| \neq 0$), $A A^{-1} = I \implies |A||A^{-1}| = |I| = 1 \implies \mathbf{|A^{-1}| = \frac{1}{|A|}}$.</li>
+          <li><strong>Triangular Matrix Shortcut:</strong> Determinant of ANY diagonal, upper-triangular, or lower-triangular matrix equals strictly the <strong>product of its main diagonal entries</strong>: $\det(A) = a_{11} a_{22} \cdots a_{nn}$! Thus $|I_n| = 1$ always, and an identity/diagonal determinant never requires cofactor expansion.</li>
+        </ul>
+        <p><strong>Rationalised Syllabus Perspective — Why Row/Column Operations Still Clarify Theory:</strong> Although CBSE Rationalised NCERT removed Exercise 4.2's lengthy determinant-simplification proofs from board assessments, understanding the three core geometric invariances illuminates every topic ahead in Matrix Algebra, 3D Geometry, and Integral Calculus:</p>
+        <ol>
+          <li><em>Row/Column Swap Flips Sign ($R_i \leftrightarrow R_j \implies -\det A$):</em> Reversing two axes swaps right-handed orientation to left-handed orientation without altering magnitude—explaining immediately why any matrix with <strong>two identical rows or two proportional rows</strong> satisfies $\det(A) = -\det(A) \implies \det(A) = 0$!</li>
+          <li><em>Adding a Multiple of One Row to Another Preserves Determinant ($R_i \to R_i + k R_j$):</em> Geometrically this performs a <strong>shear</strong> transformation, sliding the top edge of a parallelogram parallel to its base—leaving base $\times$ perpendicular height completely unchanged! Therefore $|A|$ stays 100% invariant, which is also how Gaussian elimination reduces matrices to upper-triangular form in scientific computing.</li>
+          <li><em>Additive Linearity Along One Row:</em> If every element of Row $1$ is a sum $a_1 + \alpha_1,\; a_2 + \alpha_2,\; a_3 + \alpha_3$, the determinant splits into the sum of two determinants sharing identical Rows $2$ and $3$. Note sharply this is <strong>multilinear row-by-row</strong>, NOT $\det(A + B) = \det A + \det B$! In general, $\mathbf{\det(A + B) \neq \det(A) + \det(B)}$ (for instance $I_2 + (-I_2) = O$ has determinant $0 \neq 1 + 1 = 2$!).</li>
+        </ol>
+
+        <div class="def-box">
+          <h3>Worked Examples 4.1 – 4.3 (Determinant Equations, Scaling Trap &amp; Trigonometric Evaluation)</h3>
+          <p><strong>Example 4.1 (Equality of Determinants vs Equality of Matrices!):</strong> Find all real values of $x$ satisfying $\begin{vmatrix} 2 &amp; 4 \\ 5 &amp; 1 \end{vmatrix} = \begin{vmatrix} 2x &amp; 4 \\ 6 &amp; x \end{vmatrix}$.<br>
+          <strong>Solution:</strong> CRITICAL WARNING: Do NOT equate corresponding entries like matrices ($2x = 2 \implies x = 1$ is COMPLETELY WRONG here!). Expand each determinant independently first: LHS $= 2(1) - 4(5) = 2 - 20 = -18$. RHS $= (2x)(x) - 4(6) = 2x^2 - 24$. Equate scalars: $2x^2 - 24 = -18 \implies 2x^2 = 6 \implies x^2 = 3 \implies \mathbf{x = \pm \sqrt{3}}$!</p>
+          <p><strong>Example 4.2 (Trigonometric Rotation Determinant):</strong> Evaluate $\Delta = \begin{vmatrix} \cos\alpha\cos\beta &amp; \cos\alpha\sin\beta &amp; -\sin\alpha \\ -\sin\beta &amp; \cos\beta &amp; 0 \\ \sin\alpha\cos\beta &amp; \sin\alpha\sin\beta &amp; \cos\alpha \end{vmatrix}$.<br>
+          <strong>Solution:</strong> Spot the zero in Row 2 Col 3! Expand along Column 3 cleanly:
+          $$\Delta = -\sin\alpha\begin{vmatrix}-\sin\beta &amp; \cos\beta \\ \sin\alpha\cos\beta &amp; \sin\alpha\sin\beta\end{vmatrix} - 0 + \cos\alpha\begin{vmatrix}\cos\alpha\cos\beta &amp; \cos\alpha\sin\beta \\ -\sin\beta &amp; \cos\beta\end{vmatrix}$$
+          $$= -\sin\alpha(-\sin\alpha\sin^2\beta - \sin\alpha\cos^2\beta) + \cos\alpha(\cos\alpha\cos^2\beta + \cos\alpha\sin^2\beta) = \sin^2\alpha(1) + \cos^2\alpha(1) = \mathbf{1}$$</p>
+          <p><strong>Example 4.3 ($|kA|$ vs $k|A|$ Proof Problem):</strong> Given $A = \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 4 \end{bmatrix}$ (notice $A$ is upper triangular!), verify $|3A| = 27|A|$ cleanly.<br>
+          <strong>Solution:</strong> Since $A$ is upper triangular, $|A| = 1 \cdot 1 \cdot 4 = 4$. Matrix $3A = \begin{bmatrix} 3 &amp; 0 &amp; 3 \\ 0 &amp; 3 &amp; 6 \\ 0 &amp; 0 &amp; 12 \end{bmatrix}$ stays upper triangular, so $|3A| = 3 \cdot 3 \cdot 12 = 108 = 27(4) = 27|A| = 3^3 |A|$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 4.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Section 4.3 · Coordinate Geometry &amp; Live Area Simulator</span>
+        <h2>2. Area of a Triangle, Collinearity Test &amp; Interactive Determinant Simulator</h2>
+        <p>Consider three vertices $P(x_1, y_1)$, $Q(x_2, y_2)$, and $R(x_3, y_3)$ in the 2D Cartesian plane. Dropping vertical trapezoids down to the $x$-axis gives the classical shoelace formula $\frac{1}{2}|x_1(y_2-y_3) + x_2(y_3-y_1) + x_3(y_1-y_2)|$, which compresses effortlessly into a $3\times 3$ determinant:</p>
+        $$\Delta_{\text{triangle}} = \frac{1}{2}\left|\begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix}\right|$$
+        <p>Why is this determinant formula mathematically profound? Subtract row 1 from rows 2 and 3 (shifting point $P(x_1, y_1)$ to the origin): the vectors spanning two edges of the triangle are $\vec{u} = (x_2 - x_1, y_2 - y_1)$ and $\vec{v} = (x_3 - x_1, y_3 - y_1)$, and the $2\times 2$ determinant $\begin{vmatrix} x_2 - x_1 &amp; y_2 - y_1 \\ x_3 - x_1 &amp; y_3 - y_1 \end{vmatrix}$ equals the <strong>signed area of the parallelogram spanned by $\vec{u}$ and $\vec{v}$</strong>! Taking half yields the triangle's area! Specifically, the determinant evaluates <em>positive</em> when vertices $P \to Q \to R$ wind counter-clockwise, <em>negative</em> when clockwise, and <em>zero</em> iff the two edge vectors become parallel!</p>
+
+        <h3>Three Mandatory Exam Rules Using $\Delta_{\text{triangle}}$</h3>
+        <ol>
+          <li><strong>The $\pm$ Absolute Value Rule (CRITICAL 1-MARK TRAP!):</strong> Because area is ALWAYS a positive physical quantity, if you are GIVEN vertices, take the absolute value $|\frac{1}{2}D|$. Conversely, if you are GIVEN the area $k$ square units and asked to find an unknown vertex coordinate $t$, you MUST equate the raw determinant to <strong>BOTH $+k$ AND $-k$</strong> ($\frac{1}{2} D = \pm k \implies D = \pm 2k$)! Omitting $-k$ forfeits half of all valid geometric vertex positions and costs $1$ full board mark!</li>
+          <li><strong>Collinearity of Three Points ($P, Q, R$):</strong> Three points are collinear (lie on one straight line) IF AND ONLY IF the enclosed triangle collapses to zero area:
+          $$\begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix} = 0$$</li>
+          <li><strong>Equation of Line Joining $(x_1, y_1)$ &amp; $(x_2, y_2)$:</strong> Any third point $(x, y)$ lies on the unique line through $(x_1, y_1)$ and $(x_2, y_2)$ iff all three are collinear:
+          $$\begin{vmatrix} x &amp; y &amp; 1 \\ x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \end{vmatrix} = 0$$</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric interpretation of determinant: parallelogram area equal to |det| vs triangle half-area and degenerate collinear case det = 0">
+              <!-- Left Panel: Parallelogram and Half Triangle -->
+              <rect x="14" y="10" width="336" height="205" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="32" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Parallelogram Area = |det(u, v)|, Triangle = ½|det|</text>
+              <line x1="48" y1="178" x2="316" y2="178" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="78" y1="48" x2="78" y2="196" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- u=(140, -25), v=(55, -100) from origin (78, 178) -> u_end(218,153), v_end(133,78), u+v(273,53) -->
+              <polygon points="78,178 218,153 273,53 133,78" fill="var(--gold)" fill-opacity="0.16" stroke="var(--gold-dark)" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <polygon points="78,178 218,153 133,78" fill="var(--teal)" fill-opacity="0.22" stroke="var(--teal)" stroke-width="2.3"/>
+              <circle cx="78" cy="178" r="4" fill="var(--ink)"/>
+              <circle cx="218" cy="153" r="4.5" fill="var(--rust)"/>
+              <circle cx="133" cy="78" r="4.5" fill="var(--plum)"/>
+              <text x="64" y="192" fill="var(--ink)" font-size="10.5" font-weight="700">P(x₁,y₁)</text>
+              <text x="225" y="160" fill="var(--rust)" font-size="10.5" font-weight="700">Q(x₂,y₂)</text>
+              <text x="139" y="72" fill="var(--plum)" font-size="10.5" font-weight="700">R(x₃,y₃)</text>
+              <text x="148" y="142" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">Δ = ½|det|</text>
+              <text x="182" y="204" text-anchor="middle" fill="var(--muted)" font-size="10.5">CCW orientation ⇒ positive signed det; CW ⇒ negative</text>
+
+              <!-- Right Panel: Collinear Case det = 0 -->
+              <rect x="370" y="10" width="336" height="205" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="538" y="32" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Collinear Vertices ⇔ Collapsed Area (det = 0)</text>
+              <line x1="402" y1="178" x2="680" y2="178" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="435" y1="48" x2="435" y2="196" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="408" y1="168" x2="668" y2="68" stroke="var(--rust)" stroke-width="2.6"/>
+              <circle cx="450" cy="152" r="4.5" fill="var(--ink)"/>
+              <circle cx="538" cy="118" r="4.5" fill="var(--teal)"/>
+              <circle cx="626" cy="84" r="4.5" fill="var(--plum)"/>
+              <text x="456" y="166" fill="var(--ink)" font-size="10.5" font-weight="700">P(x₁,y₁)</text>
+              <text x="544" y="132" fill="var(--teal)" font-size="10.5" font-weight="700">Q(x₂,y₂)</text>
+              <text x="618" y="74" fill="var(--plum)" font-size="10.5" font-weight="700">R(x₃,y₃)</text>
+              <text x="538" y="204" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Solve |x y 1; x₁ y₁ 1; x₂ y₂ 1| = 0 for Line PQ!</text>
+              <text x="698" y="216" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 4.2: Geometric meaning of $3\times 3$ vertex determinant: half of the signed parallelogram area yields $\Delta$; zero area characterizes exact collinearity.</div>
+        </div>
+
+        <div class="sn-graph-sim" data-sim-type="determinant-area"></div>
+
+        <div class="def-box">
+          <h3>Worked Examples 4.4 – 4.5 (Dual Solutions from $\pm$ Area &amp; Finding Line Equation)</h3>
+          <p><strong>Example 4.4 (Dual-Solution Vertex Problem):</strong> Find all values of $k$ if the area of the triangle with vertices $(-2, 0)$, $(0, 4)$, and $(0, k)$ equals $4$ square units.<br>
+          <strong>Solution:</strong> Set up $\frac{1}{2} \begin{vmatrix} -2 &amp; 0 &amp; 1 \\ 0 &amp; 4 &amp; 1 \\ 0 &amp; k &amp; 1 \end{vmatrix} = \pm 4 \implies \begin{vmatrix} -2 &amp; 0 &amp; 1 \\ 0 &amp; 4 &amp; 1 \\ 0 &amp; k &amp; 1 \end{vmatrix} = \pm 8$. Expand cleanly along Column 1 (two zeros!): $-2(4 - k) = \pm 8 \implies 4 - k = \mp 4$. Taking $+4$ gives $k = 0$; taking $-4$ gives $k = 8$! Both triangles ($k=0$ below $Q$ and $k=8$ above $Q$) enclose identical base $4$ and height $2$, hence area $4$! Answer: $\mathbf{k = 0, 8}$.</p>
+          <p><strong>Example 4.5:</strong> Use determinants to show points $A(a, b+c)$, $B(b, c+a)$, $C(c, a+b)$ are collinear.<br>
+          <strong>Solution:</strong> Evaluate $D = \begin{vmatrix} a &amp; b+c &amp; 1 \\ b &amp; c+a &amp; 1 \\ c &amp; a+b &amp; 1 \end{vmatrix}$. Expanding row-wise:
+          $$D = a(c+a - a - b) - (b+c)(b - c) + 1\bigl(b(a+b) - c(c+a)\bigr) = a(c-b) - (b^2-c^2) + ab + b^2 - c^2 - ac = 0$$
+          Because $D = 0$, the area vanishes and points $A, B, C$ are <strong>collinear</strong>!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 4.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">NCERT Section 4.4 · Minors, Cofactors &amp; Orthogonality Identity</span>
+        <h2>3. Minors ($M_{ij}$), Cofactors ($A_{ij}$) &amp; The Zero Cross-Row Expansion Law</h2>
+        <p>Distinguish sharply between a minor and a cofactor:</p>
+        <ul>
+          <li><strong>Minor ($M_{ij}$) of element $a_{ij}$:</strong> Determinant of the $(n-1) \times (n-1)$ submatrix obtained by deleting row $i$ and column $j$ of matrix $A$. Minors carry NO checkerboard positional sign!</li>
+          <li><strong>Cofactor ($A_{ij}$ or $C_{ij}$) of element $a_{ij}$:</strong> Signed minor defined rigorously by:
+          $$A_{ij} = (-1)^{i+j} M_{ij}$$
+          Notice: whenever $i + j$ is even, $A_{ij} = +M_{ij}$; whenever $i + j$ is odd ($a_{12}, a_{21}, a_{23}, a_{32}$ in a $3\times 3$ grid), $A_{ij} = -M_{ij}$!</li>
+        </ul>
+
+        <h3>Two Golden Expansion Theorems (Guaranteed 1-Mark CBSE MCQ!)</h3>
+        <div class="def-box">
+          <p><strong>Theorem 1 (Same-Row / Same-Column Expansion Equals $\det A$):</strong> Sum of products of elements of ANY row (or column) with their <strong>corresponding cofactors</strong> equals $|A|$:
+          $$a_{i1}A_{i1} + a_{i2}A_{i2} + a_{i3}A_{i3} = |A|, \qquad a_{1j}A_{1j} + a_{2j}A_{2j} + a_{3j}A_{3j} = |A|$$</p>
+          <p><strong>Theorem 2 (Mismatched-Row / Mismatched-Column Expansion Equals ZERO!):</strong> If elements of row $i$ are multiplied by cofactors of ANY <em>different</em> row $k$ ($k \neq i$), the sum vanishes identically:
+          $$a_{i1}A_{k1} + a_{i2}A_{k2} + a_{i3}A_{k3} = \mathbf{0} \quad (i \neq k)$$
+          <strong>Why?</strong> Replacing row $k$'s elements $a_{k1}, a_{k2}, a_{k3}$ with $a_{i1}, a_{i2}, a_{i3}$ leaves row $k$'s cofactors $A_{k1}, A_{k2}, A_{k3}$ unchanged (since row $k$ itself is deleted when building $M_{kj}$!), so the sum equals the determinant of a matrix having TWO IDENTICAL ROWS ($R_k = R_i$), which MUST equal ZERO! This single insight proves $A(\operatorname{adj} A) = |A| I$ in one stroke!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 4.6 — Instant Cofactor Sum Evaluation</h3>
+          <p><strong>Problem:</strong> For $\Delta = \begin{vmatrix} 2 &amp; -3 &amp; 5 \\ 6 &amp; 0 &amp; 4 \\ 1 &amp; 5 &amp; -7 \end{vmatrix}$, evaluate: (a) $a_{11}A_{31} + a_{12}A_{32} + a_{13}A_{33}$, and (b) $a_{21}A_{21} + a_{22}A_{22} + a_{23}A_{23}$.<br>
+          <strong>Solution:</strong> In (a), elements come from Row $1$ while cofactors belong to Row $3$ ($1 \neq 3$). By Theorem 2, answer is immediately $\mathbf{0}$ (zero calculations required!). In (b), elements AND cofactors both come from Row $2$, so sum equals $\Delta$ directly: expand along Row 2 (contains a zero at $a_{22}$!): $-6(21 - 25) + 0 - 4(10 - (-3)) = -6(-4) - 4(13) = 24 - 52 = \mathbf{-28}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 4.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">NCERT Section 4.5 · Adjoint Theory &amp; Complete Power Laws</span>
+        <h2>4. Adjoint of a Matrix ($\operatorname{adj} A$) &amp; 8 Essential Board Identities</h2>
+        <p>The <strong>adjoint (adjugate) matrix $\operatorname{adj}(A)$</strong> of an $n\times n$ square matrix $A = [a_{ij}]$ is the <strong>TRANSPOSE of the cofactor matrix</strong> $[A_{ij}]_{n\times n}$!
+        $$\operatorname{adj}(A) = \begin{bmatrix} A_{11} &amp; A_{12} &amp; A_{13} \\ A_{21} &amp; A_{22} &amp; A_{23} \\ A_{31} &amp; A_{32} &amp; A_{33} \end{bmatrix}^T = \begin{bmatrix} A_{11} &amp; A_{21} &amp; A_{31} \\ A_{12} &amp; A_{22} &amp; A_{32} \\ A_{13} &amp; A_{23} &amp; A_{33} \end{bmatrix}$$
+        <strong>Memory Anchor:</strong> Never forget the final <strong>TRANSPOSE step</strong>! Students regularly compute the 9 cofactors accurately and then forget to transpose rows into columns! Wait—for a $2\times 2$ matrix $A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}$, compute the 4 cofactors: $A_{11}=d, A_{12}=-c, A_{21}=-b, A_{22}=a$; transposing puts $A_{21}$ in top-right and $A_{12}$ in bottom-left, giving the famous instant shortcut:
+        $$\operatorname{adj}\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} = \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix} \quad (\text{Swap main diagonal } a \leftrightarrow d,\; \text{Negate off-diagonal } b, c!)$$</p>
+
+        <div class="step-player" data-step-player data-title="Interactive Proof Protocol: Proving A · adj(A) = |A|I and |adj(A)| = |A|ⁿ⁻¹">
+          <div class="sp-step"><strong>Step 1 — Expand Product $A \cdot \operatorname{adj}(A)$ Entry-by-Entry:</strong> Because column $j$ of $\operatorname{adj}(A)$ contains cofactors $[A_{j1}, A_{j2}, \dots, A_{jn}]^T$ of row $j$, multiplying row $i$ of $A$ by column $j$ of $\operatorname{adj}(A)$ yields:
+          $$(A \cdot \operatorname{adj} A)_{ij} = a_{i1}A_{j1} + a_{i2}A_{j2} + \dots + a_{in}A_{jn} = \begin{cases} |A|, &amp; \text{if } i = j \text{ (Theorem 1)} \\ 0, &amp; \text{if } i \neq j \text{ (Theorem 2)} \end{cases}$$
+          Therefore $\mathbf{A(\operatorname{adj} A) = (\operatorname{adj} A) A = |A|\, I_n}$ holds UNIVERSALLY for EVERY square matrix (even singular ones where $|A| = 0 \implies A(\operatorname{adj} A) = O$)!</div>
+          <div class="sp-step"><strong>Step 2 — Deduce $|\operatorname{adj}(A)| = |A|^{n-1}$:</strong> Assuming $|A| \neq 0$, take determinants across $A(\operatorname{adj} A) = |A|\, I_n$! On LHS, $|AB|=|A||B|$ gives $|A|\cdot |\operatorname{adj}(A)|$. On RHS, $|A|$ is a scalar $k$, so applying $|k I_n| = k^n |I_n| = k^n$ yields $|A|^n$!
+          $$|A| \cdot |\operatorname{adj}(A)| = |A|^n \implies \mathbf{|\operatorname{adj}(A)| = |A|^{n-1}}$$
+          Notice carefully: for $3\times 3$ matrices ($n = 3$), $|\operatorname{adj}(A)| = |A|^2$ (always non-negative for real $A$!); for $2\times 2$, $|\operatorname{adj}(A)| = |A|$! (Note: even if $|A|=0$, $|\operatorname{adj}(A)| = 0 = 0^{n-1}$ for $n \ge 2$!).</div>
+          <div class="sp-step"><strong>Step 3 — Deduce $|\operatorname{adj}(\operatorname{adj}(A))| = |A|^{(n-1)^2}$ &amp; Inverse Scaling:</strong> Apply Step 2 with matrix $B = \operatorname{adj}(A)$: $|\operatorname{adj}(B)| = |B|^{n-1} = (|A|^{n-1})^{n-1} = \mathbf{|A|^{(n-1)^2}}$ (so $n=3 \implies |A|^4$!). Even better: simplify $\operatorname{adj}(\operatorname{adj}(A))$ itself! From $B(\operatorname{adj} B) = |B|I$: substitute $B = \operatorname{adj}A$ and $|B| = |A|^{n-1}$, then multiply both sides on left by $A$:
+          $$A(\operatorname{adj} A)\operatorname{adj}(\operatorname{adj} A) = |A|^{n-1} A \implies |A|\, I \cdot \operatorname{adj}(\operatorname{adj} A) = |A|^{n-1} A \implies \mathbf{\operatorname{adj}(\operatorname{adj} A) = |A|^{n-2} A}$$
+          Notice when $n=3$, $\operatorname{adj}(\operatorname{adj} A) = |A|\, A$, and when $n=2$, $\operatorname{adj}(\operatorname{adj} A) = A$ identically!</div>
+        </div>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Click any Adjoint / Determinant Law below to reveal exact formula, order exponent &amp; quick CBSE check:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="|k A|" data-meaning="$k^n |A|$ (NOT $k|A|$!)" data-unit="Order n × n" data-unit-label="Order" data-note="Every one of the n rows contributes a scalar factor k.">Scalar |kA|</button>
+            <button type="button" class="fe-chip" data-var="|adj(A)|" data-meaning="$|A|^{n-1}$ (for $3\times 3$: $|A|^2$)" data-unit="Order n × n" data-unit-label="Order" data-note="Proved directly via |A·adj(A)| = |(|A|Iₙ)| = |A|ⁿ.">|adj(A)|</button>
+            <button type="button" class="fe-chip" data-var="|adj(adj A)|" data-meaning="$|A|^{(n-1)^2}$ (for $3\times 3$: $|A|^4$)" data-unit="Order n × n" data-unit-label="Order" data-note="Also matrix identity: adj(adj A) = |A|ⁿ⁻² A.">|adj(adj A)|</button>
+            <button type="button" class="fe-chip" data-var="adj(kA)" data-meaning="$k^{n-1} \operatorname{adj}(A)$ (for $3\times 3$: $k^2 \operatorname{adj} A$)" data-unit="Each cofactor is (n−1)×(n−1)" data-unit-label="Proof" data-note="Common MCQ trick: scalar on adj(kA) loses 1 power vs det(kA)!">adj(kA)</button>
+            <button type="button" class="fe-chip" data-var="adj(AB)" data-meaning="$\operatorname{adj}(B)\,\operatorname{adj}(A)$ (Reverses order!)" data-unit="Both n × n" data-unit-label="Order" data-note="Reverses just like transpose (AB)ᵀ and inverse (AB)⁻¹!">adj(AB)</button>
+            <button type="button" class="fe-chip" data-var="|A⁻¹|" data-meaning="$\frac{1}{|A|}$ ($|A| \neq 0$)" data-unit="A invertible" data-unit-label="Condition" data-note="Follows instantly from A·A⁻¹ = I ⇒ |A||A⁻¹| = 1.">|A⁻¹|</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 4.7 – 4.8 (Power Laws Mastery &amp; Combining $k$, $\operatorname{adj}$, Inverse!)</h3>
+          <p><strong>Example 4.7 (Multi-Layer MCQ Formula Drill):</strong> Let $A$ be a non-singular square matrix of order $3 \times 3$ with $|A| = -2$. Find: (a) $|\operatorname{adj}(A)|$, (b) $|3A|$, (c) $|A \cdot \operatorname{adj}(A)|$, (d) $|\operatorname{adj}(3A)|$, and (e) $|5A^{-1}|$.<br>
+          <strong>Solution:</strong> Here $n = 3$ and $|A| = -2$:
+          (a) $|\operatorname{adj}(A)| = |A|^{3-1} = (-2)^2 = \mathbf{4}$.
+          (b) $|3A| = 3^3 |A| = 27(-2) = \mathbf{-54}$.
+          (c) $|A \cdot \operatorname{adj}(A)| = |(|A|I_3)| = |A|^3 = (-2)^3 = \mathbf{-8}$ (or $|A||\operatorname{adj}A| = (-2)(4) = -8$!).
+          (d) $|\operatorname{adj}(3A)| = |3A|^{3-1} = (-54)^2 = \mathbf{2916}$ (verify alternatively: $|\operatorname{adj}(3A)| = |3^2 \operatorname{adj}A| = (3^2)^3 |\operatorname{adj}A| = 729 \times 4 = 2916$!).
+          (e) $|5A^{-1}| = 5^3 |A^{-1}| = \frac{125}{|A|} = \mathbf{-\frac{125}{2}}$!</p>
+          <p><strong>Example 4.8 (Finding $\det A$ Given $\operatorname{adj} A$ Matrix!):</strong> Wait—if $\operatorname{adj}(A) = \begin{bmatrix} 1 &amp; -2 &amp; 3 \\ 0 &amp; 4 &amp; -1 \\ 2 &amp; 1 &amp; 5 \end{bmatrix}$ and $n = 3$, find $|A|$! WAIT CAREFUL: $|\operatorname{adj}(A)| = |A|^2$ determines $|A|$ UP TO SIGN ($\pm \sqrt{|\operatorname{adj}A|}$)! Compute $|\operatorname{adj}(A)| = 1(20+1) + 2(0+2) + 3(0-8) = 21 + 4 - 24 = 1 \implies |A|^2 = 1 \implies \mathbf{|A| = \pm 1}$! (Never say ONLY $+1$ unless told $|A| &gt; 0$!)</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 4.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">NCERT Section 4.5 · Singularity &amp; Explicit Inverse Formula</span>
+        <h2>5. Singular vs Non-Singular Matrices &amp; Exact Matrix Inverse ($A^{-1}$)</h2>
+        <ul>
+          <li><strong>Singular Matrix:</strong> Square matrix $A$ with $|A| = 0$ (geometrically squashes volume/area to zero—information is lost!).</li>
+          <li><strong>Non-Singular Matrix:</strong> Square matrix $A$ with $|A| \neq 0$.</li>
+        </ul>
+        <p><strong>Fundamental Invertibility Theorem (Necessary &amp; Sufficient Proof):</strong> <em>A square matrix $A$ is invertible if and only if $A$ is non-singular ($|A| \neq 0$).</em></p>
+        <p><em>Proof ($\implies$):</em> Suppose $A$ is invertible, so $\exists B$ with $AB = I$. Take determinants: $|A||B| = |I| = 1 \neq 0$, forcing $|A| \neq 0$ (and $|B| = 1/|A|$).<br>
+        <em>Proof ($\Longleftarrow$):</em> Suppose $|A| \neq 0$. Divide $A(\operatorname{adj} A) = (\operatorname{adj} A) A = |A| I$ cleanly by non-zero scalar $|A|$:
+        $$A\left(\frac{1}{|A|}\operatorname{adj}(A)\right) = \left(\frac{1}{|A|}\operatorname{adj}(A)\right) A = I \implies \mathbf{A^{-1} = \frac{1}{|A|} \operatorname{adj}(A)}$$</p>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison between invertible non-singular transformation det not zero and singular collapse det equal zero with infinite non-invertible pre-images">
+              <rect x="14" y="10" width="336" height="190" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Non-Singular (|A| ≠ 0) ⇒ Unique Inverse A⁻¹</text>
+              <rect x="44" y="64" width="84" height="84" rx="8" fill="var(--teal)" fill-opacity="0.12" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="86" y="102" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">Input X</text>
+              <text x="86" y="120" text-anchor="middle" fill="var(--teal)" font-size="10.5">(Unit Box)</text>
+              <line x1="136" y1="92" x2="218" y2="92" stroke="var(--teal)" stroke-width="2.2"/>
+              <polygon points="218,92 210,87 210,97" fill="var(--teal)"/>
+              <text x="177" y="84" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">A (|A| ≠ 0)</text>
+              <line x1="218" y1="122" x2="136" y2="122" stroke="var(--plum)" stroke-width="2.2"/>
+              <polygon points="136,122 144,117 144,127" fill="var(--plum)"/>
+              <text x="177" y="140" text-anchor="middle" fill="var(--plum)" font-size="11" font-weight="700">A⁻¹ = adj(A)/|A|</text>
+              <polygon points="234,148 310,148 332,68 256,68" fill="var(--gold)" fill-opacity="0.2" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="282" y="106" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">Area=|A|</text>
+              <text x="182" y="184" text-anchor="middle" fill="var(--muted)" font-size="10.5">1-to-1 bijection in ℝⁿ; unique X = A⁻¹B always exists!</text>
+
+              <rect x="370" y="10" width="336" height="190" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Singular (|A| = 0) ⇒ Volume Collapses, No A⁻¹</text>
+              <rect x="396" y="64" width="84" height="84" rx="8" fill="var(--rust)" fill-opacity="0.1" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="438" y="106" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">2D / 3D Space</text>
+              <line x1="488" y1="106" x2="564" y2="106" stroke="var(--rust)" stroke-width="2.2"/>
+              <polygon points="564,106 556,101 556,111" fill="var(--rust)"/>
+              <text x="526" y="96" text-anchor="middle" fill="var(--rust)" font-size="11" font-weight="700">A (|A| = 0)</text>
+              <line x1="582" y1="142" x2="676" y2="70" stroke="var(--rust)" stroke-width="3.6"/>
+              <text x="632" y="138" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Squashed onto Line/Plane!</text>
+              <text x="538" y="184" text-anchor="middle" fill="var(--rust)" font-size="10.5">Cannot recover X from B: either 0 or ∞ solutions!</text>
+              <text x="698" y="198" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 4.3: Geometric bridge between Invertibility ($|A|\neq 0 \implies$ bijection with reversible $A^{-1}$) and Singularity ($|A|=0 \implies$ dimensional collapse blocking $A^{-1}$).</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 4.9 — Complete $3\times 3$ Adjoint &amp; Inverse Computation</h3>
+          <p><strong>Problem:</strong> Find $A^{-1}$ for $A = \begin{bmatrix} 1 &amp; 3 &amp; 3 \\ 1 &amp; 4 &amp; 3 \\ 1 &amp; 3 &amp; 4 \end{bmatrix}$ and verify $A A^{-1} = I_3$.<br>
+          <strong>Step 1 (Check $|A| \neq 0$):</strong> Expand along Row 1: $|A| = 1(16-9) - 3(4-3) + 3(3-4) = 7 - 3 - 3 = \mathbf{1} \neq 0 \implies A^{-1}$ exists cleanly!<br>
+          <strong>Step 2 (Compute ALL 9 Cofactors with Alternating Signs!):</strong><br>
+          Row 1: $A_{11} = +(16-9) = 7$, $A_{12} = -(4-3) = -1$, $A_{13} = +(3-4) = -1$.<br>
+          Row 2: $A_{21} = -(12-9) = -3$, $A_{22} = +(4-3) = 1$, $A_{23} = -(3-3) = 0$.<br>
+          Row 3: $A_{31} = +(9-12) = -3$, $A_{32} = -(3-3) = 0$, $A_{33} = +(4-3) = 1$.<br>
+          <strong>Step 3 (Transpose Cofactors to Write $\operatorname{adj} A$ &amp; Divide by $|A|$):</strong>
+          $$A^{-1} = \frac{1}{1}\begin{bmatrix} 7 &amp; -1 &amp; -1 \\ -3 &amp; 1 &amp; 0 \\ -3 &amp; 0 &amp; 1 \end{bmatrix}^T = \begin{bmatrix} 7 &amp; -3 &amp; -3 \\ -1 &amp; 1 &amp; 0 \\ -1 &amp; 0 &amp; 1 \end{bmatrix}$$
+          <em>Quick Board Verification (10 Seconds!):</em> Multiply Row 1 of $A$ $[1, 3, 3]$ by Columns $1, 2, 3$ of $A^{-1}$: $7-3-3 = 1$, $-3+3+0 = 0$, $-3+0+3 = 0 \implies [1, 0, 0]$! Every single exam inverse can be self-checked 100% accurately via one quick row-dot-column check!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 4.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">NCERT Section 4.6 · Martin's Matrix Method (5-Mark Guaranteed!)</span>
+        <h2>6. Solving Linear Systems $AX = B$ &amp; Complete Consistency Classification</h2>
+        <p>Every 5-mark Section E board question from Chapter 4 centres on expressing a system of 3 linear equations in 3 variables ($x, y, z$) in compact matrix form $AX = B$:
+        $$\begin{cases} a_1 x + b_1 y + c_1 z = d_1 \\ a_2 x + b_2 y + c_2 z = d_2 \\ a_3 x + b_3 y + c_3 z = d_3 \end{cases} \iff \underbrace{\begin{bmatrix} a_1 &amp; b_1 &amp; c_1 \\ a_2 &amp; b_2 &amp; c_2 \\ a_3 &amp; b_3 &amp; c_3 \end{bmatrix}}_{A} \underbrace{\begin{bmatrix} x \\ y \\ z \end{bmatrix}}_{X} = \underbrace{\begin{bmatrix} d_1 \\ d_2 \\ d_3 \end{bmatrix}}_{B}$$</p>
+
+        <div class="step-player" data-step-player data-title="Interactive Decision Protocol: Complete Consistency Classifier for AX = B">
+          <div class="sp-step"><strong>Case 1 — Non-Singular ($|A| \neq 0$): CONSISTENT with UNIQUE Solution!</strong> Because $|A| \neq 0$, $A^{-1}$ exists uniquely. Pre-multiply $AX = B$ by $A^{-1}$: $\mathbf{X = A^{-1} B = \frac{1}{|A|} (\operatorname{adj} A) B}$. Geometrically, the three planes intersect in a single unique point $(x, y, z)$!</div>
+          <div class="sp-step"><strong>Case 2 — Singular ($|A| = 0$) &amp; $(\operatorname{adj} A) B \neq O$: INCONSISTENT (NO Solution)!</strong> Why? Multiply $AX = B$ on the left by $\operatorname{adj}(A)$: $(\operatorname{adj} A)A X = (\operatorname{adj} A) B \implies |A| I X = (\operatorname{adj} A) B \implies O = (\operatorname{adj} A) B$. If $(\operatorname{adj} A) B \neq O$, this yields contradiction $O = \text{non-zero}$, so NO solution exists! Geometrically, planes are parallel or form a triangular prism.</div>
+          <div class="sp-step"><strong>Case 3 — Singular ($|A| = 0$) &amp; $(\operatorname{adj} A) B = O$: CONSISTENT with INFINITELY MANY Solutions!</strong> Wait—CBSE caveat! Occasionally if planes are parallel and mismatched while $(\operatorname{adj}A)B=O$, back-substitution shows no solution; however across standard 2D/3D CBSE problems, $(\operatorname{adj} A) B = O$ yields infinitely many solutions found by setting $z = k \in \mathbb{R}$ and solving two independent equations for $x, y$ in terms of $k$!</div>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flowchart for linear system AX = B consistency classification using det(A) and adj(A)B">
+              <rect x="260" y="12" width="200" height="42" rx="8" fill="var(--gold)" fill-opacity="0.2" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="360" y="37" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">Compute |A| for AX = B</text>
+
+              <!-- Branch Left: |A| != 0 -->
+              <line x1="305" y1="54" x2="175" y2="96" stroke="var(--teal)" stroke-width="2"/>
+              <text x="218" y="72" fill="var(--teal)" font-size="11.5" font-weight="700">|A| ≠ 0</text>
+              <rect x="44" y="96" width="248" height="92" rx="10" fill="var(--teal)" fill-opacity="0.12" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="168" y="122" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">CONSISTENT (Unique Solution)</text>
+              <text x="168" y="146" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">X = A⁻¹B = (1/|A|)·adj(A)·B</text>
+              <text x="168" y="170" text-anchor="middle" fill="var(--muted)" font-size="10.5">All 3 planes intersect at 1 unique point</text>
+
+              <!-- Branch Right: |A| = 0 -->
+              <line x1="415" y1="54" x2="520" y2="86" stroke="var(--plum)" stroke-width="2"/>
+              <text x="488" y="70" fill="var(--plum)" font-size="11.5" font-weight="700">|A| = 0</text>
+              <rect x="405" y="86" width="230" height="36" rx="8" fill="var(--plum)" fill-opacity="0.14" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="520" y="108" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Compute Vector: (adj A) · B</text>
+
+              <!-- Sub-branch 1: != O -->
+              <line x1="460" y1="122" x2="410" y2="148" stroke="var(--rust)" stroke-width="2"/>
+              <text x="415" y="138" fill="var(--rust)" font-size="10.5" font-weight="700">≠ O</text>
+              <rect x="315" y="148" width="185" height="54" rx="8" fill="var(--rust)" fill-opacity="0.12" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="407" y="171" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">INCONSISTENT</text>
+              <text x="407" y="190" text-anchor="middle" fill="var(--ink)" font-size="10.5">No Solution (0 points)</text>
+
+              <!-- Sub-branch 2: = O -->
+              <line x1="575" y1="122" x2="612" y2="148" stroke="var(--teal)" stroke-width="2"/>
+              <text x="612" y="138" fill="var(--teal)" font-size="10.5" font-weight="700">= O</text>
+              <rect x="515" y="148" width="190" height="54" rx="8" fill="var(--gold)" fill-opacity="0.14" stroke="var(--gold-dark)" stroke-width="1.8"/>
+              <text x="610" y="171" text-anchor="middle" fill="var(--gold-dark)" font-size="11.5" font-weight="700">CONSISTENT (or inconsistent)</text>
+              <text x="610" y="190" text-anchor="middle" fill="var(--ink)" font-size="10.5">Usually Infinitely Many (Set z = k)</text>
+
+              <text x="18" y="212" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 4.4: Complete Martin's Matrix Consistency Flowchart for $AX = B$—note Homogeneous systems ($B = O$) automatically satisfy $(\operatorname{adj}A)B = O$, so $|A| = 0 \implies \infty$ non-trivial solutions!</div>
+        </div>
+
+        <h3>Special Trick: Solving Linear Systems When Given $A^{-1}$ via Product $AB = kI$ or Equations on $1/x, 1/y, 1/z$</h3>
+        <p>CBSE loves two signature twists inside 5-mark Section E questions to save you from computing a fresh $3\times 3$ adjoint twice:</p>
+        <ol>
+          <li><strong>The Product Twist ($AB = kI_3$):</strong> Part (i) asks you to multiply two given matrices $A$ and $B$ and observe $AB = k I_3$ (for example, $AB = 8 I_3$). Part (ii) immediately asks you to solve a linear system whose coefficient matrix is EITHER $A$ OR $A^T$ (or $B$)! Do NOT waste 10 minutes recalculating all 9 cofactors! Simply deduce directly: $AB = kI \implies A\left(\frac{1}{k} B\right) = I \implies \mathbf{A^{-1} = \frac{1}{k} B}$! And watch carefully: if the equations use the <strong>TRANSPOSE</strong> of $A$ ($A^T X = C$), apply $(A^T)^{-1} = (A^{-1})^T = \frac{1}{k} B^T$!</li>
+          <li><strong>The Reciprocal Substitution Twist ($\frac{a}{x} + \frac{b}{y} + \frac{c}{z} = d$):</strong> Never invert the equation algebraically! Define clean linear variables $u = \frac{1}{x},\; v = \frac{1}{y},\; w = \frac{1}{z}$ FIRST ($x,y,z \neq 0$), solve $A\begin{bmatrix}u\v\w\end{bmatrix} = D$ via $A^{-1}D$, and take reciprocals $x = 1/u, y = 1/v, z = 1/w$ ONLY on the final line!</li>
+        </ol>
+
+        <div class="def-box">
+          <h3>Worked Examples 4.10 – 4.12 (Matrix Product Inverse, Consistency Parameter &amp; Real-Life Cost Word Problem)</h3>
+          <p><strong>Example 4.10 (Signature CBSE 5-Mark Product-to-System Problem):</strong> Use product $\begin{bmatrix} 1 &amp; -1 &amp; 2 \\ 0 &amp; 2 &amp; -3 \\ 3 &amp; -2 &amp; 4 \end{bmatrix} \begin{bmatrix} -2 &amp; 0 &amp; 1 \\ 9 &amp; 2 &amp; -3 \\ 6 &amp; 1 &amp; -2 \end{bmatrix}$ to solve $x - y + 2z = 1,\; 2y - 3z = 1,\; 3x - 2y + 4z = 2$.<br>
+          <strong>Solution:</strong> Call the matrices $A$ and $B$. Multiplying $A B$ entry-by-entry yields:
+          $$AB = \begin{bmatrix} -2-9+12 &amp; 0-2+2 &amp; 1+3-4 \\ 0+18-18 &amp; 0+4-3 &amp; 0-6+6 \\ -6-18+24 &amp; 0-4+4 &amp; 3+6-8 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} = I_3$$
+          Hence immediately $\mathbf{A^{-1} = B}$! Notice the given system IS identically $AX = C$ with $C = \begin{bmatrix}1\\1\\2\end{bmatrix}$! Multiply:
+          $$X = A^{-1}C = B C = \begin{bmatrix} -2 &amp; 0 &amp; 1 \\ 9 &amp; 2 &amp; -3 \\ 6 &amp; 1 &amp; -2 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} -2 + 0 + 2 \\ 9 + 2 - 6 \\ 6 + 1 - 4 \end{bmatrix} = \begin{bmatrix} 0 \\ 5 \\ 3 \end{bmatrix} \implies \mathbf{x = 0,\; y = 5,\; z = 3}$$</p>
+
+          <p><strong>Example 4.11 (Homogeneous System $AX = O$ Non-Trivial Condition):</strong> Find $k$ so that $kx + 3y - 2z = 0,\; x + 2y + z = 0,\; 2x - y + z = 0$ admits non-zero solutions, and solve completely for that $k$.<br>
+          <strong>Solution:</strong> Every homogeneous system $AX = O$ always has $X = O$ (trivial solution) and admits infinitely many <strong>non-trivial solutions iff $|A| = 0$</strong>! Set $\begin{vmatrix} k &amp; 3 &amp; -2 \\ 1 &amp; 2 &amp; 1 \\ 2 &amp; -1 &amp; 1 \end{vmatrix} = 0 \implies k(2+1) - 3(1-2) - 2(-1-4) = 3k + 3 + 10 = 3k + 13 = 0 \implies k = -\frac{13}{3}$. Set $z = t \in \mathbb{R}$ in the last two equations: $x + 2y = -t$, $2x - y = -t$. Solving gives $5x = -3t \implies x = -\frac{3}{5}t$, $y = -\frac{1}{5}t$, $z = t$ (check first: $-\frac{13}{3}(-\frac{3}{5}t) + 3(-\frac{1}{5}t) - 2t = (\frac{13}{5}-\frac{3}{5}-2)t = 0$!).</p>
+
+          <p><strong>Example 4.12 (NCERT Cost Word Problem):</strong> The sum of three numbers is $6$. Multiplying the third number by $3$ and adding the second number gives $11$. Adding the first and third numbers gives double the second number. Represent algebraically and find the numbers via matrix method.<br>
+          <strong>Solution:</strong> Equations: $x + y + z = 6$, $0x + y + 3z = 11$, $x - 2y + z = 0$. Coefficient matrix $A = \begin{bmatrix}1&amp;1&amp;1\\0&amp;1&amp;3\\1&amp;-2&amp;1\end{bmatrix}$. Compute $|A| = 1(1+6) - 1(0-3) + 1(0-1) = 7 + 3 - 1 = \mathbf{9} \neq 0$. Cofactors: Row 1: $7, 3, -1$; Row 2: $-3, 0, 3$; Row 3: $2, -3, 1$. Transpose to get $A^{-1} = \frac{1}{9}\begin{bmatrix}7&amp;-3&amp;2\\3&amp;0&amp;-3\\-1&amp;3&amp;1\end{bmatrix}$. Multiply $X = A^{-1}\begin{bmatrix}6\\11\\0\end{bmatrix} = \frac{1}{9}\begin{bmatrix}42-33+0\\18+0+0\\-6+33+0\end{bmatrix} = \frac{1}{9}\begin{bmatrix}9\\18\\27\end{bmatrix} = \begin{bmatrix}1\\2\\3\end{bmatrix} \implies \mathbf{x=1, y=2, z=3}$!</p>
+
+          <p><strong>Example 4.13 (Complete Reciprocal System Walkthrough &amp; Determinant-Zero Consistency Proof):</strong> Solve the non-linear reciprocal system $\frac{2}{x} + \frac{3}{y} + \frac{10}{z} = 4,\; \frac{4}{x} - \frac{6}{y} + \frac{5}{z} = 1,\; \frac{6}{x} + \frac{9}{y} - \frac{20}{z} = 2$ by transforming cleanly to matrix form $AU = B$, and also test whether $x - y + 2z = 7,\; 3x + 4y - 5z = -5,\; 2x - y + 3z = 12$ is uniquely solvable.<br>
+          <strong>Solution:</strong> For the reciprocal system, restrict $x, y, z \neq 0$ and introduce linear auxiliary variables $u = \frac{1}{x}, v = \frac{1}{y}, w = \frac{1}{z}$. Rewriting yields coefficient matrix $A = \begin{bmatrix}2&amp;3&amp;10\\4&amp;-6&amp;5\\6&amp;9&amp;-20\end{bmatrix}$, unknown column $U = \begin{bmatrix}u\v\w\end{bmatrix}$, and RHS $B = \begin{bmatrix}4\\1\\2\end{bmatrix}$. Expand $|A|$ along Row 1:
+          $$|A| = 2(120 - 45) - 3(-80 - 30) + 10(36 + 36) = 150 + 330 + 720 = \mathbf{1200} \neq 0$$
+          Because $|A| \neq 0$, a unique inverse exists! Compute every cofactor systematically keeping checkerboard signs:
+          $$A_{11} = +75,\quad A_{12} = -(-110) = +110,\quad A_{13} = +72$$
+          $$A_{21} = -(-60 - 90) = +150,\quad A_{22} = +(-40 - 60) = -100,\quad A_{23} = -(18 - 18) = 0$$
+          $$A_{31} = +(15 + 60) = +75,\quad A_{32} = -(10 - 40) = +30,\quad A_{33} = +(-12 - 12) = -24$$
+          Transpose the cofactor matrix to assemble $\operatorname{adj}(A)$, divide by $1200$, and multiply into $B$:
+          $$U = \frac{1}{1200}\begin{bmatrix}75&amp;150&amp;75\\110&amp;-100&amp;30\\72&amp;0&amp;-24\end{bmatrix}\begin{bmatrix}4\\1\\2\end{bmatrix} = \frac{1}{1200}\begin{bmatrix}300+150+150\\440-100+60\\288+0-48\end{bmatrix} = \frac{1}{1200}\begin{bmatrix}600\\400\\240\end{bmatrix} = \begin{bmatrix}1/2\\1/3\\1/5\end{bmatrix}$$
+          Invert each linear coordinate to return to the original variables: $x = 1/u = \mathbf{2},\; y = 1/v = \mathbf{3},\; z = 1/w = \mathbf{5}$! Verification in Eq. 3: $\frac{6}{2} + \frac{9}{3} - \frac{20}{5} = 3 + 3 - 4 = 2$ — exact match! Finally, checking the second system: $|A| = 1(12-5) - (-1)(9+10) + 2(-3-8) = 7 + 19 - 22 = \mathbf{4} \neq 0$, confirming it is consistent with unique solution $x = 2, y = 1, z = 3$.</p>
+
+          <p><strong>Example 4.14 (Bridge to Cramer's Check &amp; Physical Geometry Interpretation):</strong> When solving three planes $AX = B$ with $|A| = 0$, why can two distinct $2\times 2$-like failures happen geometrically even when $(\operatorname{adj}A)B = O$? Because three parallel planes (e.g. $x+y+z=1,\; x+y+z=2,\; x+y+z=3$) produce ZERO cofactors across ALL slots of $\operatorname{adj}(A)$ (every $2\times 2$ minor has proportional rows!), forcing $(\operatorname{adj}A) = O$ identically so $(\operatorname{adj}A)B = O$ trivially even though parallel planes NEVER intersect! Conversely, when three planes intersect along a common line (like $2x-y+3z=5,\; 3x+2y-z=7,\; 4x+5y-5z=9$), $(\operatorname{adj}A) \neq O$ yet $(\operatorname{adj}A)B = O$, yielding genuine $\infty$ parametric solutions $(x(k), y(k), k)$! Therefore, whenever $|A| = 0$ and $(\operatorname{adj}A)B = O$, <strong>always verify your parametric equations back into the third equation</strong>—if it becomes an identity $0=0$, infinitely many solutions exist; if it reduces to a false statement like $1 = 2$, no solution exists!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 7 CBSE Chapter 4 Mistakes &amp; Quick Self-Check</h3>
+          <ol>
+            <li><strong>Mistake 1:</strong> Equating entries when solving $\det A = \det B$! Always expand BOTH sides into scalar numbers/polynomials before solving!</li>
+            <li><strong>Mistake 2:</strong> Writing $|2A| = 2|A|$ instead of $\mathbf{2^n |A|}$ (for $3\times 3$, $|2A| = 8|A|$!).</li>
+            <li><strong>Mistake 3:</strong> Dropping the <strong>negative root</strong> when solving Triangle Area $= k \implies D = \pm 2k$!</li>
+            <li><strong>Mistake 4:</strong> Forgetting to <strong>transpose</strong> the cofactor matrix when writing $\operatorname{adj}(A)$!</li>
+            <li><strong>Mistake 5:</strong> Using $A^{-1}$ directly on $A^T X = C$ without noticing the coefficients of variables became COLUMNS of $A$ rather than rows! Always verify whether the linear system's coefficient matrix is $A$ or $A^T$ before multiplying!</li>
+            <li><strong>Mistake 6:</strong> Writing $\operatorname{adj}(kA) = k^n \operatorname{adj}(A)$ instead of $\mathbf{k^{n-1} \operatorname{adj}(A)}$! Check exponent: each cofactor deletes 1 row &amp; 1 col, leaving order $n-1$!</li>
+            <li><strong>Mistake 7:</strong> Inverting $1/x$ BEFORE solving $AX = B$! Define $u=1/x, v=1/y, w=1/z$ first, solve for $(u,v,w)$, and reciprocate at the very end!</li>
+          </ol>
+          <p><strong>Final Self-Check:</strong> If $A$ is an invertible $3\times 3$ matrix with $|\operatorname{adj}(2A)| = 64$, what are the possible values of $|A|$? Look cleanly: $|2A| = 8|A| \implies |\operatorname{adj}(2A)| = |2A|^2 = 64 |A|^2 = 64 \implies |A|^2 = 1 \implies \mathbf{|A| = \pm 1}$! Next check: what if $B = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 4 &amp; 5 \\ 0 &amp; 0 &amp; 6 \end{bmatrix}$ and a student asks for $|2 B^{-1}|$ and $|\operatorname{adj}(B)|$ without expanding cofactors? Immediately notice $B$ is upper triangular, so $|B| = 1 \times 4 \times 6 = 24$! Using scalar and inverse power rules directly gives $|2 B^{-1}| = 2^3 \cdot \frac{1}{24} = \frac{8}{24} = \mathbf{\frac{1}{3}}$, while $|\operatorname{adj}(B)| = |B|^{3-1} = 24^2 = \mathbf{576}$ and $|\operatorname{adj}(\operatorname{adj} B)| = 24^4 = \mathbf{331{,}776}$! Mastering triangular products alongside power-law scaling lets you solve multi-layered CBSE competency MCQs accurately in under fifteen seconds per question while conserving precious exam minutes for five-mark linear system derivations.</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../matrices/long-notes.html">← Ch 03: Matrices</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../continuity-and-differentiability/long-notes.html">Ch 05: Continuity and Differentiability →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

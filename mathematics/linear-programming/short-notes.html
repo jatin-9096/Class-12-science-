@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="linear-programming">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quick revision cheatsheet for CBSE Class 12 Linear Programming with half-plane test table, Corner Point Theorem rules, unbounded verification, and parameter tricks.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/linear-programming/short-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 12: Linear Programming — Short Notes &amp; Formula Sheet | Class 12">
+  <meta property="og:description" content="Quick revision cheatsheet for CBSE Class 12 Linear Programming with half-plane test table, Corner Point Theorem rules, unbounded verification, and parameter tricks.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/linear-programming/short-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Chapter 12: Linear Programming — Short Notes &amp; Formula Sheet | Class 12</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>Chapter 12 · Quick Revision Cheatsheet</span>
+      </div>
+      <h1>Linear Programming — <em>Formula &amp; Corner Sheet</em></h1>
+      <p class="ch-hero-desc">Quick revision cheatsheet for CBSE Class 12 Linear Programming with half-plane test table, Corner Point Theorem rules, unbounded verification, and parameter tricks.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill active-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box"><strong>Quick Revision · Chapter 12 Linear Programming (Rationalised CBSE Class 12):</strong> Ultra-concise revision sheet covering LPP canonical structure, origin &amp; off-origin half-plane shading rules, Fundamental Corner Point Theorems, unbounded open half-plane verification, tied optima segments, and infeasible constraints.</div>
+
+      <article class="topic-card">
+        <span class="ch-badge">Core Definitions &amp; Graphical Steps</span>
+        <h2>1. Master LPP Reference Matrix &amp; Plotting Protocol</h2>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>Concept / Case</th><th>Mathematical Condition</th><th>Graphical Action / Conclusion</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Canonical Two-Variable LPP</strong></td><td>Optimize $Z = ax + by$ s.t. $a_i x + b_i y \le/\ge c_i,\; x,y \ge 0$</td><td>Always convex polygon inside Quadrant I</td></tr>
+              <tr><td><strong>Line Away From Origin ($c \neq 0$)</strong></td><td>Plug test point $(0,0)$ into inequality</td><td>True $\implies$ shade toward $(0,0)$; False $\implies$ away</td></tr>
+              <tr><td><strong>Origin-Passing Line ($c = 0$)</strong></td><td>Boundary $ax + by = 0$ passes through $(0,0)$</td><td>Plug $(1,0)$ or $(0,1)$ — NEVER test $(0,0)$!</td></tr>
+              <tr><td><strong>Bounded Feasible Region $R$</strong></td><td>$R$ fits inside a finite circle $x^2+y^2 \le R^2$</td><td>Both Max &amp; Min GUARANTEED at corners (Theorem 2)</td></tr>
+              <tr><td><strong>Unbounded Region $R$</strong></td><td>$R$ extends infinitely in $\ge 1$ direction</td><td>Corner table alone is incomplete — test open half-plane!</td></tr>
+              <tr><td><strong>Open Half-Plane Test (Max)</strong></td><td>Plot dashed $ax+by = M$ for $ax+by &gt; M$</td><td>Disjoint $\implies M$ is Max; Overlaps $R \implies$ NO Max!</td></tr>
+              <tr><td><strong>Open Half-Plane Test (Min)</strong></td><td>Plot dashed $ax+by = m$ for $ax+by &lt; m$</td><td>Disjoint $\implies m$ is Min; Overlaps $R \implies$ NO Min!</td></tr>
+              <tr><td><strong>Tied Optimal Adjacent Corners</strong></td><td>$Z(V_1) = Z(V_2) = Z^*$ (edge slope matches $Z$)</td><td>Every point on segment $\overline{V_1 V_2}$ is optimal!</td></tr>
+              <tr><td><strong>Infeasible Constraint Set</strong></td><td>Half-planes have $S = \emptyset$</td><td>No feasible region $\implies$ No optimal solution exists!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Always Compute Interior Intersections Algebraically:</strong> Solve the pair of constraint equalities simultaneously by substitution/elimination rather than eyeballing gridlines. Check every vertex against ALL inequalities before listing it in your corner table!</p>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">5-Mark Exam Blueprint · Step-by-Step Board Execution</span>
+        <h2>2. Exact Answer-Sheet Structure to Score 5 / 5 Marks</h2>
+        <ul>
+          <li><strong>Step 1 (Constraint Table &amp; Intercepts):</strong> For each line $a_i x + b_i y = c_i$, write a miniature two-point intercept table $(x=0 \to y)$ and $(y=0 \to x)$, plus explicit test-point sentence (<em>"Putting $(0,0)$ gives $0 \le 12$, True, shade toward origin"</em>).</li>
+          <li><strong>Step 2 (Clean Labeled Graph):</strong> Draw perpendicular axes with scale (e.g., $1\text{ cm} = 5\text{ units}$), plot solid boundary lines, write each equation along its line, shade/hatch ONLY the common feasible region $R$, and label corners $A, B, C, \dots$ clearly!</li>
+          <li><strong>Step 3 (Corner Points Table):</strong> List every corner $(x,y)$ in Column 1 and compute exact $Z = ax + by$ in Column 2, highlighting largest/smallest values cleanly.</li>
+          <li><strong>Step 4 (Bounded vs Unbounded Closing Proof):</strong> If bounded, cite Theorem 2 directly. If unbounded, explicitly draw the dashed strict open half-plane ($ax+by &gt; M$ or $ax+by &lt; m$), state whether it overlaps $R$, and give the final boxed conclusion with physical units!</li>
+        </ul>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Word-Problem Translation Keywords</span>
+        <h2>3. Rapid Formulation Dictionary (Cost, Diet &amp; Production)</h2>
+        <ul>
+          <li><strong>Resource Cap / Ceiling Phrases ($\le$):</strong> <em>"At most", "maximum available", "up to", "not exceeding", "budget limit", "machine hours available"</em> $\implies$ translate directly to $\le c_i$.</li>
+          <li><strong>Quota / Minimum Requirement Phrases ($\ge$):</strong> <em>"At least", "minimum requirement", "not less than", "no fewer than", "contractual floor"</em> $\implies$ translate directly to $\ge c_i$.</li>
+          <li><strong>Non-Negativity Is Mandatory:</strong> Always append $x \ge 0,\; y \ge 0$ explicitly whenever $x, y$ represent quantities, hours, kilograms, or packets.</li>
+          <li><strong>Algebraic Self-Check for Unbounded Minimum Proof:</strong> Notice in many diet LPPs you can verify your open half-plane graphically AND algebraically! For instance if constraints are $x + 2y \ge 8$ and $2x + y \ge 10$, positive linear combination $3(x+2y) + (2x+y) = 5x + 7y \ge 34$ immediately proves $5x + 7y &lt; 34$ is completely impossible in $R$!</li>
+        </ul>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Competency Tricks &amp; Parameter Questions</span>
+        <h2>4. Solving Objective Parameters $(p, q)$ &amp; Multiple Optima</h2>
+        <ul>
+          <li><strong>Finding Unknown Ratio $p/q$ When Two Corners Tie:</strong> Given $Z = px + qy$ attains equal optimum at adjacent vertices $(x_1, y_1)$ and $(x_2, y_2)$, immediately equate $px_1 + qy_1 = px_2 + qy_2 \implies p(x_1 - x_2) = q(y_2 - y_1)$! Also verify that $p, q$ signs actually make that tied value an extreme rather than an opposite extremum!</li>
+          <li><strong>Slope Parallelism Check:</strong> Objective $Z = ax + by$ produces infinitely many optimal points on boundary edge $cx + dy = e$ whenever ratios match ($\frac{a}{c} = \frac{b}{d}$) AND that edge sits on the maximizing/minimizing side of the feasible polygon rather than the opposite side!</li>
+          <li><strong>Degenerate Intersection Check:</strong> If three constraint lines happen to cross at one single point, check which two actually remain active around that corner by testing nearby points along each ray!</li>
+        </ul>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Pre-Exam Alert · 6 Instant Sanity Checks</span>
+        <h2>5. Top Traps Eliminated Before Submitting Your Paper</h2>
+        <div class="board-tip">
+          <strong>6 Zero-Mistake Checks:</strong> (1) Did you test $(1,0)$ instead of $(0,0)$ on origin lines like $2x - y \le 0$? (2) Does EVERY vertex in your corner table satisfy EVERY inequality in the question? (3) Did you shade ONLY the final intersection region $R$ instead of cluttering the entire page? (4) On unbounded $R$, did you plot the <strong>dashed</strong> open half-plane $ax+by &gt; M$ or $&lt; m$? (5) Did you mention <em>"infinitely many optimal solutions on segment $\overline{AB}$"</em> whenever two adjacent corners tie? (6) Did you write the final units clearly (rupees, units, kg, packets)? Master these six checkpoints for guaranteed 5/5 marks!
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Rapid Prototype Vault · Bounded vs Unbounded Worked Reference</span>
+        <h2>6. Three Essential Prototype Patterns &amp; Instant Algebra Checks</h2>
+        <ul>
+          <li><strong>Prototype A (Classic Unbounded Failure Example):</strong> Minimize $Z = -50x + 20y$ subject to $2x - y \ge -5,\; 3x + y \ge 3,\; 2x - 3y \le 12,\; x,y \ge 0$. Corner vertices $(0,5), (0,3), (1,0), (6,0)$ give lowest table value $m = -300$ at $(6,0)$, yet the strict open half-plane $-50x + 20y &lt; -300$ ($5x - 2y &gt; 30$) slices directly into the right unbounded sector containing feasible points like $(12, 4)$. Always verify by testing ONE feasible point deep inside the unbounded wedge—if $Z(12,4) = -520 &lt; -300$, you immediately confirm <strong>no minimum exists</strong>!</li>
+          <li><strong>Prototype B (Classic Unbounded Success via Positive Linear Combination):</strong> Minimize $Z = 3x + 5y$ subject to $x + 3y \ge 3,\; x + y \ge 2,\; x,y \ge 0$. Corners $(0,2), (3/2, 1/2), (3,0)$ give smallest value $m = 7$ at $(3/2, 1/2)$. Notice slope $-3/5$ of dashed test line $3x + 5y = 7$ lies strictly between constraint slopes $-1$ and $-1/3$, AND algebraically $3x + 5y = 2(x+y) + (x+3y) \ge 4 + 3 = 7$ over all of $R$. Therefore $3x+5y &lt; 7$ contains zero feasible points and $\mathbf{Z_{\min} = 7}$ holds rigorously!</li>
+          <li><strong>Prototype C (Mixed Origin-Line Bounded Polygon):</strong> For constraints like $x + 2y \le 120,\; x + y \ge 60,\; x - 2y \ge 0,\; x,y \ge 0$, first locate both $x$-intercepts $(60,0)$ and $(120,0)$, then solve $x = 2y$ against $x + y = 60$ to get $(40, 20)$ and against $x + 2y = 120$ to get $(60, 30)$. Notice checking test point $(60, 0)$ into $x - 2y \ge 0$ quickly confirms the shaded wedge sits strictly below $y = x/2$!</li>
+          <li><strong>Convexity &amp; Optimal Segment Parameterization Recall:</strong> Whenever adjacent optimal corners $P(x_1, y_1)$ and $Q(x_2, y_2)$ give equal optimal value $Z^*$, any convex combination $(1-\lambda)P + \lambda Q$ for $0 \le \lambda \le 1$ is also optimal—for example the midpoint $\left(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2}\right)$ yields the exact same $Z^*$ and makes a clean 1-line check in board solutions!</li>
+        </ul>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../three-dimensional-geometry/long-notes.html">← Ch 11: Three-Dimensional Geometry</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../probability/long-notes.html">Ch 13: Probability →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

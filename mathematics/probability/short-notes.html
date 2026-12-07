@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="probability">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quick revision cheatsheet for rationalised CBSE Class 12 Probability with conditional rules, independence proofs, Bayes 4-step protocol &amp; Mean E(X).">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/probability/short-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 13: Probability — Short Notes &amp; Formula Sheet | Class 12">
+  <meta property="og:description" content="Quick revision cheatsheet for rationalised CBSE Class 12 Probability with conditional rules, independence proofs, Bayes 4-step protocol &amp; Mean E(X).">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/probability/short-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Chapter 13: Probability — Short Notes &amp; Formula Sheet | Class 12</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>Chapter 13 · Quick Revision Cheatsheet</span>
+      </div>
+      <h1>Probability — <em>Formula &amp; Bayes Protocol Sheet</em></h1>
+      <p class="ch-hero-desc">Quick revision cheatsheet for rationalised CBSE Class 12 Probability with conditional rules, independence proofs, Bayes 4-step protocol &amp; Mean E(X).</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill active-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box"><strong>Quick Revision · Chapter 13 Probability (Rationalised CBSE Class 12):</strong> High-yield cheatsheet covering Conditional Probability, Multiplication Rule, Independence &amp; Complement Proofs, Total Probability, Bayes' Theorem templates, and Discrete Random Variable Mean $E(X)$ (strictly excluding deleted Variance &amp; Binomial topics).</div>
+
+      <article class="topic-card">
+        <span class="ch-badge">Core Formula Matrix &amp; Axioms</span>
+        <h2>1. Master Rationalised Probability Formula Matrix</h2>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>Concept / Law</th><th>Exact Formula</th><th>Critical CBSE Condition / Guard</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Conditional Probability</strong></td><td>$P(E \mid F) = \dfrac{P(E \cap F)}{P(F)} = \dfrac{n(E \cap F)}{n(F)}$</td><td>$P(F) &gt; 0$; NEVER confuse $P(E\mid F)$ with $P(F\mid E)$!</td></tr>
+              <tr><td><strong>Conditional Union</strong></td><td>$P((A\cup B)\mid F) = P(A\mid F)+P(B\mid F)-P((A\cap B)\mid F)$</td><td>Last term $= 0$ if $A, B$ are mutually exclusive</td></tr>
+              <tr><td><strong>Conditional Complement</strong></td><td>$P(E' \mid F) = 1 - P(E \mid F)$</td><td>Complement sits on LEFT of bar! ($P(E\mid F') \neq 1-P(E\mid F)$)</td></tr>
+              <tr><td><strong>Chain Multiplication Rule</strong></td><td>$P(E\cap F\cap G) = P(E)P(F\mid E)P(G\mid E\cap F)$</td><td>Use for sequential without-replacement draws!</td></tr>
+              <tr><td><strong>Independent Events (2)</strong></td><td>$P(E \cap F) = P(E)\cdot P(F)$</td><td>Pairs $(E', F),\; (E, F'),\; (E', F')$ stay automatically independent</td></tr>
+              <tr><td><strong>At Least One Succeeds</strong></td><td>$1 - P(E_1')P(E_2')\cdots P(E_n')$</td><td>Valid whenever $E_1, \dots, E_n$ are mutually independent</td></tr>
+              <tr><td><strong>Total Probability Law</strong></td><td>$P(A) = \sum_{i=1}^n P(E_i)P(A \mid E_i)$</td><td>$\{E_i\}$ must be disjoint, exhaustive ($\sum P(E_i) = 1$), $P(E_i)&gt;0$</td></tr>
+              <tr><td><strong>Bayes' Theorem</strong></td><td>$P(E_k \mid A) = \dfrac{P(E_k)P(A \mid E_k)}{\sum_{i=1}^n P(E_i)P(A \mid E_i)}$</td><td>Numerator equals $k$-th term of denominator sum!</td></tr>
+              <tr><td><strong>PMF &amp; Mean $E(X)$</strong></td><td>$p_i \ge 0,\; \sum p_i = 1;\quad \mu = E(X) = \sum x_i p_i$</td><td>Variance $\operatorname{Var}(X)$ &amp; Binomial Dist. are DELETED!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Golden Algebraic Bridge Formula:</strong> Given $P(A), P(B), P(A \cup B)$ or $P(A \mid B)$: compute $P(A \cap B)$ FIRST using $P(A)+P(B)-P(A\cup B)$ or $P(B)P(A \mid B)$, then immediately read off $P(A \mid B') = \frac{P(A) - P(A \cap B)}{1 - P(B)}$ and $P(A' \mid B') = \frac{1 - P(A \cup B)}{1 - P(B)}$!</p>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">High-Frequency Proofs &amp; Conceptual Distinctions</span>
+        <h2>2. Independent vs Mutually Exclusive &amp; Three-Event Rules</h2>
+        <ul>
+          <li><strong>Mutually Exclusive vs Independent Rule of Thumb:</strong> If $P(A) &gt; 0$ and $P(B) &gt; 0$: Mutually Exclusive $\implies P(A \cap B) = 0 \implies$ <strong>DEPENDENT!</strong> Independent $\implies P(A \cap B) = P(A)P(B) &gt; 0 \implies$ <strong>NOT DISJOINT!</strong> Only zero-probability events can be both simultaneously!</li>
+          <li><strong>If $A, B$ Independent, Compute $P(A \cup B)$ Fast:</strong> Notice $P(A \cup B) = 1 - P(A')P(B')$! That skips two multiplications/subtractions cleanly—often saving 30 seconds in Section A MCQs!</li>
+          <li><strong>Checking Three Events for Mutual Independence:</strong> You MUST verify ALL FOUR conditions: pairwise products $P(A\cap B)=P(A)P(B)$, $P(B\cap C)=P(B)P(C)$, $P(A\cap C)=P(A)P(C)$, AND triple product $P(A\cap B\cap C) = P(A)P(B)P(C)$!</li>
+        </ul>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">5-Mark Bayes Execution Blueprint</span>
+        <h2>3. Zero-Error 4-Step Protocol for Any Bayes' Question</h2>
+        <ul>
+          <li><strong>Step 1 (Read Prompt Backward to Assign $A$ vs $E_i$):</strong> Whatever happened <em>for sure</em> ("found to be red", "tested positive", "came out defective") is event $A$. The unknown origin options ("came from Bag I", "actually infected", "produced by Machine B") form partition $E_1, E_2, \dots, E_n$.</li>
+          <li><strong>Step 2 (Check Prior Partition Sum $= 1$):</strong> Verify $P(E_1) + P(E_2) + \dots + P(E_n) = 1$ explicitly before moving forward!</li>
+          <li><strong>Step 3 (Compute Weight Products Over Shared Denominator):</strong> List $w_i = P(E_i)P(A \mid E_i)$ carefully, keeping fractions un-reduced over the SAME denominator (e.g., $\frac{18}{84}, \frac{20}{84}$, or $\frac{125}{10000}, \frac{140}{10000}, \frac{80}{10000}$) so cancellation is instant!</li>
+          <li><strong>Step 4 (Divide &amp; Sanity-Check):</strong> Write $P(E_k \mid A) = \frac{w_k}{w_1 + \dots + w_n}$, simplify cleanly to lowest integer fraction, and check $0 \le P(E_k \mid A) \le 1$!</li>
+        </ul>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Quick Prototype Answers &amp; Bag-Transfer Reminder</span>
+        <h2>4. Classic CBSE Board Prototypes &amp; PMF Traps</h2>
+        <ul>
+          <li><strong>Card-Lost Bayes Prototype:</strong> 1 card lost from $52$; next $2$ cards drawn are BOTH Diamonds $\implies P(\text{lost card was Diamond}) = \frac{11}{50}$ (cancelling $\frac{12}{4 \cdot 51 \cdot 50}$ cleanly!).</li>
+          <li><strong>Multiple-Choice Know vs Guess Prototype:</strong> Know $p$, guess $1-p$, correct guess $1/m$ $\implies P(\text{knew} \mid \text{correct}) = \frac{m p}{m p + (1-p)}$.</li>
+          <li><strong>PMF Solving Unknown $k$:</strong> Always write explicit sentence <em>"Since $\sum p_i = 1$ and $p_i \ge 0$ for a valid probability distribution..."</em>; immediately reject any negative quadratic root of $k$ or root making any $p_i &gt; 1$!</li>
+          <li><strong>Mean $E(X)$ Shortcut for Symmetric Counts:</strong> In symmetric distributions (like Heads in 3 fair coins: $0,1,2,3$), Mean sits squarely at the center $\frac{3}{2} = 1.5$—giving a 2-second sanity check after calculating $\sum x_i p_i$!</li>
+        </ul>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Pre-Exam Alert · Deleted Syllabus &amp; Final Check</span>
+        <h2>5. Rationalised Boundaries &amp; 5 Last-Minute Checks</h2>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>Excluded Former Topic (Skipped in CBSE)</th><th>What Stays Inside Current Exam Blueprint</th></tr></thead>
+            <tbody>
+              <tr><td>Variance $\operatorname{Var}(X) = \sum x_i^2 p_i - [E(X)]^2$ &amp; SD</td><td>Probability Distribution validity &amp; <strong>Mean $E(X) = \sum x_i p_i$</strong> ONLY!</td></tr>
+              <tr><td>Bernoulli Trials &amp; Binomial Distribution $B(n, p)$</td><td>Completely DELETED; focus on independent products &amp; PMF tables!</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="board-tip">
+          <strong>5 Pre-Submission Checks:</strong> (1) Did you confirm $P(F) \neq 0$ in conditional expressions? (2) Did you distinguish $P(E' \mid F) = 1 - P(E \mid F)$ from $P(E \mid F')$? (3) In Bayes, did your partition priors sum to $1$? (4) Did you check $p_i \ge 0$ after solving $k$? (5) Did you verify $E(X)$ lies strictly between $\min x_i$ and $\max x_i$?
+        </div>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Formula Reference Expansion · Quick Mental Drills</span>
+        <h2>6. Rapid Conditioning &amp; Tree-Counting Practice Notes</h2>
+        <ul>
+          <li><strong>With Replacement vs Without Replacement Draw Formula Check:</strong> Whenever choosing $2$ items from $N$ containing $M$ good items: <em>Without replacement</em> gives $P(X=1) = \frac{\binom{M}{1}\binom{N-M}{1}}{\binom{N}{2}} = \frac{2M(N-M)}{N(N-1)}$, whereas <em>With replacement</em> gives $P(X=1) = 2\cdot\frac{M}{N}\cdot\frac{N-M}{N}$. Never forget the ordered multiplier $2$ when drawing one-by-one!</li>
+          <li><strong>Solving Simultaneous $P(A)$ &amp; $P(B)$ Given Union + Intersection + Independence:</strong> When told $A, B$ are independent with given $P(A \cup B)$ and $P(\text{neither}) = c$, first find $P(A \cup B) = 1 - c$, or solve quadratic from $p + q - pq = P(A\cup B)$ and $p(1-q) = \dots$ cleanly!</li>
+          <li><strong>Word-Cue Dictionary for Conditionals:</strong> Phrases like <em>"If it is known that...", "Given that...", "On the condition that...", "Out of those found to be..."</em> always place that named subset directly in the denominator as the conditioning event $F$!</li>
+        </ul>
+      </article>
+
+      <article class="topic-card">
+        <span class="ch-badge">Quick Counting Shortcuts &amp; Linearity of Expectation</span>
+        <h2>7. Standard Card, Die &amp; Expectation Scaling Reference</h2>
+        <ul>
+          <li><strong>Standard 52-Card Deck Breakdown (Instant Recall):</strong> $26$ Red ($13$ Hearts, $13$ Diamonds) + $26$ Black ($13$ Spades, $13$ Clubs). Each suit contains $13$ denominations: Ace, $2\text{--}10$, Jack, Queen, King. Note there are $12$ Face Cards total ($4$ Jacks, $4$ Queens, $4$ Kings — Aces are NOT face cards in CBSE Class 12!). Honour cards usually refer to Ace + J, Q, K ($16$ total).</li>
+          <li><strong>Two Fair Dice Quick Sum Table ($36$ Outcomes):</strong> Sum $= 2$ or $12$ ($1$ way each), Sum $= 3$ or $11$ ($2$ ways), Sum $= 4$ or $10$ ($3$ ways), Sum $= 5$ or $9$ ($4$ ways), Sum $= 6$ or $8$ ($5$ ways), Sum $= 7$ ($6$ ways). Number of pairs where max $= k$ equals $2k - 1$ ($1, 3, 5, 7, 9, 11$ for $k = 1\dots 6$).</li>
+          <li><strong>Linearity Property of Expected Value $E(X)$:</strong> For any scalar constants $a, b \in \mathbb{R}$, expectation scales linearly: $E(aX + b) = aE(X) + b$, and for any sum of two random variables $E(X + Y) = E(X) + E(Y)$ ALWAYS holds (even when $X$ and $Y$ are dependent!). That explains why expected number of Aces in $2$ draws equals $2 \times \frac{4}{52} = \frac{2}{13}$ both with and without replacement!</li>
+          <li><strong>False-Positive Medical Test Alert:</strong> Whenever disease baseline rate $P(E_1)$ is very small ($0.1\%$ to $2\%$), even a highly accurate test ($95\%\text{--}99\%$ sensitivity) still yields surprisingly moderate posterior probability $P(E_1 \mid \text{Pos})$ whenever healthy false positives accumulate across $98\%\text{--}99.9\%$ of the population!</li>
+        </ul>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../linear-programming/long-notes.html">← Ch 12: Linear Programming</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../index.html">Mathematics Hub →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

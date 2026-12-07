@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="linear-programming">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exhaustive rationalised CBSE Class 12 Mathematics Chapter 12 Linear Programming textbook notes covering convex feasible polygons, Corner Point Theorem proofs, unbounded half-plane verification, tied optima segments, SVG plots &amp; interactive Iso-Profit simulator.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/linear-programming/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chapter 12: Linear Programming — Long Notes | Class 12 Maths">
+  <meta property="og:description" content="Exhaustive rationalised CBSE Class 12 Mathematics Chapter 12 Linear Programming textbook notes covering convex feasible polygons, Corner Point Theorem proofs, unbounded half-plane verification, tied optima segments, SVG plots &amp; interactive Iso-Profit simulator.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/linear-programming/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Chapter 12: Linear Programming — Long Notes | Class 12 Maths</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>Mathematics · Chapter 12 · Unit V (05 Marks)</span>
+      </div>
+      <h1>Chapter 12: Linear Programming — <em>Optimization Notes</em></h1>
+      <p class="ch-hero-desc">Exhaustive rationalised CBSE Class 12 Mathematics Chapter 12 Linear Programming textbook notes covering convex feasible polygons, Corner Point Theorem proofs, unbounded half-plane verification, tied optima segments, SVG plots &amp; interactive Iso-Profit simulator.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <nav class="toc-strip" aria-label="Chapter 12 sections">
+        <a href="#t1">12.1 Optimization &amp; LPP Terminology</a>
+        <a href="#t2">12.2 Graphical Half-Planes &amp; Feasible Regions</a>
+        <a href="#t3">12.3 Corner Point Theorem (Bounded LPP)</a>
+        <a href="#t4">12.4 Unbounded Regions &amp; Half-Plane Test</a>
+        <a href="#t5">12.5 Multiple Optima, Infeasibility &amp; Modeling</a>
+        <a href="#t6">12.6 Formula Explorer, 5-Mark Drills &amp; Mistakes</a>
+      </nav>
+
+      <div class="disclaimer-box">
+        <strong>CBSE Class 12 Rationalised NCERT Focus — Chapter 12 Linear Programming (Unit V · 05 Marks):</strong> Linear Programming is one of the highest-scoring units in the CBSE Class 12 Mathematics Board Examination because every graphical two-variable problem follows a clear, algorithmic, geometrically transparent protocol. Under the rationalised NCERT syllabus, the chapter centers strictly on mathematical formulation terminologies, linear inequalities in two variables, bounded and unbounded feasible regions, the Fundamental Corner Point Theorem, open half-plane verification for unbounded cases, multiple optimal solutions along boundary edges, and infeasible constraint sets. Every theorem proof, algebraic derivation, corner-point intersection calculation, and verification test is developed completely here from first principles without skipping steps.
+      </div>
+
+      <!-- TOPIC 12.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">Topic 12.1 · Mathematical Foundations &amp; LPP Anatomy</span>
+        <h2>1. Optimization Philosophy &amp; Formal Anatomy of a Linear Programming Problem</h2>
+        <p>Every day across manufacturing plants, airlines, telecommunications networks, hospitals, financial portfolios, and public logistics systems, decision-makers confront the identical mathematical dilemma: how do we allocate scarce, competing resources—such as machine hours, raw chemical stock, skilled labour shifts, cargo volume, or limited capital budgets—so as to extract the <strong>maximum possible profit</strong> or incur the <strong>minimum possible total cost</strong>? When both the goal being optimised and every physical limitation governing the system can be expressed using strictly first-degree linear expressions in real decision variables, the mathematical model is called a <strong>Linear Programming Problem (LPP)</strong>.</p>
+
+        <p>The word <em>"linear"</em> specifies that every expression contains only constant multiples of first-power variables ($a_1 x + a_2 y$), forbidding squares ($x^2$), square roots ($\sqrt{x}$), cross products ($xy$), logarithms, or trigonometric functions. Meanwhile, the historical term <em>"programming"</em> (introduced by George Dantzig and Leonid Kantorovich in the 1940s) does not mean writing computer software; it means constructing a systematic <em>schedule</em> or <em>operational plan</em> of optimal activity levels. In Class 12, we focus on two-variable LPPs ($x$ and $y$) because their constraint geometry can be visualised completely inside the Cartesian coordinate plane $\mathbb{R}^2$.</p>
+
+        <div class="def-box">
+          <h3>Four Essential Structural Components of Every LPP</h3>
+          <ol>
+            <li><strong>Decision Variables ($x, y$):</strong> Non-negative real quantities representing unknown controllable activity levels that the decision-maker must determine—for example, $x =$ number of chairs produced per day and $y =$ number of tables manufactured per day, or units of Food P and Food Q purchased in a nutrition mix.</li>
+            <li><strong>Objective Function ($Z = ax + by$):</strong> A single linear scalar function of the decision variables that we aim either to <strong>maximize</strong> (profit, revenue, output, nutritional yield) or to <strong>minimize</strong> (cost, waste, travel distance, fuel consumption). The constants $a, b \in \mathbb{R}$ denote per-unit profit contributions or per-unit costs.</li>
+            <li><strong>Linear Constraints ($a_i x + b_i y \le c_i$ or $\ge c_i$ or $= c_i$):</strong> A finite system of linear inequalities or linear equations capturing resource ceilings (at most $c_i$ machine hours available), minimum contractual quotas (at least $c_i$ milligrams of a vitamin required), blending proportions, or storage capacity limits.</li>
+            <li><strong>Non-Negativity Restrictions ($x \ge 0,\; y \ge 0$):</strong> Physical production runs, investment allocations, and material weights cannot be negative! Geometrically, $x \ge 0$ and $y \ge 0$ restrict the entire permissible search space exclusively to the <strong>first quadrant</strong> (including positive $x$- and $y$-axes and the origin $(0,0)$).</li>
+          </ol>
+        </div>
+
+        <p>Notice carefully the formal mathematical distinction between <strong>linear equations</strong> and <strong>linear inequalities</strong>. An equality $2x + 3y = 12$ collapses points onto an infinitely thin one-dimensional straight line, whereas an inequality $2x + 3y \le 12$ slices the entire Cartesian plane along that straight line and retains BOTH the line itself and an entire two-dimensional half of the plane lying on one side of that boundary! In standard CBSE Class 12 optimization problems, inequalities use inclusive signs ($\le$ or $\ge$), meaning the boundary lines belong strictly to the solution region (drawn as <strong>solid lines</strong>). By contrast, when we verify whether an unbounded feasible region possesses a genuine optimum, we test an <strong>open half-plane</strong> ($ax + by &gt; M$ or $ax + by &lt; m$), whose boundary line is strictly excluded (drawn as a <strong>dashed line</strong>)!</p>
+
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead>
+              <tr><th>Technical LPP Term</th><th>Exact Mathematical Definition</th><th>Geometric Meaning in $\mathbb{R}^2$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Feasible Region</strong></td><td>Set $S = \{(x,y) : \text{all constraints } \&amp;\; x\ge 0, y\ge 0 \text{ hold}\}$</td><td>Intersection of all closed half-planes in Quadrant I (always convex!)</td></tr>
+              <tr><td><strong>Infeasible Region</strong></td><td>Every $(x,y) \in \mathbb{R}^2 \setminus S$ violating $\ge 1$ constraint</td><td>Points outside the shaded polygon or entire $\emptyset$ if constraints conflict</td></tr>
+              <tr><td><strong>Feasible Solution</strong></td><td>Any individual ordered pair $(x_0, y_0) \in S$</td><td>Any dot located inside or directly on the boundary of shaded $S$</td></tr>
+              <tr><td><strong>Corner Point (Vertex)</strong></td><td>Point of $S$ that is the intersection of two boundary lines (not strictly between any two other points of $S$)</td><td>Sharp geometric vertex where boundary edges of polygon $S$ meet</td></tr>
+              <tr><td><strong>Bounded Feasible Region</strong></td><td>$S$ can be enclosed inside some circle $x^2 + y^2 \le R^2$ of finite radius $R$</td><td>Closed finite polygon completely trapped inside Quadrant I</td></tr>
+              <tr><td><strong>Unbounded Feasible Region</strong></td><td>$S$ cannot be enclosed inside any finite circle; extends infinitely in some direction</td><td>Open-ended convex wedge stretching to $+\infty$ along $x$ and/or $y$</td></tr>
+              <tr><td><strong>Optimal Solution</strong></td><td>Feasible pair $(x^*, y^*) \in S$ attaining max or min of $Z$ over all of $S$</td><td>Corner point (or entire edge segment) furthest along profit/cost direction</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Before touching graph paper, students must verify one vital geometric property that makes Linear Programming mathematically valid: <strong>every feasible region is a convex set</strong>! Recall that a subset $S \subseteq \mathbb{R}^2$ is called <strong>convex</strong> if for every pair of points $P, Q \in S$, the entire straight line segment $\overline{PQ}$ joining them also lies completely inside $S$. Why is every feasible region guaranteed to be convex? Because each individual closed half-plane $H_i = \{(x,y) : a_i x + b_i y \le c_i\}$ is convex, and the intersection of any collection of convex sets is always convex! Consequently, a feasible region can never contain inward "dents," concave notches, holes, or disconnected islands—it is always one solid convex polygon (possibly unbounded, or collapsed to a segment/point, or empty $\emptyset$).</p>
+
+        <div class="def-box">
+          <h3>Worked Example 12.1 (Identifying Decision Variables, Objective, Constraints &amp; Translating Word Statements)</h3>
+          <p><strong>Problem Statement:</strong> A furniture workshop manufactures wooden chairs and dining tables. Each chair requires $2$ hours on a cutting machine and $3$ hours of finishing craftsmanship, yielding a profit of ₹$250$. Each table requires $4$ hours on the cutting machine and $1$ hour of finishing, yielding a profit of ₹$400$. Total daily availability is at most $40$ cutting hours and $25$ finishing hours. Formulate this resource allocation task completely as a Linear Programming Problem.<br>
+          <strong>Step 1 (Define Decision Variables Explicitly with Units):</strong> Let $x$ be the number of chairs produced per day and $y$ be the number of tables produced per day. Both $x$ and $y$ denote physical item counts, requiring $x \ge 0$ and $y \ge 0$.<br>
+          <strong>Step 2 (Construct the Objective Function):</strong> Daily profit contributed by $x$ chairs is $250x$ rupees and by $y$ tables is $400y$ rupees. Because profit should be maximized, write:<br>
+          $$\text{Maximize } Z = 250x + 400y$$
+          <strong>Step 3 (Translate Every Resource Ceiling Using Correct Inequality Sense):</strong> Phrases such as <em>"at most," "maximum available," "cannot exceed,"</em> or <em>"within budget"</em> translate strictly to $\le$. Cutting machine usage is $2x + 4y$ hours against an upper limit of $40$, giving $2x + 4y \le 40$ (which simplifies cleanly by dividing by $2$ to $x + 2y \le 20$). Finishing usage is $3x + 1y$ hours against an upper limit of $25$, giving $3x + y \le 25$.<br>
+          <strong>Step 4 (Assemble Complete Canonical LPP Formulation):</strong><br>
+          $$\text{Maximize } Z = 250x + 400y \quad \text{subject to constraints:}\quad x + 2y \le 20,\quad 3x + y \le 25,\quad x \ge 0,\; y \ge 0$$
+          Notice how dividing $2x + 4y \le 40$ by positive scalar $+2$ preserves inequality direction cleanly while making intercepts easier to plot on graph paper: $(20, 0)$ and $(0, 10)$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 12.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">Topic 12.2 · Half-Plane Geometry &amp; Constructing the Feasible Polygon</span>
+        <h2>2. Plotting Linear Constraints, Origin Testing &amp; Finding Corner Points</h2>
+        <p>Graphical execution demands zero guesswork. Every constraint line $a_i x + b_i y = c_i$ splits the coordinate plane into two opposite open half-planes: one satisfying $a_i x + b_i y &lt; c_i$ and the other satisfying $a_i x + b_i y &gt; c_i$. To determine cleanly which side gets retained for each constraint, apply the <strong>Test Point Method</strong> systematically across all inequalities before shading their common overlap.</p>
+
+        <h3>2.1 Exact Four-Step Algorithm to Plot Each Constraint Line and Its Half-Plane</h3>
+        <ol>
+          <li><strong>Convert Inequality to Equality Boundary Line:</strong> Replace $\le$ or $\ge$ with $=$ to write $a_i x + b_i y = c_i$. Whenever $c_i \neq 0$ and both $a_i, b_i \neq 0$, calculate exact $x$-intercept $(c_i/a_i,\; 0)$ (by putting $y = 0$) and exact $y$-intercept $(0,\; c_i/b_i)$ (by putting $x = 0$). Wait: what if a boundary line passes directly through the origin, such as $x - 2y \le 0$ or $y \ge 2x$? In that special case, both intercepts coincide at $(0,0)$, so you MUST pick a second non-zero convenient point—for instance, setting $x = 2$ gives $y = 1$, plotting $(0,0)$ and $(2,1)$ cleanly!</li>
+          <li><strong>Evaluate a Non-Boundary Test Point:</strong> Whenever the line does NOT pass through $(0,0)$ (i.e., $c_i \neq 0$), test $(0,0)$ directly! Substitute $x = 0, y = 0$ into the original inequality. If $0 \le c_i$ is TRUE, shade/mark the half-plane containing the origin (toward $(0,0)$); if FALSE, mark the opposite half-plane away from $(0,0)$. When the boundary line DOES pass through $(0,0)$ (e.g., $x - 2y \le 0$), origin $(0,0)$ lies directly on the line and reveals nothing about side choice! Instead test $(1, 0)$ (or $(0, 1)$): plugging $(1,0)$ into $x - 2y \le 0$ yields $1 \le 0$ (FALSE), proving the valid half-plane lies strictly on the side containing $(0,1)$ (above line $x = 2y$)!</li>
+          <li><strong>Handle Axis-Parallel Vertical &amp; Horizontal Constraints Cleanly:</strong> An inequality involving only $x$, like $x \le 6$ or $x \ge 2$, defines a vertical boundary line $x = k$ (shade left for $\le$, right for $\ge$). An inequality involving only $y$, like $y \le 8$, defines a horizontal line $y = k$ (shade downward for $\le$, upward for $\ge$). Combined with $x \ge 0, y \ge 0$, every constraint immediately trims Quadrant I.</li>
+          <li><strong>Identify the Exact Common Intersection Polygon $S$ &amp; Compute Every Vertex Algebraically:</strong> Never rely on visual eyeball estimation from hand-drawn axes to read off intersection points! Visual measurement easily misreads $(2.4, 3.2)$ as $(2.5, 3)$. Every interior intersection vertex formed by two active boundary lines MUST be solved algebraically by simultaneous linear elimination or substitution of their two equality equations, and then checked against ALL remaining constraints to ensure it truly belongs inside $S$!</li>
+        </ol>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 12.1 · Feasible Region &amp; Corner Vertices ($x+2y \le 8,\; 3x+2y \le 12,\; x,y \ge 0$)</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 280" role="img" aria-label="2D LPP feasible polygon showing constraint lines, arrow directions, shaded convex quadrilateral, and exact corner coordinates">
+              <defs>
+                <marker id="arr12a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <polygon points="0 0, 7 3.5, 0 7" fill="var(--ink)"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="700" height="280" fill="none"/>
+              <!-- Left Coordinate Graph: Origin (75, 235), scale 38px per unit -->
+              <!-- Grid subtle -->
+              <g stroke="var(--muted)" stroke-width="0.5" stroke-opacity="0.25">
+                <line x1="75" y1="197" x2="415" y2="197"/><line x1="75" y1="159" x2="415" y2="159"/>
+                <line x1="75" y1="121" x2="415" y2="121"/><line x1="75" y1="83" x2="415" y2="83"/>
+                <line x1="75" y1="45" x2="415" y2="45"/>
+                <line x1="113" y1="25" x2="113" y2="235"/><line x1="151" y1="25" x2="151" y2="235"/>
+                <line x1="189" y1="25" x2="189" y2="235"/><line x1="227" y1="25" x2="227" y2="235"/>
+                <line x1="265" y1="25" x2="265" y2="235"/><line x1="303" y1="25" x2="303" y2="235"/>
+                <line x1="341" y1="25" x2="341" y2="235"/><line x1="379" y1="25" x2="379" y2="235"/>
+              </g>
+              <!-- Feasible Polygon: (0,0)->(75,235), (4,0)->(227,235), (2,3)->(151,121), (0,4)->(75,83) -->
+              <polygon points="75,235 227,235 151,121 75,83" fill="var(--teal)" fill-opacity="0.22" stroke="var(--teal)" stroke-width="2.4"/>
+              <!-- Axes -->
+              <line x1="55" y1="235" x2="422" y2="235" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arr12a)"/>
+              <line x1="75" y1="258" x2="75" y2="22" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arr12a)"/>
+              <text x="428" y="239" fill="var(--ink)" font-size="11.5" font-weight="700">x</text>
+              <text x="75" y="16" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">y</text>
+              <!-- Line 1: x + 2y = 8 -> (0,4)=(75,83) to (8,0)=(379,235) -->
+              <line x1="56" y1="73.5" x2="395" y2="243" stroke="var(--plum)" stroke-width="2.2"/>
+              <!-- Line 2: 3x + 2y = 12 -> (0,6)=(75,7) clipped to (0.4, 5.4)=(90,30) to (4,0)=(227,235) -->
+              <line x1="82" y1="18" x2="238" y2="251" stroke="var(--rust)" stroke-width="2.2"/>
+              <!-- Origin Test Shading Arrows -->
+              <line x1="295" y1="193" x2="283" y2="215" stroke="var(--plum)" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <line x1="120" y1="75" x2="105" y2="85" stroke="var(--rust)" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <!-- Labels on lines -->
+              <text x="275" y="176" fill="var(--plum)" font-size="11" font-weight="700">L₁: x + 2y = 8</text>
+              <text x="148" y="64" fill="var(--rust)" font-size="11" font-weight="700">L₂: 3x + 2y = 12</text>
+              <text x="128" y="185" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">Feasible Region S</text>
+              <!-- Corner dots & Labels -->
+              <circle cx="75" cy="235" r="4.5" fill="var(--ink)"/>
+              <circle cx="227" cy="235" r="4.5" fill="var(--ink)"/>
+              <circle cx="151" cy="121" r="5" fill="var(--gold-dark)"/>
+              <circle cx="75" cy="83" r="4.5" fill="var(--ink)"/>
+              <circle cx="379" cy="235" r="3.5" fill="var(--plum)"/>
+              <text x="64" y="251" text-anchor="end" fill="var(--ink)" font-size="10.5" font-weight="700">O(0,0)</text>
+              <text x="227" y="253" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">A(4,0)</text>
+              <text x="163" y="117" fill="var(--gold-dark)" font-size="11" font-weight="700">B(2, 3)</text>
+              <text x="66" y="86" text-anchor="end" fill="var(--ink)" font-size="10.5" font-weight="700">C(0,4)</text>
+              <text x="379" y="252" text-anchor="middle" fill="var(--muted)" font-size="10">(8,0) Outside L₂</text>
+              <!-- Right panel: Algebraic elimination & corner exclusion explanation -->
+              <rect x="448" y="28" width="234" height="218" rx="8" fill="none" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="565" y="50" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Algebraic Corner Extraction</text>
+              <text x="462" y="75" fill="var(--ink)" font-size="10.5">1. Solve L₁ ∩ L₂ exactly:</text>
+              <text x="470" y="93" fill="var(--muted)" font-size="10.5">(3x + 2y) − (x + 2y) = 12 − 8</text>
+              <text x="470" y="110" fill="var(--gold-dark)" font-size="10.5" font-weight="700">⇒ 2x = 4 ⇒ x = 2, y = 3 ⇒ B(2,3)</text>
+              <text x="462" y="136" fill="var(--ink)" font-size="10.5">2. Why discard (8,0) &amp; (0,6)?</text>
+              <text x="470" y="154" fill="var(--rust)" font-size="10">• (8,0): 3(8)+0 = 24 &gt; 12 (violates L₂)</text>
+              <text x="470" y="171" fill="var(--plum)" font-size="10">• (0,6): 0+2(6) = 12 &gt; 8 (violates L₁)</text>
+              <text x="462" y="198" fill="var(--ink)" font-size="10.5">3. Valid Corner List of Bounded S:</text>
+              <text x="470" y="216" fill="var(--teal)" font-size="10.5" font-weight="700">O(0,0), A(4,0), B(2,3), C(0,4)</text>
+              <text x="692" y="268" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 12.1: Intersecting closed half-planes in Quadrant I yield convex feasible quadrilateral $OABC$. Notice how $(8,0)$ and $(0,6)$ fail the opposing constraint and MUST NOT enter the corner-point evaluation table!</div>
+        </div>
+
+        <p>Observe a crucial distinction highlighted in Figure 12.1: when two lines $L_1$ and $L_2$ meet Quadrant I axes, four axis intercepts appear: $(8,0), (0,4)$ from $L_1$, and $(4,0), (0,6)$ from $L_2$. Beginners sometimes mistakenly tabulate $Z$ at $(8,0)$ or $(0,6)$! Why is that a fatal mistake? Because $(8,0)$ violates $3x + 2y \le 12$ ($24 \le 12$ is false), placing $(8,0)$ strictly inside the <em>infeasible</em> exterior! Only the <strong>innermost tight boundary vertices</strong> bordering the common shaded polygon $S$ qualify as legitimate corner points. Always perform a quick substitution sanity check on every candidate vertex against ALL inequalities in the problem before filling your evaluation table.</p>
+
+        <div class="def-box">
+          <h3>Worked Example 12.2 (Determining Feasible Vertices When Boundary Passes Through Origin $(0,0)$)</h3>
+          <p><strong>Problem:</strong> Shade the feasible region and find all exact corner points for constraints: $x + 2y \ge 100,\quad 2x - y \le 0,\quad 2x + y \le 200,\quad x \ge 0,\; y \ge 0$.<br>
+          <strong>Step 1 (Analyze Constraint Lines &amp; Half-Planes):</strong><br>
+          • $L_1: x + 2y = 100$ has intercepts $(100, 0)$ and $(0, 50)$. Testing $(0,0)$ gives $0 \ge 100$ (FALSE) $\implies$ shade <strong>away from origin</strong> (above $L_1$).<br>
+          • $L_2: 2x - y = 0 \iff y = 2x$ passes directly through $(0,0)$ and $(50, 100)$. Never test $(0,0)$ here! Instead test $(100, 0)$: $2(100) - 0 = 200 \le 0$ (FALSE) $\implies$ shade <strong>upper-left side</strong> containing $(0, 50)$ (above line $y = 2x$).<br>
+          • $L_3: 2x + y = 200$ has intercepts $(100, 0)$ and $(0, 200)$. Testing $(0,0)$ gives $0 \le 200$ (TRUE) $\implies$ shade <strong>toward origin</strong> (below $L_3$).<br>
+          <strong>Step 2 (Find Intersections Bounding the Common Triangular/Quadrilateral Region):</strong><br>
+          • Intersection $L_1 \cap y$-axis ($x=0$): $(0, 50)$. Check $L_2$: $0 \le 0$ (True), Check $L_3$: $50 \le 200$ (True) $\implies \mathbf{A(0, 50)}$ is feasible!<br>
+          • Intersection $L_3 \cap y$-axis ($x=0$): $(0, 200)$. Check $L_1$: $400 \ge 100$ (True), Check $L_2$: $-200 \le 0$ (True) $\implies \mathbf{B(0, 200)}$ is feasible!<br>
+          • Intersection $L_2 \cap L_3$: Substitute $y = 2x$ into $2x + y = 200 \implies 4x = 200 \implies x = 50, y = 100$. Check $L_1$: $50 + 2(100) = 250 \ge 100$ (True) $\implies \mathbf{C(50, 100)}$ is feasible!<br>
+          • Intersection $L_1 \cap L_2$: Substitute $y = 2x$ into $x + 2y = 100 \implies x + 4x = 100 \implies x = 20, y = 40$. Check $L_3$: $2(20) + 40 = 80 \le 200$ (True) $\implies \mathbf{D(20, 40)}$ is feasible!<br>
+          Notice all four corners $A(0,50), D(20,40), C(50,100), B(0,200)$ enclose a bounded convex quadrilateral strictly inside Quadrant I! Plotting $(0,0)$ carefully shows $(0,0)$ fails $L_1$, so the origin itself does NOT sit inside $S$.</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 12.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">Topic 12.3 · Fundamental Corner Point Theorems &amp; Interactive Iso-Profit Simulator</span>
+        <h2>3. Fundamental Theorems of Linear Programming (Bounded Feasible Regions)</h2>
+        <p>Why is searching an infinite continuum of infinitely many feasible points $(x,y) \in S$ completely unnecessary? How do we know with absolute mathematical certainty that checking only the handful of sharp boundary vertices captures the global optimum over the entire two-dimensional region? The answer lies in the two cornerstones of convex linear optimization proven directly in NCERT Class 12.</p>
+
+        <div class="def-box">
+          <h3>Theorem 1 &amp; Theorem 2 — Fundamental Theorems of Linear Programming (NCERT)</h3>
+          <p><strong>Theorem 1 (Existence at a Corner Point):</strong> Let $R$ be the feasible region (convex polygon) for a linear programming problem and let $Z = ax + by$ be the objective function. When $Z$ has an optimal value (maximum or minimum), where the variables $x$ and $y$ are subject to constraints described by linear inequalities, this optimal value <strong>must occur at a corner point (vertex)</strong> of the feasible region $R$.</p>
+          <p><strong>Theorem 2 (Guaranteed Existence When $R$ Is Bounded):</strong> Let $R$ be the feasible region for a linear programming problem, and let $Z = ax + by$ be the objective function. If $R$ is <strong>bounded</strong> (closed and finite), then the objective function $Z$ has <strong>both a maximum AND a minimum value</strong> on $R$, and each of these occurs at a corner point (vertex) of $R$.</p>
+        </div>
+
+        <h3>3.1 Geometric Proof &amp; Iso-Profit Intuition Behind the Corner Point Theorem</h3>
+        <p>Consider any fixed constant level $k$ and plot the family of parallel straight lines $ax + by = k$ (called <strong>iso-profit lines</strong> if maximizing profit, or <strong>iso-cost lines</strong> if minimizing cost). As $k$ increases smoothly, the line $ax + by = k$ shifts parallel to itself across the Cartesian plane in the gradient direction $(a, b)$, never rotating or bending because its slope $-a/b$ remains constant! Imagine sliding this straight ruler outward across a closed convex polygon $R$ until it is just about to leave $R$ completely. Because $R$ has straight sides and sharp corners and contains zero curved arcs, the very last contact between the sliding straight line and the convex polygon $R$ MUST touch either:</p>
+        <ul>
+          <li>One unique sharp <strong>corner vertex</strong> $(x^*, y^*)$, yielding a unique global maximum (or minimum); OR</li>
+          <li>An entire straight boundary edge connecting <strong>two adjacent corner vertices</strong> $(x_1, y_1)$ and $(x_2, y_2)$ whenever the iso-profit line happens to be strictly parallel to that constraint boundary edge! Even in that multi-solution case, the optimal value $Z^*$ STILL occurs at both endpoint corner vertices (and simultaneously at every convex combination $(1-t)P_1 + tP_2$ along that joining edge for $0 \le t \le 1$)!</li>
+        </ul>
+
+        <p>We can also prove Theorem 1 algebraically in three clean lines! Suppose an interior point $P_0(x_0, y_0)$ of polygon $R$ achieved strictly higher objective value $Z(P_0)$ than every corner vertex $V_1, V_2, \dots, V_m$ of $R$. Every point inside a bounded convex polygon can be written as a <strong>convex combination</strong> of its vertices: $P_0 = \sum_{i=1}^m \lambda_i V_i$ where every weight $\lambda_i \ge 0$ and $\sum_{i=1}^m \lambda_i = 1$. By linearity of $Z(x,y) = ax + by$, we immediately obtain:</p>
+        $$Z(P_0) = \sum_{i=1}^m \lambda_i Z(V_i) \le \left(\sum_{i=1}^m \lambda_i\right) \max_{1 \le i \le m} Z(V_i) = \max_{1 \le i \le m} Z(V_i)$$
+        <p>This contradiction proves immediately that no interior point of $R$ can strictly beat the best corner vertex, AND by reversing the inequality with $\min Z(V_i)$, no interior point can dip strictly below the worst corner vertex either! Hence, for any <strong>bounded</strong> feasible region, simply evaluating $Z$ at all corner points and choosing the largest and smallest numerical entries completely solves both Maximization and Minimization problems in one table.</p>
+
+        <div class="sn-graph-sim" data-sim-type="lpp-iso-profit"></div>
+
+        <div class="step-player" data-step-player>
+          <div class="sp-head"><span class="sp-title">Step Player 12.1 · Exact Corner Point Solution for Bounded LPP ($\text{Max } Z = 3x + 2y$)</span><span class="sp-counter"></span></div>
+          <div class="sp-stage">
+            <div class="sp-step"><strong>Step 1 — Inspect Bounded Feasible System:</strong> Constraints are $x + 2y \le 8,\; 3x + 2y \le 12,\; x \ge 0,\; y \ge 0$. Since all coefficients on $x, y$ are positive under $\le$ ceilings and $x,y \ge 0$, polygon $OABC$ is trapped inside $0 \le x \le 4, 0 \le y \le 4$ — strictly bounded!</div>
+            <div class="sp-step"><strong>Step 2 — List &amp; Verify Every Corner Point:</strong> Intercepts give $O(0,0), A(4,0), C(0,4)$. Solving $x+2y=8$ and $3x+2y=12$ by subtraction yields $2x=4 \implies x=2, y=3$, giving vertex $B(2,3)$.</div>
+            <div class="sp-step"><strong>Step 3 — Tabulate Objective $Z = 3x + 2y$ at All Four Vertices:</strong><br>• At $O(0,0)$: $Z = 3(0)+2(0) = 0$.<br>• At $A(4,0)$: $Z = 3(4)+2(0) = 12$.<br>• At $B(2,3)$: $Z = 3(2)+2(3) = 6 + 6 = 12$.<br>• At $C(0,4)$: $Z = 3(0)+2(4) = 8$.</div>
+            <div class="sp-step"><strong>Step 4 — Interpret Tied Maximum Value $Z = 12$:</strong> Look closely! Notice BOTH corner $A(4,0)$ AND adjacent corner $B(2,3)$ produce the identical maximum value $Z = 12$! Why? Because objective vector $(3, 2)$ matches boundary line $L_2: 3x + 2y = 12$! Therefore $\mathbf{Z_{\max} = 12}$ occurs at <strong>infinitely many optimal points</strong>—specifically every single point along the line segment $\overline{AB}$!</div>
+          </div>
+          <div class="sp-controls">
+            <button type="button" class="sp-btn sp-prev">← Prev</button>
+            <button type="button" class="sp-btn sp-next">Next Step →</button>
+          </div>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 12.2 · Sliding Iso-Profit Line Geometry ($Z = 3x+2y$ Touching Parallel Edge $\overline{AB}$)</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 265" role="img" aria-label="Parallel iso-profit lines Z=4, Z=8, and Z=12 sliding across feasible polygon OABC until coinciding with boundary edge AB">
+              <defs>
+                <marker id="arr12b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <polygon points="0 0, 7 3.5, 0 7" fill="var(--ink)"/>
+                </marker>
+                <marker id="arr12g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <polygon points="0 0, 7 3.5, 0 7" fill="var(--gold-dark)"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="700" height="265" fill="none"/>
+              <!-- Graph origin (85, 225), scale 36px/unit -->
+              <polygon points="85,225 229,225 157,117 85,81" fill="var(--teal)" fill-opacity="0.18" stroke="var(--teal)" stroke-width="2"/>
+              <line x1="65" y1="225" x2="365" y2="225" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12b)"/>
+              <line x1="85" y1="245" x2="85" y2="24" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12b)"/>
+              <!-- Z = 4 -> 3x+2y=4: (4/3,0)=(133,225) to (0,2)=(85,153) -->
+              <line x1="73" y1="135" x2="147" y2="246" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="115" y="185" fill="var(--muted)" font-size="10">Z = 4</text>
+              <!-- Z = 8 -> 3x+2y=8: (8/3,0)=(181,225) to (0,4)=(85,81) -->
+              <line x1="73" y1="63" x2="195" y2="246" stroke="var(--plum)" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <text x="128" y="135" fill="var(--plum)" font-size="10.5" font-weight="700">Z = 8 (passes C)</text>
+              <!-- Z = 12 -> 3x+2y=12: edge AB (2,3)=(157,117) to (4,0)=(229,225) -->
+              <line x1="125" y1="69" x2="245" y2="249" stroke="var(--rust)" stroke-width="3"/>
+              <line x1="157" y1="117" x2="229" y2="225" stroke="var(--gold-dark)" stroke-width="4.2"/>
+              <!-- Gradient arrow showing shift direction -->
+              <line x1="125" y1="168" x2="178" y2="148" stroke="var(--gold-dark)" stroke-width="2" marker-end="url(#arr12g)"/>
+              <text x="180" y="143" fill="var(--gold-dark)" font-size="10.5" font-weight="700">Z increases</text>
+              <!-- Points -->
+              <circle cx="85" cy="225" r="4" fill="var(--ink)"/>
+              <circle cx="229" cy="225" r="5" fill="var(--rust)"/>
+              <circle cx="157" cy="117" r="5" fill="var(--rust)"/>
+              <circle cx="85" cy="81" r="4" fill="var(--ink)"/>
+              <text x="75" y="241" text-anchor="end" fill="var(--ink)" font-size="10.5" font-weight="700">O(0,0)</text>
+              <text x="233" y="241" fill="var(--rust)" font-size="10.5" font-weight="700">A(4,0): Z=12</text>
+              <text x="166" y="114" fill="var(--rust)" font-size="10.5" font-weight="700">B(2,3): Z=12</text>
+              <text x="76" y="84" text-anchor="end" fill="var(--ink)" font-size="10.5" font-weight="700">C(0,4)</text>
+              <!-- Right panel explanation -->
+              <rect x="385" y="28" width="298" height="208" rx="8" fill="none" stroke="var(--border)" stroke-width="1.3"/>
+              <text x="534" y="52" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Why Sliding Lines Reveal Optima</text>
+              <text x="400" y="78" fill="var(--muted)" font-size="10.5">Slope of every iso-profit line 3x+2y=Z is −3/2.</text>
+              <text x="400" y="102" fill="var(--plum)" font-size="10.5">• At Z=8, line hits C(0,4) &amp; continues forward.</text>
+              <text x="400" y="124" fill="var(--rust)" font-size="10.5" font-weight="700">• At Z=12, line sits FLUSH on edge AB!</text>
+              <text x="400" y="148" fill="var(--ink)" font-size="10.5">• Any Z &gt; 12 pushes line outside polygon S!</text>
+              <text x="400" y="176" fill="var(--gold-dark)" font-size="10.5" font-weight="700">Board Statement for Tied Max Corners:</text>
+              <text x="400" y="196" fill="var(--ink)" font-size="10">Max Z = 12 occurs at EVERY point on segment</text>
+              <text x="400" y="213" fill="var(--ink)" font-size="10">joining A(4,0) and B(2,3) (infinitely many).</text>
+              <text x="692" y="253" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 12.2: Parallel iso-profit level curves $Z = 4 \to 8 \to 12$. When the last feasible line coincides cleanly with edge $AB$, every point on $\overline{AB}$ achieves identical maximum $Z = 12$.</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 12.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">Topic 12.4 · Unbounded Regions &amp; The Mandatory Open Half-Plane Test</span>
+        <h2>4. Unbounded Feasible Regions: Why Corner Tables Alone Are Never Sufficient!</h2>
+        <p>Theorem 2 guaranteed both maximum and minimum existence ONLY when the feasible region $R$ is bounded! Whenever constraints use $\ge$ ceilings (typical of minimization diet problems, blending requirements, and minimum daily quotas), the feasible region often stretches endlessly toward infinity as $x \to \infty$ or $y \to \infty$, forming an <strong>unbounded feasible region</strong>. In an unbounded feasible region, a maximum or minimum value of $Z = ax + by$ <em>may exist OR may fail to exist completely</em>!</p>
+
+        <p>Consider a simple example: maximize $Z = x + y$ over the unbounded first-quadrant region $x \ge 1, y \ge 1$. Its sole corner point is $(1,1)$ where $Z = 2$. Could anyone claim $Z_{\max} = 2$?! Obviously NOT—choosing $(1000, 1000)$ satisfies both $x \ge 1$ and $y \ge 1$ and produces $Z = 2000$, and indeed $Z \to +\infty$ without upper bound! Meanwhile, over the exact SAME unbounded region $x \ge 1, y \ge 1$, minimizing $Z = x + y$ DOES attain a genuine global minimum $Z_{\min} = 2$ at corner $(1,1)$, because shifting $x + y &lt; 2$ never intersects $x \ge 1, y \ge 1$! How do we formalize this critical test for ANY general objective $Z = ax + by$ on ANY unbounded feasible region? That is the exact role of CBSE's <strong>Open Half-Plane Verification Rule</strong>!</p>
+
+        <div class="def-box">
+          <h3>Mandatory CBSE Protocol for Unbounded Feasible Regions</h3>
+          <p>Suppose $R$ is an <strong>unbounded</strong> feasible region, and corner point evaluation produces largest corner value $M$ and smallest corner value $m$.</p>
+          <ul>
+            <li><strong>To Test Maximum ($M$):</strong> Plot the <strong>strict open half-plane</strong> $\mathbf{ax + by &gt; M}$ using a <strong>dashed/dotted boundary line</strong> $ax + by = M$ (because points on $ax+by=M$ itself give $Z = M$, not strictly greater than $M$!).
+              <ul>
+                <li>If open half-plane $ax + by &gt; M$ has <strong>NO point in common</strong> with $R$ ($\{(x,y) : ax+by &gt; M\} \cap R = \emptyset$), then $\mathbf{M}$ IS the genuine Maximum value of $Z$.</li>
+                <li>If open half-plane $ax + by &gt; M$ shares <strong>even ONE interior feasible point</strong> with $R$, then $Z$ can exceed $M$ unboundedly $\implies$ <strong>$Z$ has NO Maximum value!</strong></li>
+              </ul>
+            </li>
+            <li><strong>To Test Minimum ($m$):</strong> Plot the <strong>strict open half-plane</strong> $\mathbf{ax + by &lt; m}$ using a <strong>dashed/dotted boundary line</strong> $ax + by = m$.
+              <ul>
+                <li>If open half-plane $ax + by &lt; m$ has <strong>NO point in common</strong> with $R$ ($\{(x,y) : ax+by &lt; m\} \cap R = \emptyset$), then $\mathbf{m}$ IS the genuine Minimum value of $Z$.</li>
+                <li>If open half-plane $ax + by &lt; m$ shares <strong>points in common</strong> with $R$, then $Z$ drops below $m$ indefinitely $\implies$ <strong>$Z$ has NO Minimum value!</strong></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 12.3 · Unbounded Minimization Passes ($ax+by &lt; m$ Disjoint) vs Fails (Overlap!)</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 260" role="img" aria-label="Side-by-side comparison of an unbounded feasible region passing the dashed open half-plane test vs failing when dashed open half-plane intersects the shaded region">
+              <defs>
+                <marker id="arr12c" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <polygon points="0 0, 6 3, 0 6" fill="var(--ink)"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="700" height="260" fill="none"/>
+              <!-- LEFT PANEL: VALID MINIMUM (Disjoint open half-plane ax+by < m) -->
+              <text x="175" y="25" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">Case A: Valid Minimum (Disjoint Open Half-Plane)</text>
+              <!-- Unbounded Shaded Region (away from origin): Vertices (0,10)=(55,55), (2,4)=(95,145), (8,0)=(235,215), extended top-right -->
+              <polygon points="55,42 55,60 95,145 235,215 315,215 315,42" fill="var(--teal)" fill-opacity="0.18"/>
+              <polyline points="55,60 95,145 235,215 315,215" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+              <line x1="40" y1="215" x2="325" y2="215" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12c)"/>
+              <line x1="55" y1="232" x2="55" y2="38" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12c)"/>
+              <!-- Dashed test line through (2,4)=(95,145) supporting from below: slope between (-4.25) and (-0.5) -> (42, 70) to (185, 228) -->
+              <line x1="42" y1="72" x2="188" y2="230" stroke="var(--rust)" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <polygon points="40,215 40,70 175,215" fill="var(--rust)" fill-opacity="0.10"/>
+              <circle cx="95" cy="145" r="4.8" fill="var(--gold-dark)"/>
+              <text x="108" y="142" fill="var(--gold-dark)" font-size="10.5" font-weight="700">P(x*, y*): Min = m</text>
+              <text x="122" y="198" text-anchor="middle" fill="var(--rust)" font-size="10" font-weight="700">ax+by &lt; m (Disjoint!)</text>
+              <text x="225" y="110" text-anchor="middle" fill="var(--teal)" font-size="11.5" font-weight="700">Unbounded R</text>
+              <text x="175" y="248" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">No common points ⇒ Min m EXISTS!</text>
+
+              <!-- Divider -->
+              <line x1="350" y1="20" x2="350" y2="245" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+              <!-- RIGHT PANEL: NO MINIMUM (Overlapping open half-plane) -->
+              <text x="525" y="25" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">Case B: Test Line Cuts Into R (NO Optimum!)</text>
+              <polygon points="405,42 405,60 445,145 585,215 665,215 665,42" fill="var(--teal)" fill-opacity="0.18"/>
+              <polyline points="405,60 445,145 585,215 665,215" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+              <line x1="390" y1="215" x2="675" y2="215" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12c)"/>
+              <line x1="405" y1="232" x2="405" y2="38" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12c)"/>
+              <!-- Dashed test line cutting THROUGH R cleanly from vertex (2,4)=(445,145) into top-right region! -->
+              <!-- Suppose Z = 2x - y at (2,4) = 0 -> line y = 2x goes through (405,215) to (485,55), Wait let's pass through (585,215) or (445,145) cutting R: slope going up-left or steep! -->
+              <line x1="418" y1="230" x2="545" y2="45" stroke="var(--rust)" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <polygon points="418,215 545,45 665,45 665,215" fill="var(--rust)" fill-opacity="0.11"/>
+              <circle cx="445" cy="145" r="4.5" fill="var(--ink)"/>
+              <text x="454" y="138" fill="var(--ink)" font-size="10" font-weight="700">Candidate corner</text>
+              <text x="572" y="128" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Overlap in R!</text>
+              <text x="525" y="248" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">Common points exist ⇒ NO Optimal Value!</text>
+              <text x="692" y="256" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 12.3: On unbounded regions, you MUST draw the dashed open half-plane ($ax+by &lt; m$ for min, or $ax+by &gt; M$ for max). Disjoint intersection confirms the corner extremum; overlap proves no finite optimum exists!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 12.3 (Complete CBSE 5-Mark Unbounded Region Verification — Both Min Exists &amp; Max Fails!)</h3>
+          <p><strong>Problem:</strong> Solve graphically: Minimize and Maximize $Z = x + 2y$ subject to $x + 2y \ge 100,\; 2x - y \le 0,\; 2x + y \le 200$... wait let us instead analyze a truly <strong>unbounded</strong> textbook system: Minimize $Z = 200x + 500y$ subject to $x + 2y \ge 10,\; 3x + 4y \le 24$? Wait—$3x + 4y \le 24$ bounds $x, y$! A classic unbounded NCERT problem is: <strong>Determine graphically the minimum value of $Z = -50x + 20y$ subject to $2x - y \ge -5,\; 3x + y \ge 3,\; 2x - 3y \le 12,\; x \ge 0,\; y \ge 0$!</strong> Watch how rich and revealing this classic NCERT question is:<br>
+          <strong>Step 1 (Plot All Boundary Lines &amp; Half-Plane Tests):</strong><br>
+          • $L_1: 2x - y = -5$ (or $y - 2x = 5$): points $(0, 5)$ and $(-2.5, 0)$. Test $(0,0)$ in $2x - y \ge -5$: $0 \ge -5$ (TRUE) $\implies$ shade toward origin (right/below $L_1$).<br>
+          • $L_2: 3x + y = 3$: intercepts $(1, 0)$ and $(0, 3)$. Test $(0,0)$ in $3x + y \ge 3$: $0 \ge 3$ (FALSE) $\implies$ shade away from origin (above/right of $L_2$).<br>
+          • $L_3: 2x - 3y = 12$: intercepts $(6, 0)$ and $(0, -4)$. Test $(0,0)$ in $2x - 3y \le 12$: $0 \le 12$ (TRUE) $\implies$ shade toward origin (above/left of $L_3$).<br>
+          <strong>Step 2 (Locate Vertices &amp; Confirm Region Is Unbounded):</strong><br>
+          Look in Quadrant I ($x \ge 0, y \ge 0$): as both $x$ and $y$ grow along the strip between $y = 2x + 5$ and $y = \frac{2}{3}x - 4$, ALL three inequalities stay satisfied simultaneously (for instance test $(10, 10)$: $20-10=10 \ge -5$, $30+10=40 \ge 3$, $20-30=-10 \le 12$—all TRUE!). Thus the feasible region $R$ stretches endlessly toward top-right—clearly <strong>UNBOUNDED</strong>! Corner points bounding the left frontier of $R$ are:<br>
+          • $A(0, 5)$ (where $L_1$ hits $y$-axis), $B(0, 3)$ (where $L_2$ hits $y$-axis), $C(1, 0)$ (where $L_2$ hits $x$-axis), and $D(6, 0)$ (where $L_3$ hits $x$-axis). Notice $L_1$ meets $y$-axis at $(0,5)$ above $(0,3)$, and $L_2$ meets $x$-axis at $(1,0)$ left of $(6,0)$, so the corner vertices of this unbounded wedge are $A(0,5), B(0,3), C(1,0), D(6,0)$! (Check $L_1 \cap L_2$: $2x-y=-5, 3x+y=3 \implies 5x=-2 \implies x=-0.4 &lt; 0$, outside Quadrant I!).<br>
+          <strong>Step 3 (Evaluate $Z = -50x + 20y$ at Corner Points):</strong><br>
+          • At $A(0, 5)$: $Z = 0 + 100 = 100$.<br>
+          • At $B(0, 3)$: $Z = 0 + 60 = 60$.<br>
+          • At $C(1, 0)$: $Z = -50 + 0 = -50$.<br>
+          • At $D(6, 0)$: $Z = -300 + 0 = -300$ (smallest corner value $m = -300$).<br>
+          <strong>Step 4 (Perform Mandatory Open Half-Plane Test for Minimum $-300$):</strong><br>
+          Since $R$ is unbounded, draw the dashed strict open half-plane:<br>
+          $$-50x + 20y &lt; -300 \quad\Longleftrightarrow\quad -5x + 2y &lt; -30 \quad\Longleftrightarrow\quad 5x - 2y &gt; 30$$
+          Notice boundary line $5x - 2y = 30$ passes through $(6, 0)$ and $(8, 5)$, while $L_3: 2x - 3y = 12$ passes through $(6, 0)$ and $(9, 2)$. Test $(10, 2)$ which satisfies $2(10) - 3(2) = 14$? Wait try $(12, 4)$: in $L_3$, $2(12) - 3(4) = 12 \le 12$ (feasible in $R$!), and plug $(12, 4)$ into $5x - 2y$: $5(12) - 2(4) = 60 - 8 = 52 &gt; 30$! Even cleaner: slope of $5x - 2y = 30$ is $5/2 = 2.5$, while slope of $L_3: 2x - 3y = 12$ is $2/3 \approx 0.67$, so the open half-plane $5x - 2y &gt; 30$ lies to the right of $(6,0)$ and overlaps the ENTIRE right wedge of $R$! Because the open half-plane $-50x + 20y &lt; -300$ shares infinitely many common points with $R$, we conclude unequivocally: <strong>$Z$ has NO MINIMUM VALUE!</strong> Imagine how catastrophic blindly reporting $-300$ from the corner table alone would be—the half-plane test saves all 5 marks!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 12.4 (Unbounded Region Where Minimum DOES Exist — Textbook Classic)</h3>
+          <p><strong>Problem:</strong> Minimize $Z = 3x + 5y$ subject to $x + 3y \ge 3,\; x + y \ge 2,\; x \ge 0,\; y \ge 0$.<br>
+          <strong>Step 1 (Feasible Region):</strong> Both inequalities use $\ge$ and positive coefficients, placing feasible region $R$ above both lines in Quadrant I—clearly <strong>unbounded</strong>! Corner points are:<br>
+          • $A(0, 2)$ (where $x + y = 2$ meets $y$-axis; satisfies $0 + 3(2) = 6 \ge 3$).<br>
+          • $B(3/2,\; 1/2)$ (solving $x + 3y = 3$ and $x + y = 2$: subtract to get $2y = 1 \implies y = 1/2,\; x = 3/2$).<br>
+          • $C(3, 0)$ (where $x + 3y = 3$ meets $x$-axis; satisfies $3 + 0 = 3 \ge 2$).<br>
+          <strong>Step 2 (Corner Table):</strong><br>
+          • At $A(0, 2)$: $Z = 0 + 10 = 10$.<br>
+          • At $B(3/2, 1/2)$: $Z = 3(3/2) + 5(1/2) = 9/2 + 5/2 = 14/2 = \mathbf{7}$ (smallest corner value $m = 7$).<br>
+          • At $C(3, 0)$: $Z = 9 + 0 = 9$.<br>
+          <strong>Step 3 (Open Half-Plane Test):</strong> Consider the dashed strict open half-plane $3x + 5y &lt; 7$. Boundary line $3x + 5y = 7$ passes through $(7/3, 0) = (2.33, 0)$ and $(0, 7/5) = (0, 1.4)$. Notice BOTH intercepts $(2.33, 0) &lt; (3, 0)$ and $(0, 1.4) &lt; (0, 2)$ lie strictly closer to the origin than $R$, and at $B(3/2, 1/2)$ we verify $3(3/2) + 5(1/2) = 7$ while $x + 3y &ge; 3$ has slope $-1/3$ and $x + y &ge; 2$ has slope $-1$, neatly bracketing slope $-3/5$ of $3x + 5y = 7$ strictly between $-1$ and $-1/3$! (Check explicitly algebraically: $3x + 5y = 2(x + y) + (x + 3y) \ge 2(2) + 3 = 7$ for EVERY point in $R$!). Thus the open half-plane $3x + 5y &lt; 7$ contains <strong>zero points in common with $R$</strong>, proving conclusively that $\mathbf{Z_{\min} = 7}$ at $B(3/2, 1/2)$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 12.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">Topic 12.5 · Special Geometric Edge Cases &amp; Formulation Models</span>
+        <h2>5. Multiple Optimal Solutions, Infeasible Constraints, Redundancy &amp; Classic Word Models</h2>
+        <p>Beyond ordinary bounded and unbounded problems, CBSE board examiners frequently insert diagnostic conceptual questions testing special boundary phenomena—especially multiple optimal solutions, inconsistent/empty feasible regions, redundant inequalities, and careful algebraic formulation of diet, manufacturing, and resource problems.</p>
+
+        <h3>5.1 Three Special Phenomena Every Student Must Recognize Instantly</h3>
+        <ul>
+          <li><strong>Multiple (Infinitely Many) Optimal Solutions:</strong> Whenever two distinct corner points $V_1(x_1, y_1)$ and $V_2(x_2, y_2)$ attain the exact same optimal value $Z^*$ (either both give maximum $M$ or both give minimum $m$), AND those two vertices are <em>adjacent corners sharing a boundary edge</em>, then the objective line $ax + by = Z^*$ lies directly on top of that edge! Consequently, EVERY point on the straight segment $\overline{V_1 V_2}$ given parametrically by $(1-t)V_1 + tV_2$ ($0 \le t \le 1$) achieves the identical optimal objective value $Z^*$. Wait: in integer-only problems (like whole tables/chairs), all integer lattice points lying on segment $\overline{V_1 V_2}$ remain optimal! In continuous graphical LPPs, state cleanly: <em>"The optimal value $Z^*$ occurs at infinitely many points lying along the line segment joining $V_1$ and $V_2$."</em></li>
+          <li><strong>No Feasible Solution (Inconsistent Constraints / Empty Feasible Set $S = \emptyset$):</strong> Consider constraints $x + y \ge 10$ and $x + y \le 4$ (or $x + 2y \le 6$ and $2x + 4y \ge 20$, where $x+2y \le 6$ requires staying below $x+2y=6$ while $2x+4y \ge 20 \iff x+2y \ge 10$ demands staying strictly above $x+2y=10$!). Because those two half-planes pull in opposite directions with an unbridged gap between them, their intersection is the <strong>empty set $S = \emptyset$</strong>! When no common shaded region exists, the LPP has <strong>no feasible solution</strong> and therefore no optimal value exists at all.</li>
+          <li><strong>Redundant Constraints:</strong> Sometimes one inequality sits completely outside/looser than another inequality in Quadrant I—for instance, $x + y \le 6$ automatically forces $x + y \le 10$ to hold everywhere, making $x + y \le 10$ geometrically redundant because removing it leaves the feasible polygon $S$ completely unchanged! Always still test candidate points against all listed constraints to be 100% certain whether a constraint actually clips a corner or sits strictly outside $S$.</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-head">Diagram 12.4 · Special LPP Cases: Empty Feasible Region ($S = \emptyset$) vs Redundant Constraint</div>
+          <div class="sn-svg-body">
+            <svg viewBox="0 0 700 245" role="img" aria-label="Left panel showing disjoint parallel half-planes yielding an empty infeasible region; right panel showing a loose outer constraint outside the tight feasible polygon">
+              <defs>
+                <marker id="arr12d" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                  <polygon points="0 0, 6 3, 0 6" fill="var(--ink)"/>
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="700" height="245" fill="none"/>
+              <!-- LEFT: INFEASIBLE (S = empty) -->
+              <text x="170" y="24" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">Special Case 1: No Feasible Region (S = ∅)</text>
+              <line x1="40" y1="205" x2="310" y2="205" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12d)"/>
+              <line x1="55" y1="222" x2="55" y2="38" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12d)"/>
+              <!-- Lower region x+y <= 4 -> (55,145) to (115,205) -->
+              <polygon points="55,205 115,205 55,145" fill="var(--plum)" fill-opacity="0.22" stroke="var(--plum)" stroke-width="2"/>
+              <text x="80" y="192" fill="var(--plum)" font-size="9.5" font-weight="700">x+y≤4</text>
+              <!-- Upper region x+y >= 8 -> (55,65) to (195,205) shaded top-right -->
+              <polygon points="55,42 55,65 195,205 290,205 290,42" fill="var(--teal)" fill-opacity="0.18"/>
+              <line x1="55" y1="65" x2="195" y2="205" stroke="var(--teal)" stroke-width="2.2"/>
+              <text x="200" y="95" fill="var(--teal)" font-size="10.5" font-weight="700">x + y ≥ 8</text>
+              <text x="125" y="138" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">NO OVERLAP! (S = ∅)</text>
+              <text x="170" y="232" text-anchor="middle" fill="var(--muted)" font-size="10">Opposite half-planes leave unbridgeable gap</text>
+
+              <line x1="350" y1="20" x2="350" y2="232" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+              <!-- RIGHT: REDUNDANT CONSTRAINT -->
+              <text x="525" y="24" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">Special Case 2: Redundant Outer Constraint</text>
+              <line x1="395" y1="205" x2="665" y2="205" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12d)"/>
+              <line x1="410" y1="222" x2="410" y2="38" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr12d)"/>
+              <!-- Active tight polygon: (410,205), (510,205), (410,105) -> x+y <= 4 -->
+              <polygon points="410,205 510,205 410,105" fill="var(--teal)" fill-opacity="0.25" stroke="var(--teal)" stroke-width="2.4"/>
+              <!-- Redundant loose line: x + y <= 7 -> (410,55) to (560,205) -->
+              <line x1="410" y1="55" x2="560" y2="205" stroke="var(--gold-dark)" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="448" y="182" fill="var(--teal)" font-size="11" font-weight="700">Active S</text>
+              <text x="526" y="122" fill="var(--gold-dark)" font-size="10.5" font-weight="700">Redundant: x+y ≤ 7</text>
+              <text x="525" y="232" text-anchor="middle" fill="var(--muted)" font-size="10">Tight constraint x+y ≤ 4 already encloses S cleanly</text>
+              <text x="692" y="238" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 12.4: Conflicting half-planes yield an empty feasible set $S = \emptyset$ (no solution), whereas redundant looser bounds sit outside the tight feasible polygon without altering any corner point.</div>
+        </div>
+
+        <div class="step-player" data-step-player>
+          <div class="sp-head"><span class="sp-title">Step Player 12.2 · Formulating &amp; Solving a Complete Diet Minimization Problem</span><span class="sp-counter"></span></div>
+          <div class="sp-stage">
+            <div class="sp-step"><strong>Step 1 — Read Problem &amp; Define Variables:</strong> Food $X$ costs ₹$6$/unit (contains $2$ units Vitamin A, $1$ unit Vitamin B). Food $Y$ costs ₹$10$/unit (contains $1$ unit Vitamin A, $2$ units Vitamin B). Minimum daily requirement: at least $8$ units Vitamin A and $10$ units Vitamin B. Let $x \ge 0, y \ge 0$ denote units of Food $X$ and Food $Y$.</div>
+            <div class="sp-step"><strong>Step 2 — Write LPP &amp; Plot Constraints:</strong> Minimize cost $Z = 6x + 10y$ subject to $2x + y \ge 8,\; x + 2y \ge 10,\; x,y \ge 0$. Notice "at least" translates cleanly to $\ge$, placing the shaded region strictly ABOVE both lines (<strong>unbounded</strong>)!</div>
+            <div class="sp-step"><strong>Step 3 — Solve Exact Corner Vertices:</strong> $A(0, 8)$ (from $2x+y=8$ on $y$-axis), $B(2, 4)$ (solving $2x+y=8$ and $x+2y=10$: $4x+2y=16 \implies 3x=6 \implies x=2, y=4$), $C(10, 0)$ (from $x+2y=10$ on $x$-axis). Evaluate cost $Z$: at $A(0,8) \to Z=80$; at $B(2,4) \to Z=12+40=\mathbf{52}$; at $C(10,0) \to Z=60$.</div>
+            <div class="sp-step"><strong>Step 4 — Open Half-Plane Verification:</strong> Plot dashed open half-plane $6x + 10y &lt; 52 \iff 3x + 5y &lt; 26$. Intercepts $(8.67, 0)$ and $(0, 5.2)$ sit strictly inside the empty zone beneath $R$ (slope $-3/5 = -0.6$ lies cleanly between $-2$ and $-1/2$). No overlap with $R \implies \mathbf{Z_{\min} = \text{₹}52}$ using $2$ units of Food $X$ and $4$ units of Food $Y$!</div>
+          </div>
+          <div class="sp-controls">
+            <button type="button" class="sp-btn sp-prev">← Prev</button>
+            <button type="button" class="sp-btn sp-next">Next Step →</button>
+          </div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Example 12.5 (Corner Value Back-Solving — Finding Unknown Coefficients $p, q$ in Objective $Z = px + qy$)</h3>
+          <p><strong>Problem (Very Popular CBSE 1–2 Mark Competency Question!):</strong> The feasible region of a bounded LPP has corner points $(0, 5), (4, 3), (5, 0), (0, 0)$. If the objective function $Z = px + qy$ ($p, q &gt; 0$) attains its <strong>maximum value simultaneously at BOTH $(4, 3)$ and $(5, 0)$</strong>, find the exact relationship between $p$ and $q$.<br>
+          <strong>Solution:</strong> Because BOTH corner vertices yield the identical optimal value $Z_{\max}$, we simply equate $Z(4, 3) = Z(5, 0)$ directly:<br>
+          $$p(4) + q(3) = p(5) + q(0) \implies 4p + 3q = 5p \implies \mathbf{p = 3q}$$
+          Verify cleanly: substitute $p = 3q$ ($q &gt; 0$) into all four corner points! At $(0,0)$: $Z = 0$; at $(0,5)$: $Z = 5q$; at $(4,3)$: $Z = 4(3q) + 3q = 15q$; at $(5,0)$: $Z = 5(3q) + 0 = 15q$! Since $15q &gt; 5q &gt; 0$ for every $q &gt; 0$, BOTH $(4,3)$ and $(5,0)$ genuinely achieve the unique global maximum $15q$ whenever $\mathbf{p = 3q}$! Notice why $p, q &gt; 0$ mattered: if $q$ had been negative, $15q$ would turn negative and lose to $0$ at the origin!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 12.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">Topic 12.6 · Formula Explorer, Deep Board Walkthroughs &amp; Mistake Guards</span>
+        <h2>6. Complete Formula Explorer, Multi-Constraint Problems &amp; Top Board Pitfalls</h2>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Click any Linear Programming Rule below to inspect Formal Condition, Plot Rule &amp; CBSE Trap Check:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="Standard LPP Form" data-meaning="$\text{Opt } Z = ax + by \text{ s.t. } a_i x + b_i y \le/\ge c_i,\; x \ge 0,\; y \ge 0$" data-unit="Convex Polygon S ⊆ Quadrant I" data-unit-label="Geometry" data-note="All inequalities must be strictly degree-1 linear; non-negativity keeps solution in Quadrant I.">Canonical Form</button>
+            <button type="button" class="fe-chip" data-var="Origin Shading Rule" data-meaning="Test (0,0) when c ≠ 0; if true shade toward (0,0), else shade away" data-unit="Use (1,0) if line hits (0,0)!" data-unit-label="Trap" data-note="Never test (0,0) on lines like 2x − y = 0 where constant term is zero!">Half-Plane Test</button>
+            <button type="button" class="fe-chip" data-var="Bounded Region" data-meaning="S trapped inside finite circle ⇒ BOTH Max and Min MUST exist at corners" data-unit="Evaluate all vertices cleanly" data-unit-label="Theorem 2" data-note="Always confirm candidate vertices satisfy ALL constraints before tabulating Z!">Bounded Optimum</button>
+            <button type="button" class="fe-chip" data-var="Unbounded Check" data-meaning="Draw dashed open half-plane ax+by &gt; M (for Max) or &lt; m (for Min)" data-unit="Must be disjoint from S!" data-unit-label="Mandatory" data-note="If dashed open half-plane overlaps even 1 point of S, NO finite optimum exists!">Open Half-Plane</button>
+            <button type="button" class="fe-chip" data-var="Tied Optima Edge" data-meaning="Adjacent corners P₁, P₂ tie at Z* ⇒ all points on segment P₁P₂ optimal" data-unit="Slope of Z matches edge slope" data-unit-label="Case" data-note="Equating Z(P₁) = Z(P₂) solves parameter ratio questions p/q directly!">Multiple Optima</button>
+            <button type="button" class="fe-chip" data-var="Infeasible System" data-meaning="Half-planes have empty intersection (S = ∅)" data-unit="Zero optimal solutions" data-unit-label="Alert" data-note="Check constraint senses cleanly before concluding contradiction!">Empty Region</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 12.6 – 12.10 (Full 5-Mark Board Walkthroughs Covering Every Constraint Type)</h3>
+
+          <p><strong>Example 12.6 (Three-Constraint Bounded Polygon Maximizing Profit):</strong> Maximize $Z = 4x + y$ subject to $x + y \le 50,\; 3x + y \le 90,\; x \ge 0,\; y \ge 0$.<br>
+          <strong>Solution:</strong> Plot $L_1: x + y = 50$ through $(50,0)$ and $(0,50)$ (toward origin since $0 \le 50$), and $L_2: 3x + y = 90$ through $(30,0)$ and $(0,90)$ (toward origin since $0 \le 90$). Solve $L_1 \cap L_2$: $(3x + y) - (x + y) = 90 - 50 \implies 2x = 40 \implies x = 20,\; y = 30$. Feasible vertices of bounded quadrilateral $OABC$ are $O(0,0),\; A(30,0),\; B(20,30),\; C(0,50)$. Note carefully $(50,0)$ fails $L_2$ ($150 &gt; 90$) and $(0,90)$ fails $L_1$ ($90 &gt; 50$), so they are excluded! Evaluate $Z = 4x + y$:<br>
+          • $O(0,0): Z = 0$, • $A(30,0): Z = \mathbf{120}$, • $B(20,30): Z = 80 + 30 = 110$, • $C(0,50): Z = 50$.<br>
+          Hence $\mathbf{Z_{\max} = 120}$ occurs uniquely at $\mathbf{(30, 0)}$!</p>
+
+          <p><strong>Example 12.7 (Four-Constraint Region with Origin-Passing Constraint $x - y \le 0$ &amp; Lower Bound $x + y \ge 5$):</strong> Minimize and Maximize $Z = 5x + 10y$ subject to $x + 2y \le 120,\; x + y \ge 60,\; x - 2y \ge 0,\; x \ge 0,\; y \ge 0$.<br>
+          <strong>Solution:</strong> This iconic NCERT Board problem tests ALL constraint skills at once! Trace carefully:<br>
+          1. $L_1: x + 2y = 120$ connects $(120,0)$ and $(0,60)$; $(0,0)$ gives $0 \le 120$ (TRUE $\implies$ below $L_1$).<br>
+          2. $L_2: x + y = 60$ connects $(60,0)$ and $(0,60)$; $(0,0)$ gives $0 \ge 60$ (FALSE $\implies$ above $L_2$).<br>
+          3. $L_3: x - 2y = 0 \iff x = 2y$ passes through $(0,0)$ and $(60,30)$! Test $(60, 0)$ inside $x - 2y \ge 0$: $60 \ge 0$ (TRUE $\implies$ shade <strong>below/right</strong> of $x = 2y$, toward the $x$-axis!).<br>
+          Find exact corner vertices bounding the trapped quadrilateral strictly inside Quadrant I:<br>
+          • $L_2 \cap x$-axis: $\mathbf{A(60, 0)}$ (check $60 \le 120$ and $60 \ge 0$: feasible!).<br>
+          • $L_1 \cap x$-axis: $\mathbf{B(120, 0)}$ (check $120 \ge 60$ and $120 \ge 0$: feasible!).<br>
+          • $L_1 \cap L_3$: Put $x = 2y$ into $x + 2y = 120 \implies 4y = 120 \implies y = 30, x = 60 \implies \mathbf{C(60, 30)}$.<br>
+          • $L_2 \cap L_3$: Put $x = 2y$ into $x + y = 60 \implies 3y = 60 \implies y = 20, x = 40 \implies \mathbf{D(40, 20)}$.<br>
+          Tabulate $Z = 5x + 10y$ at all four bounded vertices:<br>
+          • $A(60,0): Z = 5(60) + 0 = \mathbf{300}$ (Minimum!),<br>
+          • $D(40,20): Z = 200 + 200 = 400$,<br>
+          • $C(60,30): Z = 300 + 300 = \mathbf{600}$ (Maximum!),<br>
+          • $B(120,0): Z = 600 + 0 = \mathbf{600}$ (Maximum!).<br>
+          Result: $\mathbf{Z_{\min} = 300}$ uniquely at $A(60,0)$, while $\mathbf{Z_{\max} = 600}$ occurs at <strong>every point along the edge segment $\overline{BC}$</strong> joining $B(120,0)$ and $C(60,30)$! Notice why BOTH maxima tied: $5x + 10y = 600$ simplifies to $x + 2y = 120$, which is literally boundary line $L_1$ itself!</p>
+
+          <p><strong>Example 12.8 (Bounded Region Where Feasible Polygon Is a Triangle Not Touching Origin):</strong> Minimize and Maximize $Z = x + 2y$ subject to $x + 2y \ge 100,\; 2x - y \le 0,\; 2x + y \le 200,\; x,y \ge 0$.<br>
+          <strong>Solution:</strong> Using exact corners computed in Example 12.2: $A(0, 50), D(20, 40), C(50, 100), B(0, 200)$. Evaluate $Z = x + 2y$:<br>
+          • $A(0, 50): Z = 0 + 100 = \mathbf{100}$,<br>
+          • $D(20, 40): Z = 20 + 80 = \mathbf{100}$,<br>
+          • $C(50, 100): Z = 50 + 200 = 250$,<br>
+          • $B(0, 200): Z = 0 + 400 = \mathbf{400}$.<br>
+          Notice the polygon is bounded, so Theorem 2 guarantees both extrema: $\mathbf{Z_{\max} = 400}$ uniquely at $B(0, 200)$, while $\mathbf{Z_{\min} = 100}$ attains infinitely many optimal points along the entire segment $\overline{AD}$ joining $(0, 50)$ and $(20, 40)$!</p>
+
+          <p><strong>Example 12.9 (Unbounded Blending Problem With Objective Minimizing Cost — Both $\ge$ Constraints):</strong> A merchant buys two blends $P$ and $Q$ so $x + 2y \ge 8$ and $2x + y \ge 10$ ($x, y \ge 0$), minimizing $Z = 5x + 7y$. Find exact minimum cost and prove validity.<br>
+          <strong>Solution:</strong> Plot $L_1: x + 2y = 8$ through $(8,0)$ and $(0,4)$ (away from origin), and $L_2: 2x + y = 10$ through $(5,0)$ and $(0,10)$ (away from origin). Solve intersection $L_1 \cap L_2$: double $L_2$ to get $4x + 2y = 20$, subtract $x + 2y = 8$ giving $3x = 12 \implies x = 4, y = 2 \implies B(4, 2)$. Unbounded feasible region corners are $A(0, 10),\; B(4, 2),\; C(8, 0)$. Evaluate $Z = 5x + 7y$: $Z(A) = 70$, $Z(B) = 20 + 14 = \mathbf{34}$, $Z(C) = 40$. Check open half-plane $5x + 7y &lt; 34$ (intercepts $(6.8, 0)$ and $(0, 4.86)$): verify algebraically $5x + 7y = 3(x + 2y) + (2x + y) \ge 3(8) + 10 = 34$ for ALL $(x,y)$ in $R$! Therefore dashed line $5x + 7y = 34$ lies strictly outside interior of $R$, proving $\mathbf{Z_{\min} = 34}$ at $(4, 2)$!</p>
+
+          <p><strong>Example 12.10 (Interpreting Integer vs Continuous Corner Optimum in Manufacturing Models):</strong> When solving a physical manufacturing LPP (e.g., chairs and tables, or packets of nut mixtures) where constraints already yield integer corner intersections like $(20, 30)$ or $(4, 2)$, the continuous optimum is immediately physically manufacturable without rounding! What if one constraint is $x \le 10$ alongside $x + y \le 14$ and $2x + y \le 24$? Always find EVERY corner point cleanly by tracking which pairs of boundaries intersect on the actual rim of $S$: here $(0,0), (10,0), (10,4)$ (where $x=10$ cuts $2x+y=24$? Wait: $2(10)+4=24$, AND $10+4=14$—both constraints pass through $(10,4)$ simultaneously, making $(10,4)$ a degenerate vertex!), and $(0, 14)$!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 7 CBSE Chapter 12 Board Pitfalls &amp; Rapid Verification Checklist</h3>
+          <ol>
+            <li><strong>Mistake 1 (Testing $(0,0)$ on Origin-Passing Boundary Lines):</strong> Never plug $(0,0)$ into $2x - y \le 0$ or $y \ge 3x$! Always pick an off-line test point like $(10, 0)$ or $(0, 10)$ when the constant term $c_i = 0$.</li>
+            <li><strong>Mistake 2 (Including Out-of-Bounds Axis Intercepts in the Corner Table):</strong> Just because $L_1$ crosses the $x$-axis at $(8,0)$ does NOT make $(8,0)$ a corner of $S$! Check every candidate corner against ALL constraints before computing $Z$.</li>
+            <li><strong>Mistake 3 (Skipping the Open Half-Plane Test on Unbounded Regions):</strong> Leaving an unbounded LPP after only writing the corner table routinely loses $1$ to $1.5$ marks out of $5$ in CBSE marking schemes—you MUST graph the dashed line $ax+by = M$ (or $m$) and state whether $\{ax+by &gt; M\} \cap R$ (or $&lt; m$) is empty!</li>
+            <li><strong>Mistake 4 (Drawing Solid Line for Strict Open Half-Plane Test):</strong> The verification boundary $ax+by = m$ MUST be drawn dashed/dotted, never solid, to show points on the open side exclude the boundary!</li>
+            <li><strong>Mistake 5 (Reversing "At Most" vs "At Least" Inequalities):</strong> Remember <em>"at most $C$"</em> / <em>"maximum available $C$"</em> means $\le C$, while <em>"at least $C$"</em> / <em>"minimum quota $C$"</em> means $\ge C$!</li>
+            <li><strong>Mistake 6 (Reporting Only One Corner When Two Adjacent Corners Tie):</strong> When two adjacent corners yield equal optimal $Z^*$, write explicitly that <em>every point on the line segment joining those two corners is optimal (infinitely many optimal solutions)</em>!</li>
+            <li><strong>Mistake 7 (Omitting Axis Labels, Arrows &amp; Scale on Graph Paper):</strong> Mark $X, X', Y, Y'$, origin $O(0,0)$, clear uniform scale along both axes, constraint equations written cleanly next to every line, and crisp shading/hatching inside ONLY the final common feasible region $S$!</li>
+          </ol>
+          <p><strong>Rapid 30-Second Pre-Submission Audit:</strong> Before turning in your board answer sheet, pick one point strictly inside your shaded polygon $S$ (e.g., $(2,2)$ or centroid average of your vertices) and substitute it directly into EVERY inequality in the question paper—if all hold simultaneously, your shaded region is 100% geometrically accurate!</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../three-dimensional-geometry/long-notes.html">← Ch 11: Three-Dimensional Geometry</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../probability/long-notes.html">Ch 13: Probability →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

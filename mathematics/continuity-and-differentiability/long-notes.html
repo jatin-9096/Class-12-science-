@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="notebook" data-subject="mathematics" data-chapter="continuity-and-differentiability">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masterclass CBSE Class 12 Continuity &amp;amp; Differentiability: limits, discontinuity classes, LHD/RHD secant simulator, chain/implicit/inverse-trig rules, log calculus &amp;amp; parametric 2nd derivatives.">
+  <meta name="author" content="Jatin Sandilya">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://shorveernotes.website/mathematics/continuity-and-differentiability/long-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Continuity &amp;amp; Differentiability — Long Notes | Shorveer Notes">
+  <meta property="og:description" content="Masterclass CBSE Class 12 Continuity &amp;amp; Differentiability: limits, discontinuity classes, LHD/RHD secant simulator, chain/implicit/inverse-trig rules, log calculus &amp;amp; parametric 2nd derivatives.">
+  <meta property="og:site_name" content="Shorveer Notes">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+  <meta property="og:url" content="https://shorveernotes.website/mathematics/continuity-and-differentiability/long-notes.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="../../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('shorveer-theme-name');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var m = localStorage.getItem('shorveer-3d-motion');
+      if (m) document.documentElement.setAttribute('data-motion', m);
+    } catch (e) {}
+  </script>
+  <title>Continuity &amp;amp; Differentiability — Long Notes | Shorveer Notes</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../../index.html" aria-label="Shorveer Notes home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+        <span class="brand-name">Shorveer<em>Notes</em></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../../index.html">Home</a>
+        <a href="../../physics/index.html">Physics</a>
+        <a href="../../chemistry/index.html">Chemistry</a>
+        <a href="../../mathematics/index.html" style="color:var(--ink);font-weight:700;" aria-current="page">Maths</a>
+        <a href="../../english/index.html">English</a>
+        <a href="../../about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+          </svg>
+        </button>
+
+        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">3D: ON</span>
+        </button>
+
+        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
+          <span class="palette-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="../../index.html">Home</a>
+      <a href="../../physics/index.html">Physics Hub</a>
+      <a href="../../chemistry/index.html">Chemistry Hub</a>
+      <a href="../../mathematics/index.html">Mathematics Hub</a>
+      <a href="../../english/index.html">English Hub</a>
+      <a href="../../exam-info.html">Exam Info</a>
+      <a href="../../about.html">About Shorveer</a>
+      <a href="../../contact.html">Contact &amp; Report</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
+    <h4>Pick a look (9 Themes)</h4>
+    <div class="theme-grid">
+      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
+        <b>Notebook</b>
+        <small>Warm paper, classic</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
+        <b>Chalkboard</b>
+        <small>Dark green, chalk</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
+        <b>Blueprint</b>
+        <small>Navy, technical</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
+        <b>Sunset</b>
+        <small>Plum, warm glow</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
+        <b>Emerald</b>
+        <small>Botanical dark</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
+        <b>Cyberpunk</b>
+        <small>Neon cyan & pink</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
+        <b>Minimal</b>
+        <small>Clean slate light</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
+        <b>Dracula</b>
+        <small>Midnight indigo</small>
+      </button>
+      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
+        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
+        <b>Solarized</b>
+        <small>Warm study paper</small>
+      </button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
+  </div>
+
+  <main id="main" class="container">
+    <section class="ch-hero">
+      <div class="kicker" style="margin-bottom:6px;">
+        <span class="dot"></span>
+        <span>CBSE Class 12 Mathematics · Chapter 05</span>
+      </div>
+      <h1>Continuity &amp; Differentiability — Masterclass Theory</h1>
+      <p class="ch-hero-desc">Masterclass CBSE Class 12 Continuity &amp;amp; Differentiability: limits, discontinuity classes, LHD/RHD secant simulator, chain/implicit/inverse-trig rules, log calculus &amp;amp; parametric 2nd derivatives.</p>
+      <nav class="ch-subpages" aria-label="Chapter resources">
+        <a class="ch-pill active-pill" href="long-notes.html">Long Notes</a>
+        <a class="ch-pill" href="short-notes.html">Short Notes</a>
+        <a class="ch-pill" href="visual-maps.html">Mind Map</a>
+        <a class="ch-pill" href="numericals.html">Solved Problems</a>
+        <a class="ch-pill" href="pyq.html">CBSE PYQs</a>
+        <a class="ch-pill" href="mcq.html">MCQ Test</a>
+      </nav>
+    </section>
+
+<div class="chap-wrap">
+      <div class="disclaimer-box">
+        <strong>CBSE Rationalised NCERT Alignment (Class 12 Mathematics · Chapter 5 · Continuity and Differentiability):</strong> Covers Rigorous Limit-Based Continuity (LHL = RHL = $f(c)$), Discontinuity Taxonomy (Removable Hole, Jump Step, Infinite/Oscillatory), Algebra &amp; Composition of Continuous Functions, Differentiability ($LHD = RHD$ finite), Proof that Differentiability $\implies$ Continuity (and counterexamples where Continuity $\not\implies$ Differentiability), Chain Rule &amp; Implicit Differentiation, Inverse Trigonometric Derivatives with Domain Splitting, Exponential &amp; Logarithmic Differentiation ($u^v + w^z$ sum rule trap), Parametric First &amp; Second Derivatives, and Second-Order Differential Identities. <em>Rationalised NCERT Note:</em> Section 5.8 (Rolle's Theorem and Lagrange's Mean Value Theorem) was removed from the rationalised CBSE Class 12 curriculum.
+      </div>
+
+      <nav class="quick-jump" aria-label="Topics in Continuity and Differentiability">
+        <span class="qj-title">Jump to Masterclass Topic</span>
+        <a href="#t1">5.1 Rigorous Continuity &amp; Discontinuities</a>
+        <a href="#t2">5.2 Differentiability &amp; Live Secant Simulator</a>
+        <a href="#t3">5.3 Chain Rule, Implicit &amp; Inverse Trig</a>
+        <a href="#t4">5.4 Logarithmic &amp; Variable-Exponent Rule</a>
+        <a href="#t5">5.5 Parametric Derivatives (First &amp; Second)</a>
+        <a href="#t6">5.6 Second-Order Differential Identities</a>
+      </nav>
+
+      <!-- TOPIC 5.1 -->
+      <article class="topic-card" id="t1">
+        <span class="ch-badge">NCERT Sections 5.1 – 5.2 · Continuity, Limits &amp; Domain Traps</span>
+        <h2>1. Continuity at a Point, Interval Continuity &amp; Complete Discontinuity Taxonomy</h2>
+        <p>Intuitively, a real-valued function $f$ is continuous at $x = c$ if its graph crosses $(c, f(c))$ in a single unbroken pen stroke—with no hole, no sudden vertical jump, and no vertical asymptote escaping to infinity. Mathematically, suppose $f$ is defined on an open interval containing $c$. Then $f$ is <strong>continuous at $x = c$</strong> if and only if ALL THREE conditions hold simultaneously:</p>
+        <ol>
+          <li><strong>Defined Value:</strong> $f(c)$ exists as a definite finite real number (so $c$ MUST belong to the domain of $f$!).</li>
+          <li><strong>Limit Existence:</strong> Both one-sided limits exist finitely and agree identically:
+          $$\text{LHL} = \lim_{h \to 0^+} f(c - h) = \lim_{h \to 0^+} f(c + h) = \text{RHL}$$</li>
+          <li><strong>Value Matches Limit:</strong> $\displaystyle \lim_{x \to c} f(x) = f(c)$.</li>
+        </ol>
+        <p>Notice the subtle hierarchy! If ANY ONE of these three fails, $f$ becomes discontinuous at $x = c$, falling into one of three distinct mathematical classes:</p>
+        <ul>
+          <li><strong>Removable Discontinuity (A Hole):</strong> $\text{LHL} = \text{RHL} = L$ finitely exists, YET either $f(c)$ is undefined (e.g. $f(x) = \frac{x^2-9}{x-3}$ at $x=3$) or $f(c) \neq L$ (piecewise override). Redefining $f(c) := L$ instantly "plugs the hole" and makes $f$ continuous!</li>
+          <li><strong>Jump Discontinuity (Step Split):</strong> Both $\text{LHL}$ and $\text{RHL}$ exist as finite numbers, yet $\text{LHL} \neq \text{RHL}$! Classic example: <strong>Greatest Integer Function $[x]$</strong> jumps upward by $+1$ at every integer $n \in \mathbb{Z}$ ($\text{LHL} = n - 1 \neq n = \text{RHL} = [n]$), and <strong>Signum Function $\operatorname{sgn}(x)$</strong> jumps from $-1$ to $0$ to $+1$ at $x = 0$.</li>
+          <li><strong>Essential / Infinite / Oscillatory Discontinuity:</strong> At least one side fails to approach a finite limit, such as $f(x) = \frac{1}{x-2}$ exploding to $\pm\infty$, or $f(x) = \sin(1/x)$ oscillating endlessly between $-1$ and $+1$ near $x = 0$.</li>
+        </ul>
+
+        <h3>Continuity on Closed Intervals $[a, b]$ &amp; Standard Continuous Library</h3>
+        <p>A function is continuous on an open interval $(a, b)$ iff it is continuous at every interior point $c \in (a, b)$. On a <strong>closed interval $[a, b]$</strong>, continuity additionally requires right-continuity at the left endpoint ($\lim_{x\to a^+} f(x) = f(a)$) and left-continuity at the right endpoint ($\lim_{x\to b^-} f(x) = f(b)$). Every polynomial $P(x)$, $\sin x$, $\cos x$, $e^x$, $|x|$, $\log x$ (on $(0, \infty)$), and rational function $P(x)/Q(x)$ (where $Q(x) \neq 0$) is continuous on its entire natural domain! Specifically, $f(x) = \tan x$ is strictly <strong>continuous on its domain</strong> $\mathbb{R} \setminus \{(2n+1)\pi/2\}$, though discontinuous on $\mathbb{R}$! Furthermore, <strong>Algebra &amp; Composition Theorems</strong> ensure that sums $f \pm g$, products $f \cdot g$, quotients $f/g$ ($g \neq 0$), and compositions $(f \circ g)(x) = f(g(x))$ of continuous functions remain continuous! Crucially: <em>continuity of $f + g$ at $c$ does NOT require individual continuity of $f$ and $g$</em>—for example, $[x]$ and $\{x\} = x - [x]$ are BOTH discontinuous at every integer, yet their sum $[x] + \{x\} = x$ is continuous everywhere!</p>
+        <p><strong>Deep Algebra of Continuous &amp; Discontinuous Combinations (CBSE MCQ Favourite!):</strong> What happens when you add, multiply, or compose one continuous function with one discontinuous function? Memorise these four rock-solid logical rules so trick MCQs never trap you:</p>
+        <ul>
+          <li><strong>Continuous $+$ Discontinuous $=$ ALWAYS Discontinuous:</strong> If $f$ is continuous at $c$ and $g$ is discontinuous at $c$, can $h = f + g$ ever be continuous at $c$? No! Because if $h$ were continuous, then $g = h - f$ would equal the difference of two continuous functions—forcing $g$ to be continuous, a contradiction!</li>
+          <li><strong>Discontinuous $+$ Discontinuous CAN Be Continuous:</strong> As seen with $[x] + (x - [x]) = x$, or Dirichlet-style opposites $f(x) = 1$ ($x \ge 0$), $-1$ ($x &lt; 0$) added to $-f(x)$ giving zero everywhere—jumps can cancel cleanly!</li>
+          <li><strong>Continuous $\times$ Discontinuous CAN Be Continuous:</strong> Whenever the continuous multiplier hits ZERO cleanly at the break point! For instance, $f(x) = x$ is continuous ($f(0)=0$) and $g(x) = \operatorname{sgn}(x)$ or $\sin(1/x)$ is discontinuous at $0$, yet $x\sin(1/x)$ and $x|x|/x$ become continuous at $0$ because factor $x$ crushes the gap to zero width! Similarly, $(x - 2)[x]$ stays discontinuous at integers $1, 3, 4$, YET heals continuity cleanly at $x = 2$ because $(2 - 2)\cdot 1 = 0 = (2 - 2)\cdot 2$!</li>
+          <li><strong>Sequential Continuity Bridge:</strong> Practically in calculus, continuity allows swapping limits past continuous outer functions: $\lim_{x \to c} f(g(x)) = f\left(\lim_{x \to c} g(x)\right)$ whenever $f$ is continuous at $L = \lim_{x \to c} g(x)$. This justifies why $\lim_{x \to 0} \sin(\cos x) = \sin(1)$ or $\lim_{x\to 0} e^{\frac{\sin x}{x}} = e^1 = e$ instantly without L'Hôpital or expansion!</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of removable hole discontinuity versus finite jump discontinuity in piecewise and step functions">
+              <!-- Left Panel: Removable Discontinuity (Hole) -->
+              <rect x="14" y="10" width="336" height="205" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Removable Hole: LHL = RHL = L ≠ f(c)</text>
+              <line x1="48" y1="176" x2="316" y2="176" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="88" y1="48" x2="88" y2="196" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Curve passing through (192, 108) with hole -->
+              <path d="M 60 156 Q 126 138 186 111" fill="none" stroke="var(--teal)" stroke-width="2.6"/>
+              <path d="M 198 105 Q 250 82 302 58" fill="none" stroke="var(--teal)" stroke-width="2.6"/>
+              <line x1="192" y1="176" x2="192" y2="108" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <circle cx="192" cy="108" r="5" fill="var(--paper)" stroke="var(--rust)" stroke-width="2.2"/>
+              <circle cx="192" cy="146" r="4.5" fill="var(--rust)"/>
+              <text x="192" y="191" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">x = c</text>
+              <text x="206" y="114" fill="var(--teal)" font-size="10.5" font-weight="700">Limit L exists</text>
+              <text x="206" y="150" fill="var(--rust)" font-size="10.5" font-weight="700">f(c) displaced!</text>
+              <text x="182" y="206" text-anchor="middle" fill="var(--muted)" font-size="10.5">Redefine f(c) = L to restore unbroken continuity</text>
+
+              <!-- Right Panel: Jump Discontinuity [x] -->
+              <rect x="370" y="10" width="336" height="205" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Jump Step f(x) = [x]: LHL ≠ RHL at Integers</text>
+              <line x1="400" y1="172" x2="682" y2="172" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="468" y1="48" x2="468" y2="192" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- Steps -->
+              <line x1="418" y1="172" x2="464" y2="172" stroke="var(--plum)" stroke-width="2.6"/>
+              <circle cx="418" cy="172" r="4" fill="var(--plum)"/>
+              <circle cx="468" cy="172" r="4.5" fill="var(--paper)" stroke="var(--plum)" stroke-width="2"/>
+              <line x1="468" y1="140" x2="524" y2="140" stroke="var(--plum)" stroke-width="2.6"/>
+              <circle cx="468" cy="140" r="4" fill="var(--plum)"/>
+              <circle cx="528" cy="140" r="4.5" fill="var(--paper)" stroke="var(--plum)" stroke-width="2"/>
+              <line x1="528" y1="108" x2="584" y2="108" stroke="var(--rust)" stroke-width="2.6"/>
+              <circle cx="528" cy="108" r="4" fill="var(--rust)"/>
+              <circle cx="588" cy="108" r="4.5" fill="var(--paper)" stroke="var(--rust)" stroke-width="2"/>
+              <line x1="588" y1="76" x2="648" y2="76" stroke="var(--teal)" stroke-width="2.6"/>
+              <circle cx="588" cy="76" r="4" fill="var(--teal)"/>
+              <text x="468" y="187" text-anchor="middle" fill="var(--muted)" font-size="10.5">0</text>
+              <text x="528" y="187" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">1</text>
+              <text x="588" y="187" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">2</text>
+              <text x="615" y="128" fill="var(--rust)" font-size="10.5" font-weight="700">Jump = 1 unit</text>
+              <text x="538" y="206" text-anchor="middle" fill="var(--muted)" font-size="10.5">LHL(1⁻) = 0 ≠ RHL(1⁺) = 1 ⇒ Discontinuous at ℤ</text>
+              <text x="698" y="216" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 5.1: Visual distinction between a Removable Discontinuity ($\text{LHL} = \text{RHL} \neq f(c)$) and a Jump Discontinuity in $f(x) = [x]$ ($\text{LHL} \neq \text{RHL}$).</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 5.1 – 5.3 (Essential Standard Limits &amp; Dual-Parameter Continuity Systems)</h3>
+          <p><strong>Example 5.1 (Standard Trigonometric $1 - \cos$ Limit Parameter):</strong> Determine $k$ so $f(x) = \begin{cases} \dfrac{k\cos x}{\pi - 2x}, &amp; x \neq \frac{\pi}{2} \\ 3, &amp; x = \frac{\pi}{2} \end{cases}$ is continuous at $x = \frac{\pi}{2}$.<br>
+          <strong>Solution:</strong> Continuity requires $\lim_{x \to \pi/2} \frac{k\cos x}{\pi - 2x} = f(\pi/2) = 3$. Put $x = \frac{\pi}{2} + h$ as $h \to 0$:
+          $$\lim_{h \to 0} \frac{k \cos(\frac{\pi}{2} + h)}{\pi - 2(\frac{\pi}{2} + h)} = \lim_{h \to 0} \frac{-k\sin h}{-2h} = \frac{k}{2}\lim_{h \to 0} \frac{\sin h}{h} = \frac{k}{2}(1) = 3 \implies \mathbf{k = 6}$$</p>
+          <p><strong>Example 5.2 (Two-Unknown Continuity System Involving $1 - \cos ax$):</strong> Find $a$ and $b$ if $f(x) = \begin{cases} \dfrac{1 - \cos 4x}{x^2}, &amp; x &lt; 0 \\ a, &amp; x = 0 \\ \dfrac{\sqrt{x}}{\sqrt{16 + \sqrt{x}} - 4}, &amp; x &gt; 0 \end{cases}$ is continuous at $x = 0$.<br>
+          <strong>Solution:</strong> Evaluate LHL using half-angle $1 - \cos 4x = 2\sin^2 2x$:
+          $$\text{LHL} = \lim_{x \to 0^-} \frac{2\sin^2 2x}{x^2} = 2\cdot 4 \lim_{x \to 0^-} \left(\frac{\sin 2x}{2x}\right)^2 = 8(1)^2 = \mathbf{8}$$
+          Evaluate RHL by rationalising denominator:
+          $$\text{RHL} = \lim_{x \to 0^+} \frac{\sqrt{x}(\sqrt{16 + \sqrt{x}} + 4)}{(16 + \sqrt{x}) - 16} = \lim_{x \to 0^+} \frac{\sqrt{x}(\sqrt{16 + \sqrt{x}} + 4)}{\sqrt{x}} = \sqrt{16} + 4 = \mathbf{8}$$
+          Since $\text{LHL} = \text{RHL} = 8$, matching $f(0) = a$ yields $\mathbf{a = 8}$ (note $b$ does not appear in this classic CBSE version, or if numerator had $1 - \cos ax$, setting $\frac{a^2}{2} = 8$ gives $a = \pm 4$!).</p>
+          <p><strong>Example 5.3 (Piecewise Linear Matching on $[2, 10]$):</strong> Find $a$ and $b$ so $f(x) = \begin{cases} 5, &amp; x \le 2 \\ ax + b, &amp; 2 &lt; x &lt; 10 \\ 21, &amp; x \ge 10 \end{cases}$ is continuous everywhere.<br>
+          <strong>Solution:</strong> Polynomial segments are automatically continuous on open intervals; only junctions $x = 2$ and $x = 10$ require checking. At $x = 2$: $\text{LHL} = f(2) = 5 = \text{RHL} = 2a + b \implies 2a + b = 5$. At $x = 10$: $\text{LHL} = 10a + b = \text{RHL} = f(10) = 21$. Subtracting yields $8a = 16 \implies \mathbf{a = 2}$, and substituting back gives $b = 5 - 4 = \mathbf{1}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 5.2 -->
+      <article class="topic-card" id="t2">
+        <span class="ch-badge">NCERT Section 5.2 · Differentiability Geometry &amp; Live Secant Simulator</span>
+        <h2>2. Left/Right Derivatives, Sharp Corners, Theorem Proof &amp; Interactive Simulator</h2>
+        <p>Whereas continuity asks whether the graph breaks apart at $x = c$, <strong>differentiability</strong> asks whether the curve looks flat and linear when zoomed in infinitely close—meaning a single unique non-vertical tangent line exists! Formally, $f$ is <strong>differentiable at $x = c$</strong> iff its Left-Hand Derivative and Right-Hand Derivative BOTH exist as EQUAL FINITE numbers:</p>
+        $$\text{LHD}(c) = \lim_{h \to 0^+} \frac{f(c - h) - f(c)}{-h} \;=\; \lim_{h \to 0^+} \frac{f(c + h) - f(c)}{h} = \text{RHD}(c) \in \mathbb{R}$$
+        <p>Look carefully at the denominator sign inside $\text{LHD}(c)$: substituting $x = c - h$ ($h &gt; 0$) makes $x - c = -h$, so NEVER omit that minus sign in the denominator! Notice THREE distinct geometric ways differentiability fails EVEN when $f$ is completely continuous:</p>
+        <ol>
+          <li><strong>Sharp Corner (Kink):</strong> $\text{LHD}$ and $\text{RHD}$ are BOTH finite yet unequal! Classic prototype: $f(x) = |x|$ at $x = 0$ gives $\text{LHD}(0) = -1 \neq +1 = \text{RHD}(0)$! Similarly $f(x) = |x - 1| + |x - 2|$ is continuous everywhere yet fails differentiability at BOTH corners $x = 1$ and $x = 2$!</li>
+          <li><strong>Vertical Tangent / Cusp:</strong> Slope blows up to $\pm\infty$ (e.g., $f(x) = x^{1/3}$ has infinite vertical tangent at $x = 0$; $f(x) = x^{2/3}$ drops vertically into a sharp spike cusp with $\text{LHD} = -\infty, \text{RHD} = +\infty$). Since $\pm\infty$ is not a finite real number, differentiability fails!</li>
+          <li><strong>Infinite Wild Oscillation:</strong> $f(x) = x \sin(1/x)$ ($f(0)=0$) is squeezed to $0$ continuously by $|x \sin(1/x)| \le |x|$, YET its difference quotient $\frac{f(h)-f(0)}{h} = \sin(1/h)$ oscillates endlessly between $-1$ and $+1$ without settling on a single slope! Contrarily, multiplying by another factor of $x$ gives $g(x) = x^2 \sin(1/x)$, whose difference quotient $h\sin(1/h) \to 0$, making $g$ differentiable at $0$!</li>
+        </ol>
+
+        <div class="step-player" data-step-player data-title="Mandatory NCERT Theorem Proof: Every Differentiable Function MUST Be Continuous">
+          <div class="sp-step"><strong>Step 1 — State Hypothesis Cleanly:</strong> Assume $f$ is differentiable at an interior point $x = c$. By definition, the derivative $f'(c) = \lim_{x \to c} \frac{f(x) - f(c)}{x - c}$ exists as a finite real number!</div>
+          <div class="sp-step"><strong>Step 2 — Introduce Exact Algebraic Identity for $x \neq c$:</strong> Rewrite $f(x) - f(c)$ carefully by multiplying and dividing by $(x - c)$ cleanly (valid for all $x \neq c$):
+          $$f(x) - f(c) = \left(\frac{f(x) - f(c)}{x - c}\right) \cdot (x - c)$$</div>
+          <div class="sp-step"><strong>Step 3 — Take Limits as $x \to c$ Using Product Rule of Limits:</strong> Because BOTH limits exist finitely ($f'(c) \in \mathbb{R}$ and $0$), evaluate directly:
+          $$\lim_{x \to c} \bigl(f(x) - f(c)\bigr) = \left(\lim_{x \to c} \frac{f(x) - f(c)}{x - c}\right) \cdot \left(\lim_{x \to c} (x - c)\right) = f'(c) \cdot 0 = 0$$
+          Rearranging yields $\lim_{x \to c} f(x) = f(c)$, proving $f$ is continuous at $x = c$! <em>Contrapositive Gold Rule:</em> If $f$ is <strong>discontinuous</strong> at $c$, it can NEVER be differentiable at $c$ (no LHD/RHD check needed!).</div>
+        </div>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corner non-differentiability in |x-1| + |x-2| vs smooth differentiable curve with unique tangent line">
+              <!-- Left Panel: |x-1| + |x-2| Two Corners -->
+              <rect x="14" y="10" width="336" height="200" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">Continuous Everywhere, Kinks at x=1 &amp; x=2!</text>
+              <line x1="40" y1="176" x2="320" y2="176" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="76" y1="48" x2="76" y2="192" stroke="var(--muted)" stroke-width="1.2"/>
+              <!-- x=0->x=76, 1->136, 2->196, 3->256. y=1->146, y=3->86 -->
+              <polyline points="56,66 136,146 196,146 276,66" fill="none" stroke="var(--rust)" stroke-width="2.6"/>
+              <circle cx="136" cy="146" r="4.5" fill="var(--gold)" stroke="var(--rust)" stroke-width="2"/>
+              <circle cx="196" cy="146" r="4.5" fill="var(--gold)" stroke="var(--rust)" stroke-width="2"/>
+              <text x="136" y="191" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">x = 1</text>
+              <text x="196" y="191" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">x = 2</text>
+              <text x="84" y="112" fill="var(--teal)" font-size="10" font-weight="700">slope −2</text>
+              <text x="166" y="138" text-anchor="middle" fill="var(--plum)" font-size="10" font-weight="700">slope 0</text>
+              <text x="252" y="112" fill="var(--teal)" font-size="10" font-weight="700">slope +2</text>
+              <text x="182" y="204" text-anchor="middle" fill="var(--muted)" font-size="10.5">f(x) = |x−1| + |x−2|: LHD ≠ RHD at both corners!</text>
+
+              <!-- Right Panel: Smooth Differentiable Secant Limit -->
+              <rect x="370" y="10" width="336" height="200" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Smooth Curve: Unique Secant → Tangent Limit</text>
+              <line x1="400" y1="176" x2="684" y2="176" stroke="var(--muted)" stroke-width="1.2"/>
+              <line x1="436" y1="48" x2="436" y2="192" stroke="var(--muted)" stroke-width="1.2"/>
+              <path d="M 412 168 Q 528 162 658 58" fill="none" stroke="var(--teal)" stroke-width="2.6"/>
+              <!-- Point c around (530, 128), tangent slope ~ -0.65 -> (450, 180) to (620, 70) -->
+              <line x1="450" y1="180" x2="620" y2="70" stroke="var(--gold-dark)" stroke-width="2"/>
+              <!-- Secant from (530,128) to (618, 86) -->
+              <line x1="510" y1="138" x2="640" y2="75" stroke="var(--plum)" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <circle cx="530" cy="128" r="4.5" fill="var(--teal)"/>
+              <circle cx="618" cy="86" r="4" fill="var(--plum)"/>
+              <text x="518" y="118" fill="var(--teal)" font-size="10.5" font-weight="700">P(c, f(c))</text>
+              <text x="615" y="105" fill="var(--plum)" font-size="10" font-weight="700">Q(c+h)</text>
+              <text x="538" y="204" text-anchor="middle" fill="var(--muted)" font-size="10.5">As h → 0, Secant PQ rotates smoothly onto Tangent!</text>
+              <text x="698" y="212" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 5.2: $|x-1|+|x-2|$ displays two distinct sharp corners where LHD $\neq$ RHD despite unbroken continuity; smooth curves converge secants $PQ$ cleanly from both left and right onto one unique tangent line.</div>
+        </div>
+
+        <div class="sn-graph-sim" data-sim-type="continuity-secant"></div>
+
+        <div class="def-box">
+          <h3>Worked Example 5.4 — Algebraic Differentiability Test on $[x]$ and $|x - 1|$</h3>
+          <p><strong>Problem:</strong> Prove rigorously from definition why $f(x) = [x]$ ($0 &lt; x &lt; 3$) is NOT differentiable at $x = 1$ and $x = 2$, and test $g(x) = |x - 1|$ at $x = 1$.<br>
+          <strong>Solution:</strong> Because $[x]$ is discontinuous (jump $0 \neq 1$) at $x = 1$ and $x = 2$, by the contrapositive of Theorem 1 it CANNOT be differentiable at $x = 1$ or $x = 2$! Double check directly at $x = 1$: $\text{LHD}(1) = \lim_{h \to 0^+} \frac{[1 - h] - [1]}{-h} = \lim_{h\to 0^+} \frac{0 - 1}{-h} = +\infty$ (not finite!), whereas $\text{RHD}(1) = \lim_{h \to 0^+} \frac{1 - 1}{h} = 0$! For $g(x) = |x - 1|$: $\text{LHD}(1) = \lim_{h\to 0^+} \frac{|-h| - 0}{-h} = -1 \neq +1 = \text{RHD}(1)$, proving non-differentiability at $x = 1$.</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 5.3 -->
+      <article class="topic-card" id="t3">
+        <span class="ch-badge">NCERT Sections 5.3 – 5.4 · Chain Rule, Implicit &amp; Inverse Trig Calculus</span>
+        <h2>3. Chain Rule, Implicit Curves &amp; Inverse Trigonometric Substitutions</h2>
+        <p>Every differentiation tool expands outward from two master rules: <strong>Chain Rule</strong> $\frac{d}{dx} f(g(x)) = f'(g(x)) \cdot g'(x)$ (peel layers strictly from OUTSIDE to INSIDE like Russian nesting dolls!) and <strong>Implicit Differentiation</strong> (treat $y = y(x)$ faithfully as a hidden function of $x$ everywhere, multiplying $\frac{dy}{dx}$ whenever differentiating ANY term containing $y$, e.g. $\frac{d}{dx}(y^2) = 2y\frac{dy}{dx}$ and $\frac{d}{dx}(\sin y) = \cos y \frac{dy}{dx}$!). Avoid one very common algebraic blunder: differentiating a coupled product like $x y$ requires the full Product Rule $\frac{d}{dx}(xy) = x\frac{dy}{dx} + y$, NEVER $x\frac{dy}{dx}$ alone!</p>
+        <p>Physically, why does the Chain Rule simply multiply successive derivatives? Imagine $y = f(u)$ where $u = g(x)$ acts as an intermediate gear: if gear $u$ spins $3$ times faster than input shaft $x$ ($\frac{du}{dx} = 3$), and output pointer $y$ moves $5$ units per revolution of gear $u$ ($\frac{dy}{du} = 5$), then $y$ moves at $5 \times 3 = 15$ units per unit change in $x$! Mathematically, for composite chains of three or four nested functions—such as $y = \ln\bigl(\sec(\tan\sqrt{x})\bigr)$—always peel layer-by-layer from the outermost operator inward: first differentiate $\ln(\cdot) \to \frac{1}{\sec(\tan\sqrt{x})}$, multiply by derivative of $\sec(\cdot) \to \sec(\tan\sqrt{x})\tan(\tan\sqrt{x})$, multiply by derivative of $\tan(\cdot) \to \sec^2(\sqrt{x})$, and finally multiply by $\frac{d}{dx}(\sqrt{x}) = \frac{1}{2\sqrt{x}}$, leaving zero orphaned brackets.</p>
+
+        <h3>Six Inverse Trigonometric Derivatives + Domain Splitting Danger!</h3>
+        <p>Where do the six inverse trigonometric derivative formulas come from cleanly using Implicit Differentiation? Suppose $y = \sin^{-1} x$ on $x \in (-1, 1)$, so $y \in (-\frac{\pi}{2}, \frac{\pi}{2})$ where $\cos y &gt; 0$ strictly! Rewriting as $x = \sin y$ and differentiating implicitly w.r.t. $x$ produces $1 = \cos y \cdot \frac{dy}{dx} \implies \frac{dy}{dx} = \frac{1}{\cos y} = \frac{1}{+\sqrt{1 - \sin^2 y}} = \frac{1}{\sqrt{1 - x^2}}$! Why did we keep the positive root $+\sqrt{1 - \sin^2 y}$? Precisely because $y \in (-\pi/2, \pi/2)$ keeps cosine positive! Now repeat cleanly for $y = \cos^{-1} x \in (0, \pi)$: $\sin y &gt; 0$ gives $1 = -\sin y \frac{dy}{dx} \implies \frac{dy}{dx} = -\frac{1}{\sqrt{1 - x^2}}$. For $y = \tan^{-1} x \in (-\pi/2, \pi/2)$: $x = \tan y \implies 1 = \sec^2 y \frac{dy}{dx} \implies \frac{dy}{dx} = \frac{1}{1 + \tan^2 y} = \frac{1}{1 + x^2}$. Finally, for $y = \sec^{-1} x$: $x = \sec y \implies 1 = \sec y \tan y \frac{dy}{dx}$. When $x &gt; 1$, $y \in (0, \pi/2)$ makes BOTH $\sec y$ and $\tan y$ positive; when $x &lt; -1$, $y \in (\pi/2, \pi)$ makes BOTH $\sec y$ and $\tan y$ negative, so their product $\sec y \tan y = |x|\sqrt{x^2 - 1}$ ALWAYS stays strictly positive across BOTH branches!</p>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead><tr><th>Function $y = f(x)$</th><th>Exact Derivative $\frac{dy}{dx}$</th><th>Domain Validity</th><th>Watch Sign / Substitution!</th></tr></thead>
+            <tbody>
+              <tr><td>$\sin^{-1} x$</td><td>$\dfrac{1}{\sqrt{1 - x^2}}$</td><td>$(-1, 1)$</td><td>Always $+$; undefined at endpoints $\pm 1$</td></tr>
+              <tr><td>$\cos^{-1} x$</td><td>$-\dfrac{1}{\sqrt{1 - x^2}}$</td><td>$(-1, 1)$</td><td>Always $-$; satisfies $(\sin^{-1}x)' + (\cos^{-1}x)' = 0$</td></tr>
+              <tr><td>$\tan^{-1} x$</td><td>$\dfrac{1}{1 + x^2}$</td><td>$\mathbb{R}$</td><td>Strictly positive everywhere on $\mathbb{R}$</td></tr>
+              <tr><td>$\cot^{-1} x$</td><td>$-\dfrac{1}{1 + x^2}$</td><td>$\mathbb{R}$</td><td>Mirror opposite of $\tan^{-1} x$</td></tr>
+              <tr><td>$\sec^{-1} x$</td><td>$\dfrac{1}{|x|\sqrt{x^2 - 1}}$</td><td>$|x| &gt; 1$</td><td>CRITICAL <strong>$|x|$ absolute value</strong> in denominator!</td></tr>
+              <tr><td>$\csc^{-1} x$</td><td>$-\dfrac{1}{|x|\sqrt{x^2 - 1}}$</td><td>$|x| &gt; 1$</td><td>Keep $|x|$ so derivative stays negative for $x &lt; -1$!</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Algebraic Inverse-Trig Simplification Before Differentiating (Guaranteed 3-Mark Technique!):</strong> NEVER apply raw Chain Rule directly onto nasty compositions like $y = \tan^{-1}\left(\frac{\cos x - \sin x}{\cos x + \sin x}\right)$ or $y = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$ unless necessary! Substitute standard trigonometric expressions first so the outer inverse function cancels cleanly! Look at the famous <strong>branch-splitting surprise</strong> on $y = \sin^{-1}\left(\frac{2x}{1+x^2}\right)$:</p>
+        <ul>
+          <li>Put $x = \tan\theta$ ($\theta \in (-\pi/2, \pi/2)$). Then $\sin^{-1}(\sin 2\theta)$ equals $2\theta = 2\tan^{-1} x$ ONLY when $2\theta \in [-\pi/2, \pi/2] \iff |x| \le 1$ (giving derivative $+\frac{2}{1+x^2}$)!</li>
+          <li>When $x &gt; 1$ ($2\theta \in (\pi/2, \pi)$), $\sin^{-1}(\sin 2\theta) = \pi - 2\theta = \pi - 2\tan^{-1} x$ (giving derivative $-\frac{2}{1+x^2}$)!</li>
+          <li>When $x &lt; -1$, $\sin^{-1}(\sin 2\theta) = -\pi - 2\tan^{-1} x$ (derivative $-\frac{2}{1+x^2}$)! At $x = \pm 1$, the derivative flips $+1 \leftrightarrow -1$, forming sharp corners!</li>
+        </ul>
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Piecewise branch curve of y = arcsin(2x/(1+x^2)) showing sharp non-differentiable peaks at x = -1 and x = +1">
+              <rect x="14" y="10" width="692" height="195" rx="10" fill="none" stroke="var(--plum)" stroke-width="1.8"/>
+              <text x="360" y="34" text-anchor="middle" fill="var(--plum)" font-size="13" font-weight="700">Domain Branch Trap: y = sin⁻¹(2x / (1 + x²)) Peaked at x = ±1</text>
+              <line x1="60" y1="115" x2="660" y2="115" stroke="var(--muted)" stroke-width="1.3"/>
+              <line x1="360" y1="48" x2="360" y2="188" stroke="var(--muted)" stroke-width="1.3"/>
+              <!-- Center branch (-1 to +1): (-1,-pi/2)->(250,165) through (360,115) to (+1,+pi/2)->(470,65) -->
+              <path d="M 250 165 Q 305 140 360 115 T 470 65" fill="none" stroke="var(--teal)" stroke-width="2.8"/>
+              <!-- Right branch x > 1: approaches 0 asymmetrically from pi/2 down -->
+              <path d="M 470 65 Q 535 92 648 106" fill="none" stroke="var(--rust)" stroke-width="2.6"/>
+              <!-- Left branch x < -1: approaches 0 from -pi/2 up -->
+              <path d="M 72 124 Q 185 138 250 165" fill="none" stroke="var(--rust)" stroke-width="2.6"/>
+              <circle cx="250" cy="165" r="4.5" fill="var(--gold)" stroke="var(--rust)" stroke-width="2"/>
+              <circle cx="470" cy="65" r="4.5" fill="var(--gold)" stroke="var(--rust)" stroke-width="2"/>
+              <line x1="250" y1="115" x2="250" y2="165" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.1"/>
+              <line x1="470" y1="115" x2="470" y2="65" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.1"/>
+              <text x="250" y="106" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">x = −1 (Corner!)</text>
+              <text x="470" y="130" text-anchor="middle" fill="var(--rust)" font-size="10.5" font-weight="700">x = +1 (Corner!)</text>
+              <text x="398" y="82" fill="var(--teal)" font-size="10.5" font-weight="700">y = 2tan⁻¹x (+2/(1+x²))</text>
+              <text x="585" y="82" fill="var(--rust)" font-size="10.5" font-weight="700">y = π − 2tan⁻¹x (−2/(1+x²))</text>
+              <text x="155" y="156" fill="var(--rust)" font-size="10.5" font-weight="700">y = −π − 2tan⁻¹x</text>
+              <text x="360" y="196" text-anchor="middle" fill="var(--muted)" font-size="10.5">Check substitution interval BEFORE differentiating in MCQs &amp; HOTS!</text>
+              <text x="698" y="200" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 5.3: Principal value restriction folds $y = \sin^{-1}\left(\frac{2x}{1+x^2}\right)$ across $x = \pm 1$, reversing derivative sign outside $(-1, 1)$ and destroying differentiability at $x = \pm 1$.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 5.5 – 5.6 (Implicit Elimination Trick &amp; Rationalised Inverse Trig)</h3>
+          <p><strong>Example 5.5 (Classic CBSE Implicit Separation Proof):</strong> If $x\sqrt{1+y} + y\sqrt{1+x} = 0$ ($-1 &lt; x &lt; 1, x \neq y$), prove $\frac{dy}{dx} = -\frac{1}{(1+x)^2}$!<br>
+          <strong>Solution:</strong> NEVER differentiate directly with ugly nested roots! Transpose one term and square BOTH sides:
+          $$x\sqrt{1+y} = -y\sqrt{1+x} \implies x^2(1+y) = y^2(1+x) \implies x^2 - y^2 = x y^2 - x^2 y = xy(y - x)$$
+          Factor $(x-y)(x+y) = -xy(x-y)$. Since $x \neq y$, divide cleanly by $(x - y)$!
+          $$x + y = -xy \implies y(1 + x) = -x \implies \mathbf{y = \frac{-x}{1 + x}}$$
+          Apply Quotient Rule effortlessly: $\frac{dy}{dx} = -\frac{(1+x)(1) - x(1)}{(1+x)^2} = \mathbf{-\frac{1}{(1+x)^2}}$!</p>
+          <p><strong>Example 5.6 (Trigonometric Radical Simplification):</strong> Differentiate $y = \tan^{-1}\left(\frac{\sqrt{1+x^2} - 1}{x}\right)$ ($x \neq 0$) w.r.t. $x$.<br>
+          <strong>Solution:</strong> Substitute $x = \tan\theta$ ($\theta \in (-\pi/2, \pi/2) \setminus \{0\}$). Then $\sqrt{1+x^2} = \sec\theta &gt; 0$:
+          $$y = \tan^{-1}\left(\frac{\sec\theta - 1}{\tan\theta}\right) = \tan^{-1}\left(\frac{1 - \cos\theta}{\sin\theta}\right) = \tan^{-1}\left(\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}\right) = \tan^{-1}\left(\tan\frac{\theta}{2}\right) = \frac{\theta}{2} = \frac{1}{2}\tan^{-1}x$$
+          Hence $\mathbf{\frac{dy}{dx} = \frac{1}{2(1 + x^2)}}$ cleanly in three steps!</p>
+          <p><strong>Example 5.6B (Complete Inverse Trigonometric Master Substitution Reference):</strong> Why do substitutions convert intimidating algebraic radicals into effortless fractions? Because every square root encodes a Pythagorean right-triangle identity! Whenever you encounter $\sqrt{a^2 - x^2}$, visualise a right triangle with hypotenuse $a$ and opposite side $x$: setting $x = a\sin\theta$ ($\theta \in [-\pi/2, \pi/2]$) or $x = a\cos\theta$ ($\theta \in [0, \pi]$) transforms $\sqrt{a^2 - x^2}$ cleanly into $a\cos\theta$ or $a\sin\theta$. Whenever you encounter $\sqrt{a^2 + x^2}$, no hypotenuse restriction limits $x$, so substituting $x = a\tan\theta$ transforms $\sqrt{a^2 + x^2}$ into $a|\sec\theta| = a\sec\theta$ (positive across the entire principal branch $(-\pi/2, \pi/2)$!). Finally, whenever you see $\sqrt{x^2 - a^2}$ ($|x| \ge a$), substitute $x = a\sec\theta$ to unlock $\sqrt{\sec^2\theta - 1} = |\tan\theta|$. Notice that if a fraction pairs BOTH $\sqrt{a+x}$ and $\sqrt{a-x}$ inside numerator and denominator—such as $\tan^{-1}\left(\frac{\sqrt{1+x} - \sqrt{1-x}}{\sqrt{1+x} + \sqrt{1-x}}\right)$—substituting $x = \cos 2\theta$ triggers BOTH half-angle laws simultaneously ($1 + \cos 2\theta = 2\cos^2\theta$ and $1 - \cos 2\theta = 2\sin^2\theta$), immediately yielding $\tan^{-1}\left(\frac{\cos\theta - \sin\theta}{\cos\theta + \sin\theta}\right) = \tan^{-1}\tan\left(\frac{\pi}{4} - \theta\right) = \frac{\pi}{4} - \frac{1}{2}\cos^{-1}x$, whose derivative equals simply $\mathbf{+\frac{1}{2\sqrt{1 - x^2}}}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 5.4 -->
+      <article class="topic-card" id="t4">
+        <span class="ch-badge">NCERT Sections 5.4 – 5.5 · Logarithmic Calculus &amp; The $u^v + w^z$ Sum Rule Trap</span>
+        <h2>4. Exponential Derivatives ($a^x, e^x$) &amp; Logarithmic Differentiation ($f(x)^{g(x)}$)</h2>
+        <p>Compare the four power/exponential derivative architectures so you NEVER confuse base vs exponent roles:</p>
+        <ul>
+          <li><strong>Constant Exponent ($x^n$):</strong> $\frac{d}{dx}(x^n) = n x^{n-1}$ (Power Rule).</li>
+          <li><strong>Constant Base ($a^x$):</strong> $\frac{d}{dx}(a^x) = a^x \ln a$ ($a &gt; 0$); special base $e$ gives $\frac{d}{dx}(e^x) = e^x$.</li>
+          <li><strong>Constant Both ($a^b$):</strong> $\frac{d}{dx}(a^b) = 0$ (e.g. $\frac{d}{dx}(\pi^e) = 0$!).</li>
+          <li><strong>Variable Base AND Variable Exponent ($y = [f(x)]^{g(x)}$):</strong> Neither Power Rule nor Exponential Rule works alone! Either apply natural logarithm ($\ln y = g(x)\ln f(x)$) or rewrite uniformly via $e^{g(x)\ln f(x)}$!</li>
+        </ul>
+
+        <div class="def-box">
+          <h3>THE #1 CBSE BOARD TRAP: NEVER Take $\ln$ Directly Across Sums ($y = u + v$)!</h3>
+          <p>Students lose full 3 marks writing $\ln y = \ln(x^x + (\sin x)^{\cos x}) = \ln(x^x) + \ln((\sin x)^{\cos x})$ — COMPLETELY FALSE because $\ln(A + B) \neq \ln A + \ln B$!<br>
+          <strong>Mandatory Safe Protocol:</strong> When differentiating a SUM or DIFFERENCE of variable-exponent terms ($y = u + v$), ALWAYS assign <strong>separate named variables $u = [f_1]^{g_1}$ and $v = [f_2]^{g_2}$</strong>, take $\ln u$ and $\ln v$ INDEPENDENTLY to compute $\frac{du}{dx}$ and $\frac{dv}{dx}$, and sum $\frac{dy}{dx} = \frac{du}{dx} + \frac{dv}{dx}$ on the final line!</p>
+        </div>
+
+        <div class="formula-explorer" data-formula-explorer>
+          <div class="fe-eq">Inspect any Exponential, Logarithmic or Radical Differentiation Shortcut below:</div>
+          <div class="fe-chips">
+            <button type="button" class="fe-chip" data-var="d/dx(xˣ)" data-meaning="$x^x (1 + \ln x)$" data-unit="x > 0" data-unit-label="Domain" data-note="Let y=xˣ ⇒ ln y = x ln x ⇒ (1/y)y' = 1·ln x + x(1/x).">Power Tower xˣ</button>
+            <button type="button" class="fe-chip" data-var="d/dx(uᵛ)" data-meaning="$u^v \left[ v'\ln u + v\frac{u'}{u} \right]$" data-unit="u(x) > 0" data-unit-label="Condition" data-note="Unified Power+Exp rule: treat exponent fixed once, base fixed once, sum!">Master [u(x)]^v(x)</button>
+            <button type="button" class="fe-chip" data-var="d/dx(aˣ)" data-meaning="$a^x \ln a$" data-unit="a > 0" data-unit-label="Base" data-note="NEVER write x·aˣ⁻¹! That treats exponent x as constant.">Exponential aˣ</button>
+            <button type="button" class="fe-chip" data-var="logₐ x" data-meaning="$\frac{1}{x \ln a}$" data-unit="x > 0, a > 0, a ≠ 1" data-unit-label="Condition" data-note="Change base first: logₐ x = (ln x)/(ln a)! Watch log₁₀ x = 1/(x ln 10)!">Log Base a</button>
+            <button type="button" class="fe-chip" data-var="d/dx(|x|)" data-meaning="$\frac{x}{|x|} = \operatorname{sgn}(x)$" data-unit="x ≠ 0" data-unit-label="Domain" data-note="Undefined at x = 0! Follows from |x| = √(x²).">Absolute |x|</button>
+            <button type="button" class="fe-chip" data-var="y = √(f+√(f+...))" data-meaning="$\frac{dy}{dx} = \frac{f'(x)}{2y - 1}$" data-unit="y² = f(x) + y" data-unit-label="Identity" data-note="Self-similar infinite nested square root MCQ instant killer!">Infinite Radical</button>
+          </div>
+          <div class="fe-readout" aria-live="polite"></div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 5.7 – 5.8 (Two-Term Sum Rule &amp; Symmetric Log Equation)</h3>
+          <p><strong>Example 5.7 (Two-Term Variable Exponents):</strong> Find $\frac{dy}{dx}$ for $y = (\log x)^x + x^{\log x}$ ($x &gt; 1$).<br>
+          <strong>Solution:</strong> Put $u = (\log x)^x$ and $v = x^{\log x}$, so $y = u + v \implies \frac{dy}{dx} = \frac{du}{dx} + \frac{dv}{dx}$.<br>
+          For $u$: $\ln u = x \ln(\ln x) \implies \frac{1}{u}\frac{du}{dx} = 1\cdot\ln(\ln x) + x \cdot \frac{1}{x\ln x} = \ln(\ln x) + \frac{1}{\ln x} \implies \frac{du}{dx} = (\ln x)^x\left[\ln(\ln x) + \frac{1}{\ln x}\right]$.<br>
+          For $v$: $\ln v = (\ln x)\cdot(\ln x) = (\ln x)^2 \implies \frac{1}{v}\frac{dv}{dx} = 2(\ln x)\cdot\frac{1}{x} \implies \frac{dv}{dx} = x^{\ln x}\cdot \frac{2\ln x}{x} = 2 x^{\ln x - 1}\ln x$. Summing gives $\frac{dy}{dx} = \mathbf{(\ln x)^x\left[\ln(\ln x) + \frac{1}{\ln x}\right] + 2 x^{\ln x - 1}\ln x}$!</p>
+          <p><strong>Example 5.8 (Symmetric Exponent Equation $x^y = e^{x-y}$):</strong> If $x^y = e^{x-y}$, prove $\frac{dy}{dx} = \frac{\ln x}{(1 + \ln x)^2}$!<br>
+          <strong>Solution:</strong> Take $\ln$ across BOTH sides (product/power equation—single term on each side!): $y\ln x = (x - y)\ln e = x - y$. Isolate $y$ FIRST BEFORE differentiating!
+          $$y(1 + \ln x) = x \implies y = \frac{x}{1 + \ln x}$$
+          Differentiate by Quotient Rule: $\frac{dy}{dx} = \frac{(1 + \ln x)(1) - x(1/x)}{(1 + \ln x)^2} = \frac{1 + \ln x - 1}{(1 + \ln x)^2} = \mathbf{\frac{\ln x}{(1 + \ln x)^2}}$!</p>
+          <p><strong>Example 5.8B (Infinite Geometric/Functional Equation Derivative &amp; Exponential Product Law):</strong> If $x = e^{x/y}$, prove $\frac{dy}{dx} = \frac{x - y}{x \ln x}$! Furthermore, compute $\frac{dy}{dx}$ for the multi-factor rational radical $y = \sqrt{\frac{(x - 1)(x - 2)}{(x - 3)(x - 4)(x - 5)}}$ without computing brute-force Quotient/Product Rules!<br>
+          <strong>Solution:</strong> First, for $x = e^{x/y}$, apply natural logarithm on both sides immediately: $\ln x = \frac{x}{y}$, so isolating $y$ before differentiating turns a tricky exponent into elementary algebra: $y = \frac{x}{\ln x}$! Applying Quotient Rule yields $\frac{dy}{dx} = \frac{(\ln x)(1) - x(1/x)}{(\ln x)^2} = \frac{\ln x - 1}{(\ln x)^2}$; substituting $\ln x = \frac{x}{y}$ back cleanly transforms $\frac{\frac{x}{y} - 1}{(\ln x)(x/y)} = \mathbf{\frac{x - y}{x \ln x}}$! Second, for complicated multi-factor products and radicals, logarithmic differentiation shines even without variable exponents: take $\ln y = \frac{1}{2}\bigl[\ln(x-1) + \ln(x-2) - \ln(x-3) - \ln(x-4) - \ln(x-5)\bigr]$, differentiate term-by-term to obtain $\frac{1}{y}\frac{dy}{dx} = \frac{1}{2}\left[\frac{1}{x-1} + \frac{1}{x-2} - \frac{1}{x-3} - \frac{1}{x-4} - \frac{1}{x-5}\right]$, and multiply by $y$ at the end—saving ten lines of error-prone polynomial multiplication!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 5.5 -->
+      <article class="topic-card" id="t5">
+        <span class="ch-badge">NCERT Section 5.6 · Parametric Curves &amp; CRITICAL Second Derivative Trap</span>
+        <h2>5. Parametric Differentiation, Tangent Ratio &amp; Avoiding the $d^2y/dx^2$ Trap</h2>
+        <p>When both curve coordinates $x = f(t)$ and $y = g(t)$ depend on a third auxiliary parameter $t$ (such as angle $\theta$ or time $t$), eliminate the need to isolate $y(x)$ by applying the Chain Rule:</p>
+        $$\frac{dy}{dx} = \frac{dy / dt}{dx / dt} \qquad \left(\text{provided } \frac{dx}{dt} \neq 0\right)$$
+        <p>HOWEVER, <strong>90% of careless mistakes happen at the SECOND derivative $\frac{d^2y}{dx^2}$</strong>! Do NOT divide $\frac{d^2y}{dt^2}$ by $\frac{d^2x}{dt^2}$! Because $\frac{d^2y}{dx^2}$ literally means $\frac{d}{dx}\left(\frac{dy}{dx}\right)$, you MUST differentiate the $t$-expression $\frac{dy}{dx}$ w.r.t. $t$ AND multiply by $\frac{dt}{dx} = \frac{1}{dx/dt}$ ONCE MORE:</p>
+        $$\mathbf{\frac{d^2 y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}} \neq \frac{y''(t)}{x''(t)}!}$$
+
+        <div class="sn-svg-card">
+          <div class="sn-svg-wrap">
+            <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parametric cycloid/ellipse curve showing velocity vector components dx/dt and dy/dt combining into slope dy/dx, plus second derivative chain warning">
+              <!-- Left Panel: Velocity -> Slope Vector -->
+              <rect x="14" y="10" width="336" height="190" rx="10" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+              <text x="182" y="34" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">Parametric Geometry: Slope = (dy/dt) ÷ (dx/dt)</text>
+              <path d="M 48 164 C 95 72, 225 56, 304 128" fill="none" stroke="var(--ink)" stroke-width="2.3"/>
+              <!-- Point P at (166, 91), dx/dt horizontal, dy/dt vertical -->
+              <circle cx="166" cy="91" r="4.5" fill="var(--rust)"/>
+              <line x1="166" y1="91" x2="256" y2="91" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="256" y1="91" x2="256" y2="62" stroke="var(--plum)" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="166" y1="91" x2="256" y2="62" stroke="var(--rust)" stroke-width="2.5"/>
+              <polygon points="256,62 246,62 250,69" fill="var(--rust)"/>
+              <text x="210" y="107" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">dx/dt (horizontal speed)</text>
+              <text x="266" y="79" fill="var(--plum)" font-size="11" font-weight="700">dy/dt</text>
+              <text x="205" y="64" fill="var(--rust)" font-size="11" font-weight="700">Tangent dy/dx</text>
+              <text x="182" y="185" text-anchor="middle" fill="var(--muted)" font-size="10.5">Time/angle t cancels inside tangent ratio (dy/dt)/(dx/dt)</text>
+
+              <!-- Right Panel: Parametric Second Derivative Flow -->
+              <rect x="370" y="10" width="336" height="190" rx="10" fill="none" stroke="var(--rust)" stroke-width="1.8"/>
+              <text x="538" y="34" text-anchor="middle" fill="var(--rust)" font-size="12.5" font-weight="700">2nd Derivative Chain Rule (CRITICAL ALERT!)</text>
+              <rect x="396" y="54" width="284" height="44" rx="8" fill="var(--teal)" fill-opacity="0.14" stroke="var(--teal)" stroke-width="1.6"/>
+              <text x="538" y="80" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">RIGHT: d²y/dx² = d/dt(dy/dx) · (1 / (dx/dt))</text>
+              <rect x="396" y="114" width="284" height="44" rx="8" fill="var(--rust)" fill-opacity="0.12" stroke="var(--rust)" stroke-width="1.6"/>
+              <text x="538" y="140" text-anchor="middle" fill="var(--rust)" font-size="12" font-weight="700">WRONG: (d²y/dt²) ÷ (d²x/dt²) ← 0 Marks!</text>
+              <text x="538" y="185" text-anchor="middle" fill="var(--muted)" font-size="10.5">NEVER forget multiplying the extra factor dt/dx = 1/(dx/dt)!</text>
+              <text x="698" y="198" text-anchor="end" class="sn-watermark">shorveernotes.website</text>
+            </svg>
+          </div>
+          <div class="sn-svg-caption">Figure 5.4: Geometric origin of parametric slope $\frac{dy}{dx}$ and the essential $\frac{dt}{dx}$ correction factor required for $\frac{d^2y}{dx^2}$.</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 5.9 – 5.10 (Differentiate $f$ w.r.t. $g$, Cycloid &amp; Parametric $d^2y/dx^2$)</h3>
+          <p><strong>Example 5.9 (Classical Cycloid at Parameter $t$):</strong> If $x = a(\theta + \sin\theta)$ and $y = a(1 - \cos\theta)$, find $\frac{dy}{dx}$ AND $\frac{d^2y}{dx^2}$ at $\theta = \frac{\pi}{2}$.<br>
+          <strong>Solution:</strong> First compute $\frac{dx}{d\theta} = a(1 + \cos\theta) = 2a\cos^2(\theta/2)$ and $\frac{dy}{d\theta} = a\sin\theta = 2a\sin(\theta/2)\cos(\theta/2)$. Thus:
+          $$\frac{dy}{dx} = \frac{2a\sin(\theta/2)\cos(\theta/2)}{2a\cos^2(\theta/2)} = \tan\frac{\theta}{2}$$
+          Now differentiate $\tan(\theta/2)$ w.r.t. $\theta$ AND multiply by $\frac{d\theta}{dx} = \frac{1}{2a\cos^2(\theta/2)}$!
+          $$\frac{d^2y}{dx^2} = \left(\frac{1}{2}\sec^2\frac{\theta}{2}\right) \cdot \frac{1}{2a\cos^2(\theta/2)} = \frac{1}{4a} \sec^4\frac{\theta}{2}$$
+          At $\theta = \frac{\pi}{2}$, $\frac{\theta}{2} = \frac{\pi}{4}$, so $\sec(\pi/4) = \sqrt{2} \implies \left.\frac{d^2y}{dx^2}\right|_{\theta=\pi/2} = \frac{(\sqrt{2})^4}{4a} = \frac{4}{4a} = \mathbf{\frac{1}{a}}$!</p>
+          <p><strong>Example 5.10 (Differentiate One Function w.r.t. Another!):</strong> Differentiate $u = \sin^{-1}\left(\frac{2x}{1+x^2}\right)$ w.r.t. $v = \tan^{-1}\left(\frac{2x}{1-x^2}\right)$ when $-1 &lt; x &lt; 1$.<br>
+          <strong>Solution:</strong> Set $x = \tan\theta$ ($\theta \in (-\pi/4, \pi/4)$ since $|x| &lt; 1$). Then $u = \sin^{-1}(\sin 2\theta) = 2\theta$ AND $v = \tan^{-1}(\tan 2\theta) = 2\theta$! Hence $\frac{du}{dv} = \frac{du/dx}{dv/dx} = \frac{2/(1+x^2)}{2/(1+x^2)} = \mathbf{1}$!</p>
+        </div>
+      </article>
+
+      <!-- TOPIC 5.6 -->
+      <article class="topic-card" id="t6">
+        <span class="ch-badge">NCERT Section 5.7 · Higher-Order Differential Equations &amp; Board Mastery</span>
+        <h2>6. Second-Order Derivatives ($y_2 = d^2y/dx^2$) &amp; Algebraic Clearance Protocols</h2>
+        <p>Every 3-mark and 5-mark Section E Calculus proof in Chapter 5 asks you to establish a clean second-order identity free of square roots or denominators, such as $(1 - x^2)y_2 - x y_1 = 0$ or $(1 + x^2)^2 y_2 + 2x(1+x^2)y_1 = 2$. Rather than brute-forcing messy Quotient Rules twice (which almost always creates algebra slips!), follow the <strong>3-Step Clear-Before-Second-Derivative Protocol</strong>:</p>
+
+        <div class="step-player" data-step-player data-title="Interactive Protocol: Clean 3-Step Board Proof for Second-Order Identities">
+          <div class="sp-step"><strong>Step 1 — Differentiate Once ($y_1$) Cleanly:</strong> Compute the first derivative $y_1 = \frac{dy}{dx}$ carefully (using Chain Rule). Look immediately for denominator radicals like $\sqrt{1 - x^2}$ or $(1 + x^2)$.</div>
+          <div class="sp-step"><strong>Step 2 — Clear Fractions &amp; Radicals BEFORE Differentiating Again!:</strong> Cross-multiply any denominator onto the LHS next to $y_1$! Even better: if a square root remains, <em>square both sides FIRST</em> (turning $\sqrt{1-x^2}\,y_1 = m y$ into $(1 - x^2) y_1^2 = m^2 y^2$)—or substitute $y$ back into RHS if exponential/trig cycles repeat!</div>
+          <div class="sp-step"><strong>Step 3 — Differentiate Implicitly Using Product Rule &amp; Cancel $2y_1$:</strong> Differentiate the cleared polynomial equation! Differentiating $(1 - x^2) y_1^2 = m^2 y^2$ yields $(1 - x^2)(2 y_1 y_2) + y_1^2(-2x) = m^2(2 y y_1)$. Dividing evenly across by $2 y_1$ (never drop factors silently—mention $y_1 \neq 0$!) instantly hands you $(1 - x^2)y_2 - x y_1 = m^2 y$ with ZERO messy quotient fractions!</div>
+        </div>
+
+        <div class="def-box">
+          <h3>Worked Examples 5.11 – 5.13 (Signature 5-Mark NCERT Proofs)</h3>
+          <p><strong>Example 5.11 ($y = e^{a\cos^{-1} x}$ Differential Equation):</strong> If $y = e^{a\cos^{-1} x}$ ($-1 \le x \le 1$), show $(1 - x^2)\frac{d^2y}{dx^2} - x\frac{dy}{dx} - a^2 y = 0$.<br>
+          <strong>Solution:</strong> Differentiate once: $y_1 = e^{a\cos^{-1} x} \cdot \left(\frac{-a}{\sqrt{1 - x^2}}\right) = \frac{-a y}{\sqrt{1 - x^2}}$! Cross-multiply AND square before second derivative:
+          $$\sqrt{1 - x^2}\, y_1 = -a y \implies (1 - x^2) y_1^2 = a^2 y^2$$
+          Differentiate w.r.t. $x$: $(1 - x^2)(2 y_1 y_2) - 2x y_1^2 = 2 a^2 y y_1$. Divide cleanly by $2y_1$:
+          $$(1 - x^2) y_2 - x y_1 - a^2 y = \mathbf{0}$$!</p>
+          <p><strong>Example 5.12 ($y = (\tan^{-1} x)^2$ Proof):</strong> If $y = (\tan^{-1} x)^2$, show $(x^2 + 1)^2 y_2 + 2x(x^2 + 1) y_1 = 2$.<br>
+          <strong>Solution:</strong> $y_1 = \frac{2\tan^{-1} x}{1 + x^2}$. Cross-multiply cleanly FIRST: $(1 + x^2) y_1 = 2\tan^{-1} x$! Differentiate once more via Product Rule:
+          $$(1 + x^2) y_2 + 2x y_1 = \frac{2}{1 + x^2}$$
+          Multiply the entire equation by $(1 + x^2)$: $\mathbf{(1 + x^2)^2 y_2 + 2x(1 + x^2) y_1 = 2}$!</p>
+          <p><strong>Example 5.13 (Implicit Parametric Trig $x = a(\cos t + t\sin t),\; y = a(\sin t - t\cos t)$):</strong> Find $\frac{d^2y}{dx^2}$!<br>
+          <strong>Solution:</strong> Compute $\frac{dx}{dt} = a(-\sin t + \sin t + t\cos t) = a t \cos t$, and $\frac{dy}{dt} = a(\cos t - \cos t + t\sin t) = a t \sin t$. Notice $a t$ cancels! $\frac{dy}{dx} = \frac{a t \sin t}{a t \cos t} = \tan t$. Now compute second derivative cleanly:
+          $$\frac{d^2y}{dx^2} = \frac{d}{dt}(\tan t) \cdot \frac{dt}{dx} = \sec^2 t \cdot \frac{1}{a t \cos t} = \mathbf{\frac{\sec^3 t}{a t}}$$</p>
+          <p><strong>Example 5.14 (Parametric Elimination Bridge — $x = \sqrt{a^{\sin^{-1}t}},\; y = \sqrt{a^{\cos^{-1}t}}$ Proof):</strong> Show cleanly without taking messy individual derivatives that $\frac{dy}{dx} = -\frac{y}{x}$!<br>
+          <strong>Solution:</strong> Whenever parametric coordinates share complementary inverse-trig exponents like $\sin^{-1} t + \cos^{-1} t = \frac{\pi}{2}$, MULTIPLY $x$ and $y$ directly to eliminate $t$ completely BEFORE differentiating! Compute $x \cdot y = \sqrt{a^{\sin^{-1} t + \cos^{-1} t}} = \sqrt{a^{\pi/2}}$ (a pure real constant independent of $t$!). Now differentiate $xy = \text{const}$ implicitly w.r.t. $x$: $x\frac{dy}{dx} + y = 0 \implies \mathbf{\frac{dy}{dx} = -\frac{y}{x}}$ in literally three crystal-clear lines! What if you are asked the traditional direct parametric route too? Computing $\frac{dx}{dt}$ and $\frac{dy}{dt}$ explicitly yields $\frac{dy}{dx} = \frac{-\frac{1}{2} y \ln a / \sqrt{1-t^2}}{+\frac{1}{2} x \ln a / \sqrt{1-t^2}} = -\frac{y}{x}$, confirming both methods agree identically while the product trick proves elegance and speed under exam time pressure!</p>
+          <p><strong>Example 5.15 (Sinusoidal Second-Order Harmonic Identity — $y = 500 e^{7x} + 600 e^{-7x}$ &amp; $y = \sin(\sin x)$):</strong> Verify rapidly why second derivatives govern harmonic motion and CBSE 3-mark identities! First, for $y = 500 e^{7x} + 600 e^{-7x}$, differentiating twice immediately delivers $y_1 = 3500 e^{7x} - 4200 e^{-7x}$ and $y_2 = 24500 e^{7x} + 29400 e^{-7x} = 49(500 e^{7x} + 600 e^{-7x}) = 49 y$, proving $\frac{d^2y}{dx^2} = 49 y$ regardless of coefficients $500$ and $600$! Second, for $y = \sin(\sin x)$, compute $y_1 = \cos(\sin x)\cdot\cos x$ and $y_2 = -\sin(\sin x)\cos^2 x - \cos(\sin x)\sin x$. Substitute $y$ and $y_1/\cos x$ back carefully: $\cos(\sin x) = \frac{y_1}{\cos x}$, giving $\mathbf{y_2 + y_1\tan x + y\cos^2 x = 0}$—multiply across by $\cos x$ if clearing denominators, recovering $\cos x\, y_2 + \sin x\, y_1 + y\cos^3 x = 0$!</p>
+        </div>
+
+        <div class="def-box">
+          <h3>Top 7 CBSE Chapter 5 Mistakes &amp; Quick Diagnostic</h3>
+          <ol>
+            <li><strong>Mistake 1:</strong> Writing $\frac{d^2y}{dx^2} = \frac{d^2y/dt^2}{d^2x/dt^2}$ in parametric questions—ALWAYS multiply $\frac{d}{dt}(y')$ by $\frac{1}{dx/dt}$!</li>
+            <li><strong>Mistake 2:</strong> Applying $\ln(y) = \ln(u + v) = \ln u + \ln v$! Use separate helper variables $u, v$ and sum $\frac{du}{dx} + \frac{dv}{dx}$!</li>
+            <li><strong>Mistake 3:</strong> Confusing $\frac{d}{dx}(a^x) = a^x \ln a$ with $\frac{d}{dx}(x^a) = a x^{a-1}$! Also watch $\frac{d}{dx}(x^\circ)$: convert $x^\circ = \frac{\pi x}{180}$ radians FIRST before writing $\cos(x^\circ) \cdot \frac{\pi}{180}$!</li>
+            <li><strong>Mistake 4:</strong> Forgetting the minus sign in the denominator of $\text{LHD}(c) = \lim_{h\to 0^+} \frac{f(c-h) - f(c)}{-h}$!</li>
+            <li><strong>Mistake 5:</strong> Blindly simplifying $\sin^{-1}(\sin 2\theta) = 2\theta$ or $\cos^{-1}(\cos 2\theta) = 2\theta$ without verifying which quadrant $x$ occupies!</li>
+            <li><strong>Mistake 6:</strong> Missing Product Rule inside implicit terms like $\frac{d}{dx}(x^2 y^3) = 2x y^3 + 3x^2 y^2 y'$ or leaving $y'$ unisolated!</li>
+            <li><strong>Mistake 7:</strong> Dropping endpoints or forgetting continuity check on piecewise junctions when testing differentiability (if discontinuous $\implies$ immediately non-differentiable!).</li>
+          </ol>
+          <p><strong>Rapid Self-Check:</strong> What is $\frac{d}{dx}(\log_{10} x + x^{10} + 10^x + 10^{10})$? Apply all four differentiation classes simultaneously: $\mathbf{\frac{1}{x \ln 10} + 10 x^9 + 10^x \ln 10 + 0}$! Furthermore, practice checking continuity before attempting differentiability on every piecewise question: suppose $f(x) = [x]$ on $(0, 3)$ or $f(x) = \frac{x}{|x|}$ at $0$—once LHL $\neq$ RHL is proved, simply invoke the theorem contrapositive to conclude non-differentiability in one crisp sentence, conserving valuable board exam time for heavy logarithmic and second-order differential equation derivations!</p>
+        </div>
+      </article>
+    </div>
+    <nav class="bottom-nav" aria-label="Chapter navigation">
+      <a class="btn btn-light" href="../determinants/long-notes.html">← Ch 04: Determinants</a>
+      <a class="btn btn-dark" href="../index.html">Mathematics Index</a>
+      <a class="btn btn-gold" href="../application-of-derivatives/long-notes.html">Ch 06: Application of Derivatives →</a>
+    </nav>
+  </main>
+
+  <footer class="sn-clean-footer">
+    <div class="container sn-f-wrap">
+      <div class="sn-f-grid">
+        <div class="sn-f-col brand-col">
+          <a class="brand" href="../../index.html" style="margin-bottom: 12px; display: inline-flex;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
+            <span class="brand-name">Shorveer<em>Notes</em></span>
+          </a>
+          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
+          <div class="sn-f-author">
+            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
+              JS EDIZ on YouTube →
+            </a>
+            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="../../contact.html">
+              Report a Typo
+            </a>
+          </div>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Subjects</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../physics/index.html">Physics</a></li>
+            <li><a href="../../chemistry/index.html">Chemistry</a></li>
+            <li><a href="../../mathematics/index.html">Mathematics</a></li>
+            <li><a href="../../english/index.html">English</a></li>
+          </ul>
+        </div>
+
+        <div class="sn-f-col">
+          <h3 class="sn-f-title">Resources &amp; Legal</h3>
+          <ul class="sn-f-links">
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../about-notes.html">About Notes</a></li>
+            <li><a href="../../exam-info.html">Exam Info</a></li>
+            <li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../privacy.html">Privacy Policy</a></li>
+            <li><a href="../../cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sn-f-bottom">
+        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
+        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-layer" id="searchLayer" aria-hidden="true">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
+        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="../../cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="../../cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
+  <script src="../../assets/bg-engine.js" defer></script>
+  <script src="../../assets/search-index.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
