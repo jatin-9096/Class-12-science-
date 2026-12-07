@@ -314,7 +314,8 @@ def render_cookie(prefix: str) -> str:
 def render_scripts(prefix: str) -> str:
     return (
         f'  <script src="{prefix}assets/bg-engine.js" defer></script>\n'
-        f'  <script src="{prefix}assets/app.js" defer></script>'
+        f'  <script src="{prefix}assets/app.js" defer></script>\n'
+        f'  <script src="{prefix}assets/offline-sync.js" defer></script>'
     )
 
 
@@ -340,6 +341,7 @@ def render_head(
   <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{canon}">
+  <link rel="manifest" href="{prefix}manifest.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{htmllib.escape(title, quote=True)}">
   <meta property="og:description" content="{htmllib.escape(description, quote=True)}">
