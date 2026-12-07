@@ -253,16 +253,32 @@
       return prev[lb];
     }
 
+    function subjectLabel(s) {
+      const map = {
+        english: "English Core",
+        physics: "Physics",
+        chemistry: "Chemistry",
+        mathematics: "Mathematics",
+        site: "Site"
+      };
+      const k = String(s || "").toLowerCase();
+      return map[k] || s || "";
+    }
+
     function prepareEntries(rawList) {
       return rawList.map((item) => {
         const nTitle = normStr(item.title);
         const nChapter = normStr(item.chapter);
         const nSubject = normStr(item.subject);
-        const nType = normStr(item.resource_type);
+        const nType = normStr(item.resource_type || item.pageType);
+        const nHeadings = normStr(Array.isArray(item.headings) ? item.headings.join(" ") : "");
+        const nEntities = normStr(Array.isArray(item.entities) ? item.entities.join(" ") : "");
+        const nFormulas = normStr(Array.isArray(item.formulasAndTerms) ? item.formulasAndTerms.join(" ") : "");
+        const nExcerpt = normStr(item.contentExcerpt || "");
         const nKeywords = normStr(item.keywords);
         const nDesc = normStr(item.description);
         const wordSet = new Set(
-          `${nTitle} ${nChapter} ${nSubject} ${nType} ${nKeywords}`
+          `${nTitle} ${nChapter} ${nSubject} ${nType} ${nHeadings} ${nEntities} ${nFormulas} ${nKeywords}`
             .split(" ")
             .filter((w) => w.length >= 3)
         );
@@ -272,22 +288,43 @@
           nChapter,
           nSubject,
           nType,
+          nHeadings,
+          nEntities,
+          nFormulas,
+          nExcerpt,
           nKeywords,
           nDesc,
           words: Array.from(wordSet),
-          primaryWords: Array.from(new Set(`${nTitle} ${nChapter} ${nType}`.split(" ").filter((w) => w.length >= 3)))
+          primaryWords: Array.from(new Set(`${nTitle} ${nChapter} ${nType} ${nEntities}`.split(" ").filter((w) => w.length >= 3)))
         };
       });
     }
 
     function loadSearchIndex() {
-      if (indexLoaded && searchEntries.length) return searchEntries;
-      const raw = (typeof window !== "undefined" && Array.isArray(window.SHORVEER_SEARCH_INDEX) && window.SHORVEER_SEARCH_INDEX.length)
-        ? window.SHORVEER_SEARCH_INDEX
-        : FALLBACK_HUBS;
+      const hasFull = typeof window !== "undefined" && Array.isArray(window.SHORVEER_SEARCH_INDEX) && window.SHORVEER_SEARCH_INDEX.length > 0;
+      if (indexLoaded && searchEntries.length && (!hasFull || searchEntries.length >= window.SHORVEER_SEARCH_INDEX.length)) {
+        return searchEntries;
+      }
+      const raw = hasFull ? window.SHORVEER_SEARCH_INDEX : FALLBACK_HUBS;
       searchEntries = prepareEntries(raw);
-      indexLoaded = true;
+      indexLoaded = hasFull;
       return searchEntries;
+    }
+
+    function ensureSearchIndex() {
+      if (typeof window !== "undefined" && Array.isArray(window.SHORVEER_SEARCH_INDEX) && window.SHORVEER_SEARCH_INDEX.length) {
+        return Promise.resolve(loadSearchIndex());
+      }
+      if (indexLoading) return indexLoading;
+      indexLoading = new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = toUrl("assets/search-index.js");
+        script.async = true;
+        script.onload = () => resolve(loadSearchIndex());
+        script.onerror = () => resolve(loadSearchIndex());
+        (document.head || document.body || document.documentElement).appendChild(script);
+      });
+      return indexLoading;
     }
 
     function tokenVariants(t) {
@@ -326,7 +363,11 @@
       if (entry.nChapter === nq || entry.nTitle === nq) score += 140;
       else if (entry.nChapter.startsWith(nq) || entry.nTitle.startsWith(nq)) score += 105;
       else if (entry.nChapter.includes(nq) || entry.nTitle.includes(nq)) score += 75;
+      else if (entry.nEntities && entry.nEntities.includes(nq)) score += 95;
+      else if (entry.nFormulas && entry.nFormulas.includes(nq)) score += 70;
+      else if (entry.nHeadings && entry.nHeadings.includes(nq)) score += 65;
       else if (entry.nKeywords.includes(nq)) score += 45;
+      else if (entry.nExcerpt && entry.nExcerpt.includes(nq)) score += 38;
       else if (entry.nDesc.includes(nq)) score += 25;
 
       let matchedTokens = 0;
@@ -338,11 +379,15 @@
           const typeMatch = entry.nType.includes(t) || (t === "summary" && entry.nType === "long notes") || (t === "pyq" && entry.nType.includes("pyq")) || (t === "notes" && entry.nType.includes("notes"));
           if (typeMatch) s = 48;
           else if (entry.primaryWords.includes(t)) s = 42;
+          else if (entry.nEntities && entry.nEntities.includes(t)) s = 38;
           else if (entry.primaryWords.some((w) => w.startsWith(t))) s = 30;
+          else if (entry.nFormulas && entry.nFormulas.includes(t)) s = 28;
+          else if (entry.nHeadings && entry.nHeadings.includes(t)) s = 26;
           else if (entry.nChapter.includes(t) || entry.nTitle.includes(t)) s = 24;
           else if (entry.nSubject.includes(t)) s = 20;
           else if (entry.words.includes(t)) s = 18;
           else if (entry.words.some((w) => w.startsWith(t)) || entry.nKeywords.includes(t)) s = 14;
+          else if (entry.nExcerpt && entry.nExcerpt.includes(t)) s = 12;
           else if (entry.nDesc.includes(t)) s = 9;
           if (s > tokScore) tokScore = s;
         }
@@ -432,7 +477,7 @@
         <a class="result" href="${toUrl(item.url)}">
           <div class="result-main">
             <div class="result-head">
-              ${item.subject ? `<span class="sn-search-badge">${escHtml(item.subject)}</span>` : ""}
+              ${item.subject ? `<span class="sn-search-badge">${escHtml(subjectLabel(item.subject))}</span>` : ""}
               ${item.resource_type ? `<span class="sn-search-pill">${escHtml(item.resource_type)}</span>` : ""}
             </div>
             <strong>${escHtml(item.title)}</strong>
@@ -449,6 +494,13 @@
       searchLayer.setAttribute("aria-hidden", "false");
       if (searchInput) setTimeout(() => searchInput.focus(), 50);
       renderResults(searchInput ? searchInput.value : "");
+      if (!indexLoaded) {
+        ensureSearchIndex().then(() => {
+          if (searchLayer.classList.contains("active")) {
+            renderResults(searchInput ? searchInput.value : "");
+          }
+        });
+      }
     }
 
     function closeSearch() {
@@ -463,7 +515,13 @@
     if (searchClose) searchClose.addEventListener("click", closeSearch);
     if (searchLayer) searchLayer.addEventListener("click", (e) => { if (e.target === searchLayer) closeSearch(); });
     if (searchInput) {
-      searchInput.addEventListener("input", (e) => renderResults(e.target.value));
+      searchInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        if (!indexLoaded) {
+          ensureSearchIndex().then(() => renderResults(searchInput.value));
+        }
+        renderResults(val);
+      });
       searchInput.addEventListener("keydown", (e) => {
         if (!searchResults) return;
         const items = searchResults.querySelectorAll(".result");
@@ -539,17 +597,86 @@
     }
 
     // ============ COOKIE CONSENT ============
+    const COOKIE_KEY = "shorveer-cookie-consent";
     const cookieBox = document.getElementById("cookieBox");
     const acceptCookies = document.getElementById("acceptCookies");
-    if (cookieBox && !store.get("shorveer-cookie-consent")) {
-      setTimeout(() => cookieBox.classList.add("show"), 1200);
+
+    function getCookieConsent() {
+      const fromStore = store.get(COOKIE_KEY);
+      if (fromStore) return fromStore;
+      try {
+        const ss = sessionStorage.getItem(COOKIE_KEY);
+        if (ss) return ss;
+      } catch {}
+      const match = document.cookie.match(/(?:^|;\s*)shorveer_cookie_consent=([^;]+)/);
+      return match ? decodeURIComponent(match[1]) : null;
     }
+
+    function saveCookieConsent(val) {
+      store.set(COOKIE_KEY, val);
+      try { sessionStorage.setItem(COOKIE_KEY, val); } catch {}
+      try {
+        document.cookie = `shorveer_cookie_consent=${encodeURIComponent(val)}; path=/; max-age=31536000; SameSite=Lax`;
+      } catch {}
+    }
+
+    function hideCookieBox() {
+      if (!cookieBox) return;
+      cookieBox.classList.remove("show");
+      cookieBox.setAttribute("aria-hidden", "true");
+    }
+
+    function showCookieBox() {
+      if (!cookieBox) return;
+      cookieBox.setAttribute("aria-hidden", "false");
+      cookieBox.classList.add("show");
+    }
+
+    if (cookieBox) {
+      const header = cookieBox.querySelector(".cookie-header");
+      if (header && !cookieBox.querySelector(".cookie-close")) {
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "cookie-close";
+        closeBtn.setAttribute("aria-label", "Dismiss cookie notice");
+        closeBtn.textContent = "✕";
+        closeBtn.addEventListener("click", () => {
+          saveCookieConsent("dismissed");
+          hideCookieBox();
+        });
+        header.appendChild(closeBtn);
+      }
+
+      if (!getCookieConsent()) {
+        cookieBox.setAttribute("aria-hidden", "true");
+        setTimeout(() => {
+          if (!getCookieConsent()) showCookieBox();
+        }, 1200);
+      } else {
+        hideCookieBox();
+      }
+    }
+
     if (acceptCookies && cookieBox) {
-      acceptCookies.addEventListener("click", () => {
-        store.set("shorveer-cookie-consent", "accepted");
-        cookieBox.classList.remove("show");
+      acceptCookies.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        saveCookieConsent("accepted");
+        hideCookieBox();
       });
     }
+
+    window.ShorveerCookieConsent = {
+      getStatus: getCookieConsent,
+      accept: () => { saveCookieConsent("accepted"); hideCookieBox(); },
+      open: showCookieBox,
+      reset: () => {
+        try { localStorage.removeItem(COOKIE_KEY); } catch {}
+        try { sessionStorage.removeItem(COOKIE_KEY); } catch {}
+        try { document.cookie = "shorveer_cookie_consent=; path=/; max-age=0; SameSite=Lax"; } catch {}
+        showCookieBox();
+      }
+    };
 
     // ============ MOTIVATION ROTATOR (when present) ============
     const motEl = document.getElementById("motivationText");
@@ -575,7 +702,7 @@
 
     // ============ INTERACTIVE TIMED MCQ ENGINE ============
     initMcqQuiz();
-    initShorveerGuide(loadSearchIndex, scoreEntry, normStr, escHtml, toUrl);
+    initShorveerGuide(loadSearchIndex, ensureSearchIndex, scoreEntry, normStr, escHtml, toUrl, subjectLabel);
 
     // ============ INTERACTIVE LEARNING & PAGE TRANSITIONS ============
     initPageTransition(reduceMotion);
@@ -1998,10 +2125,11 @@
     });
   }
 
-  function initShorveerGuide(loadSearchIndex, scoreEntry, normStr, escHtml, toUrl) {
+  function initShorveerGuide(loadSearchIndex, ensureSearchIndex, scoreEntry, normStr, escHtml, toUrl, subjectLabel) {
     if (!document.body || document.getElementById("snAiFab")) return;
 
     const SHORVEER_AI_ENDPOINT = "https://shorveer-ai-api.jatinsharmasamchana.workers.dev";
+    const SUPPORT_EMAIL = "support.shorveernotes@gmail.com";
     const LOGO_SVG = '<svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg>';
 
     const fab = document.createElement("button");
@@ -2026,6 +2154,14 @@
       "were", "did", "does", "explain", "samjhao", "kaise", "why", "how"
     ]);
 
+    const SUBJECT_SIGNALS = {
+      english: new Set(["english", "flamingo", "vistas", "poem", "poet", "poetry", "author", "narrator", "prose", "writing", "notice", "letter", "invitation", "report", "article", "hamel", "franz", "saheb", "mukesh", "douglas", "rattrap", "edla", "gandhi", "champaran", "sophie", "sadao", "hana", "lamb", "derry", "charley", "tigers", "bama", "zitkala", "keats", "neruda", "frost", "das"]),
+      physics: new Set(["physics", "gauss", "coulomb", "capacitance", "capacitor", "kirchhoff", "wheatstone", "ampere", "biot", "savart", "faraday", "lenz", "inductance", "impedance", "lcr", "transformer", "snell", "lens", "prism", "telescope", "microscope", "huygens", "interference", "diffraction", "photoelectric", "bohr", "rutherford", "nuclei", "binding", "semiconductor", "diode", "rectifier", "ohm", "drift", "emf"]),
+      chemistry: new Set(["chemistry", "raoult", "henry", "molality", "molarity", "colligative", "osmotic", "nernst", "kohlrausch", "electrolysis", "arrhenius", "order", "activation", "lanthanoid", "actinoid", "werner", "ligand", "coordination", "haloalkane", "haloarene", "sn1", "sn2", "alcohol", "phenol", "ether", "aldehyde", "ketone", "cannizzaro", "aldol", "amine", "diazonium", "biomolecule", "glucose", "protein"]),
+      mathematics: new Set(["math", "maths", "mathematics", "relation", "function", "reflexive", "symmetric", "transitive", "inverse", "trigonometric", "matrix", "matrices", "determinant", "adjoint", "continuity", "differentiable", "derivative", "integral", "integrals", "integration", "differential", "vector", "vectors", "dot", "cross", "3d", "plane", "linear", "programming", "lpp", "bayes", "probability", "variance"]),
+      site: new Set(["cookie", "cookies", "privacy", "theme", "bug", "error", "broken", "issue", "report", "contact", "email", "support", "help", "about", "feedback", "exam", "syllabus"])
+    };
+
     const INTENT_RULES = [
       { type: "Timed MCQs", words: ["mcq", "mcqs", "quiz", "test", "practice", "objective"] },
       { type: "Q&A / PYQs", words: ["qa", "question", "questions", "pyq", "pyqs", "answer", "answers", "important", "imp", "extract", "extracts"] },
@@ -2036,10 +2172,36 @@
       { type: "Visual Maps", words: ["visual", "map", "maps", "diagram", "mindmap"] }
     ];
 
+    function detectSubjectHypothesis(tokens) {
+      const counts = { english: 0, physics: 0, chemistry: 0, mathematics: 0, site: 0 };
+      for (const t of tokens) {
+        for (const [subj, set] of Object.entries(SUBJECT_SIGNALS)) {
+          if (set.has(t)) counts[subj] += 1;
+        }
+      }
+      let best = null;
+      let bestScore = 0;
+      for (const [subj, c] of Object.entries(counts)) {
+        if (c > bestScore) { best = subj; bestScore = c; }
+      }
+      return best;
+    }
+
+    function explainMatch(entry, queryPhrase, tokens) {
+      const reasons = [];
+      const matchTok = (s) => s && (s.includes(queryPhrase) || tokens.some((t) => t.length >= 3 && s.includes(t)));
+      if (matchTok(entry.nEntities)) reasons.push("character/author/concept entity");
+      if (matchTok(entry.nFormulas)) reasons.push("formula or key term");
+      if (matchTok(entry.nHeadings)) reasons.push("section heading");
+      if (matchTok(entry.nExcerpt)) reasons.push("page content");
+      if (!reasons.length && (matchTok(entry.nChapter) || matchTok(entry.nTitle))) reasons.push("chapter title");
+      return reasons.slice(0, 2).join(" & ") || "topic keywords";
+    }
+
     function routeQuery(rawQuery) {
       const nq = normStr(rawQuery);
       if (!nq || /^(hi|hello|hey|help|namaste|start|hii+)$/.test(nq)) {
-        return { kind: "greeting", items: [] };
+        return { kind: "greeting", items: [], isHelp: false };
       }
 
       const rawTokens = nq.split(" ").filter(Boolean);
@@ -2061,28 +2223,50 @@
       }
 
       if (!contentTokens.length && !targetType && !formulaBoost) {
-        return { kind: "greeting", items: [] };
+        return { kind: "greeting", items: [], isHelp: false };
       }
 
+      const isHelp = rawTokens.some((t) => ["bug", "broken", "issue", "report", "feedback", "support", "contact", "error"].includes(t));
+      const hypothesizedSubject = detectSubjectHypothesis(rawTokens);
       const list = loadSearchIndex();
       const queryPhrase = contentTokens.join(" ") || nq;
       const tokens = contentTokens.length ? contentTokens : rawTokens;
 
-      const ranked = list
+      // Stage 2: Deep content & entity scan across entire site
+      const scored = list
         .map((entry) => {
-          let s = scoreEntry(entry, queryPhrase, tokens);
-          if (s <= 0 && !targetType) return { entry, s: 0 };
+          let base = scoreEntry(entry, queryPhrase, tokens);
+          if (base <= 0 && !targetType) return { entry, base: 0, s: 0 };
+          let s = base;
           if (targetType && entry.resource_type === targetType) s += 75;
-          if (formulaBoost && (entry.resource_type === "Short Notes" || entry.resource_type === "Long Notes")) s += 35;
+          if (formulaBoost && (entry.resource_type === "Short Notes" || entry.resource_type === "Long Notes" || entry.pageType === "formula")) s += 35;
           if (!targetType && entry.resource_type === "Subject Hub" && contentTokens.length <= 2) s += 20;
-          return { entry, s };
+          if (hypothesizedSubject && entry.subject === hypothesizedSubject && base > 0) s += 22;
+          return { entry, base, s };
         })
         .filter((x) => x.s > 0)
-        .sort((a, b) => b.s - a.s)
-        .slice(0, 5)
-        .map((x) => x.entry);
+        .sort((a, b) => b.s - a.s);
 
-      return ranked.length ? { kind: "results", items: ranked, intent: targetType } : { kind: "no_match", items: [] };
+      // Stage 3: Check if hypothesized subject had strong matches; if not, note cross-subject fallback
+      const subjBest = hypothesizedSubject ? scored.find((x) => x.entry.subject === hypothesizedSubject && x.base >= 35) : null;
+      const top = scored.slice(0, 5);
+      const crossSubjectFallback = Boolean(hypothesizedSubject && !subjBest && top.length > 0 && top[0].entry.subject !== hypothesizedSubject);
+
+      const items = top.map((x) => ({
+        ...x.entry,
+        matchReason: explainMatch(x.entry, queryPhrase, tokens)
+      }));
+
+      return items.length
+        ? {
+            kind: "results",
+            items,
+            intent: targetType,
+            hypothesizedSubject,
+            crossSubjectFallback,
+            isHelp
+          }
+        : { kind: "no_match", items: [], hypothesizedSubject, crossSubjectFallback: false, isHelp };
     }
 
     function formatAiText(raw) {
@@ -2124,10 +2308,11 @@
       return '<div class="sn-ai-cards">' + items.map((item) => (
         `<a class="sn-ai-card" href="${toUrl(item.url)}">` +
           `<div class="sn-ai-card-meta">` +
-            (item.subject ? `<span class="sn-search-badge">${escHtml(item.subject)}</span>` : "") +
+            (item.subject ? `<span class="sn-search-badge">${escHtml(subjectLabel(item.subject))}</span>` : "") +
             (item.resource_type ? `<span class="sn-search-pill">${escHtml(item.resource_type)}</span>` : "") +
           `</div>` +
           `<strong>${escHtml(item.title)}</strong>` +
+          (item.matchReason ? `<small style="display:block;color:#94a3b8;font-size:11.5px;margin:2px 0 4px;">Matched in ${escHtml(item.matchReason)}</small>` : "") +
           `<span class="sn-ai-card-go">Open Page →</span>` +
         `</a>`
       )).join("") + '</div>';
@@ -2164,18 +2349,31 @@
       if (!q || busy) return;
       appendMsg("user", escHtml(q));
 
+      busy = true;
+      const typingEl = appendMsg("bot", '<div class="sn-ai-typing" aria-label="Shorveer AI is typing"><span></span><span></span><span></span></div>');
+
+      await ensureSearchIndex();
       const res = routeQuery(q);
       if (res.kind === "greeting") {
-        appendMsg(
-          "bot",
-          '<p>Ask me any Class 12 topic or chapter (e.g., <em>"Nernst equation"</em> or <em>"rattrap mcq"</em>), or jump to a subject hub:</p>' +
+        busy = false;
+        typingEl.innerHTML =
+          '<p>Ask me any Class 12 topic, character, formula, or chapter (e.g., <em>"who is M. Hamel"</em>, <em>"Nernst equation"</em>, or <em>"rattrap mcq"</em>), or jump to a subject hub:</p>' +
           '<div class="sn-ai-cards">' +
             `<a class="sn-ai-card" href="${toUrl("chemistry/index.html")}"><strong>Chemistry Hub</strong><span class="sn-ai-card-go">Open Page →</span></a>` +
             `<a class="sn-ai-card" href="${toUrl("physics/index.html")}"><strong>Physics Hub</strong><span class="sn-ai-card-go">Open Page →</span></a>` +
             `<a class="sn-ai-card" href="${toUrl("mathematics/index.html")}"><strong>Mathematics Hub</strong><span class="sn-ai-card-go">Open Page →</span></a>` +
             `<a class="sn-ai-card" href="${toUrl("english/index.html")}"><strong>English Core Hub</strong><span class="sn-ai-card-go">Open Page →</span></a>` +
-          '</div>'
-        );
+          '</div>';
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+        return;
+      }
+
+      if (res.isHelp) {
+        busy = false;
+        typingEl.innerHTML =
+          `<p>Need help or want to report a broken link, typo, or site issue? Use our <a href="${toUrl("ai-support.html")}" style="color:#DFB348;text-decoration:underline;font-weight:600;">AI Support &amp; Feedback</a> page or email <a href="mailto:${SUPPORT_EMAIL}" style="color:#DFB348;text-decoration:underline;font-weight:600;">${SUPPORT_EMAIL}</a>.</p>` +
+          renderCards(res.items.slice(0, 3));
+        msgsEl.scrollTop = msgsEl.scrollHeight;
         return;
       }
 
@@ -2183,13 +2381,15 @@
         title: item.title,
         subject: item.subject,
         chapter: item.chapter,
+        pageType: item.pageType,
         resource_type: item.resource_type,
         url: item.url,
-        description: item.description
+        description: item.description,
+        entities: item.entities || [],
+        formulasAndTerms: item.formulasAndTerms || [],
+        contentExcerpt: item.contentExcerpt || "",
+        matchReason: item.matchReason || ""
       }));
-
-      busy = true;
-      const typingEl = appendMsg("bot", '<div class="sn-ai-typing" aria-label="Shorveer AI is typing"><span></span><span></span><span></span></div>');
 
       try {
         const ctrl = new AbortController();
@@ -2197,7 +2397,14 @@
         const resp = await fetch(SHORVEER_AI_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: q, siteContext }),
+          body: JSON.stringify({
+            message: q,
+            siteContext,
+            matchingMeta: {
+              hypothesizedSubject: res.hypothesizedSubject || null,
+              crossSubjectFallback: Boolean(res.crossSubjectFallback)
+            }
+          }),
           signal: ctrl.signal
         });
         clearTimeout(timer);
@@ -2211,16 +2418,21 @@
         }
         const replyText = data.reply || data.answer || data.response || data.message || "";
         const linkItems = Array.isArray(data.links) && data.links.length ? data.links.slice(0, 3) : res.items.slice(0, 3);
-        typingEl.innerHTML = (replyText ? formatAiText(replyText) : "<p>Here are the best matching study pages:</p>") + renderCards(linkItems);
+        const fallbackBanner = res.crossSubjectFallback && linkItems.length
+          ? `<p style="font-size:12.5px;color:#DFB348;">Matched across <strong>${escHtml(subjectLabel(linkItems[0].subject))}</strong> (${escHtml(linkItems[0].matchReason || "content match")}):</p>`
+          : "";
+        typingEl.innerHTML = fallbackBanner + (replyText ? formatAiText(replyText) : "<p>Here are the best matching study pages:</p>") + renderCards(linkItems);
       } catch (err) {
         console.warn("Shorveer AI Worker error:", err);
         const top3 = res.items.slice(0, 3);
         if (top3.length) {
+          const first = top3[0];
+          const whereWhy = `Found in <strong>${escHtml(subjectLabel(first.subject))}</strong> → <em>${escHtml(first.chapter || first.title)}</em> (matched in ${escHtml(first.matchReason || "page content")}).`;
           typingEl.innerHTML =
-            "<p>Could not reach the live AI server right now. Please try again in a moment, or open a matching Shorveer Notes page below:</p>" +
+            `<p>Could not reach the live AI server right now, so here is the exact content match: ${whereWhy}</p>` +
             renderCards(top3);
         } else {
-          typingEl.innerHTML = `<p>Could not reach the live AI server right now. Please check your connection and try again, or visit <a href="${toUrl("ai-support.html")}" style="color:#DFB348;font-weight:600;">AI Support</a>.</p>`;
+          typingEl.innerHTML = `<p>Could not reach the live AI server right now and no exact page matched. Please try another term or visit <a href="${toUrl("ai-support.html")}" style="color:#DFB348;font-weight:600;">AI Support</a> (<a href="mailto:${SUPPORT_EMAIL}" style="color:#DFB348;">${SUPPORT_EMAIL}</a>).</p>`;
         }
       } finally {
         busy = false;
@@ -2281,7 +2493,10 @@
       if (!drawer) buildDrawer();
       const willOpen = !drawer.classList.contains("open");
       drawer.classList.toggle("open", willOpen);
-      if (willOpen && inputEl) setTimeout(() => inputEl.focus(), 40);
+      if (willOpen) {
+        ensureSearchIndex();
+        if (inputEl) setTimeout(() => inputEl.focus(), 40);
+      }
     });
   }
 

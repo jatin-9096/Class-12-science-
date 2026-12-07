@@ -193,7 +193,100 @@
     <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
   </div>
 
-<div class="storage-msg" id="storageMsg" aria-live="polite"></div>
+  <main id="main" class="container" style="padding-bottom: 64px;">
+    <section class="policy-hero">
+      <span class="policy-badge">Transparency &amp; Browser Storage</span>
+      <h1>Cookies &amp; <em>Storage Policy</em></h1>
+      <p>
+        Shorveer Notes keeps your Class 12 study experience fast, distraction-free, and personalized without requiring an account or login. Here is an exact breakdown of what we store in your browser and how consent works.
+      </p>
+      <div class="policy-meta">
+        <span>Applies to <strong>shorveernotes.website</strong></span>
+        <span>·</span>
+        <span>Support: <a href="mailto:support.shorveernotes@gmail.com" style="color:var(--rust);text-decoration:underline;">support.shorveernotes@gmail.com</a></span>
+      </div>
+    </section>
+
+    <div class="topics-grid" style="display:grid; gap:20px;">
+
+      <!-- Section 1 -->
+      <article class="topic-card">
+        <span class="policy-badge">01 · Essential Local Preferences</span>
+        <h2>What We Save in Your Browser</h2>
+        <p>
+          We use your browser's <code>localStorage</code> (with safe fallback to <code>sessionStorage</code> and a minimal first-party cookie for consent state) solely to remember your interface preferences across pages:
+        </p>
+        <div class="sn-table-wrap">
+          <table class="sn-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Storage Type</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>shorveer-theme-name</code></td>
+                <td><code>localStorage</code></td>
+                <td>Keeps your selected visual theme (e.g., Notebook, Chalkboard, Blueprint, Dracula) synced across every page.</td>
+              </tr>
+              <tr>
+                <td><code>shorveer-motion</code></td>
+                <td><code>localStorage</code></td>
+                <td>Remembers whether you turned the 3D background motion ON or OFF.</td>
+              </tr>
+              <tr>
+                <td><code>shorveer-cookie-consent</code> / <code>shorveer_cookie_consent</code></td>
+                <td><code>localStorage</code> &amp; Cookie</td>
+                <td>Saves your cookie notice choice (<code>accepted</code> or <code>dismissed</code>) so the popup stays closed across reloads.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Section 2 -->
+      <article class="topic-card">
+        <span class="policy-badge">02 · Search &amp; Shorveer Assistant</span>
+        <h2>Fast On-Demand Search &amp; AI Tutor</h2>
+        <p>
+          To keep initial page loads fast, Shorveer Notes lazy-loads its local chapter and topic index only when you open the site search (<code>Ctrl+K</code>) or the <strong>Shorveer AI</strong> assistant. Local search runs entirely inside your browser.
+        </p>
+        <p style="margin-top:10px;">
+          When you send a study question to <strong>Shorveer AI Tutor</strong>, your query and matched chapter context are sent to our Cloudflare Workers AI endpoint to generate an explanation. We do not build personal advertising profiles from your study queries.
+        </p>
+      </article>
+
+      <!-- Section 3 -->
+      <article class="topic-card">
+        <span class="policy-badge">03 · Google AdSense &amp; Third-Party Cookies</span>
+        <h2>Keeping Study Notes 100% Free</h2>
+        <p>
+          Shorveer Notes is a free educational portal supported by Google AdSense (publisher ID <code>ca-pub-9688496231973353</code>). Google and its advertising partners may use cookies or local storage to serve, personalize, and measure ads and prevent invalid traffic.
+        </p>
+        <p style="margin-top:10px;">
+          You can manage ad personalization anytime through <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" style="color:var(--rust);text-decoration:underline;">Google Ad Settings</a> or read our <a href="privacy.html" style="color:var(--rust);text-decoration:underline;">Privacy Policy</a> for full details.
+        </p>
+      </article>
+
+      <!-- Section 4 -->
+      <article class="topic-card">
+        <span class="policy-badge">04 · Your Controls</span>
+        <h2>Manage Consent &amp; Clear Stored Data</h2>
+        <p>
+          You have full control over your browser preferences. Inspect your current saved state below, reopen the cookie notice, or clear all local preferences with one click.
+        </p>
+        <div class="storage-box">
+          <div class="storage-status" id="storageStatus">
+            Checking browser storage...
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-light" id="reopenCookieBtn">Reopen Cookie Notice</button>
+            <button type="button" class="btn btn-dark" id="clearStorageBtn">Clear Local Preferences</button>
+          </div>
+        </div>
+        <div class="storage-msg" id="storageMsg" aria-live="polite"></div>
       </article>
 
       <!-- Section 5 -->
@@ -204,7 +297,7 @@
           If new interactive study tools (like saved quiz bookmarks or progress trackers) are added to Shorveer Notes in the future, this page will be updated to list them clearly.
         </p>
         <p style="margin-top:10px;">
-          Have questions about how the site works? Visit the <a href="about.html" style="color:var(--rust); text-decoration:underline;">About Shorveer</a> page or check our <a href="privacy.html" style="color:var(--rust); text-decoration:underline;">Privacy Policy</a>.
+          Have questions or want to report a cookie/UI issue? Email <a href="mailto:support.shorveernotes@gmail.com" style="color:var(--rust);text-decoration:underline;">support.shorveernotes@gmail.com</a>, visit <a href="ai-support.html" style="color:var(--rust);text-decoration:underline;">AI Support</a>, or check our <a href="privacy.html" style="color:var(--rust);text-decoration:underline;">Privacy Policy</a>.
         </p>
       </article>
 
@@ -279,27 +372,77 @@
     </div>
   </div>
 
+  <!-- ============ COOKIE ============ -->
+  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
+    <div class="cookie-header">
+      <h3>Before you go — a quick note</h3>
+    </div>
+    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
+    <div class="cookie-actions">
+      <a class="cookie-policy" href="cookies.html">Read more</a>
+      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
+    </div>
+  </aside>
+
   <!-- ============ SCRIPT ============ -->
   <script>
-    const store = {
-      get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-      set(k, v) { try { localStorage.setItem(k, v); } catch {} },
-      clear() { try { localStorage.clear(); } catch {} }
-    };
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+      const statusEl = document.getElementById("storageStatus");
+      const msgEl = document.getElementById("storageMsg");
+      const clearBtn = document.getElementById("clearStorageBtn");
+      const reopenBtn = document.getElementById("reopenCookieBtn");
 
-    /* Clear Storage Button */
-    document.getElementById("clearStorageBtn").addEventListener("click", () => {
-      store.clear();
-      applyTheme("notebook", false);
-      storageMsg.textContent = "All Shorveer Notes local preferences have been cleared.";
+      function refreshStatus() {
+        if (!statusEl) return;
+        let theme = "notebook";
+        let motion = "on";
+        let consent = "Not set yet";
+        try { theme = localStorage.getItem("shorveer-theme-name") || "notebook"; } catch {}
+        try { motion = localStorage.getItem("shorveer-motion") || "on"; } catch {}
+        if (window.ShorveerCookieConsent) {
+          consent = window.ShorveerCookieConsent.getStatus() || "Not set yet";
+        } else {
+          try { consent = localStorage.getItem("shorveer-cookie-consent") || "Not set yet"; } catch {}
+        }
+        statusEl.innerHTML =
+          "<strong>Theme:</strong> " + theme +
+          " &nbsp;·&nbsp; <strong>3D Motion:</strong> " + motion +
+          " &nbsp;·&nbsp; <strong>Cookie Notice:</strong> " + consent;
+      }
+
+      refreshStatus();
+
+      if (reopenBtn) {
+        reopenBtn.addEventListener("click", () => {
+          if (window.ShorveerCookieConsent) {
+            window.ShorveerCookieConsent.open();
+          }
+          if (msgEl) msgEl.textContent = "Cookie notice reopened at the bottom-left.";
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          try { localStorage.clear(); } catch {}
+          try { sessionStorage.clear(); } catch {}
+          try { document.cookie = "shorveer_cookie_consent=; path=/; max-age=0; SameSite=Lax"; } catch {}
+          document.documentElement.setAttribute("data-theme", "notebook");
+          refreshStatus();
+          if (msgEl) msgEl.textContent = "All Shorveer Notes local preferences have been cleared.";
+        });
+      }
+
+      const acceptBtn = document.getElementById("acceptCookies");
+      if (acceptBtn) {
+        acceptBtn.addEventListener("click", () => setTimeout(refreshStatus, 50));
+      }
     });
-
-    </script>
+  </script>
 
   <script src="assets/bg-engine.js" defer></script>
-  <script src="assets/search-index.js" defer></script>
   <script src="assets/app.js" defer></script>
 </body>
 </html>

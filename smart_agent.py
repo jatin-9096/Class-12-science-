@@ -314,7 +314,6 @@ def render_cookie(prefix: str) -> str:
 def render_scripts(prefix: str) -> str:
     return (
         f'  <script src="{prefix}assets/bg-engine.js" defer></script>\n'
-        f'  <script src="{prefix}assets/search-index.js" defer></script>\n'
         f'  <script src="{prefix}assets/app.js" defer></script>'
     )
 
