@@ -2377,7 +2377,7 @@
         return;
       }
 
-      const siteContext = res.items.map((item) => ({
+      const siteContext = res.items.slice(0, 3).map((item) => ({
         title: item.title,
         subject: item.subject,
         chapter: item.chapter,
@@ -2385,9 +2385,9 @@
         resource_type: item.resource_type,
         url: item.url,
         description: item.description,
-        entities: item.entities || [],
-        formulasAndTerms: item.formulasAndTerms || [],
-        contentExcerpt: item.contentExcerpt || "",
+        entities: (item.entities || []).slice(0, 10),
+        formulasAndTerms: (item.formulasAndTerms || []).slice(0, 8),
+        contentExcerpt: String(item.contentExcerpt || "").slice(0, 320),
         matchReason: item.matchReason || ""
       }));
 

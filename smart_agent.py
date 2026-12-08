@@ -499,7 +499,8 @@ def audit_site() -> int:
             if self.in_footer:
                 self.footer_text.append(data)
 
-    html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+    ignore_parts = {".git", "node_modules", "dist", "build", "packaging", "__pycache__"}
+    html_files = sorted(p for p in ROOT.rglob("*.html") if not any(part in ignore_parts for part in p.parts))
     broken = []
     bad_footer = []
     dup_header = []
