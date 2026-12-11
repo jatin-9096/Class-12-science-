@@ -23,9 +23,11 @@ button,input,textarea{font:inherit}button{color:inherit}a{color:inherit;text-dec
 .accent{color:var(--accent)}
 
 /* BACKGROUND */
-.stage-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("https://www.draftly.space/preset-sites/kai-moreno/media/hero-still.jpg") center/cover no-repeat,var(--bg)}
-.stage-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(5,5,5,.48),rgba(5,5,5,.86) 65%,var(--bg)),linear-gradient(180deg,rgba(5,5,5,.55),rgba(5,5,5,.82) 60%,var(--bg))}
+.stage-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background:url("https://www.draftly.space/preset-sites/kai-moreno/media/hero-still.jpg") center/cover no-repeat,var(--bg)}
+.stage-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(5,5,5,.24),rgba(5,5,5,.64) 68%,var(--bg)),linear-gradient(180deg,rgba(5,5,5,.28),rgba(5,5,5,.62) 60%,var(--bg))}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.7}
+.sn-watermark{position:fixed;inset:0;z-index:2;pointer-events:none;user-select:none;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,9vw,7.2rem);letter-spacing:.14em;text-transform:uppercase;color:rgba(198,255,61,.045);transform:rotate(-14deg);white-space:nowrap;overflow:hidden}
+html.embed-mode .sn-watermark{display:none!important}
 
 /* HEADER */
 header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
@@ -201,6 +203,7 @@ if(new URLSearchParams(location.search).get("embed")==="1"){document.documentEle
 
 <div class="stage-bg" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div class="sn-watermark" aria-hidden="true">SHORVEERNOTES</div>
 
 <header>
   <div class="wrap">
@@ -242,7 +245,7 @@ if(new URLSearchParams(location.search).get("embed")==="1"){document.documentEle
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </button>
     </form>
-    <div class="chat-note">Note: Human errors can occur — verify key formulas &amp; derivations with NCERT/CBSE. Read our <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</div>
+    <div class="chat-note">Note: AI mistakes or human errors can occur — verify formulas, derivations &amp; facts with NCERT/CBSE. Read our <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</div>
   </section>
 
   <section class="filters" aria-label="Subject and suggested questions">
@@ -294,10 +297,12 @@ if(new URLSearchParams(location.search).get("embed")==="1"){document.documentEle
         </ul>
       </div>
       <div>
-        <div class="sn-footer-title">Support</div>
+        <div class="sn-footer-title">Support &amp; Legal</div>
         <ul class="sn-footer-list">
           <li><a href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a></li>
           <li><a href="contact.html">Send Feedback</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
         </ul>
       </div>
     </div>
