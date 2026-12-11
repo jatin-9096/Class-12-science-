@@ -91,13 +91,19 @@ export default {
       return jsonResponse({ error: "Missing message." }, 400, origin);
     }
 
-    // Reject @cf/ model strings; enforce Groq-compatible model
-    const requestedModel = typeof body.model === "string" ? body.model.trim() : "";
-    const model = requestedModel && !requestedModel.startsWith("@cf/") ? requestedModel : DEFAULT_MODEL;
+    // Enforce Groq-compatible model (allowlist llama-3.1-8b-instant)
+    const model = DEFAULT_MODEL;
 
     const customSystem = typeof body.system === "string" && body.system.trim()
       ? `${SYSTEM_IDENTITY}\n\n${body.system.trim()}`
       : SYSTEM_IDENTITY;
+
+    const pageNote = body.pageContext && typeof body.pageContext === "object" && (body.pageContext.text || body.pageContext.title)
+      ? `\n\nCurrently open page on shorveernotes.website (prioritize this if the question relates to it):\n` +
+        `Title: ${String(body.pageContext.title || "").slice(0, 140)}\n` +
+        `URL: https://shorveernotes.website/${String(body.pageContext.url || "").replace(/^\/+/, "")}\n` +
+        `Excerpt: ${String(body.pageContext.text || "").slice(0, 1500)}`
+      : "";
 
     const contextNote = Array.isArray(body.siteContext) && body.siteContext.length
       ? "\n\nVerified matching pages from shorveernotes.website:\n" +
@@ -106,7 +112,7 @@ export default {
         ).join("\n")
       : "";
 
-    const messages = [{ role: "system", content: customSystem + contextNote }];
+    const messages = [{ role: "system", content: customSystem + pageNote + contextNote }];
 
     if (Array.isArray(body.messages) && body.messages.length) {
       for (const m of body.messages.slice(-8)) {
