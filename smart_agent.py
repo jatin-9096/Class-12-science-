@@ -245,7 +245,23 @@ def render_search_layer() -> str:
 
 
 def render_footer(prefix: str) -> str:
-    return f"""  <footer class="sn-clean-footer">
+    return f"""  <section class="sn-alerts-bar" id="snAlertsBar" aria-label="Study updates and browser push alerts">
+    <div class="container sn-alerts-inner">
+      <div class="sn-alerts-copy">
+        <span class="sn-alerts-badge">Study Alerts</span>
+        <h3>Get new Class 12 notes, PYQs &amp; exam updates</h3>
+      </div>
+      <form class="sn-alerts-form" id="snAlertForm" novalidate>
+        <label class="sr-only" for="snAlertEmail">Email address</label>
+        <input id="snAlertEmail" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email for updates..." required>
+        <button type="submit" class="sn-alert-sub-btn" id="snAlertSubBtn">Subscribe</button>
+        <button type="button" class="sn-alert-push-btn" id="snPushBtn">Push Alerts</button>
+      </form>
+    </div>
+    <div class="container"><p class="sn-alerts-status" id="snAlertStatus" aria-live="polite"></p></div>
+  </section>
+
+  <footer class="sn-clean-footer">
     <div class="container sn-f-wrap">
       <div class="sn-f-grid">
         <div class="sn-f-col brand-col">
@@ -315,7 +331,8 @@ def render_scripts(prefix: str) -> str:
     return (
         f'  <script src="{prefix}assets/bg-engine.js" defer></script>\n'
         f'  <script src="{prefix}assets/app.js" defer></script>\n'
-        f'  <script src="{prefix}assets/offline-sync.js" defer></script>'
+        f'  <script src="{prefix}assets/offline-sync.js" defer></script>\n'
+        f'  <script src="{prefix}assets/alerts-subscribe.js" defer></script>'
     )
 
 

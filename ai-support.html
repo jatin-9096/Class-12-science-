@@ -1,347 +1,770 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="notebook" data-subject="general" data-chapter="ai-support">
+<html lang="en">
 <head>
-<!-- Google tag (gtag.js / GTM) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJBBQKTH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Report inaccurate Shorveer AI Tutor answers, missing chapter links, website bugs, or submit Class 12 doubts with screenshot and video uploads.">
-  <meta name="author" content="Jatin Sandilya">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="https://shorveernotes.website/ai-support.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="AI Support, Bug Report &amp; Doubt Desk | Shorveer Notes">
-  <meta property="og:description" content="Report inaccurate Shorveer AI Tutor answers, missing chapter links, website bugs, or submit Class 12 doubts with screenshot and video uploads.">
-  <meta property="og:site_name" content="Shorveer Notes">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
-  <meta property="og:url" content="https://shorveernotes.website/ai-support.html">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    document.documentElement.classList.add('js');
-    try {
-      var t = localStorage.getItem('shorveer-theme-name');
-      if (t) document.documentElement.setAttribute('data-theme', t);
-      var m = localStorage.getItem('shorveer-3d-motion');
-      if (m) document.documentElement.setAttribute('data-motion', m);
-    } catch (e) {}
-  </script>
-  <title>AI Support, Bug Report &amp; Doubt Desk | Shorveer Notes</title>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
-       crossorigin="anonymous"></script>
-  <link rel="manifest" href="manifest.webmanifest">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Shorveer AI — Your Class 12 CBSE Science study assistant.">
+<title>Shorveer AI — Class 12 Science Assistant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23050505'/%3E%3Ccircle cx='5' cy='5' r='3' fill='%23C6FF3D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--graphite:#141517;--fg:#EDEFF2;--chrome:#C9CDD2;--accent:#C6FF3D;--line:rgba(237,239,242,.14);--muted:rgba(237,239,242,.58);--font-display:'Syne','Inter',sans-serif;--font-text:'Inter',sans-serif;--font-mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--font-text);display:flex;flex-direction:column;overflow-x:hidden;position:relative}
+button,input,textarea{font:inherit}button{color:inherit}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.mono{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--chrome)}
+.accent{color:var(--accent)}
+
+/* BACKGROUND */
+.stage-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("https://www.draftly.space/preset-sites/kai-moreno/media/hero-still.jpg") center/cover no-repeat,var(--bg)}
+.stage-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(5,5,5,.48),rgba(5,5,5,.86) 65%,var(--bg)),linear-gradient(180deg,rgba(5,5,5,.55),rgba(5,5,5,.82) 60%,var(--bg))}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.7}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1280px;margin:auto;padding:0 clamp(18px,4vw,48px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:15px}
+.logo{font-family:var(--font-display);font-weight:800;letter-spacing:.04em;font-size:1.05rem;transition:color .25s}
+.logo:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-link{font-size:.88rem;color:var(--chrome);transition:color .2s}.nav-link:hover{color:var(--accent)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 19px;border-radius:999px;border:1px solid var(--line);background:rgba(20,21,23,.8);color:var(--fg);font-size:.87rem;font-weight:500;cursor:pointer;transition:transform .2s,border-color .2s,background .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.pill{background:var(--accent);color:#050505;border-color:var(--accent);font-weight:600}.btn.pill:hover{background:#d5ff70}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+@property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes beam-spin{to{--beam-angle:360deg}}
+.btn.beam{position:relative;isolation:isolate;overflow:hidden;border:0;background:transparent;color:var(--fg);padding:0 23px;box-shadow:0 0 20px -5px rgba(198,255,61,.35)}
+.btn.beam::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:conic-gradient(from var(--beam-angle),transparent 0%,var(--accent) 40%,white 50%,transparent 60%,transparent 100%);animation:beam-spin 2s linear infinite}
+.btn.beam::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:inherit;background:#0a0a0b}
+.btn.beam:hover{color:var(--accent);transform:translateY(-2px)}
+.btn.beam:disabled::before{animation-play-state:paused}
+
+/* MAIN */
+main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:22px;max-width:1020px;width:100%;margin:auto;padding:clamp(25px,4vh,44px) clamp(16px,4vw,32px) 34px}
+.hero-head{animation:hero-enter .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hero-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-head h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.1rem,5.2vw,3.9rem);line-height:1.06;letter-spacing:-.04em;margin-top:11px}
+.hero-sub{color:var(--chrome);max-width:590px;margin-top:13px;font-size:.94rem;line-height:1.75}
+
+/* CHAT SHELL (taller + expandable) */
+.chat-shell{min-height:480px;height:68dvh;max-height:720px;display:flex;flex-direction:column;background:rgba(16,17,19,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 24px 65px rgba(0,0,0,.6);animation:chat-enter .9s .1s both;transition:height .35s cubic-bezier(.2,.8,.2,1),max-height .35s}
+.chat-shell.expanded{height:86dvh;max-height:none}
+@keyframes chat-enter{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
+.chat-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);background:rgba(5,5,5,.5)}
+.bar-right{display:flex;align-items:center;gap:12px}
+.status-dot{display:inline-flex;align-items:center;gap:9px}
+.status-dot::before{content:"";width:7px;height:7px;flex-shrink:0;border-radius:50%;background:var(--accent);box-shadow:0 0 11px var(--accent);animation:status-pulse 2s infinite}
+@keyframes status-pulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--accent)}50%{opacity:.55;box-shadow:0 0 2px var(--accent)}}
+.status-dot.busy::before{background:#ffca55;box-shadow:0 0 10px #ffca55}
+.status-dot.error::before{background:#ff6565;box-shadow:0 0 10px #ff6565}
+.expand-btn{background:none;border:1px solid var(--line);border-radius:999px;color:var(--chrome);font:500 .7rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;cursor:pointer;transition:border-color .2s,color .2s}
+.expand-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* MESSAGES (more readable) */
+.messages{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:24px;display:flex;flex-direction:column;gap:18px;scrollbar-width:thin;scrollbar-color:rgba(198,255,61,.3) transparent}
+.messages::-webkit-scrollbar{width:5px}.messages::-webkit-scrollbar-thumb{background:rgba(198,255,61,.3);border-radius:10px}
+.msg{position:relative;max-width:85%;padding:16px 20px;border-radius:12px;line-height:1.9;font-size:.96rem;white-space:pre-wrap;overflow-wrap:anywhere;animation:message-enter .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes message-enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start;background:rgba(27,28,30,.94);border:1px solid var(--line);color:var(--fg);border-bottom-left-radius:3px}
+.msg.user{align-self:flex-end;background:rgba(198,255,61,.12);border:1px solid rgba(198,255,61,.35);color:var(--fg);border-bottom-right-radius:3px}
+.msg-tag{display:block;margin-bottom:7px;font-family:var(--font-mono);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--chrome)}
+.msg.user .msg-tag{color:var(--accent)}
+.msg-content{display:block}
+.msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);white-space:normal}
+.act{background:none;border:1px solid var(--line);border-radius:999px;color:var(--chrome);font:500 .7rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
+.act:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.act.done{border-color:var(--accent);color:var(--accent)}
+
+/* TYPING */
+.typing-row{display:flex;align-items:center;gap:5px;min-height:24px;padding:4px 0}
+.typing-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:typing-bounce .85s infinite ease-in-out}
+.typing-dot:nth-child(2){animation-delay:.15s}.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes typing-bounce{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-7px);opacity:1}}
+.typing-cursor::after{content:"";display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:cursor-blink .75s steps(2,start) infinite}
+@keyframes cursor-blink{to{visibility:hidden}}
+
+/* COMPOSER */
+.composer{display:flex;align-items:flex-end;gap:10px;padding:13px 15px;border-top:1px solid var(--line);background:rgba(5,5,5,.68)}
+.composer textarea{flex:1;min-width:0;min-height:44px;max-height:120px;resize:none;background:var(--graphite);border:1px solid var(--line);border-radius:15px;color:var(--fg);font-size:.93rem;padding:11px 16px;outline:none;line-height:1.5;transition:border-color .2s,background .2s}
+.composer textarea:focus{border-color:var(--accent);background:#191a1c}
+.composer textarea::placeholder{color:var(--muted)}
+.composer textarea.nudge{border-color:var(--accent);animation:nudge .4s}
+@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* SUBJECT FILTER + QUICK PROMPTS */
+.filters{display:grid;gap:12px}
+.subjects{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.subjects::-webkit-scrollbar{display:none}
+.sub{flex-shrink:0;background:rgba(20,21,23,.8);border:1px solid var(--line);border-radius:999px;color:var(--chrome);font:500 .8rem var(--font-text);padding:8px 17px;cursor:pointer;transition:all .2s}
+.sub:hover{border-color:var(--accent);color:var(--accent)}
+.sub[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#050505;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:rgba(20,21,23,.8);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;color:var(--chrome);font-size:.81rem;padding:8px 15px;cursor:pointer;transition:border-color .2s,color .2s,transform .2s,background .2s;animation:message-enter .3s both}
+.chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);background:rgba(198,255,61,.06)}
+.chip:active{transform:scale(.97)}
+
+/* EXAM REVISION STARTERS */
+.starters{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(16,17,19,.7);backdrop-filter:blur(14px)}
+.starters h2{font:700 1.05rem var(--font-display);letter-spacing:-.01em;margin:6px 0 4px}
+.starters p.note{color:var(--muted);font-size:.84rem}
+.starter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.starter{text-align:left;background:var(--graphite);border:1px solid var(--line);border-radius:11px;padding:13px 14px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.starter:hover{border-color:var(--accent);transform:translateY(-2px);background:rgba(198,255,61,.05)}
+.starter b{display:block;font:600 .88rem var(--font-text);color:var(--fg)}
+.starter span{display:block;margin-top:3px;font-size:.74rem;color:var(--muted);line-height:1.45}
+
+/* FOOTER */
+.sn-footer{position:relative;z-index:5;border-top:1px solid rgba(237,239,242,.14);background:rgba(5,5,5,.88);backdrop-filter:blur(14px);color:#C9CDD2;font-family:'Inter',system-ui,sans-serif;padding:40px 20px 28px}
+.sn-footer-wrap{max-width:1280px;margin:0 auto}
+.sn-footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;padding-bottom:28px;border-bottom:1px solid rgba(237,239,242,.12)}
+.sn-footer-brand{font-family:'Syne','Inter',sans-serif;font-weight:800;font-size:1.1rem;color:#EDEFF2;letter-spacing:.04em;text-decoration:none;display:inline-block;margin-bottom:10px}
+.sn-footer-copy{font-size:.88rem;line-height:1.65;max-width:320px}
+.sn-footer-title{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#C6FF3D;margin-bottom:12px}
+.sn-footer-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.88rem}
+.sn-footer-list a{color:#C9CDD2;text-decoration:none;transition:color .2s}.sn-footer-list a:hover{color:#C6FF3D}
+.sn-footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:18px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.05em}
+
+/* MOBILE */
+@media(max-width:820px){.starter-grid{grid-template-columns:1fr 1fr}.sn-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+  header .wrap{min-height:62px}.nav-link{display:none}
+  main{gap:18px;padding-top:25px}
+  .hero-head h1{font-size:clamp(2rem,9vw,3rem)}.hero-sub{font-size:.87rem}
+  .chat-shell{min-height:460px;height:72dvh;border-radius:13px}.chat-shell.expanded{height:88dvh}
+  .messages{padding:15px;gap:14px}
+  .msg{max-width:95%;font-size:.92rem;padding:14px 15px}
+  .composer{padding:10px;gap:7px}.composer textarea{font-size:16px;padding:11px 13px}
+  .btn.beam{padding:0 17px;min-height:43px}
+  .chip{font-size:.75rem;padding:7px 11px}
+}
+@media(max-width:520px){.sn-footer-grid{grid-template-columns:1fr}.starter-grid{grid-template-columns:1fr}}
+@media(max-width:380px){.logo{font-size:.9rem}.btn.pill{padding:0 12px;font-size:.77rem}.chat-bar{padding:10px 13px}.msg{max-width:98%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="index.html" aria-label="Shorveer Notes home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
-        <span class="brand-name">Shorveer<em>Notes</em></span>
-      </a>
+<div class="stage-bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="physics/index.html">Physics</a>
-        <a href="chemistry/index.html">Chemistry</a>
-        <a href="mathematics/index.html">Maths</a>
-        <a href="english/index.html">English</a>
-        <a href="about.html">About</a>
-      </div>
-
-      <div class="nav-actions">
-        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
-          </svg>
-        </button>
-
-        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
-          <span class="motion-dot" aria-hidden="true"></span>
-          <span class="motion-label">3D: ON</span>
-        </button>
-
-        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
-          <span class="palette-dot" aria-hidden="true"></span>
-        </button>
-
-        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-            <path d="M3 6h18M3 12h18M3 18h18"/>
-          </svg>
-        </button>
-      </div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">SHORVEERNOTES</a>
+    <nav class="nav-right" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <button class="btn pill" type="button" id="new-chat-btn"><span>↻</span> New chat</button>
     </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">Home</a>
-      <a href="physics/index.html">Physics Hub</a>
-      <a href="chemistry/index.html">Chemistry Hub</a>
-      <a href="mathematics/index.html">Mathematics Hub</a>
-      <a href="english/index.html">English Hub</a>
-      <a href="exam-info.html">Exam Info</a>
-      <a href="about.html">About Shorveer</a>
-      <a href="contact.html">Contact &amp; Report</a>
-      <a href="privacy.html">Privacy Policy</a>
-    </div>
-  </header>
-
-  <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
-    <h4>Pick a look (9 Themes)</h4>
-    <div class="theme-grid">
-      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
-        <b>Notebook</b>
-        <small>Warm paper, classic</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
-        <b>Chalkboard</b>
-        <small>Dark green, chalk</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
-        <b>Blueprint</b>
-        <small>Navy, technical</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
-        <b>Sunset</b>
-        <small>Plum, warm glow</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
-        <b>Emerald</b>
-        <small>Botanical dark</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
-        <b>Cyberpunk</b>
-        <small>Neon cyan & pink</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
-        <b>Minimal</b>
-        <small>Clean slate light</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
-        <b>Dracula</b>
-        <small>Midnight indigo</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
-        <b>Solarized</b>
-        <small>Warm study paper</small>
-      </button>
-    </div>
-    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
   </div>
+</header>
 
-  <main id="main" class="container">
-    <section class="ch-hero">
-      <div class="kicker" style="margin-bottom:6px;">
-        <span class="dot"></span>
-        <span>Shorveer AI Support · Feedback &amp; Doubt Desk</span>
-      </div>
-      <h1>Shorveer AI <em>Support &amp; Feedback</em></h1>
-      <p class="ch-hero-desc">Help us keep Shorveer AI Tutor accurate—report errors, missing chapters, or submit tough Class 12 doubts with screenshots or short videos.</p>
-      <nav class="ch-subpages" aria-label="Chapter resources">
-        <a class="ch-pill active-pill" href="ai-support.html">AI Support Form</a>
-        <a class="ch-pill" href="contact.html">General Contact</a>
-        <a class="ch-pill" href="index.html">Back to Home</a>
-      </nav>
-    </section>
+<main>
+  <section class="hero-head">
+    <p class="mono">SHORVEER AI <span class="accent">/</span> CLASS 12 SCIENCE <span class="accent">/</span> LIVE TUTOR</p>
+    <h1>Answers that<br><span class="accent">feel clear.</span></h1>
+    <p class="hero-sub">Ask Physics derivations, Chemistry reactions, Maths formulas, or English summaries — your personal Class 12 study assistant.</p>
+  </section>
 
-<div class="chap-wrap">
-      <div class="disclaimer-box">
-        <strong>Shorveer AI Support &amp; Doubt Desk:</strong> Spotted an inaccurate AI explanation, a broken link, or a tough Class 12 board question? Submit your report below—you can attach screenshots or short screen recordings directly.
-      </div>
-
-      <article class="topic-card">
-        <h2>AI Feedback, Bug Report &amp; Doubt Submission Form</h2>
-        <p>Submissions are routed directly to <strong>support.shorveernotes@gmail.com</strong> so our team can verify formulas, fix links, and improve Shorveer AI Tutor.</p>
-
-        <form class="sn-form" id="aiSupportForm" action="https://formsubmit.co/support.shorveernotes@gmail.com" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="Shorveer AI Support / Doubt Report">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-
-          <div class="sn-form-row">
-            <div class="sn-field">
-              <label for="studentName">Student Name</label>
-              <input id="studentName" name="student_name" type="text" placeholder="e.g., Aarav Sharma" required>
-            </div>
-            <div class="sn-field">
-              <label for="studentEmail">Email Address</label>
-              <input id="studentEmail" name="email" type="email" placeholder="e.g., aarav@example.com" required>
-            </div>
-          </div>
-
-          <div class="sn-form-row">
-            <div class="sn-field">
-              <label for="issueType">Issue Type</label>
-              <select id="issueType" name="issue_type" required>
-                <option value="Wrong AI Answer">Wrong AI Answer</option>
-                <option value="Chapter / Link Missing">Chapter / Link Missing</option>
-                <option value="Website Bug">Website Bug</option>
-                <option value="Doubt / Question Submission">Doubt / Question Submission</option>
-              </select>
-            </div>
-            <div class="sn-field">
-              <label for="chapterRef">Subject / Chapter Reference (Optional)</label>
-              <input id="chapterRef" name="chapter_reference" type="text" placeholder="e.g., Chemistry Ch 02 — Nernst Equation">
-            </div>
-          </div>
-
-          <div class="sn-field">
-            <label for="issueDetails">Detailed Description</label>
-            <textarea id="issueDetails" name="description" rows="5" placeholder="Describe the AI response, missing link, bug, or paste your Class 12 doubt here..." required></textarea>
-          </div>
-
-          <div class="sn-field">
-            <label for="mediaUpload">Photo / Screenshot or Short Video Upload (Optional)</label>
-            <input id="mediaUpload" name="attachment" type="file" accept="image/*,video/*" multiple>
-            <small style="display:block;margin-top:6px;color:var(--muted);">Supports PNG, JPG, WebP screenshots or short MP4/WebM clips. Live preview appears below before sending.</small>
-            <div id="mediaPreview" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;"></div>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px;">
-            <button type="submit" class="btn btn-dark">Submit Report to Support →</button>
-            <a class="btn btn-light" href="contact.html">General Contact Page</a>
-          </div>
-        </form>
-      </article>
-    </div>
-
-    <script>
-      (function () {
-        const input = document.getElementById("mediaUpload");
-        const preview = document.getElementById("mediaPreview");
-        if (!input || !preview) return;
-        input.addEventListener("change", function () {
-          preview.innerHTML = "";
-          Array.from(input.files || []).forEach(function (file) {
-            const url = URL.createObjectURL(file);
-            const card = document.createElement("div");
-            card.style.cssText = "border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper-2);max-width:220px;";
-            if (file.type.startsWith("image/")) {
-              const img = document.createElement("img");
-              img.src = url;
-              img.alt = file.name;
-              img.style.cssText = "display:block;width:100%;max-height:140px;object-fit:cover;border-radius:6px;";
-              card.appendChild(img);
-            } else if (file.type.startsWith("video/")) {
-              const vid = document.createElement("video");
-              vid.src = url;
-              vid.controls = true;
-              vid.style.cssText = "display:block;width:100%;max-height:140px;border-radius:6px;";
-              card.appendChild(vid);
-            }
-            const cap = document.createElement("div");
-            cap.textContent = file.name;
-            cap.style.cssText = "margin-top:6px;font-size:11.5px;color:var(--muted);word-break:break-word;";
-            card.appendChild(cap);
-            preview.appendChild(card);
-          });
-        });
-      })();
-    </script>
-  </main>
-
-  <footer class="sn-clean-footer">
-    <div class="container sn-f-wrap">
-      <div class="sn-f-grid">
-        <div class="sn-f-col brand-col">
-          <a class="brand" href="index.html" style="margin-bottom: 12px; display: inline-flex;">
-            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
-            <span class="brand-name">Shorveer<em>Notes</em></span>
-          </a>
-          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
-          <div class="sn-f-author">
-            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
-          </div>
-          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
-            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
-              JS EDIZ on YouTube →
-            </a>
-            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="contact.html">
-              Report a Typo
-            </a>
-          </div>
-        </div>
-
-        <div class="sn-f-col">
-          <h3 class="sn-f-title">Subjects</h3>
-          <ul class="sn-f-links">
-            <li><a href="physics/index.html">Physics</a></li>
-            <li><a href="chemistry/index.html">Chemistry</a></li>
-            <li><a href="mathematics/index.html">Mathematics</a></li>
-            <li><a href="english/index.html">English</a></li>
-          </ul>
-        </div>
-
-        <div class="sn-f-col">
-          <h3 class="sn-f-title">Resources &amp; Legal</h3>
-          <ul class="sn-f-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="about-notes.html">About Notes</a></li>
-            <li><a href="exam-info.html">Exam Info</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="cookies.html">Cookie Policy</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="sn-f-bottom">
-        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
-        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
+  <section class="chat-shell" id="chat-shell" aria-label="Shorveer AI Chat">
+    <div class="chat-bar">
+      <span class="mono status-dot" id="status-label">Online</span>
+      <div class="bar-right">
+        <span class="mono">AI ASSISTANT · V1</span>
+        <button class="expand-btn" type="button" id="expand-btn" aria-pressed="false">⤢ Expand</button>
       </div>
     </div>
-  </footer>
 
-  <div class="search-layer" id="searchLayer" aria-hidden="true">
-    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
-      <div class="search-top">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
-        </svg>
-        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
-        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
+    <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text">
+      <div class="msg bot">
+        <span class="msg-tag">Shorveer AI</span>
+        <span class="msg-content">Hello! I'm Shorveer AI. Ask me anything about Class 12 Physics, Chemistry, Mathematics or English.</span>
       </div>
-      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <form class="composer" id="chat-form">
+      <textarea id="prompt" rows="1" placeholder="Ask a derivation, formula or concept..." autocomplete="off" aria-label="Type your question" required></textarea>
+      <button class="btn beam" type="submit" id="send-btn">Send
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <section class="filters" aria-label="Subject and suggested questions">
+    <div class="subjects" id="subjects" role="group" aria-label="Choose subject">
+      <button class="sub" type="button" data-s="All" aria-pressed="true">All</button>
+      <button class="sub" type="button" data-s="Physics" aria-pressed="false">Physics</button>
+      <button class="sub" type="button" data-s="Chemistry" aria-pressed="false">Chemistry</button>
+      <button class="sub" type="button" data-s="Maths" aria-pressed="false">Maths</button>
+      <button class="sub" type="button" data-s="English" aria-pressed="false">English</button>
+    </div>
+    <div class="chips" id="chips" aria-label="Suggested questions"></div>
+  </section>
+
+  <section class="starters" aria-label="Exam revision starters">
+    <p class="mono">Exam revision starters</p>
+    <h2>Chapter ka naam likho, phir ek starter dabao</h2>
+    <p class="note">Upar box me chapter ya topic likho (jaise "Current Electricity"). Starter dabate hi sawaal board-exam style me ban ke chala jayega.</p>
+    <div class="starter-grid">
+      <button class="starter" type="button" data-k="formulas"><b>Key Formulas</b><span>Saare zaroori formulas, symbols ke matlab ke saath</span></button>
+      <button class="starter" type="button" data-k="derivation"><b>5-Mark Derivation</b><span>Step by step board-style derivation</span></button>
+      <button class="starter" type="button" data-k="definitions"><b>1-Line Definitions</b><span>Chhoti aur yaad rakhne layak definitions</span></button>
+      <button class="starter" type="button" data-k="mistakes"><b>Board Mistake Check</b><span>Common galtiyan aur unse bachne ka tareeka</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="sn-footer">
+  <div class="sn-footer-wrap">
+    <div class="sn-footer-grid">
+      <div>
+        <a class="sn-footer-brand" href="index.html">SHORVEERNOTES</a>
+        <p class="sn-footer-copy">Class 12 CBSE Science notes, formulas, practice tools, and AI study support built for students.</p>
+      </div>
+      <div>
+        <div class="sn-footer-title">Pages</div>
+        <ul class="sn-footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sn-footer-title">Subjects</div>
+        <ul class="sn-footer-list">
+          <li><a href="physics/">Physics</a></li>
+          <li><a href="chemistry/">Chemistry</a></li>
+          <li><a href="mathematics/">Mathematics</a></li>
+          <li><a href="english/">English</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sn-footer-title">Support</div>
+        <ul class="sn-footer-list">
+          <li><a href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a></li>
+          <li><a href="contact.html">Send Feedback</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sn-footer-bottom">
+      <span>SHORVEERNOTES.WEBSITE</span>
+      <span>support.shorveernotes@gmail.com</span>
     </div>
   </div>
+</footer>
 
-  <aside class="cookie" id="cookieBox" role="dialog" aria-label="Cookie notice" aria-live="polite">
-    <div class="cookie-header">
-      <h3>Before you go — a quick note</h3>
-    </div>
-    <p>We use your browser's local storage to remember your theme and 3D motion preference. See our <a href="cookies.html" style="text-decoration:underline">cookies page</a> for details.</p>
-    <div class="cookie-actions">
-      <a class="cookie-policy" href="cookies.html">Read more</a>
-      <button class="cookie-accept" id="acceptCookies" type="button">Got it</button>
-    </div>
-  </aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
 
-  <script src="assets/bg-engine.js" defer></script>
-  <script src="assets/app.js" defer></script>
-  <script src="assets/offline-sync.js" defer></script>
+var WORKER_URL = "https://shorveer-ai-api.jatinsharmasamchana.workers.dev";
+var MODEL = "llama-3.1-8b-instant";
+var STORAGE_KEY = "shorveer_ai_history_v1";
+var BASE_PROMPT =
+"You are Shorveer AI, the study assistant of shorveernotes.website. " +
+"If asked who you are, say you are Shorveer AI, the Class 12 study assistant of Shorveer Notes. " +
+"You are a helpful Class 12 CBSE study assistant. Answer Physics, Chemistry, Mathematics and English questions accurately. " +
+"Explain concepts step by step, use clear formatting and appropriate equations. " +
+"Do not invent facts, formulas, official exam questions or syllabus information. " +
+"Support: support.shorveernotes@gmail.com.";
+
+/* Quick prompts change with the selected subject */
+var PROMPTS = {
+  All: [
+    ["Lens Maker Formula","Derive the lens maker's formula step by step for Class 12 Physics."],
+    ["Nernst Equation","Write the Nernst equation and explain each term for Class 12 Chemistry."],
+    ["Definite Integration","Give important definite integration properties for Class 12 Maths."],
+    ["The Last Lesson","Summarize The Last Lesson in 6 clear points for Class 12 English."]
+  ],
+  Physics: [
+    ["Lens Maker Formula","Derive the lens maker's formula step by step for Class 12 Physics."],
+    ["Gauss's Law","State Gauss's law and derive the electric field due to an infinite line charge."],
+    ["Biot–Savart Law","State Biot–Savart law and derive the magnetic field at the centre of a circular current loop."],
+    ["Photoelectric Effect","Explain Einstein's photoelectric equation and the laws of photoelectric emission."]
+  ],
+  Chemistry: [
+    ["Nernst Equation","Write the Nernst equation and explain each term for Class 12 Chemistry."],
+    ["Order of Reaction","Explain rate law, order and molecularity of a reaction with examples."],
+    ["SN1 vs SN2","Compare SN1 and SN2 mechanisms in a clear table-like format for Class 12."],
+    ["Kohlrausch's Law","State Kohlrausch's law and give its applications."]
+  ],
+  Maths: [
+    ["Definite Integration","Give important definite integration properties for Class 12 Maths."],
+    ["Determinant Properties","List the important properties of determinants with a short example."],
+    ["Inverse Trig Derivatives","Give the derivatives of inverse trigonometric functions with a quick proof of one."],
+    ["Bayes' Theorem","Explain Bayes' theorem with one solved board-style example."]
+  ],
+  English: [
+    ["The Last Lesson","Summarize The Last Lesson in 6 clear points for Class 12 English."],
+    ["Lost Spring","Summarize Lost Spring and write its main theme in 6 clear points."],
+    ["Deep Water","Summarize Deep Water and explain what the author learned from the experience."],
+    ["Indigo","Summarize Indigo and explain Gandhi's role in the Champaran movement."]
+  ]
+};
+
+/* Exam revision starters: topic + subject -> board style question */
+var STARTERS = {
+  formulas:    function(t,s){return "List all the key formulas of \""+t+"\" for Class 12 "+s+"CBSE board exam. Explain what each symbol means and give units where needed.";},
+  derivation:  function(t,s){return "Write a board-style 5-mark derivation related to \""+t+"\" for Class 12 "+s+"CBSE. Give it step by step, mention the diagram to draw, and end with the final result.";},
+  definitions: function(t,s){return "Give the important 1-line definitions from \""+t+"\" for Class 12 "+s+"CBSE as a short numbered list.";},
+  mistakes:    function(t,s){return "What are the most common mistakes students make in \""+t+"\" in Class 12 "+s+"CBSE board exams, and how can they avoid them? Keep it short and practical.";}
+};
+
+var messagesEl = document.getElementById("messages");
+var form = document.getElementById("chat-form");
+var input = document.getElementById("prompt");
+var sendBtn = document.getElementById("send-btn");
+var statusLabel = document.getElementById("status-label");
+var newChatBtn = document.getElementById("new-chat-btn");
+var shell = document.getElementById("chat-shell");
+var expandBtn = document.getElementById("expand-btn");
+var chipsEl = document.getElementById("chips");
+
+var history = [];
+var requestController = null;
+var requestNumber = 0;
+var subject = "All";
+var lastQuestion = "";
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+try {
+  var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) {
+    history = saved.slice(-20);
+  }
+} catch (err) {
+  history = [];
+}
+
+function saveHistory() {
+  try {
+    if (history.length > 20) history = history.slice(-20);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  } catch (err) {}
+}
+
+function setStatus(text,type){
+  statusLabel.textContent = text;
+  statusLabel.classList.remove("busy","error");
+  if(type) statusLabel.classList.add(type);
+}
+
+function scrollToBottom(){
+  messagesEl.scrollTo({top:messagesEl.scrollHeight,behavior:reduced?"auto":"smooth"});
+}
+
+/* ---------- messages ---------- */
+function addMessage(role,text){
+  var box = document.createElement("div");
+  box.className = "msg " + role;
+  var tag = document.createElement("span");
+  tag.className = "msg-tag";
+  tag.textContent = role === "user" ? "You" : "Shorveer AI";
+  var body = document.createElement("span");
+  body.className = "msg-content";
+  body.textContent = text;
+  box.appendChild(tag);
+  box.appendChild(body);
+  messagesEl.appendChild(box);
+  scrollToBottom();
+  return body;
+}
+
+/* Copy + Retry under a bot bubble. Retry stays only on the latest reply. */
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function(resolve,reject){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy") ? resolve() : reject(); }catch(e){ reject(e); }
+    ta.remove();
+  });
+}
+
+function addActions(body,opts){
+  var box = body.parentNode;
+  document.querySelectorAll(".act-retry").forEach(function(b){ b.remove(); });
+  var bar = document.createElement("div");
+  bar.className = "msg-actions";
+
+  if(opts.copy){
+    var c = document.createElement("button");
+    c.type = "button";
+    c.className = "act act-copy";
+    c.textContent = "Copy";
+    c.addEventListener("click",function(){
+      copyText(body.textContent).then(function(){
+        c.textContent = "Copied ✓";
+        c.classList.add("done");
+      },function(){
+        c.textContent = "Copy failed";
+      });
+      setTimeout(function(){ c.textContent = "Copy"; c.classList.remove("done"); },1800);
+    });
+    bar.appendChild(c);
+  }
+
+  var r = document.createElement("button");
+  r.type = "button";
+  r.className = "act act-retry";
+  r.textContent = "↻ Retry";
+  r.addEventListener("click",function(){
+    if(sendBtn.disabled || !lastQuestion) return;
+    box.remove();
+    if(history.length && history[history.length-1].role === "assistant"){
+      history.pop();
+      saveHistory();
+    }
+    send(lastQuestion,true);
+  });
+  bar.appendChild(r);
+  box.appendChild(bar);
+  scrollToBottom();
+}
+
+function showTyping(){
+  var box = document.createElement("div");
+  box.className = "msg bot";
+  box.id = "typing-indicator";
+  var tag = document.createElement("span");
+  tag.className = "msg-tag";
+  tag.textContent = "Shorveer AI";
+  var row = document.createElement("div");
+  row.className = "typing-row";
+  row.setAttribute("aria-label","AI is typing");
+  for(var i=0;i<3;i++){
+    var d = document.createElement("span");
+    d.className = "typing-dot";
+    row.appendChild(d);
+  }
+  box.appendChild(tag);
+  box.appendChild(row);
+  messagesEl.appendChild(box);
+  scrollToBottom();
+}
+
+function removeTyping(){
+  var t = document.getElementById("typing-indicator");
+  if(t) t.remove();
+}
+
+function typeResponse(element,text){
+  return new Promise(function(resolve){
+    element.classList.add("typing-cursor");
+    if(reduced || text.length < 100){
+      element.textContent = text;
+      element.classList.remove("typing-cursor");
+      scrollToBottom();
+      resolve();
+      return;
+    }
+    var index = 0;
+    function write(){
+      index = Math.min(index + 4,text.length);
+      element.textContent = text.slice(0,index);
+      scrollToBottom();
+      if(index < text.length){ setTimeout(write,12); }
+      else{ element.classList.remove("typing-cursor"); resolve(); }
+    }
+    write();
+  });
+}
+
+/* Restore saved conversation on page load */
+if(history.length){
+  messagesEl.innerHTML = "";
+  var lastAssistantBody = null;
+  history.forEach(function(item){
+    if(item && (item.role === "user" || item.role === "assistant") && item.content){
+      var body = addMessage(item.role === "user" ? "user" : "bot", item.content);
+      if(item.role === "user"){
+        lastQuestion = item.content;
+        lastAssistantBody = null;
+      }else{
+        lastAssistantBody = body;
+      }
+    }
+  });
+  if(lastAssistantBody){
+    addActions(lastAssistantBody,{copy:true});
+  }
+}
+
+/* ---------- input ---------- */
+function resizeInput(){
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight,120) + "px";
+}
+input.addEventListener("input",resizeInput);
+input.addEventListener("keydown",function(e){
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); }
+});
+
+/* ---------- subject filter + quick prompts ---------- */
+function renderChips(){
+  chipsEl.innerHTML = "";
+  PROMPTS[subject].forEach(function(p,i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.style.animationDelay = (i*50) + "ms";
+    b.textContent = p[0];
+    b.addEventListener("click",function(){
+      input.value = p[1];
+      resizeInput();
+      form.requestSubmit();
+    });
+    chipsEl.appendChild(b);
+  });
+}
+
+document.querySelectorAll(".sub").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    subject = btn.dataset.s;
+    document.querySelectorAll(".sub").forEach(function(x){
+      x.setAttribute("aria-pressed",x === btn ? "true" : "false");
+    });
+    input.placeholder = subject === "All"
+      ? "Ask a derivation, formula or concept..."
+      : "Ask a " + subject + " question...";
+    renderChips();
+    input.focus();
+  });
+});
+
+/* ---------- exam revision starters ---------- */
+document.querySelectorAll(".starter").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var topic = input.value.trim();
+    if(!topic){
+      input.placeholder = "Pehle chapter ya topic likho, phir starter dabao";
+      input.classList.add("nudge");
+      input.focus();
+      setTimeout(function(){ input.classList.remove("nudge"); },500);
+      return;
+    }
+    var s = subject === "All" ? "" : subject + " ";
+    input.value = STARTERS[btn.dataset.k](topic,s);
+    resizeInput();
+    form.requestSubmit();
+  });
+});
+
+/* ---------- expand / collapse ---------- */
+expandBtn.addEventListener("click",function(){
+  var on = shell.classList.toggle("expanded");
+  expandBtn.setAttribute("aria-pressed",on ? "true" : "false");
+  expandBtn.textContent = on ? "⤡ Collapse" : "⤢ Expand";
+  if(on) shell.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  setTimeout(scrollToBottom,380);
+});
+
+/* ---------- new chat ---------- */
+newChatBtn.addEventListener("click",function(){
+  requestNumber++;
+  if(requestController){ requestController.abort(); requestController = null; }
+  history = [];
+  lastQuestion = "";
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (err) {}
+  messagesEl.innerHTML = "";
+  addMessage("bot","Fresh session started. Ask your Class 12 question.");
+  sendBtn.disabled = false;
+  setStatus("Online");
+  input.value = "";
+  resizeInput();
+  input.focus();
+});
+
+/* ---------- server response ---------- */
+async function parseResponse(res){
+  var raw = await res.text();
+  var data;
+  try{ data = JSON.parse(raw); }
+  catch(error){ throw new Error("Server returned an invalid response. Please try again."); }
+  if(!res.ok){
+    throw new Error(data.error || data.message || "Server request failed (" + res.status + ")");
+  }
+  var reply = data.reply || data.response || data.message || "";
+  if(typeof reply !== "string" || !reply.trim()){ throw new Error("No response received from AI."); }
+  return reply.trim();
+}
+
+function buildSystemPrompt(){
+  if(subject === "All") return BASE_PROMPT;
+  return BASE_PROMPT + " The student selected " + subject + ". Answer within Class 12 CBSE " + subject +
+    " unless they clearly ask about another subject.";
+}
+
+/* ---------- send (also used by Retry) ---------- */
+async function send(q,isRetry){
+  if(!q || sendBtn.disabled) return;
+  if(requestController) requestController.abort();
+
+  var currentRequest = ++requestNumber;
+  requestController = new AbortController();
+  var controller = requestController;
+
+  lastQuestion = q;
+  if(!isRetry){
+    addMessage("user",q);
+    input.value = "";
+    resizeInput();
+  }
+  document.querySelectorAll(".act-retry").forEach(function(b){ b.remove(); });
+
+  sendBtn.disabled = true;
+  setStatus("Thinking...","busy");
+  showTyping();
+
+  if(!history.length || history[history.length-1].role !== "user"){
+    history.push({role:"user",content:q});
+  }
+  if(history.length > 20) history = history.slice(-20);
+  saveHistory();
+
+  var contextMessages = history.slice(-8);
+
+  var timeout = null;
+  try{
+    timeout = setTimeout(function(){ controller.abort(); },45000);
+
+    var res = await fetch(WORKER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      signal:controller.signal,
+      body:JSON.stringify({
+        message:q,
+        model:MODEL,
+        messages:contextMessages,
+        system:buildSystemPrompt()
+      })
+    });
+    clearTimeout(timeout);
+
+    var reply = await parseResponse(res);
+    if(currentRequest !== requestNumber) return;
+
+    removeTyping();
+    var botBody = addMessage("bot","");
+    await typeResponse(botBody,reply);
+    if(currentRequest !== requestNumber) return;
+
+    history.push({role:"assistant",content:reply});
+    if(history.length > 20) history = history.slice(-20);
+    saveHistory();
+
+    addActions(botBody,{copy:true});
+    setStatus("Online");
+
+  }catch(err){
+    clearTimeout(timeout);
+    if(currentRequest !== requestNumber) return;
+    removeTyping();
+    setStatus("Connection Issue","error");
+
+    var msg = err.name === "AbortError"
+      ? "The request timed out or was cancelled. Please try again."
+      : "Error: " + (err.message || "Something went wrong.");
+    var errBody = addMessage("bot",msg);
+    addActions(errBody,{copy:false});
+
+    if(history.length && history[history.length-1].role === "user"){
+      history.pop();
+      saveHistory();
+    }
+
+  }finally{
+    if(currentRequest === requestNumber){
+      sendBtn.disabled = false;
+      requestController = null;
+      input.focus();
+    }
+  }
+}
+
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  send(input.value.trim(),false);
+});
+
+renderChips();
+
+/* ---------- Three.js particle background ---------- */
+(function(){
+  if(!window.THREE) return;
+  var canvas = document.getElementById("gl");
+  var renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:innerWidth >= 700,powerPreference:"low-power"});
+  }catch(error){
+    console.warn("WebGL is unavailable. Background disabled.");
+    return;
+  }
+  var small = innerWidth < 700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,small ? 1.5 : 2));
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(45,innerWidth / innerHeight,0.1,100);
+  camera.position.z = 7;
+
+  var count = small ? 500 : 1200;
+  var positions = new Float32Array(count*3);
+  for(var i=0;i<positions.length;i++){ positions[i] = (Math.random()-.5)*14; }
+  var geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+  var material = new THREE.PointsMaterial({color:0xC6FF3D,size:0.025,transparent:true,opacity:.5,depthWrite:false});
+  var particles = new THREE.Points(geometry,material);
+  scene.add(particles);
+
+  var mouseX = 0, mouseY = 0, animationId = null;
+
+  function resize(){
+    renderer.setSize(innerWidth,innerHeight,false);
+    camera.aspect = innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    if(reduced) renderer.render(scene,camera);
+  }
+  addEventListener("resize",resize);
+  addEventListener("pointermove",function(e){
+    mouseX = e.clientX/innerWidth-.5;
+    mouseY = e.clientY/innerHeight-.5;
+  },{passive:true});
+
+  function animate(time){
+    particles.rotation.y = time*.0002 + mouseX*.2;
+    particles.rotation.x = mouseY*.12;
+    renderer.render(scene,camera);
+    animationId = requestAnimationFrame(animate);
+  }
+
+  resize();
+  if(!reduced) animationId = requestAnimationFrame(animate);
+
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){
+      if(animationId){ cancelAnimationFrame(animationId); animationId = null; }
+    }else if(!reduced && !animationId){
+      animationId = requestAnimationFrame(animate);
+    }
+  });
+})();
+
+})();
+</script>
 </body>
 </html>
