@@ -90,6 +90,7 @@ main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:2
 .sn-ai-link-btn:hover{background:#C6FF3D;color:#050505;border-color:#C6FF3D;transform:translateY(-1px)}
 .sn-math-block{display:block;overflow-x:auto;padding:10px 12px;margin:8px 0;border-radius:10px;background:rgba(5,5,5,.55);border:1px solid rgba(237,239,242,.12);text-align:center}
 .sn-math-inline{font-family:var(--font-mono);color:#EDEFF2;background:rgba(198,255,61,.08);padding:1px 5px;border-radius:4px}
+.sn-ai-hr{border:0;border-top:1px solid rgba(237,239,242,.16);margin:10px 0}
 .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);white-space:normal}
 .act{background:none;border:1px solid var(--line);border-radius:999px;color:var(--chrome);font:500 .7rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
@@ -161,6 +162,7 @@ main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:2
 @media(max-width:520px){.sn-footer-grid{grid-template-columns:1fr}.starter-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.logo{font-size:.9rem}.btn.pill{padding:0 12px;font-size:.77rem}.chat-bar{padding:10px 13px}.msg{max-width:98%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+html.sn-no-anim *,html.sn-no-anim *::before,html.sn-no-anim *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 
 /* EMBED MODE (?embed=1) */
 html.embed-mode header,
@@ -172,7 +174,22 @@ html.embed-mode .chat-shell{min-height:300px;height:calc(100dvh - 120px);max-hei
 html.embed-mode .messages{padding:14px;gap:12px}
 html.embed-mode .msg{max-width:94%;padding:12px 15px;font-size:.91rem}
 </style>
-<script>if(new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("embed-mode");}</script>
+<script>
+if(new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("embed-mode");}
+(function(){
+  try{
+    var visits=parseInt(localStorage.getItem("shorveer_visit_count")||"0",10)+1;
+    localStorage.setItem("shorveer_visit_count",String(visits));
+    var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    var eff=conn&&conn.effectiveType?String(conn.effectiveType).toLowerCase():"";
+    var save=Boolean(conn&&conn.saveData);
+    var dl=conn&&typeof conn.downlink==="number"?conn.downlink:0;
+    var is5g=!save&&eff!=="4g"&&eff!=="3g"&&eff!=="2g"&&eff!=="slow-2g"&&(dl>=5||eff==="5g");
+    var allowAnim=is5g&&visits>=5;
+    if(!allowAnim){document.documentElement.classList.add("sn-no-anim");}
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -421,6 +438,7 @@ function escHtml(s){
 
 function formatMathFallback(expr, displayMode){
   var s = String(expr || "").trim()
+    .replace(/\\left|\\right/g,"")
     .replace(/\\degree|\^\\circ/g,"°")
     .replace(/\\times/g,"×")
     .replace(/\\cdot/g,"·")
@@ -430,6 +448,11 @@ function formatMathFallback(expr, displayMode){
     .replace(/\\geq/g,"≥")
     .replace(/\\neq/g,"≠")
     .replace(/\\approx/g,"≈")
+    .replace(/\\infty/g,"∞")
+    .replace(/\\int/g,"∫")
+    .replace(/\\sum/g,"∑")
+    .replace(/\\prod/g,"∏")
+    .replace(/\\lim/g,"lim")
     .replace(/\\rightarrow|\\to/g,"→")
     .replace(/\\Delta/g,"Δ")
     .replace(/\\lambda/g,"λ")
@@ -444,12 +467,13 @@ function formatMathFallback(expr, displayMode){
     .replace(/\\tan/g,"tan")
     .replace(/\\sqrt\{([^{}]+)\}/g,"√($1)")
     .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,"($1)/($2)")
-    .replace(/\\text\{([^{}]+)\}/g,"$1");
+    .replace(/\\text\{([^{}]+)\}/g,"$1")
+    .replace(/\\([A-Za-z]+)/g,"$1");
   s = escHtml(s)
     .replace(/_\{([^{}]+)\}/g,"<sub>$1</sub>")
     .replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>")
     .replace(/\^\{([^{}]+)\}/g,"<sup>$1</sup>")
-    .replace(/\^([A-Za-z0-9°+-]+)/g,"<sup>$1</sup>");
+    .replace(/\^([A-Za-z0-9°∞+-]+)/g,"<sup>$1</sup>");
   return displayMode
     ? '<span class="sn-math-block">' + s + '</span>'
     : '<span class="sn-math-inline">' + s + '</span>';
@@ -481,10 +505,12 @@ function friendlyLinkLabel(rawLabel, href){
 function buildLinkButton(rawLabel, rawHref){
   var href = String(rawHref || "").trim();
   if(/^(?:javascript|data|vbscript):/i.test(href)) return escHtml(rawLabel || href);
-  var isSameSite = /^https?:\/\/(?:www\.)?shorveernotes\.website/i.test(href) || (!/^https?:\/\//i.test(href) && !href.startsWith("mailto:"));
-  var targetAttr = isSameSite ? ' target="_top"' : ' target="_blank"';
-  var label = escHtml(friendlyLinkLabel(rawLabel, href));
-  return '<a class="sn-ai-link-btn" href="' + escHtml(href) + '"' + targetAttr + ' rel="noopener noreferrer">' + label + ' ↗</a>';
+  var resolvedHref = href;
+  if(!/^https?:\/\//i.test(href) && !href.startsWith("mailto:")){
+    resolvedHref = href.replace(/^\/+/, "");
+  }
+  var label = escHtml(friendlyLinkLabel(rawLabel, /^https?:\/\//i.test(resolvedHref) ? resolvedHref : "https://shorveernotes.website/" + resolvedHref));
+  return '<a class="sn-ai-link-btn" href="' + escHtml(resolvedHref) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
 }
 
 function renderMessageHtml(rawText){
@@ -504,7 +530,7 @@ function renderMessageHtml(rawText){
     return "@@SNMATH" + idx + "@@";
   });
 
-  // 2. Extract markdown links [label](url) and bare URLs
+  // 2. Extract markdown links [label](url), bare URLs, and relative .html paths
   text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/?[^\s)]+\.html)\)/gi, function(_, label, url){
     var idx = linkTokens.length;
     linkTokens.push(buildLinkButton(label, url));
@@ -514,6 +540,11 @@ function renderMessageHtml(rawText){
     var idx = linkTokens.length;
     linkTokens.push(buildLinkButton("", url));
     return "@@SNLINK" + idx + "@@";
+  });
+  text = text.replace(/(^|[\s(])((?:\/?(?:physics|chemistry|mathematics|english)\/[a-z0-9/_-]+\.html|[a-z0-9-]+\.html))\b/gi, function(_, pre, relHtml){
+    var idx = linkTokens.length;
+    linkTokens.push(buildLinkButton("", relHtml));
+    return pre + "@@SNLINK" + idx + "@@";
   });
 
   // 3. Escape remaining HTML and format markdown lines cleanly
@@ -525,14 +556,20 @@ function renderMessageHtml(rawText){
   }
   function formatInline(s){
     return s
-      .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+      .replace(/\*\*([\s\S]+?)\*\*/g,"<strong>$1</strong>")
+      .replace(/\*\*/g,"")
       .replace(/`([^`]+)`/g,"<code>$1</code>");
   }
 
   for(var i = 0; i < lines.length; i++){
     var t = lines[i].trim();
     if(!t){ closeList(); continue; }
-    var h = t.match(/^#{1,4}\s+(.*)$/);
+    if(/^(?:-{3,}|\*{3,}|_{3,})$/.test(t)){
+      closeList();
+      out += '<hr class="sn-ai-hr">';
+      continue;
+    }
+    var h = t.match(/^#{1,6}\s+(.*)$/);
     if(h){
       closeList();
       out += "<h4>" + formatInline(h[1]) + "</h4>";
@@ -863,9 +900,77 @@ function buildSystemPrompt(prioritizePage, siteMatches){
   return prompt;
 }
 
+/* ---------- abuse guard (1st warning, 2nd 15m pause) ---------- */
+var ABUSE_KEY = "shorveer_ai_abuse_v1";
+var ABUSE_RE = /\b(fuck(?:ing|er|ed|s)?|shit(?:ty)?|bitch(?:es)?|asshole|bastard|dick(?:head)?|cunt|whore|slut|motherfucker|mc|bc|bhosdike|madarchod|behenchod|chutiya|gaandu|harami|kamina|kutta|chinal|randi|idiot|moron|stupid\s+bot|kill\s+yourself|kys)\b/i;
+var lockTimerId = null;
+
+function loadAbuseState(){
+  try{
+    var d = JSON.parse(localStorage.getItem(ABUSE_KEY) || "{}");
+    return { strikes: Number(d.strikes) || 0, blockedUntil: Number(d.blockedUntil) || 0 };
+  }catch(e){ return { strikes: 0, blockedUntil: 0 }; }
+}
+function saveAbuseState(st){
+  try{ localStorage.setItem(ABUSE_KEY, JSON.stringify(st)); }catch(e){}
+}
+function isAbusiveMessage(text){
+  return ABUSE_RE.test(String(text || ""));
+}
+function enforceCooldownLock(){
+  var st = loadAbuseState();
+  var now = Date.now();
+  if(st.blockedUntil > now){
+    sendBtn.disabled = true;
+    input.disabled = true;
+    var leftSec = Math.ceil((st.blockedUntil - now) / 1000);
+    var mins = String(Math.floor(leftSec / 60)).padStart(2, "0");
+    var secs = String(leftSec % 60).padStart(2, "0");
+    setStatus("Paused (" + mins + ":" + secs + ")", "error");
+    input.placeholder = "Chat paused for 15 minutes (" + mins + ":" + secs + " left)...";
+    if(!lockTimerId){
+      lockTimerId = setInterval(enforceCooldownLock, 1000);
+    }
+    return true;
+  }
+  if(lockTimerId){
+    clearInterval(lockTimerId);
+    lockTimerId = null;
+    st.blockedUntil = 0;
+    st.strikes = 0;
+    saveAbuseState(st);
+    sendBtn.disabled = false;
+    input.disabled = false;
+    setStatus("Online");
+    input.placeholder = "Ask a derivation, formula or concept...";
+  }
+  return false;
+}
+enforceCooldownLock();
+
 /* ---------- send (also used by Retry) ---------- */
 async function send(q,isRetry){
   if(!q || sendBtn.disabled) return;
+  if(enforceCooldownLock()) return;
+
+  if(!isRetry && isAbusiveMessage(q)){
+    addMessage("user", q);
+    input.value = "";
+    resizeInput();
+    var st = loadAbuseState();
+    st.strikes = (st.strikes || 0) + 1;
+    if(st.strikes === 1){
+      saveAbuseState(st);
+      addMessage("bot", "Please keep Shorveer AI respectful and focused on Class 12 CBSE studies. Repeated abusive messages will temporarily pause your chat access for 15 minutes. If you need help, visit contact.html or email support.shorveernotes@gmail.com.");
+      return;
+    }
+    st.blockedUntil = Date.now() + 15 * 60 * 1000;
+    saveAbuseState(st);
+    addMessage("bot", "Shorveer AI access has been temporarily paused for 15 minutes due to repeated abusive language. You can continue studying on shorveernotes.website or contact support.shorveernotes@gmail.com.");
+    enforceCooldownLock();
+    return;
+  }
+
   if(requestController) requestController.abort();
 
   var currentRequest = ++requestNumber;

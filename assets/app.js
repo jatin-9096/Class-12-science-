@@ -28,7 +28,27 @@
     return ROOT + rel.replace(/^\/+/, "");
   };
 
+  function applyNetworkAnimationPolicy() {
+    try {
+      const visits = parseInt(store.get("shorveer_visit_count") || "0", 10) + 1;
+      store.set("shorveer_visit_count", String(visits));
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const eff = conn && conn.effectiveType ? String(conn.effectiveType).toLowerCase() : "";
+      const save = Boolean(conn && conn.saveData);
+      const dl = conn && typeof conn.downlink === "number" ? conn.downlink : 0;
+      const is5g = !save && eff !== "4g" && eff !== "3g" && eff !== "2g" && eff !== "slow-2g" && (dl >= 5 || eff === "5g");
+      const allowAnim = is5g && visits >= 5;
+      if (!allowAnim) {
+        document.documentElement.classList.add("sn-no-anim");
+        document.documentElement.setAttribute("data-motion", "off");
+      } else {
+        document.documentElement.classList.remove("sn-no-anim");
+      }
+    } catch {}
+  }
+
   function initApp() {
+    applyNetworkAnimationPolicy();
     // Dynamic copyright year
     document.querySelectorAll("#year, .sn-year").forEach((el) => {
       el.textContent = String(new Date().getFullYear());
