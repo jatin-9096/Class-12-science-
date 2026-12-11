@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
 <style>
 :root{--bg:#050505;--graphite:#141517;--fg:#EDEFF2;--chrome:#C9CDD2;--accent:#C6FF3D;--line:rgba(237,239,242,.14);--muted:rgba(237,239,242,.58);--font-display:'Syne','Inter',sans-serif;--font-text:'Inter',sans-serif;--font-mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -78,6 +80,17 @@ main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:2
 .msg-tag{display:block;margin-bottom:7px;font-family:var(--font-mono);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--chrome)}
 .msg.user .msg-tag{color:var(--accent)}
 .msg-content{display:block}
+.msg.bot .msg-content{white-space:normal;line-height:1.72}
+.msg-content p{margin:0 0 10px}.msg-content p:last-child{margin-bottom:0}
+.msg-content h3,.msg-content h4{font-family:var(--font-display);color:#C6FF3D;font-size:.98rem;margin:12px 0 6px;line-height:1.3}
+.msg-content h3:first-child,.msg-content h4:first-child{margin-top:0}
+.msg-content ul,.msg-content ol{margin:6px 0 10px 20px;display:grid;gap:5px}
+.msg-content code{font-family:var(--font-mono);font-size:.86em;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:5px;color:#EDEFF2}
+.sn-ai-link-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;margin:3px 5px 3px 0;border-radius:999px;background:#141517;border:1px solid rgba(198,255,61,.48);color:#C6FF3D;font-size:.81rem;font-weight:500;line-height:1.35;text-decoration:none;white-space:normal;word-break:break-word;transition:background .16s,color .16s,border-color .16s,transform .16s}
+.sn-ai-link-btn:hover{background:#C6FF3D;color:#050505;border-color:#C6FF3D;transform:translateY(-1px)}
+.sn-math-block{display:block;overflow-x:auto;padding:10px 12px;margin:8px 0;border-radius:10px;background:rgba(5,5,5,.55);border:1px solid rgba(237,239,242,.12);text-align:center}
+.sn-math-inline{font-family:var(--font-mono);color:#EDEFF2;background:rgba(198,255,61,.08);padding:1px 5px;border-radius:4px}
+.katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);white-space:normal}
 .act{background:none;border:1px solid var(--line);border-radius:999px;color:var(--chrome);font:500 .7rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
 .act:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
@@ -397,6 +410,163 @@ function scrollToBottom(){
   messagesEl.scrollTo({top:messagesEl.scrollHeight,behavior:reduced?"auto":"smooth"});
 }
 
+/* ---------- markdown, math & link rendering ---------- */
+function escHtml(s){
+  return String(s || "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+function formatMathFallback(expr, displayMode){
+  var s = String(expr || "").trim()
+    .replace(/\\degree|\^\\circ/g,"°")
+    .replace(/\\times/g,"×")
+    .replace(/\\cdot/g,"·")
+    .replace(/\\div/g,"÷")
+    .replace(/\\pm/g,"±")
+    .replace(/\\leq/g,"≤")
+    .replace(/\\geq/g,"≥")
+    .replace(/\\neq/g,"≠")
+    .replace(/\\approx/g,"≈")
+    .replace(/\\rightarrow|\\to/g,"→")
+    .replace(/\\Delta/g,"Δ")
+    .replace(/\\lambda/g,"λ")
+    .replace(/\\mu/g,"μ")
+    .replace(/\\theta/g,"θ")
+    .replace(/\\pi/g,"π")
+    .replace(/\\Omega/g,"Ω")
+    .replace(/\\log/g,"log")
+    .replace(/\\ln/g,"ln")
+    .replace(/\\sin/g,"sin")
+    .replace(/\\cos/g,"cos")
+    .replace(/\\tan/g,"tan")
+    .replace(/\\sqrt\{([^{}]+)\}/g,"√($1)")
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,"($1)/($2)")
+    .replace(/\\text\{([^{}]+)\}/g,"$1");
+  s = escHtml(s)
+    .replace(/_\{([^{}]+)\}/g,"<sub>$1</sub>")
+    .replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>")
+    .replace(/\^\{([^{}]+)\}/g,"<sup>$1</sup>")
+    .replace(/\^([A-Za-z0-9°+-]+)/g,"<sup>$1</sup>");
+  return displayMode
+    ? '<span class="sn-math-block">' + s + '</span>'
+    : '<span class="sn-math-inline">' + s + '</span>';
+}
+
+function renderMathExpr(expr, displayMode){
+  if(window.katex && typeof window.katex.renderToString === "function"){
+    try{
+      var rendered = window.katex.renderToString(expr, { displayMode: !!displayMode, throwOnError: false });
+      return displayMode ? '<div class="sn-math-block">' + rendered + '</div>' : rendered;
+    }catch(e){}
+  }
+  return formatMathFallback(expr, displayMode);
+}
+
+function friendlyLinkLabel(rawLabel, href){
+  var lbl = String(rawLabel || "").trim();
+  if(lbl && !/^https?:\/\//i.test(lbl)) return lbl;
+  try{
+    var u = new URL(href);
+    var path = u.pathname.replace(/^\/+|\/+$/g,"");
+    if(!path || path === "index.html") return "Shorveer Notes Home";
+    return path.replace(/\.html$/i,"").replace(/[-_/]+/g," ").replace(/\b\w/g,function(c){return c.toUpperCase();});
+  }catch(e){
+    return lbl || "Open Link";
+  }
+}
+
+function buildLinkButton(rawLabel, rawHref){
+  var href = String(rawHref || "").trim();
+  if(/^(?:javascript|data|vbscript):/i.test(href)) return escHtml(rawLabel || href);
+  var isSameSite = /^https?:\/\/(?:www\.)?shorveernotes\.website/i.test(href) || (!/^https?:\/\//i.test(href) && !href.startsWith("mailto:"));
+  var targetAttr = isSameSite ? ' target="_top"' : ' target="_blank"';
+  var label = escHtml(friendlyLinkLabel(rawLabel, href));
+  return '<a class="sn-ai-link-btn" href="' + escHtml(href) + '"' + targetAttr + ' rel="noopener noreferrer">' + label + ' ↗</a>';
+}
+
+function renderMessageHtml(rawText){
+  var text = String(rawText || "");
+  var mathTokens = [];
+  var linkTokens = [];
+
+  // 1. Extract display and inline math before markdown formatting
+  text = text.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, function(_, a, b){
+    var idx = mathTokens.length;
+    mathTokens.push({ expr: (a !== undefined ? a : b).trim(), display: true });
+    return "@@SNMATH" + idx + "@@";
+  });
+  text = text.replace(/\\\(([\s\S]+?)\\\)|\$([^$\n]{1,180})\$/g, function(_, a, b){
+    var idx = mathTokens.length;
+    mathTokens.push({ expr: (a !== undefined ? a : b).trim(), display: false });
+    return "@@SNMATH" + idx + "@@";
+  });
+
+  // 2. Extract markdown links [label](url) and bare URLs
+  text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/?[^\s)]+\.html)\)/gi, function(_, label, url){
+    var idx = linkTokens.length;
+    linkTokens.push(buildLinkButton(label, url));
+    return "@@SNLINK" + idx + "@@";
+  });
+  text = text.replace(/(https?:\/\/[^\s<>()]+[^\s<>().,;!?])/gi, function(url){
+    var idx = linkTokens.length;
+    linkTokens.push(buildLinkButton("", url));
+    return "@@SNLINK" + idx + "@@";
+  });
+
+  // 3. Escape remaining HTML and format markdown lines cleanly
+  var lines = escHtml(text).split(/\r?\n/);
+  var out = "";
+  var listType = "";
+  function closeList(){
+    if(listType){ out += "</" + listType + ">"; listType = ""; }
+  }
+  function formatInline(s){
+    return s
+      .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+      .replace(/`([^`]+)`/g,"<code>$1</code>");
+  }
+
+  for(var i = 0; i < lines.length; i++){
+    var t = lines[i].trim();
+    if(!t){ closeList(); continue; }
+    var h = t.match(/^#{1,4}\s+(.*)$/);
+    if(h){
+      closeList();
+      out += "<h4>" + formatInline(h[1]) + "</h4>";
+      continue;
+    }
+    var ul = t.match(/^[-*•]\s+(.*)$/);
+    if(ul){
+      if(listType !== "ul"){ closeList(); listType = "ul"; out += "<ul>"; }
+      out += "<li>" + formatInline(ul[1]) + "</li>";
+      continue;
+    }
+    var ol = t.match(/^\d+[.)]\s+(.*)$/);
+    if(ol){
+      if(listType !== "ol"){ closeList(); listType = "ol"; out += "<ol>"; }
+      out += "<li>" + formatInline(ol[1]) + "</li>";
+      continue;
+    }
+    closeList();
+    out += "<p>" + formatInline(t) + "</p>";
+  }
+  closeList();
+
+  // 4. Restore math and link placeholders
+  out = out.replace(/@@SNMATH(\d+)@@/g, function(_, idxStr){
+    var item = mathTokens[Number(idxStr)];
+    return item ? renderMathExpr(item.expr, item.display) : "";
+  });
+  out = out.replace(/@@SNLINK(\d+)@@/g, function(_, idxStr){
+    return linkTokens[Number(idxStr)] || "";
+  });
+
+  return out || "<p>" + escHtml(rawText) + "</p>";
+}
+
 /* ---------- messages ---------- */
 function addMessage(role,text){
   var box = document.createElement("div");
@@ -406,7 +576,12 @@ function addMessage(role,text){
   tag.textContent = role === "user" ? "You" : "Shorveer AI";
   var body = document.createElement("span");
   body.className = "msg-content";
-  body.textContent = text;
+  body.dataset.rawText = text || "";
+  if(role === "bot" && text){
+    body.innerHTML = renderMessageHtml(text);
+  }else{
+    body.textContent = text;
+  }
   box.appendChild(tag);
   box.appendChild(body);
   messagesEl.appendChild(box);
@@ -443,7 +618,7 @@ function addActions(body,opts){
     c.className = "act act-copy";
     c.textContent = "Copy";
     c.addEventListener("click",function(){
-      copyText(body.textContent).then(function(){
+      copyText(body.dataset.rawText || body.textContent).then(function(){
         c.textContent = "Copied ✓";
         c.classList.add("done");
       },function(){
@@ -500,9 +675,10 @@ function removeTyping(){
 
 function typeResponse(element,text){
   return new Promise(function(resolve){
+    element.dataset.rawText = text || "";
     element.classList.add("typing-cursor");
     if(reduced || text.length < 100){
-      element.textContent = text;
+      element.innerHTML = renderMessageHtml(text);
       element.classList.remove("typing-cursor");
       scrollToBottom();
       resolve();
@@ -510,11 +686,16 @@ function typeResponse(element,text){
     }
     var index = 0;
     function write(){
-      index = Math.min(index + 4,text.length);
+      index = Math.min(index + 6,text.length);
       element.textContent = text.slice(0,index);
       scrollToBottom();
       if(index < text.length){ setTimeout(write,12); }
-      else{ element.classList.remove("typing-cursor"); resolve(); }
+      else{
+        element.innerHTML = renderMessageHtml(text);
+        element.classList.remove("typing-cursor");
+        scrollToBottom();
+        resolve();
+      }
     }
     write();
   });
