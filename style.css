@@ -4271,3 +4271,25 @@ html.sn-no-anim *::after {
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ============================================================
+CLS STABILITY & NETWORK-AWARE ANIMATION LOCK (data-sn-anim="off")
+============================================================ */
+.site-header { min-height: 68px; }
+.polaroid .hero-img, #heroImage { aspect-ratio: 4 / 5; height: auto; }
+
+html[data-sn-anim="off"] *,
+html[data-sn-anim="off"] *::before,
+html[data-sn-anim="off"] *::after {
+  animation: none !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-sn-anim="off"] .reveal,
+html.js[data-sn-anim="off"] .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}

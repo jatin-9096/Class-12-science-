@@ -112,6 +112,10 @@ main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:2
 .composer textarea::placeholder{color:var(--muted)}
 .composer textarea.nudge{border-color:var(--accent);animation:nudge .4s}
 @keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.chat-note{padding:8px 15px 11px;font-size:.75rem;line-height:1.45;color:var(--muted);background:rgba(5,5,5,.72);border-top:1px solid rgba(237,239,242,.08);text-align:center}
+.chat-note a{color:#C6FF3D;text-decoration:underline}
+.sn-ai-related{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(237,239,242,.14)}
+.sn-ai-related-lbl{display:block;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--chrome);margin-bottom:6px}
 
 /* SUBJECT FILTER + QUICK PROMPTS */
 .filters{display:grid;gap:12px}
@@ -162,7 +166,7 @@ main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:2
 @media(max-width:520px){.sn-footer-grid{grid-template-columns:1fr}.starter-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.logo{font-size:.9rem}.btn.pill{padding:0 12px;font-size:.77rem}.chat-bar{padding:10px 13px}.msg{max-width:98%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-html.sn-no-anim *,html.sn-no-anim *::before,html.sn-no-anim *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+html[data-sn-anim="off"] *,html[data-sn-anim="off"] *::before,html[data-sn-anim="off"] *::after{animation:none!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 
 /* EMBED MODE (?embed=1) */
 html.embed-mode header,
@@ -178,16 +182,18 @@ html.embed-mode .msg{max-width:94%;padding:12px 15px;font-size:.91rem}
 if(new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("embed-mode");}
 (function(){
   try{
-    var visits=parseInt(localStorage.getItem("shorveer_visit_count")||"0",10)+1;
-    localStorage.setItem("shorveer_visit_count",String(visits));
+    var visits=parseInt(localStorage.getItem("sn_visited_pages_v1")||"0",10)+1;
+    localStorage.setItem("sn_visited_pages_v1",String(visits));
     var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
     var eff=conn&&conn.effectiveType?String(conn.effectiveType).toLowerCase():"";
     var save=Boolean(conn&&conn.saveData);
     var dl=conn&&typeof conn.downlink==="number"?conn.downlink:0;
-    var is5g=!save&&eff!=="4g"&&eff!=="3g"&&eff!=="2g"&&eff!=="slow-2g"&&(dl>=5||eff==="5g");
-    var allowAnim=is5g&&visits>=5;
-    if(!allowAnim){document.documentElement.classList.add("sn-no-anim");}
-  }catch(e){}
+    var reducedPref=Boolean(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var slowOr4g=eff==="4g"||eff==="3g"||eff==="2g"||eff==="slow-2g";
+    var is5gFast=!save&&!reducedPref&&!slowOr4g&&dl>=5;
+    if(!(is5gFast&&visits>5)){document.documentElement.dataset.snAnim="off";}
+    else{document.documentElement.dataset.snAnim="on";}
+  }catch(e){document.documentElement.dataset.snAnim="off";}
 })();
 </script>
 </head>
@@ -236,6 +242,7 @@ if(new URLSearchParams(location.search).get("embed")==="1"){document.documentEle
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </button>
     </form>
+    <div class="chat-note">Note: Human errors can occur — verify key formulas &amp; derivations with NCERT/CBSE. Read our <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</div>
   </section>
 
   <section class="filters" aria-label="Subject and suggested questions">
@@ -308,7 +315,6 @@ if(new URLSearchParams(location.search).get("embed")==="1"){document.documentEle
 "use strict";
 
 var WORKER_URL = "https://shorveer-ai-api.jatinsharmasamchana.workers.dev";
-var MODEL = "qwen/qwen3.8-27b";
 var STORAGE_KEY = "shorveer_ai_history_v1";
 var BASE_PROMPT =
 "You are Shorveer AI, the study assistant of shorveernotes.website. " +
@@ -1035,7 +1041,6 @@ async function send(q,isRetry){
       signal:controller.signal,
       body:JSON.stringify({
         message:q,
-        model:MODEL,
         messages:contextMessages,
         pageContext:pageContext ? { title: pageContext.title, url: pageContext.url, text: (pageContext.text || "").slice(0, 1500) } : null,
         siteContext:siteMatches.map(function(m){
@@ -1053,6 +1058,20 @@ async function send(q,isRetry){
     var botBody = addMessage("bot","");
     await typeResponse(botBody,reply);
     if(currentRequest !== requestNumber) return;
+
+    if(siteMatches.length){
+      var missingLinks = siteMatches.filter(function(m){
+        return m.fullUrl && reply.indexOf(m.fullUrl) === -1;
+      });
+      if(missingLinks.length){
+        var relWrap = document.createElement("div");
+        relWrap.className = "sn-ai-related";
+        relWrap.innerHTML = '<span class="sn-ai-related-lbl">Verified Shorveer Notes Chapters</span>' +
+          missingLinks.map(function(m){ return buildLinkButton(m.title || m.chapter, m.fullUrl); }).join("");
+        botBody.appendChild(relWrap);
+        scrollToBottom();
+      }
+    }
 
     history.push({role:"assistant",content:reply});
     if(history.length > 20) history = history.slice(-20);

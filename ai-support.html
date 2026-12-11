@@ -266,7 +266,6 @@ main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:2
 "use strict";
 
 var WORKER_URL = "https://shorveer-ai-api.jatinsharmasamchana.workers.dev";
-var MODEL = "llama-3.1-8b-instant";
 var STORAGE_KEY = "shorveer_ai_history_v1";
 var BASE_PROMPT =
 "You are Shorveer AI, the study assistant of shorveernotes.website. " +
@@ -650,7 +649,6 @@ async function send(q,isRetry){
       signal:controller.signal,
       body:JSON.stringify({
         message:q,
-        model:MODEL,
         messages:contextMessages,
         system:buildSystemPrompt()
       })

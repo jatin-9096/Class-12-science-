@@ -30,21 +30,27 @@
 
   function applyNetworkAnimationPolicy() {
     try {
-      const visits = parseInt(store.get("shorveer_visit_count") || "0", 10) + 1;
-      store.set("shorveer_visit_count", String(visits));
+      const visits = parseInt(store.get("sn_visited_pages_v1") || "0", 10) + 1;
+      store.set("sn_visited_pages_v1", String(visits));
       const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       const eff = conn && conn.effectiveType ? String(conn.effectiveType).toLowerCase() : "";
       const save = Boolean(conn && conn.saveData);
       const dl = conn && typeof conn.downlink === "number" ? conn.downlink : 0;
-      const is5g = !save && eff !== "4g" && eff !== "3g" && eff !== "2g" && eff !== "slow-2g" && (dl >= 5 || eff === "5g");
-      const allowAnim = is5g && visits >= 5;
+      const reducedPref = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const slowOr4g = eff === "4g" || eff === "3g" || eff === "2g" || eff === "slow-2g";
+      const is5gFast = !save && !reducedPref && !slowOr4g && dl >= 5;
+      const allowAnim = is5gFast && visits > 5;
       if (!allowAnim) {
+        document.documentElement.dataset.snAnim = "off";
         document.documentElement.classList.add("sn-no-anim");
         document.documentElement.setAttribute("data-motion", "off");
       } else {
+        document.documentElement.dataset.snAnim = "on";
         document.documentElement.classList.remove("sn-no-anim");
       }
-    } catch {}
+    } catch {
+      document.documentElement.dataset.snAnim = "off";
+    }
   }
 
   function initApp() {
