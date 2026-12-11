@@ -4,7 +4,7 @@
  */
 
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const DEFAULT_MODEL = "llama-3.1-8b-instant";
+const GROQ_MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"];
 
 const ALLOWED_ORIGINS = new Set([
   "https://shorveernotes.website",
@@ -91,24 +91,28 @@ export default {
       return jsonResponse({ error: "Missing message." }, 400, origin);
     }
 
-    // Enforce Groq-compatible model (allowlist llama-3.1-8b-instant)
-    const model = DEFAULT_MODEL;
+    // Use Groq models enabled in the project (primary + fallback)
+    const requestedModel = typeof body.model === "string" ? body.model.trim() : "";
+    const modelsToTry = requestedModel && GROQ_MODELS.includes(requestedModel)
+      ? [requestedModel].concat(GROQ_MODELS.filter((m) => m !== requestedModel))
+      : GROQ_MODELS.slice();
 
     const customSystem = typeof body.system === "string" && body.system.trim()
       ? `${SYSTEM_IDENTITY}\n\n${body.system.trim()}`
       : SYSTEM_IDENTITY;
 
-    const pageNote = body.pageContext && typeof body.pageContext === "object" && (body.pageContext.text || body.pageContext.title)
+    const rawPage = body.pageContext || body.page;
+    const pageNote = rawPage && typeof rawPage === "object" && (rawPage.text || rawPage.title)
       ? `\n\nCurrently open page on shorveernotes.website (prioritize this if the question relates to it):\n` +
-        `Title: ${String(body.pageContext.title || "").slice(0, 140)}\n` +
-        `URL: https://shorveernotes.website/${String(body.pageContext.url || "").replace(/^\/+/, "")}\n` +
-        `Excerpt: ${String(body.pageContext.text || "").slice(0, 1500)}`
+        `Title: ${String(rawPage.title || "").slice(0, 140)}\n` +
+        `URL: https://shorveernotes.website/${String(rawPage.path || rawPage.url || "").replace(/^https?:\/\/[^/]+/i, "").replace(/^\/+/, "")}\n` +
+        `Excerpt: ${String(rawPage.text || "").slice(0, 1500)}`
       : "";
 
     const contextNote = Array.isArray(body.siteContext) && body.siteContext.length
       ? "\n\nVerified matching pages from shorveernotes.website:\n" +
         body.siteContext.slice(0, 3).map((item) =>
-          `- ${item.title || item.chapter} (https://shorveernotes.website/${String(item.url || "").replace(/^\/+/, "")}): ${item.description || ""}`
+          `- ${item.title || item.chapter} (https://shorveernotes.website/${String(item.url || "").replace(/^https?:\/\/[^/]+/i, "").replace(/^\/+/, "")}): ${item.description || item.snippet || ""}`
         ).join("\n")
       : "";
 
@@ -124,35 +128,46 @@ export default {
       messages.push({ role: "user", content: userMessage.slice(0, 2500) });
     }
 
-    try {
-      const groqRes = await fetch(GROQ_API_URL, {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${env.GROQ_API_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model,
-          messages,
-          temperature: 0.4,
-          max_tokens: 900
-        })
-      });
+    let lastStatus = 502;
+    let lastError = "Failed to reach Groq API.";
 
-      const groqData = await groqRes.json().catch(() => ({}));
-      if (!groqRes.ok) {
-        const errMsg = (groqData.error && groqData.error.message) || `Groq API error (${groqRes.status})`;
-        return jsonResponse({ error: errMsg }, groqRes.status, origin);
+    for (const model of modelsToTry) {
+      try {
+        const groqRes = await fetch(GROQ_API_URL, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${env.GROQ_API_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature: 0.4,
+            max_tokens: 900
+          })
+        });
+
+        const groqData = await groqRes.json().catch(() => ({}));
+        if (!groqRes.ok) {
+          lastStatus = groqRes.status;
+          lastError = (groqData.error && groqData.error.message) || `Groq API error (${groqRes.status})`;
+          continue;
+        }
+
+        const reply = groqData.choices && groqData.choices[0] && groqData.choices[0].message && groqData.choices[0].message.content;
+        if (!reply || typeof reply !== "string") {
+          lastStatus = 502;
+          lastError = "Empty response from Groq API.";
+          continue;
+        }
+
+        return jsonResponse({ reply: reply.trim(), model }, 200, origin);
+      } catch {
+        lastStatus = 502;
+        lastError = "Failed to reach Groq API.";
       }
-
-      const reply = groqData.choices && groqData.choices[0] && groqData.choices[0].message && groqData.choices[0].message.content;
-      if (!reply || typeof reply !== "string") {
-        return jsonResponse({ error: "Empty response from Groq API." }, 502, origin);
-      }
-
-      return jsonResponse({ reply: reply.trim(), model }, 200, origin);
-    } catch {
-      return jsonResponse({ error: "Failed to reach Groq API." }, 502, origin);
     }
+
+    return jsonResponse({ error: lastError }, lastStatus, origin);
   }
 };

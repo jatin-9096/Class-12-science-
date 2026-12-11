@@ -278,7 +278,7 @@ html.embed-mode .msg{max-width:94%;padding:12px 15px;font-size:.91rem}
 "use strict";
 
 var WORKER_URL = "https://shorveer-ai-api.jatinsharmasamchana.workers.dev";
-var MODEL = "llama-3.1-8b-instant";
+var MODEL = "qwen/qwen3.8-27b";
 var STORAGE_KEY = "shorveer_ai_history_v1";
 var BASE_PROMPT =
 "You are Shorveer AI, the study assistant of shorveernotes.website. " +
@@ -346,12 +346,23 @@ var requestNumber = 0;
 var subject = "All";
 var lastQuestion = "";
 var pageContext = null;
+var crawledSitePages = [];
 var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 window.addEventListener("message", function(event) {
   if (window.location.protocol !== "file:" && event.origin !== window.location.origin) return;
-  if (event.data && event.data.type === "SHORVEER_PAGE_CONTEXT" && event.data.pageContext) {
-    pageContext = event.data.pageContext;
+  if (event.data && event.data.type === "SHORVEER_PAGE_CONTEXT") {
+    var incomingPage = event.data.page || event.data.pageContext;
+    if (incomingPage) {
+      pageContext = {
+        title: incomingPage.title || "",
+        url: incomingPage.path || incomingPage.url || "/",
+        text: incomingPage.text || ""
+      };
+    }
+    if (Array.isArray(event.data.sitePages) && event.data.sitePages.length) {
+      crawledSitePages = event.data.sitePages;
+    }
   }
 });
 if (window.self !== window.top) {
@@ -711,6 +722,21 @@ async function send(q,isRetry){
         if (fresh) siteMatches[0].snippet = fresh;
       }
     } catch (e) {}
+  }
+  if (!siteMatches.length && crawledSitePages.length) {
+    var qWords = q.toLowerCase().match(/[a-z0-9]{3,}/g) || [];
+    siteMatches = crawledSitePages
+      .map(function(p) {
+        var hay = ((p.title || "") + " " + (p.snippet || "")).toLowerCase();
+        var s = qWords.reduce(function(acc, w) { return acc + (hay.indexOf(w) !== -1 ? 1 : 0); }, 0);
+        return { p: p, s: s };
+      })
+      .filter(function(x) { return x.s > 0; })
+      .sort(function(a, b) { return b.s - a.s; })
+      .slice(0, 3)
+      .map(function(x) {
+        return { title: x.p.title, fullUrl: x.p.url, url: x.p.url, description: x.p.snippet, snippet: x.p.snippet };
+      });
   }
 
   var timeout = null;

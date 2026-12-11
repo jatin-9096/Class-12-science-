@@ -2138,9 +2138,6 @@
     };
 
     loadScriptOnce("snOfflineSearchScript", "assets/offline-search.js");
-    if (!/\/shorveer-ai\.html$/i.test(window.location.pathname)) {
-      loadScriptOnce("snFloatingAiScript", "assets/floating-ai.js");
-    }
   }
 
 

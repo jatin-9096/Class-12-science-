@@ -332,7 +332,8 @@ def render_scripts(prefix: str) -> str:
         f'  <script src="{prefix}assets/bg-engine.js" defer></script>\n'
         f'  <script src="{prefix}assets/app.js" defer></script>\n'
         f'  <script src="{prefix}assets/offline-sync.js" defer></script>\n'
-        f'  <script src="{prefix}assets/alerts-subscribe.js" defer></script>'
+        f'  <script src="{prefix}assets/alerts-subscribe.js" defer></script>\n'
+        f'  <script src="{prefix}floating-ai.js" defer></script>'
     )
 
 
