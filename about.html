@@ -461,21 +461,15 @@
       z-index: 12;
       inset: 0;
       overflow: hidden;
-      opacity: 0;
       pointer-events: none;
       clip-path: circle(var(--spot-r) at var(--spot-x) var(--spot-y));
       -webkit-clip-path: circle(var(--spot-r) at var(--spot-x) var(--spot-y));
-      transition: opacity .15s ease;
-    }
-
-    .ink-layer.is-active {
-      opacity: 1;
     }
 
     .ink-name {
       position: absolute;
       inset: 0;
-      z-index: 4;
+      z-index: 1;
       font-family: var(--display);
       font-weight: 900;
       line-height: .82;
@@ -507,14 +501,14 @@
 
     .ink-layer img {
       position: absolute;
-      z-index: 2;
+      z-index: 3;
       bottom: 0;
       left: 50%;
       width: min(44%, 560px);
       height: 750px;
       object-fit: contain;
       object-position: center bottom;
-      filter: grayscale(1) contrast(1.25) sepia(.35) hue-rotate(-18deg) saturate(2.2);
+      filter: grayscale(1) contrast(1.22) sepia(.28) hue-rotate(-14deg) saturate(1.9);
       transform: translateX(calc(-52% + var(--mx) * .12));
     }
 
@@ -2232,9 +2226,13 @@
       let rafId = null;
 
       function animateSpotlight() {
-        currentX += (targetX - currentX) * 0.22;
-        currentY += (targetY - currentY) * 0.22;
-        currentR += (targetR - currentR) * 0.18;
+        currentX += (targetX - currentX) * 0.25;
+        currentY += (targetY - currentY) * 0.25;
+        currentR += (targetR - currentR) * 0.25;
+
+        if (!pointerActive && currentR < 0.8) {
+          currentR = 0;
+        }
 
         if (heroStage) {
           const rect = heroStage.getBoundingClientRect();
@@ -2248,11 +2246,10 @@
           heroStage.style.setProperty('--spot-r', `${currentR.toFixed(1)}px`);
         }
 
-        if (pointerActive || currentR > 0.5) {
+        if (pointerActive || currentR > 0) {
           rafId = window.requestAnimationFrame(animateSpotlight);
         } else {
           rafId = null;
-          inkLayer?.classList.remove('is-active');
         }
       }
 
@@ -2260,12 +2257,8 @@
         pointerActive = false;
         targetR = 0;
         customCursor?.classList.remove('is-visible', 'is-link', 'is-book');
-        if (customCursor) {
-          customCursor.textContent = '';
-        }
-        if (!rafId) {
-          rafId = window.requestAnimationFrame(animateSpotlight);
-        }
+        if (customCursor) customCursor.textContent = '';
+        if (!rafId) rafId = window.requestAnimationFrame(animateSpotlight);
       }
 
       heroStage?.addEventListener('pointermove', (event) => {
