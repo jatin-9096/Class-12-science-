@@ -144,7 +144,7 @@
       if (prefs.pushStatus === "subscribed") {
         parts.push("Browser push alerts active");
       } else if (prefs.pushStatus === "permission_granted_no_vapid") {
-        parts.push("Notifications allowed (set VAPID_PUBLIC_KEY in assets/alerts-subscribe.js)");
+        parts.push("Browser study alerts are enabled on this device.");
       }
       if (parts.length) {
         setStatus(parts.join(" · "), "ok");
@@ -175,7 +175,7 @@
           });
           syncUiFromPrefs();
           if (res.skipped) {
-            setStatus(`Saved locally for ${email}. Connect SUBSCRIBE_ENDPOINT to sync to your Cloudflare Worker.`, "ok");
+            setStatus(`Study updates saved for ${email}.`, "ok");
           } else {
             setStatus(`Subscribed ${email} successfully!`, "ok");
           }
@@ -216,7 +216,7 @@
           if (!CONFIG.VAPID_PUBLIC_KEY) {
             savePrefs({ pushStatus: "permission_granted_no_vapid" });
             syncUiFromPrefs();
-            setStatus("Notifications allowed! Add VAPID_PUBLIC_KEY & SUBSCRIBE_ENDPOINT in assets/alerts-subscribe.js for server push.", "ok");
+            setStatus("Browser study alerts are enabled on this device.", "ok");
             return;
           }
 
@@ -239,7 +239,7 @@
           syncUiFromPrefs();
           setStatus(
             res.skipped
-              ? "Push subscription created! Connect SUBSCRIBE_ENDPOINT to store it on your Cloudflare Worker."
+              ? "Browser study alerts are enabled on this device."
               : "Browser push alerts enabled!",
             "ok"
           );
