@@ -16,7 +16,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="google-adsense-account" content="ca-pub-9688496231973353">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Class 12 CBSE Physics NCERT Chapters 1 to 14 — structured derivations, key formulas, numericals, and board PYQs on Shorveer Notes.">
+  <meta name="description" content="Class 12 CBSE Physics NCERT Chapters 1 to 14 — structured derivations, key formulas, real-life physics applications, numericals, and board PYQs on Shorveer Notes.">
   <meta name="author" content="Jatin Sandilya">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://shorveernotes.website/physics/index.html">
@@ -50,7 +50,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Class 12 Physics Notes — Shorveer Notes",
-    "description": "All 14 NCERT Class 12 Physics chapters with derivations, formulas, numericals, and PYQs.",
+    "description": "All 14 NCERT Class 12 Physics chapters with derivations, formulas, real-life applications, numericals, and PYQs.",
     "url": "https://shorveernotes.website/physics/index.html",
     "isPartOf": {
       "@type": "WebSite",
@@ -137,7 +137,7 @@
       border-bottom: 1px solid var(--line); background: var(--page);
       backdrop-filter: blur(8px); transition: background .3s ease, border-color .3s ease;
     }
-    .nav-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .nav-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .wordmark {
       display: inline-flex; align-items: center; gap: 10px;
       font: 900 24px/.9 var(--display); letter-spacing: -.065em;
@@ -150,7 +150,7 @@
       border: 1px solid rgba(255, 72, 41, .45); flex-shrink: 0;
     }
     .sn-badge b { color: #ff4829; font-weight: 900; }
-    .nav-links { display: flex; align-items: center; gap: clamp(12px, 1.5vw, 24px); }
+    .nav-links { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); }
     .nav-links a { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: color .2s ease; }
     .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--accent); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -167,33 +167,48 @@
     }
     .nav-contact-pill span { color: var(--accent); transition: color .45s ease; }
     .nav-contact-pill:hover { border-color: var(--accent); }
-    .menu-toggle { display: none; }
-    .mobile-menu {
-      display: none; padding: 16px 20px 22px; border-top: 1px solid var(--line);
-      background: var(--page); flex-direction: column; gap: 10px;
+    .menu-toggle {
+      display: inline-flex; align-items: center; gap: 7px; height: 38px; padding-inline: 14px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--paper);
+      color: var(--ink); font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase;
+      transition: border-color .2s ease, color .2s ease;
     }
-    .mobile-menu.is-open { display: flex; }
-    .mobile-menu a { font: 600 13px var(--sans); color: var(--ink); padding-block: 4px; }
+    .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .mobile-menu {
+      display: none; padding: 18px clamp(20px, 4vw, 48px) 24px; border-top: 1px solid var(--line);
+      background: var(--page); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 20px;
+    }
+    .mobile-menu.is-open { display: grid; }
+    .mobile-menu a { font: 600 13px var(--sans); color: var(--ink); padding-block: 5px; transition: color .2s ease; }
+    .mobile-menu a:hover, .mobile-menu a[aria-current="page"] { color: var(--accent); }
 
     .hero {
       padding-block: 52px 60px; border-bottom: 1px solid var(--line);
       display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center;
     }
     .hero-title {
-      font-family: var(--display); font-size: clamp(40px, 5.8vw, 80px);
-      font-weight: 900; letter-spacing: -.065em; line-height: .96; margin-bottom: 20px;
+      font-family: var(--display); font-size: clamp(40px, 5.8vw, 76px);
+      font-weight: 900; letter-spacing: -.06em; line-height: .98; margin-bottom: 20px;
     }
     .hero-title em { font-family: var(--serif); font-weight: 400; font-style: italic; color: var(--accent); transition: color .45s ease; }
     .hero-description { max-width: 580px; font-size: 16.5px; color: var(--muted); line-height: 1.75; margin-bottom: 22px; }
+
+    .motivation-strip {
+      display: inline-flex; align-items: center; gap: 10px; padding: 9px 15px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+      font: 12px var(--mono); color: var(--ink); margin-bottom: 24px;
+    }
+    .motivation-strip svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; transition: color .45s ease; }
+
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
     .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
       background: var(--accent); color: #fff; font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase;
       transition: transform .2s ease, background .45s ease;
     }
     .btn-primary:hover { transform: translateY(-2px); }
     .btn-secondary {
-      display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--white); color: var(--ink);
       font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: border-color .2s ease;
     }
@@ -233,7 +248,7 @@
       margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
     .chapter-filter {
-      flex: 1; min-width: 240px; max-width: 420px; padding: 11px 16px;
+      flex: 1; min-width: 240px; max-width: 440px; padding: 11px 16px;
       border-radius: 999px; border: 1px solid var(--line); background: var(--white);
       font: 14px var(--sans); outline: none;
     }
@@ -260,19 +275,35 @@
     }
     .chapter-unit { font: 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
     .chapter-card h3 { font: 800 20px/1.2 var(--display); letter-spacing: -.03em; margin-bottom: 8px; }
-    .chapter-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .chapter-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-bottom: 12px; }
     .formula-preview {
-      margin-top: auto; margin-bottom: 16px; padding: 10px 12px;
+      margin-top: auto; margin-bottom: 12px; padding: 10px 12px;
       background: var(--white); border-left: 2px solid var(--accent); border-radius: 0 8px 8px 0;
       font-size: 13px; color: var(--ink); overflow-x: auto;
     }
     .formula-preview small { display: block; font: 10px var(--mono); text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .reallife-note {
+      font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 14px;
+    }
+    .reallife-note strong { color: var(--ink); }
     .chapter-cta {
       display: flex; justify-content: space-between; align-items: center; padding-top: 12px;
       border-top: 1px solid var(--line); font: 600 11px var(--mono); text-transform: uppercase;
       color: var(--accent); transition: color .45s ease;
     }
     .chapter-cta span:last-child { color: var(--muted); }
+
+    .rl-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .rl-card {
+      padding: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .rl-badge {
+      width: 42px; height: 42px; border-radius: 10px; background: var(--ink); color: var(--accent);
+      font: 800 14px var(--mono); display: grid; place-items: center; flex-shrink: 0;
+    }
+    .rl-card h3 { font: 700 18px/1.25 var(--display); letter-spacing: -.03em; margin-bottom: 6px; }
+    .rl-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
 
     .sn-alerts-bar { padding-block: 42px; background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .sn-alerts-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
@@ -288,8 +319,11 @@
     .footer-brand h3 { font: 900 24px/.9 var(--display); letter-spacing: -.06em; color: var(--accent); margin-bottom: 12px; }
     .footer-brand h3 span { color: var(--ink); }
     .footer-brand p { max-width: 460px; line-height: 1.65; margin-bottom: 16px; }
-    .footer-highlight { font: 12px var(--mono); margin-bottom: 16px; }
-    .footer-highlight mark { background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+    .footer-highlight { font: 13px var(--mono); margin-bottom: 16px; color: var(--ink); }
+    .founder-highlight {
+      display: inline-block; background: var(--accent); color: #fff;
+      padding: 3px 10px; border-radius: 5px; font-weight: 800; font-size: 15px; letter-spacing: -.01em;
+    }
     .footer-links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .footer-col-title { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
     .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
@@ -297,8 +331,9 @@
     .footer-bottom {
       grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font: 10.5px var(--mono); letter-spacing: .06em;
+      font: 11.5px var(--mono); letter-spacing: .04em;
     }
+    .footer-bottom strong { font-size: 14px; font-weight: 800; color: var(--ink); }
 
     .search-layer { position: fixed; inset: 0; z-index: 300; background: rgba(23, 20, 18, .65); display: none; place-items: start center; padding: 80px 16px 24px; }
     .search-layer[aria-hidden="false"] { display: grid; }
@@ -320,14 +355,14 @@
     @media (max-width: 1050px) {
       .wrap { width: min(100% - 48px, 960px); }
       .nav-links { display: none; }
-      .menu-toggle { display: grid; }
       .hero, .site-footer { grid-template-columns: 1fr; gap: 36px; }
       .chapters-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
       .wrap { width: calc(100% - 32px); }
-      .chapters-grid, .footer-links-grid { grid-template-columns: 1fr; }
+      .chapters-grid, .rl-grid, .footer-links-grid { grid-template-columns: 1fr; }
       .section-space { padding-block: 56px; }
+      .nav-contact-pill { display: none; }
     }
   </style>
 </head>
@@ -342,10 +377,10 @@
         <a href="../index.html">Home</a>
         <a href="index.html" aria-current="page">Physics</a>
         <a href="../chemistry/index.html">Chemistry</a>
-        <a href="../mathematics/index.html">Mathematics</a>
+        <a href="../mathematics/index.html">Maths</a>
         <a href="../english/index.html">English</a>
-        <a href="../exam-info.html">Exam Info</a>
         <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
       </div>
 
       <div class="nav-actions">
@@ -355,10 +390,11 @@
           </svg>
         </button>
         <a class="nav-contact-pill" href="../contact.html">Contact <span>↗</span></a>
-        <button class="nav-icon-btn menu-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <button class="menu-toggle" id="menuButton" type="button" aria-label="Open full navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M3 6h18M3 12h18M3 18h18"/>
           </svg>
+          <span>Menu</span>
         </button>
       </div>
     </nav>
@@ -395,19 +431,25 @@
   <main id="main">
     <section class="hero wrap">
       <div>
-        <p class="section-tag">Class 12 Physics · Units I–IX</p>
+        <p class="section-tag">CBSE Class 12 · 70 Marks Theory</p>
         <h1 class="hero-title">
-          Physics that<br>
-          actually makes<br>
-          <em>sense.</em>
+          Physics mastered with<br>
+          <em>unshakable clarity.</em>
         </h1>
         <p class="hero-description">
-          All 14 NCERT Class 12 Physics chapters organised cleanly into Part 1 and Part 2 — derivations, key formulas, numericals, and board PYQs without clutter.
+          Every NCERT Class 12 Physics chapter (Part 1 &amp; Part 2) arranged with clean derivations, highlighted formulas, solved numericals, and board PYQs—zero clutter.
         </p>
 
+        <div class="motivation-strip" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.5.5 1 1.5 1 2.5h6c0-1 .5-2 1-2.5A6 6 0 0 0 12 3z"/>
+          </svg>
+          <span id="motivationText">Draw the diagram first—half the derivation solves itself.</span>
+        </div>
+
         <div class="hero-actions">
-          <a class="btn-primary" href="#part-1">Part 1 (Ch 01–08) <span>→</span></a>
-          <a class="btn-secondary" href="#part-2">Part 2 (Ch 09–14) <span>→</span></a>
+          <a class="btn-primary" href="#part-1">Explore 14 Chapters <span>→</span></a>
+          <a class="btn-secondary" href="#reallife">Real life applications <span>↗</span></a>
         </div>
 
         <div class="customizer-bar" aria-label="Look and color mode switcher">
@@ -434,8 +476,11 @@
             alt="Class 12 CBSE Physics derivations, optics diagrams and formula sheets"
             width="1200"
             height="900"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
             onerror="if(this.dataset.triedHub){this.style.display='none';this.nextElementSibling.style.display='block';}else{this.dataset.triedHub='1';this.src='../assets/physics-hub-hero.png';}"
-           loading="eager" fetchpriority="high" decoding="async">
+          >
           <div class="hero-visual-fallback">
             Add your Physics hero PNG at <strong>assets/physics-hero.png</strong>
           </div>
@@ -462,6 +507,7 @@
           <h3>Electric Charges &amp; Fields</h3>
           <p>Coulomb's Law, field due to dipole (axial &amp; equatorial), and Gauss's law with line charge and infinite plane sheet derivations.</p>
           <div class="formula-preview"><small>Key Formula</small>$F = \frac{1}{4\pi\varepsilon_0}\frac{|q_1 q_2|}{r^2}$, $\Phi = \frac{q_{\text{in}}}{\varepsilon_0}$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Laser printers &amp; photocopiers use electrostatic charge patterns on a drum to place toner accurately.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>High Yield</span></div>
         </a>
 
@@ -470,6 +516,7 @@
           <h3>Potential &amp; Capacitance</h3>
           <p>Equipotential surfaces, dipole potential, parallel plate capacitor with dielectric slab, and energy density formulas.</p>
           <div class="formula-preview"><small>Key Formula</small>$C = \frac{K\varepsilon_0 A}{d}$, $U = \frac{1}{2}CV^2$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Camera flashes and medical defibrillators store charge in capacitors to release energy in milliseconds.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Derivation Heavy</span></div>
         </a>
 
@@ -478,6 +525,7 @@
           <h3>Current Electricity</h3>
           <p>Drift velocity derivation, temperature dependence of resistivity, cell combinations, and Kirchhoff's laws with Wheatstone bridge proof.</p>
           <div class="formula-preview"><small>Key Formula</small>$I = n e A v_d$, $V = E - Ir$</div>
+          <div class="reallife-note"><strong>Real life:</strong> As EV batteries age, internal resistance $r$ rises, dropping terminal voltage under load.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Numerical Core</span></div>
         </a>
 
@@ -486,6 +534,7 @@
           <h3>Moving Charges &amp; Magnetism</h3>
           <p>Biot-Savart Law on circular loop axes, Ampere's Law, force between two parallel conductors, and Moving Coil Galvanometer conversion.</p>
           <div class="formula-preview"><small>Key Formula</small>$\mathrm{d}B = \frac{\mu_0}{4\pi}\frac{I\,\mathrm{d}l\sin\theta}{r^2}$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Maglev bullet trains hover using strong electromagnets to eliminate rail friction.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Unit III</span></div>
         </a>
 
@@ -494,6 +543,7 @@
           <h3>Magnetism &amp; Matter</h3>
           <p>Bar magnet as equivalent solenoid, magnetic field lines, Gauss's law for magnetism, and Dia, Para, and Ferromagnetic material comparisons.</p>
           <div class="formula-preview"><small>Key Formula</small>$\oint \vec{B}\cdot\mathrm{d}\vec{A} = 0$, $B = \mu_0(H + M)$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Hospital MRI scanners align hydrogen nuclear magnetic moments inside body tissues.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Theory Focus</span></div>
         </a>
 
@@ -502,6 +552,7 @@
           <h3>Electromagnetic Induction</h3>
           <p>Faraday's law of induction, Lenz's law energy conservation, motional EMF, Eddy current braking, and self/mutual inductance formulas.</p>
           <div class="formula-preview"><small>Key Formula</small>$\varepsilon = -\frac{\mathrm{d}\Phi_B}{\mathrm{d}t}$, $\varepsilon = B l v$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Rollercoaster magnetic brakes use eddy currents in copper fins for smooth, contact-free braking.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Unit IV</span></div>
         </a>
 
@@ -510,6 +561,7 @@
           <h3>Alternating Current</h3>
           <p>RMS vs Peak values, series LCR circuit phasor analysis, electrical resonance, quality factor ($Q$), and Step-Up/Step-Down Transformers.</p>
           <div class="formula-preview"><small>Key Formula</small>$Z = \sqrt{R^2 + (X_L - X_C)^2}$, $f_0 = \frac{1}{2\pi\sqrt{LC}}$</div>
+          <div class="reallife-note"><strong>Real life:</strong> FM radio tuning matches circuit resonance frequency to isolate a single broadcast station.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Circuit Analysis</span></div>
         </a>
 
@@ -518,6 +570,7 @@
           <h3>Electromagnetic Waves</h3>
           <p>Displacement current origin, Maxwell equations summary, transverse nature of light, and the electromagnetic spectrum from radio to gamma rays.</p>
           <div class="formula-preview"><small>Key Formula</small>$I_d = \varepsilon_0 \frac{\mathrm{d}\Phi_E}{\mathrm{d}t}$, $c = \frac{1}{\sqrt{\mu_0\varepsilon_0}}$</div>
+          <div class="reallife-note"><strong>Real life:</strong> GPS &amp; 5G networks carry signals across vacuum and air at speed $c$.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Spectrum Keys</span></div>
         </a>
       </div>
@@ -533,6 +586,7 @@
           <h3>Ray Optics &amp; Optical Instruments</h3>
           <p>Total Internal Reflection, Lens Maker's Formula derivation, prism deviation, compound microscope, and astronomical telescope ray diagrams.</p>
           <div class="formula-preview"><small>Key Formula</small>$\frac{1}{f} = (\mu - 1)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Optical fibers and medical endoscopes guide light along curves via Total Internal Reflection.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Highest Marks</span></div>
         </a>
 
@@ -541,6 +595,7 @@
           <h3>Wave Optics</h3>
           <p>Huygens principle wavefronts, laws of reflection &amp; refraction proofs, Young's Double Slit fringe width, and single-slit diffraction.</p>
           <div class="formula-preview"><small>Key Formula</small>$\beta = \frac{\lambda D}{d}$, $a\sin\theta = n\lambda$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Swirling rainbow colours on soap bubbles come from thin-film wave interference.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Wavefront Proofs</span></div>
         </a>
 
@@ -549,6 +604,7 @@
           <h3>Dual Nature of Radiation &amp; Matter</h3>
           <p>Hertz observations, stopping potential vs frequency graphs, Einstein's photoelectric equation, and de Broglie matter wavelength.</p>
           <div class="formula-preview"><small>Key Formula</small>$K_{\max} = h\nu - \phi_0$, $\lambda = \frac{h}{p}$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Electron microscopes image viruses because accelerated electrons have tiny de Broglie wavelengths.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Modern Physics</span></div>
         </a>
 
@@ -557,6 +613,7 @@
           <h3>Atoms</h3>
           <p>Geiger-Marsden experiment, Rutherford model shortcomings, Bohr quantization postulate, orbital radii &amp; energy formulas, and Hydrogen spectral series.</p>
           <div class="formula-preview"><small>Key Formula</small>$E_n = -\frac{13.6}{n^2}\text{ eV}$, $mvr = \frac{nh}{2\pi}$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Astronomers identify elements in distant stars from discrete spectral emission lines.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Quantized States</span></div>
         </a>
 
@@ -565,6 +622,7 @@
           <h3>Nuclei</h3>
           <p>Constant nuclear density proof, mass defect, binding energy per nucleon curve, short-range nuclear forces, and nuclear Fission &amp; Fusion.</p>
           <div class="formula-preview"><small>Key Formula</small>$R = R_0 A^{1/3}$, $E = \Delta m\,c^2$</div>
+          <div class="reallife-note"><strong>Real life:</strong> Nuclear fusion inside the Sun converts lost mass $\Delta m$ directly into radiant energy.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Mass-Energy</span></div>
         </a>
 
@@ -573,8 +631,31 @@
           <h3>Semiconductor Electronics</h3>
           <p>Energy band theory in solids, intrinsic vs extrinsic semiconductors, p-n junction formation, and Half-Wave/Full-Wave Rectifier circuits.</p>
           <div class="formula-preview"><small>Key Formula</small>$n_e n_h = n_i^2$, Half/Full-Wave Rectifiers</div>
+          <div class="reallife-note"><strong>Real life:</strong> Billions of doped silicon p-n junctions power modern phone and laptop processors.</div>
           <div class="chapter-cta"><span>Open Chapter →</span><span>Modern Tech</span></div>
         </a>
+      </div>
+    </section>
+
+    <section class="section-space wrap" id="reallife">
+      <p class="section-tag">03 / Real-Life Physics</p>
+      <h2 class="section-heading">Every law in the syllabus <em>runs around you.</em></h2>
+
+      <div class="rl-grid">
+        <article class="rl-card">
+          <div class="rl-badge">TIR</div>
+          <div>
+            <h3>Endoscopy &amp; Fiber Internet</h3>
+            <p>Light travels down hair-thin glass fibers via Total Internal Reflection ($\sin i_c = 1/\mu$), powering both hospital endoscopes and high-speed internet.</p>
+          </div>
+        </article>
+        <article class="rl-card">
+          <div class="rl-badge">EMF</div>
+          <div>
+            <h3>Induction Cooktops &amp; Maglev Brakes</h3>
+            <p>Changing magnetic flux induces circulating eddy currents—heating steel pans cleanly on induction stoves or braking trains without friction.</p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -600,7 +681,7 @@
       <h3>SHORVEER<span>NOTES</span></h3>
       <p>Free CBSE Class 12 Science &amp; English Study Portal — structured chapter notes, formula sheets, and PYQs for focused revision.</p>
       <div class="footer-highlight">
-        Founded and Maintained by <mark>Jatin Sandilya</mark> · Rohtak, Haryana
+        Founded and Maintained by <span class="founder-highlight">Jatin Sandilya</span> · Rohtak, Haryana
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
         <a class="btn-primary" style="padding:9px 15px; font-size:11px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">JS EDIZ on YouTube →</a>
@@ -711,6 +792,21 @@
           if (font === 'mono') document.body.classList.add('font-mono');
         });
       });
+
+      const tips = [
+        'Draw the diagram first—half the derivation solves itself.',
+        'Always check units and sign conventions in Ray Optics & Gauss Law.',
+        'Master Part 1 & Part 2 derivations before timed PYQ practice.',
+        'Verify key constants and formulas directly with official NCERT.'
+      ];
+      let tipIdx = 0;
+      const motivationText = document.getElementById('motivationText');
+      if (motivationText) {
+        setInterval(() => {
+          tipIdx = (tipIdx + 1) % tips.length;
+          motivationText.textContent = tips[tipIdx];
+        }, 4000);
+      }
 
       const filterInput = document.getElementById('physicsFilter');
       const cards = document.querySelectorAll('.chapter-card');

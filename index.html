@@ -391,26 +391,49 @@
     }
 
     .menu-toggle {
-      display: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding-inline: 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 11px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: border-color .2s ease, color .2s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .mobile-menu {
       display: none;
-      padding: 16px 20px 22px;
+      padding: 18px clamp(20px, 4vw, 48px) 24px;
       border-top: 1px solid var(--line);
       background: var(--page);
-      flex-direction: column;
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px 20px;
     }
 
     .mobile-menu.is-open {
-      display: flex;
+      display: grid;
     }
 
     .mobile-menu a {
       font: 600 13px var(--sans);
       color: var(--ink);
-      padding-block: 4px;
+      padding-block: 5px;
+      transition: color .2s ease;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a[aria-current="page"] {
+      color: var(--accent);
     }
 
     .hero {
@@ -1109,16 +1132,18 @@
     }
 
     .footer-highlight {
-      font: 12px var(--mono);
+      font: 13px var(--mono);
       margin-bottom: 16px;
+      color: var(--ink);
     }
 
     .footer-highlight mark {
       background: var(--accent);
       color: #fff;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 15px;
     }
 
     .footer-links-grid {
@@ -1266,10 +1291,6 @@
         display: none;
       }
 
-      .menu-toggle {
-        display: grid;
-      }
-
       .hero,
       .notebook-split,
       .method-split,
@@ -1332,10 +1353,10 @@
         <a href="index.html" aria-current="page">Home</a>
         <a href="physics/index.html">Physics</a>
         <a href="chemistry/index.html">Chemistry</a>
-        <a href="mathematics/index.html">Mathematics</a>
+        <a href="mathematics/index.html">Maths</a>
         <a href="english/index.html">English</a>
-        <a href="exam-info.html">Exam Info</a>
         <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
       </div>
 
       <div class="nav-actions">
@@ -1347,10 +1368,11 @@
 
         <a class="nav-contact-pill" href="contact.html">Contact <span>↗</span></a>
 
-        <button class="nav-icon-btn menu-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <button class="menu-toggle" id="menuButton" type="button" aria-label="Open full navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M3 6h18M3 12h18M3 18h18"/>
           </svg>
+          <span>Menu</span>
         </button>
       </div>
     </nav>
