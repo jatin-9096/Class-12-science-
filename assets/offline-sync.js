@@ -130,24 +130,16 @@
     }
   }
 
-  function registerServiceWorker() {
+  function unregisterServiceWorkers() {
     if (!("serviceWorker" in navigator)) return;
-    if (window.location.protocol !== "https:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
-      return;
-    }
-    navigator.serviceWorker
-      .register(toUrl("sw.js"))
-      .then((reg) => {
-        if (reg && typeof reg.update === "function") {
-          reg.update().catch(() => {});
-        }
-      })
-      .catch(() => {});
+    navigator.serviceWorker.getRegistrations().then((regs) => {
+      regs.forEach((reg) => reg.unregister().catch(() => {}));
+    }).catch(() => {});
   }
 
   function initOfflineSync() {
     updateOfflinePill();
-    registerServiceWorker();
+    unregisterServiceWorkers();
     syncContentVersion();
 
     window.addEventListener("offline", updateOfflinePill);

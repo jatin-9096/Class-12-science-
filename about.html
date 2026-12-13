@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f4f0">
@@ -542,19 +545,6 @@
       box-shadow: none;
     }
 
-    .custom-cursor.is-book {
-      width: 60px;
-      height: 60px;
-      border: 0;
-      background: var(--accent);
-      box-shadow: 0 8px 20px rgba(255, 72, 41, .28);
-      display: grid;
-      place-items: center;
-      color: var(--page);
-      font: 8px var(--mono);
-      letter-spacing: .12em;
-    }
-
     /* ------------------------- LEFT INTRO / SOCIALS ------------------------- */
 
     .hero-copy {
@@ -649,307 +639,6 @@
     }
 
     .hero-socials a:hover {
-      color: var(--accent);
-    }
-
-    /* ------------------------- 3D HARD-COVER BOOK ------------------------- */
-
-    .book-card {
-      position: absolute;
-      z-index: 8;
-      top: 13px;
-      right: 2%;
-      width: min(29%, 310px);
-      opacity: 0;
-      transform: translateY(22px);
-    }
-
-    .is-ready .book-card {
-      animation: rise-in .9s .55s cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-
-    .card-topline {
-      display: flex;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(23, 20, 18, .14);
-    }
-
-    .book-count {
-      color: var(--accent);
-    }
-
-    .book-stage {
-      position: relative;
-      display: grid;
-      height: 218px;
-      place-items: center;
-      perspective: 1000px;
-    }
-
-    .book-object {
-      position: relative;
-      width: 140px;
-      height: 194px;
-      transform: rotateY(-22deg) rotateX(5deg);
-      transform-style: preserve-3d;
-      filter: drop-shadow(14px 18px 12px rgba(28, 20, 16, .22));
-      transition: transform .8s cubic-bezier(.2, .8, .2, 1);
-    }
-
-    .book-stage:hover .book-object {
-      transform: rotateY(-12deg) rotateX(2deg) translateY(-4px);
-    }
-
-    .book-object.is-open {
-      transform: rotateY(-4deg) rotateX(1deg) translateX(52px);
-    }
-
-    .book-cover {
-      position: absolute;
-      z-index: 3;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding: 13px 13px 11px;
-      border-radius: 2px 4px 4px 2px;
-      background: var(--cover, #f8dccb);
-      color: var(--cover-ink, #171412);
-      transform: rotateY(0);
-      transform-origin: left center;
-      backface-visibility: hidden;
-      box-shadow: inset 3px 0 3px rgba(255, 255, 255, .25), inset -2px 0 3px rgba(0, 0, 0, .1);
-      transition: transform 1s cubic-bezier(.2, .75, .2, 1);
-    }
-
-    .book-object.is-open .book-cover {
-      transform: rotateY(-158deg);
-    }
-
-    .cover-author,
-    .cover-bottom {
-      position: relative;
-      z-index: 2;
-      font: 6px var(--mono);
-      letter-spacing: .14em;
-    }
-
-    .cover-art {
-      position: absolute;
-      inset: 0;
-      opacity: .8;
-    }
-
-    .art-sunrise {
-      background: radial-gradient(circle at 54% 64%, #fbe7da 0 22%, transparent 23%), linear-gradient(to top, #f3c7ae 0 29%, transparent 29%);
-    }
-
-    .art-sunrise::before {
-      position: absolute;
-      bottom: 28%;
-      left: 22%;
-      width: 56%;
-      aspect-ratio: 1;
-      border-radius: 50% 50% 0 0;
-      background: #ff9f80;
-      content: '';
-    }
-
-    .art-lamp {
-      background: radial-gradient(circle at 72% 67%, #f6efd9 0 10%, #e6efdf 11% 22%, transparent 23%), linear-gradient(to top, #bcd4bd 0 14%, transparent 14%);
-    }
-
-    .art-path {
-      background: radial-gradient(circle at 85% 22%, #f6f1fb 0 4%, transparent 4.5%);
-    }
-
-    .art-path::before {
-      position: absolute;
-      inset: 42% 8% 0;
-      border: 8px solid #b4a6d8;
-      border-top: 0;
-      border-radius: 50% 0 0 0;
-      transform: rotate(-25deg);
-      content: '';
-    }
-
-    .art-days {
-      background: radial-gradient(circle, #a3c8de 2px, transparent 3px) 20% 58% / 23px 20px;
-    }
-
-    .cover-title {
-      position: relative;
-      z-index: 2;
-      margin: auto 0;
-      font: 700 21px/1.02 var(--serif);
-      letter-spacing: -.055em;
-    }
-
-    .cover-bottom {
-      margin-top: auto;
-      font-size: 5px;
-    }
-
-    .book-spine {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      bottom: 0;
-      left: -8px;
-      width: 10px;
-      background: var(--spine, #ff9f80);
-      transform: rotateY(-90deg);
-      transform-origin: right;
-    }
-
-    .book-pages {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      padding: 10px 0 10px 10px;
-      background: #e8dfd2;
-      transform: translateZ(-5px);
-      box-shadow: inset 0 0 8px rgba(0, 0, 0, .15);
-    }
-
-    .inside-page {
-      height: 100%;
-      overflow: hidden;
-      padding: 12px 10px;
-      background: #fffdf8;
-      color: var(--ink);
-    }
-
-    .page-kicker {
-      color: var(--accent);
-      font: 5px var(--mono);
-      letter-spacing: .1em;
-    }
-
-    .inside-page h3 {
-      margin: 12px 0 6px;
-      font: 700 14px/1.05 var(--serif);
-    }
-
-    .inside-page p {
-      margin: 0;
-      color: var(--muted);
-      font: 7px/1.45 var(--sans);
-    }
-
-    .page-number {
-      display: block;
-      margin-top: 10px;
-      font: 6px var(--mono);
-    }
-
-    .book-open-hit {
-      position: absolute;
-      z-index: 5;
-      inset: 10px 45px;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .book-cursor-label {
-      position: absolute;
-      z-index: 6;
-      top: 50%;
-      left: 50%;
-      display: grid;
-      width: 49px;
-      height: 49px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--accent);
-      color: var(--page);
-      font: 9px var(--mono);
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(.7);
-      transition: .25s ease;
-      pointer-events: none;
-    }
-
-    .book-stage:hover .book-cursor-label {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .book-details {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(23, 20, 18, .14);
-    }
-
-    .book-label {
-      margin: 0 0 4px;
-      color: var(--muted);
-      font: 8px var(--mono);
-      letter-spacing: .12em;
-    }
-
-    .book-details h2 {
-      margin: 0;
-      font: 600 16px/1.08 var(--serif);
-      letter-spacing: -.025em;
-    }
-
-    .book-topics {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .book-topics i {
-      padding-inline: 3px;
-      color: var(--accent);
-      font-style: normal;
-    }
-
-    .book-controls {
-      display: flex;
-      gap: 5px;
-    }
-
-    .book-controls button {
-      width: 28px;
-      height: 28px;
-      flex: 0 0 28px;
-      border: 1px solid rgba(23, 20, 18, .2);
-      border-radius: 50%;
-      background: transparent;
-      font-size: 13px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .book-controls button:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .book-action {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      margin-top: 10px;
-      padding: 8px 0 0;
-      border: 0;
-      border-top: 1px solid rgba(23, 20, 18, .14);
-      background: transparent;
-      font-size: 10px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .book-action span {
       color: var(--accent);
     }
 
@@ -1581,12 +1270,6 @@
         width: 42%;
       }
 
-      .book-card {
-        top: 425px;
-        right: 0;
-        width: 285px;
-      }
-
       .letter-card {
         right: 0;
         bottom: 14px;
@@ -1696,18 +1379,6 @@
         order: 4;
       }
 
-      .book-card {
-        position: relative;
-        top: auto;
-        right: auto;
-        width: min(100%, 390px);
-        order: 3;
-      }
-
-      .book-stage {
-        height: 220px;
-      }
-
       .letter-card {
         position: relative;
         top: auto;
@@ -1791,18 +1462,6 @@
 
       .portrait-wrap {
         height: 335px;
-      }
-
-      .book-top {
-        gap: 12px;
-      }
-
-      .book-cover {
-        width: 88px;
-      }
-
-      .book-description {
-        font-size: 10px;
       }
 
       .letter-paper {
@@ -1927,48 +1586,6 @@
           <p class="intro-copy">I am Jatin Sandilya (Jatin Sharma) from Rohtak, building structured Class 12 CBSE revision notes, study tools and creative digital projects.</p>
           <a class="text-link" href="study-material.html">Explore study material <span>↗</span></a>
         </div>
-
-        <!-- 3D subject book (auto-opens, closes, and cycles to next subject) -->
-        <section class="book-card" id="books" aria-label="Featured subject notes">
-          <div class="card-topline"><span>CLASS 12 SUBJECTS</span><span class="book-count" id="bookCount">01 / 04</span></div>
-
-          <div class="book-stage" id="bookStage">
-            <div class="book-object" id="bookObject" aria-label="3D subject book">
-              <div class="book-pages">
-                <div class="inside-page">
-                  <span class="page-kicker" id="chapterLabel">UNIT 01 — 09</span>
-                  <h3 id="chapterTitle">Derivations &amp; PYQs</h3>
-                  <p id="chapterText">Step-by-step Class 12 Physics derivations and formula sheets. Verify key signs and values against official NCERT textbooks.</p>
-                  <span class="page-number">01</span>
-                </div>
-              </div>
-              <div class="book-cover" id="bookCover">
-                <span class="cover-author">JATIN SANDILYA</span>
-                <span class="cover-art art-sunrise" id="coverArt" aria-hidden="true"></span>
-                <strong class="cover-title" id="coverTitle">Class 12<br>Physics<br>Notes</strong>
-                <span class="cover-bottom">SHORVEER NOTES · CBSE</span>
-              </div>
-              <div class="book-spine" id="bookSpine"></div>
-            </div>
-
-            <button class="book-open-hit" id="bookOpenHit" type="button" aria-label="Open or close featured book" aria-pressed="false"></button>
-            <span class="book-cursor-label" id="bookCursorLabel">OPEN</span>
-          </div>
-
-          <div class="book-details">
-            <div>
-              <p class="book-label" id="bookLabel">REVISION HUB</p>
-              <h2 id="bookTitle">Class 12 Physics</h2>
-              <p class="book-topics" id="bookTopics">Physics <i>·</i> Formulas <i>·</i> PYQs</p>
-            </div>
-            <div class="book-controls">
-              <button id="prevBook" type="button" aria-label="Previous subject">←</button>
-              <button id="nextBook" type="button" aria-label="Next subject">→</button>
-            </div>
-          </div>
-
-          <button class="book-action" id="bookAction" type="button" aria-pressed="false">Preview notes <span>↗</span></button>
-        </section>
 
         <!-- Student promise box with local saved reminder -->
         <section class="letter-card" id="journal" aria-label="Student commitment box">
@@ -2256,7 +1873,7 @@
       function resetHeroPointer() {
         pointerActive = false;
         targetR = 0;
-        customCursor?.classList.remove('is-visible', 'is-link', 'is-book');
+        customCursor?.classList.remove('is-visible', 'is-link');
         if (customCursor) customCursor.textContent = '';
         if (!rafId) rafId = window.requestAnimationFrame(animateSpotlight);
       }
@@ -2288,15 +1905,12 @@
         customCursor.style.left = `${x}px`;
         customCursor.style.top = `${y}px`;
         customCursor.classList.add('is-visible');
-        customCursor.classList.remove('is-link', 'is-book');
+        customCursor.classList.remove('is-link');
         customCursor.textContent = '';
 
         const target = event.target instanceof Element ? event.target : null;
 
-        if (target?.closest('#bookOpenHit, #bookObject, .book-stage')) {
-          customCursor.classList.add('is-book');
-          customCursor.textContent = bookObject?.classList.contains('is-open') ? 'CLOSE' : 'OPEN';
-        } else if (target?.closest('a, button, textarea')) {
+        if (target?.closest('a, button, textarea')) {
           customCursor.classList.add('is-link');
         }
       }, { passive: true });
@@ -2308,175 +1922,14 @@
       });
 
       /* =========================================================
-         5. AUTOMATICALLY OPEN / CLOSE / CYCLE 3D SUBJECT BOOKS
+         5. CLEAR STALE SERVICE WORKER CACHES
          ========================================================= */
 
-      const books = [
-        {
-          label: 'REVISION HUB',
-          title: 'Class 12 Physics',
-          topics: 'Physics <i>·</i> Formulas <i>·</i> PYQs',
-          coverTitle: 'Class 12<br>Physics<br>Notes',
-          cover: '#f8dccb',
-          spine: '#ff9f80',
-          art: 'art-sunrise',
-          chapterLabel: 'UNIT 01 — 09',
-          chapterTitle: 'Derivations & PYQs',
-          chapterText: 'Step-by-step Class 12 Physics derivations and formula sheets. Always verify key signs and values against official NCERT textbooks.'
-        },
-        {
-          label: 'REVISION HUB',
-          title: 'Class 12 Chemistry',
-          topics: 'Physical <i>·</i> Organic <i>·</i> Inorganic',
-          coverTitle: 'Class 12<br>Chemi-<br>stry',
-          cover: '#d3e3d2',
-          spine: '#8fb59a',
-          art: 'art-lamp',
-          chapterLabel: 'ELECTROCHEMISTRY',
-          chapterTitle: 'Reactions & Concepts',
-          chapterText: 'Nernst equation, named organic reactions and coordination chemistry notes organized for focused revision.'
-        },
-        {
-          label: 'REVISION HUB',
-          title: 'Class 12 Mathematics',
-          topics: 'Integrals <i>·</i> Vectors <i>·</i> PYQs',
-          coverTitle: 'Class 12<br>Maths<br>PYQs',
-          cover: '#e2daf0',
-          spine: '#b4a6d8',
-          art: 'art-path',
-          chapterLabel: 'CALCULUS CORE',
-          chapterTitle: 'Definite Integrals',
-          chapterText: 'Essential integration properties, differential equations and previous-year board problems organized chapter by chapter.'
-        },
-        {
-          label: 'REVISION HUB',
-          title: 'Class 12 English Core',
-          topics: 'Flamingo <i>·</i> Vistas <i>·</i> Writing',
-          coverTitle: 'English<br>Core<br>301',
-          cover: '#d3e6f1',
-          spine: '#a3c8de',
-          art: 'art-days',
-          chapterLabel: 'CODE 301',
-          chapterTitle: 'Summaries & Themes',
-          chapterText: 'Prose and poetry explanations, character sketches and writing formats for English Core revision.'
-        }
-      ];
-
-      let bookIndex = 0;
-      const bookCardEl = document.getElementById('books');
-      const bookObject = document.getElementById('bookObject');
-      const bookCover = document.getElementById('bookCover');
-      const bookSpine = document.getElementById('bookSpine');
-      const coverArt = document.getElementById('coverArt');
-      const bookOpenHit = document.getElementById('bookOpenHit');
-      const bookAction = document.getElementById('bookAction');
-      const bookCursorLabel = document.getElementById('bookCursorLabel');
-
-      let bookAutoTimer = null;
-      let bookHovered = false;
-
-      function setBookOpenState(isOpen) {
-        if (!bookObject) return;
-        bookObject.classList.toggle('is-open', isOpen);
-        bookOpenHit?.setAttribute('aria-pressed', String(isOpen));
-        bookAction?.setAttribute('aria-pressed', String(isOpen));
-        if (bookAction) {
-          bookAction.innerHTML = isOpen
-            ? 'Close book <span>↗</span>'
-            : 'Preview notes <span>↗</span>';
-        }
-        if (bookCursorLabel) {
-          bookCursorLabel.textContent = isOpen ? 'CLOSE' : 'OPEN';
-        }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((reg) => reg.unregister());
+        });
       }
-
-      function renderBook(index) {
-        const book = books[index];
-
-        document.getElementById('bookCount').textContent = `0${index + 1} / 0${books.length}`;
-        document.getElementById('bookLabel').textContent = book.label;
-        document.getElementById('bookTitle').textContent = book.title;
-        document.getElementById('bookTopics').innerHTML = book.topics;
-        document.getElementById('coverTitle').innerHTML = book.coverTitle;
-        document.getElementById('chapterLabel').textContent = book.chapterLabel;
-        document.getElementById('chapterTitle').textContent = book.chapterTitle;
-        document.getElementById('chapterText').textContent = book.chapterText;
-
-        bookCover?.style.setProperty('--cover', book.cover);
-        bookSpine?.style.setProperty('--spine', book.spine);
-        if (coverArt) coverArt.className = `cover-art ${book.art}`;
-      }
-
-      function clearBookAutoTimer() {
-        if (bookAutoTimer) {
-          window.clearTimeout(bookAutoTimer);
-          bookAutoTimer = null;
-        }
-      }
-
-      /* Automatic sequence: closed -> open -> close -> switch to next book */
-      function scheduleBookSequence() {
-        clearBookAutoTimer();
-        if (reducedMotion || bookHovered) return;
-
-        bookAutoTimer = window.setTimeout(() => {
-          if (bookHovered) return;
-          setBookOpenState(true);
-
-          bookAutoTimer = window.setTimeout(() => {
-            if (bookHovered) return;
-            setBookOpenState(false);
-
-            bookAutoTimer = window.setTimeout(() => {
-              if (bookHovered) return;
-              bookIndex = (bookIndex + 1) % books.length;
-              renderBook(bookIndex);
-              scheduleBookSequence();
-            }, 950);
-          }, 2300);
-        }, 1600);
-      }
-
-      function toggleBook() {
-        clearBookAutoTimer();
-        const isOpen = !bookObject.classList.contains('is-open');
-        setBookOpenState(isOpen);
-        if (!isOpen && !bookHovered) {
-          scheduleBookSequence();
-        }
-      }
-
-      bookCardEl?.addEventListener('pointerenter', () => {
-        bookHovered = true;
-        clearBookAutoTimer();
-      });
-
-      bookCardEl?.addEventListener('pointerleave', () => {
-        bookHovered = false;
-        scheduleBookSequence();
-      });
-
-      bookOpenHit?.addEventListener('click', toggleBook);
-      bookAction?.addEventListener('click', toggleBook);
-
-      document.getElementById('prevBook')?.addEventListener('click', () => {
-        clearBookAutoTimer();
-        setBookOpenState(false);
-        bookIndex = (bookIndex - 1 + books.length) % books.length;
-        renderBook(bookIndex);
-        scheduleBookSequence();
-      });
-
-      document.getElementById('nextBook')?.addEventListener('click', () => {
-        clearBookAutoTimer();
-        setBookOpenState(false);
-        bookIndex = (bookIndex + 1) % books.length;
-        renderBook(bookIndex);
-        scheduleBookSequence();
-      });
-
-      renderBook(bookIndex);
-      scheduleBookSequence();
 
       /* =========================================================
          6. STUDENT PROMISE + NEXT-DAY RETURN REMINDER
