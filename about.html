@@ -1,590 +1,896 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="notebook" data-subject="general">
+<html lang="en">
 <head>
-<!-- Google tag (gtag.js / GTM) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJBBQKTH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Jatin Sandilya — Shorveer Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page: #f6f4f0;
+      --accent: #ff4829;
+      --ink: #171412;
+      --muted: #77716e;
+      --paper: #efe9df;
+      --sheet: #fbf9f5;
+      --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --spot-x: -999px;
+      --spot-y: -999px;
+      --spot-r: 0px;
+    }
 
-  <meta name="description" content="About Shorveer Notes — The mission, philosophy, and disciplined academic framework behind our student-first Class 12 Science notes.">
-  <meta name="author" content="Jatin Sandilya">
-  <meta name="robots" content="index, follow">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <meta name="theme-color" content="#fdfaf3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+    html, body {
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100%;
+      overflow-x: hidden;
+    }
 
-  <link rel="canonical" href="https://shorveernotes.website/about.html">
+    a { color: inherit; text-decoration: none; }
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="About Shorveer Notes — Built with Warrior Discipline">
-  <meta property="og:description" content="Explore the story, pedagogy, and student-focused mission behind Shorveer Notes for Class 12 Science.">
-  <meta property="og:site_name" content="Shorveer Notes">
-  <meta property="og:url" content="https://shorveernotes.website/about.html">
-  <meta property="og:image" content="https://shorveernotes.website/og-image.jpg">
+    .wrap {
+      width: min(100% - 32px, 1440px);
+      margin-inline: auto;
+    }
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1c1a'/%3E%3Cpath d='M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z' fill='%23e8b64c'/%3E%3C/svg%3E">
+    @media (min-width: 640px) { .wrap { width: min(100% - 48px, 1440px); } }
+    @media (min-width: 1024px) { .wrap { width: min(100% - 80px, 1440px); } }
 
-  <!-- Fonts (Exact match with Index) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 80px;
+      gap: 16px;
+      position: relative;
+      z-index: 10;
+    }
 
-  <!-- Core CSS File -->
-  <link rel="stylesheet" href="style.css">
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      justify-self: start;
+    }
 
-  <script>document.documentElement.classList.add('js');</script>
+    .status {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
 
-  <title>About Us — Shorveer Notes | Built with Warrior Discipline</title>
-  <meta name="google-adsense-account" content="ca-pub-9688496231973353">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9688496231973353"
-       crossorigin="anonymous"></script>
-  <link rel="manifest" href="manifest.webmanifest">
+    @media (min-width: 1220px) { .status { display: inline-flex; } }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link.active::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      justify-self: center;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      justify-self: end;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      height: 42px;
+      padding: 4px 5px 4px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(23, 20, 18, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--ink);
+      color: var(--page);
+    }
+
+    .contact-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--page);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .hero {
+      position: relative;
+      padding-top: 8px;
+      padding-bottom: 56px;
+      min-height: 760px;
+      cursor: none;
+    }
+
+    .stage-box {
+      position: relative;
+      min-height: 740px;
+    }
+
+    .name-layer {
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.82;
+      user-select: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .first-line {
+      display: block;
+      font-size: clamp(4.2rem, 17.5vw, 15.8rem);
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .last-line {
+      display: block;
+      font-size: clamp(3rem, 12.2vw, 11rem);
+      color: var(--ink);
+      text-align: right;
+      margin-top: -12px;
+      letter-spacing: 0.01em;
+    }
+
+    .spotlight-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      clip-path: circle(var(--spot-r) at var(--spot-x) var(--spot-y));
+      -webkit-clip-path: circle(var(--spot-r) at var(--spot-x) var(--spot-y));
+    }
+
+    .outline-first {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.82;
+      font-size: clamp(4.2rem, 17.5vw, 15.8rem);
+      color: transparent;
+      -webkit-text-stroke: 2px var(--accent);
+    }
+
+    .outline-last {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.82;
+      font-size: clamp(3rem, 12.2vw, 11rem);
+      color: transparent;
+      -webkit-text-stroke: 2px var(--ink);
+      text-align: right;
+      margin-top: -12px;
+    }
+
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 2px var(--page);
+      pointer-events: none;
+      z-index: 90;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-radius 0.2s ease, background 0.2s ease;
+    }
+
+    .custom-cursor.is-link {
+      width: 38px;
+      height: 38px;
+      margin-left: -19px;
+      margin-top: -19px;
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      box-shadow: none;
+    }
+
+    .custom-cursor.is-book {
+      width: 68px;
+      height: 68px;
+      margin-left: -34px;
+      margin-top: -34px;
+      background: var(--accent);
+      color: var(--page);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: none;
+    }
+
+    .left-intro {
+      position: relative;
+      z-index: 3;
+      max-width: 275px;
+      margin-top: 24px;
+    }
+
+    .roles {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .roles span { color: var(--accent); }
+
+    .headline {
+      font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .rule {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      border: 0;
+      margin-bottom: 16px;
+    }
+
+    .bio {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .socials {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    .socials a:hover { color: var(--accent); text-decoration: underline; }
+    .socials .slash { color: var(--accent); }
+
+    .portrait-area {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cutout-frame {
+      width: min(100%, 420px);
+      height: 480px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cutout-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
+
+    .right-col {
+      position: relative;
+      z-index: 3;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .book-box {
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .book-box:hover { transform: translateY(-2px); }
+
+    .book-top {
+      background: var(--sheet);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cover-art {
+      width: 84px;
+      min-height: 112px;
+      border-radius: 2px 5px 5px 2px;
+      border-left: 6px solid #ff9f80;
+      background: #f8dccb;
+      color: var(--ink);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .cover-sub {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .book-copy {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .book-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .book-topics { font-size: 12px; color: var(--muted); }
+    .book-topics span { color: var(--accent); }
+
+    .letter-pad {
+      background: var(--sheet);
+      border-radius: 4px;
+      padding: 22px;
+      position: relative;
+      transform: rotate(-1.4deg);
+      box-shadow: 0 18px 40px -18px rgba(23, 20, 18, 0.25);
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pad-eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-right: 76px;
+    }
+
+    .pad-stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      transform: rotate(12deg);
+    }
+
+    .pad-greet {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink);
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .pad-body {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      min-height: 88px;
+      cursor: pointer;
+    }
+
+    .pad-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pad-btn {
+      background: transparent;
+      border: 1px solid rgba(23, 20, 18, 0.25);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .pad-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (min-width: 1024px) {
+      .stage-box { min-height: 740px; }
+
+      .left-intro {
+        position: absolute;
+        left: 0;
+        top: 285px;
+        margin-top: 0;
+      }
+
+      .socials {
+        position: absolute;
+        left: 0;
+        top: 655px;
+        margin-top: 0;
+      }
+
+      .portrait-area {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-52%);
+        margin-top: 0;
+      }
+
+      .cutout-frame {
+        width: 400px;
+        height: 500px;
+      }
+
+      .right-col {
+        position: absolute;
+        right: 0;
+        top: 120px;
+        width: 345px;
+        margin-top: 0;
+        gap: 28px;
+      }
+    }
+
+    /* Expanded About Us Details Below Hero */
+    .about-details {
+      padding: 24px 0 56px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-card {
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .about-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .about-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .about-card p {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid rgba(23, 20, 18, 0.12);
+      padding: 22px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover,
+    .mail-link { color: var(--accent); text-decoration: underline; }
+  </style>
 </head>
-
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <div id="snCursor" class="custom-cursor" aria-hidden="true"></div>
 
-  <!-- ============ HEADER (Matches Index) ============ -->
-    <header class="site-header">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="index.html" aria-label="Shorveer Notes home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
-        <span class="brand-name">Shorveer<em>Notes</em></span>
+  <header class="wrap nav">
+    <div class="nav-left">
+      <div class="status">
+        <span class="dot"></span>
+        CLASS 12 CBSE <span style="color:var(--accent);">·</span> <span style="color:var(--ink);">REVISION</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="https://shorveernotes.website/" class="nav-link">Home</a></li>
+        <li><a href="https://shorveernotes.website/about.html" class="nav-link active">About me</a></li>
+      </ul>
+    </div>
+
+    <a href="https://shorveernotes.website/" class="brand">SHORVEERNOTES</a>
+
+    <div class="nav-right">
+      <ul class="nav-list">
+        <li><a href="https://shorveernotes.website/study-material.html" class="nav-link">Subjects</a></li>
+        <li><a href="https://shorveernotes.website/privacy.html" class="nav-link">Privacy</a></li>
+      </ul>
+      <a href="https://shorveernotes.website/contact.html" class="contact-btn">
+        <span>Contact</span>
+        <span class="contact-disc">↗</span>
       </a>
-
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="physics/index.html">Physics</a>
-        <a href="chemistry/index.html">Chemistry</a>
-        <a href="mathematics/index.html">Maths</a>
-        <a href="english/index.html">English</a>
-        <a href="about.html" style="color:var(--ink);font-weight:700;" aria-current="page">About</a>
-      </div>
-
-      <div class="nav-actions">
-        <button class="nav-icon" id="searchButton" type="button" aria-label="Open search" title="Search (Ctrl+K)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
-          </svg>
-        </button>
-
-        <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true" title="3D Motion: ON (click to pause)">
-          <span class="motion-dot" aria-hidden="true"></span>
-          <span class="motion-label">3D: ON</span>
-        </button>
-
-        <button class="nav-icon" id="themeButton" type="button" aria-label="Change theme" aria-expanded="false" title="Change theme">
-          <span class="palette-dot" aria-hidden="true"></span>
-        </button>
-
-        <button class="nav-icon mobile-toggle" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-            <path d="M3 6h18M3 12h18M3 18h18"/>
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">Home</a>
-      <a href="physics/index.html">Physics Hub</a>
-      <a href="chemistry/index.html">Chemistry Hub</a>
-      <a href="mathematics/index.html">Mathematics Hub</a>
-      <a href="english/index.html">English Hub</a>
-      <a href="exam-info.html">Exam Info</a>
-      <a href="about.html">About Shorveer</a>
-      <a href="contact.html">Contact &amp; Report</a>
-      <a href="privacy.html">Privacy Policy</a>
     </div>
   </header>
 
-  <!-- ============ THEME PICKER POPOVER ============ -->
-    <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose a theme">
-    <h4>Pick a look (9 Themes)</h4>
-    <div class="theme-grid">
-      <button class="theme-opt" type="button" data-theme-value="notebook" aria-pressed="true">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdfaf3"></span><span style="background:#e8b64c"></span><span style="background:#bf5a3c"></span><span style="background:#1c1c1a"></span></span>
-        <b>Notebook</b>
-        <small>Warm paper, classic</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="chalkboard" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#1e2a24"></span><span style="background:#f0d97a"></span><span style="background:#7bc3bf"></span><span style="background:#ebe6d5"></span></span>
-        <b>Chalkboard</b>
-        <small>Dark green, chalk</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="blueprint" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#0f2b4c"></span><span style="background:#7ec8f5"></span><span style="background:#ff9d7c"></span><span style="background:#e2eefb"></span></span>
-        <b>Blueprint</b>
-        <small>Navy, technical</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="sunset" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#241226"></span><span style="background:#ff8a5b"></span><span style="background:#ffb87a"></span><span style="background:#ffe9d6"></span></span>
-        <b>Sunset</b>
-        <small>Plum, warm glow</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="emerald" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#0c1c17"></span><span style="background:#34d399"></span><span style="background:#2dd4bf"></span><span style="background:#e6f6ee"></span></span>
-        <b>Emerald</b>
-        <small>Botanical dark</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="cyberpunk" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#0b0c13"></span><span style="background:#00f0ff"></span><span style="background:#ff007f"></span><span style="background:#f0f3ff"></span></span>
-        <b>Cyberpunk</b>
-        <small>Neon cyan & pink</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="minimal" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#f8fafc"></span><span style="background:#2563eb"></span><span style="background:#64748b"></span><span style="background:#0f172a"></span></span>
-        <b>Minimal</b>
-        <small>Clean slate light</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="dracula" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#191622"></span><span style="background:#bd93f9"></span><span style="background:#ff79c6"></span><span style="background:#f8f8f2"></span></span>
-        <b>Dracula</b>
-        <small>Midnight indigo</small>
-      </button>
-      <button class="theme-opt" type="button" data-theme-value="solarized" aria-pressed="false">
-        <span class="theme-swatch" aria-hidden="true"><span style="background:#fdf6e3"></span><span style="background:#b58900"></span><span style="background:#2aa198"></span><span style="background:#073642"></span></span>
-        <b>Solarized</b>
-        <small>Warm study paper</small>
-      </button>
-    </div>
-    <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:0">Saved locally across all pages.</p>
-  </div>
+  <main id="snHero" class="wrap hero">
+    <div id="snStage" class="stage-box">
+      <h1 class="name-layer">
+        <span class="first-line">JATIN</span>
+        <span class="last-line">SANDILYA</span>
+      </h1>
 
-<main id="main">
+      <div class="spotlight-layer" aria-hidden="true">
+        <span class="outline-first">JATIN</span>
+        <span class="outline-last">SANDILYA</span>
+      </div>
 
-    <!-- ============ HERO SECTION ============ -->
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="kicker">
-          <span class="dot"></span>
-          <span>Founder's Mission & Standard</span>
-        </div>
-
-        <h1>
-          Built with
-          <span style="position:relative;display:inline-block">
-            <span style="position:relative;z-index:1">warrior</span>
-          </span>
-          <em>discipline.</em>
-        </h1>
-
-        <p class="hero-description">
-          Shorveer Notes was founded with one stubborn purpose: to rescue Class 12 Science students from bloated textbooks, distracting ads, and paywalled PDFs. A study sanctuary engineered strictly for clarity, speed, and real retention.
+      <div class="left-intro">
+        <p class="roles">FOUNDER <span>/</span> STUDENT <span>/</span> CREATOR</p>
+        <h2 class="headline">Notes and ideas for a more focused tomorrow.</h2>
+        <hr class="rule" />
+        <p class="bio">
+          Jatin Sandilya (Jatin Sharma) from Rohtak, creating structured revision notes and study tools for Class 12 CBSE learners.
         </p>
-
-        <div class="motivation" aria-live="polite">
-          <svg class="motivation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-          </svg>
-          <span class="motivation-text show">Honor • Precision • Relentless Preparation.</span>
-        </div>
-
-        <div class="hero-actions">
-          <a class="btn btn-dark" href="index.html#subjects">
-            Browse notes
-            <span class="btn-arrow">→</span>
-          </a>
-          <a class="btn btn-light" href="#philosophy">Read our philosophy</a>
-        </div>
-
-        <div class="hero-note">
-          <span>Founded by <strong>Jatin Sandilya</strong> · Independent Student Initiative</span>
-        </div>
       </div>
 
-      <div class="hero-art" id="heroArt">
-        <div class="hero-stage" id="heroStage">
-          <div class="polaroid">
-            <img class="hero-img" id="heroImage" data-fixed-hero="true"
-              src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=900&q=80"
-              alt="Disciplined workspace with textbook and pen" loading="eager" width="900" height="1125">
-            <div class="polaroid-caption">study like an officer in training</div>
-          </div>
-
-          <div class="sticky">
-            master the core,<br>ignore the noise ⚔
-          </div>
-
-          <svg class="doodle" viewBox="0 0 130 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 12 C 40 4, 70 20, 96 50" stroke-dasharray="4 5"/>
-            <path d="M92 34 L 100 52 L 82 52" />
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TRUST / STATS STRIP ============ -->
-    <section class="trust" aria-label="Platform values">
-      <div class="trust-inner container">
-        <div class="trust-item"><b>100% Free</b>No subscription, no hidden sign-up</div>
-        <div class="trust-item"><b>Zero Noise</b>No popup banners, no tracking bloat</div>
-        <div class="trust-item"><b>CBSE Aligned</b>Strictly follows NCERT sequence</div>
-        <div class="trust-item"><b>Exam-Ready</b>Step-by-step verified derivations</div>
-      </div>
-    </section>
-
-    <!-- ============ THE STORY (FLIP CARDS 3D) ============ -->
-    <section class="section container reveal" id="philosophy">
-      <div class="section-head">
-        <span class="section-eyebrow">the core philosophy</span>
-        <h2>Why we do this differently.<br><em>Hover to see our operating principles.</em></h2>
+      <div class="socials">
+        <a href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">YouTube (@JSEDIZ)</a>
+        <span class="slash">/</span>
+        <a href="https://shorveernotes.website/study-material.html">Subjects</a>
+        <span class="slash">/</span>
+        <a href="https://shorveernotes.website/terms.html">Terms</a>
       </div>
 
-      <div class="subject-list">
-
-        <!-- Card 1: The Origin -->
-        <div class="flip-card" style="--subject-color: #bf5a3c" tabindex="0" role="button" aria-label="Origin Story card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div>
-                <div class="subject-top">
-                  <div class="subject-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                    </svg>
-                  </div>
-                  <div class="subject-tag">the origin</div>
-                </div>
-                <h3>The Student Frustration</h3>
-                <p>When preparing for board exams, most websites feel like obstacle courses: forced email logins, broken equations, and chaotic summaries that miss the marking scheme.</p>
-              </div>
-              <div class="subject-bottom">
-                <span class="subject-meta">Flip to see the answer <span class="arrow">→</span></span>
-                <span class="subject-count">01 / Foundation</span>
-              </div>
-              <span class="flip-hint">insight</span>
-            </div>
-
-            <div class="flip-face flip-back">
-              <div>
-                <div class="back-label">The Antidote</div>
-                <div class="back-rule">"Clarity is the ultimate competitive advantage."</div>
-                <p class="back-example">
-                  Shorveer Notes was created to strip out all non-essential clutter. We present each chapter exactly the way an experienced examiner expects you to write it down on an answer sheet.
-                </p>
-              </div>
-              <span class="subject-meta">Built by students for students</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: The Meaning of Shorveer -->
-        <div class="flip-card" style="--subject-color: #e8b64c" tabindex="0" role="button" aria-label="Meaning of Shorveer card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div>
-                <div class="subject-top">
-                  <div class="subject-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                    </svg>
-                  </div>
-                  <div class="subject-tag">the name</div>
-                </div>
-                <h3>Why "Shorveer"?</h3>
-                <p>A student staring at an intimidating derivation or complex chemical kinetics problem late at night is fighting their own daily battle of grit and endurance.</p>
-              </div>
-              <div class="subject-bottom">
-                <span class="subject-meta">Flip to read meaning <span class="arrow">→</span></span>
-                <span class="subject-count">02 / Mindset</span>
-              </div>
-              <span class="flip-hint">insight</span>
-            </div>
-
-            <div class="flip-face flip-back">
-              <div>
-                <div class="back-label">The Warrior Standard</div>
-                <div class="back-rule">"Shorveer (शूरवीर) represents courage in the face of pressure."</div>
-                <p class="back-example">
-                  Exam stress dissolves when preparation is calm, disciplined, and relentless. When you know your formulas and core principles cold, no question paper can shake your confidence.
-                </p>
-              </div>
-              <span class="subject-meta">Calm execution under pressure</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Academic Framework -->
-        <div class="flip-card" style="--subject-color: #2a7d7a" tabindex="0" role="button" aria-label="Academic Framework card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div>
-                <div class="subject-top">
-                  <div class="subject-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                      <polyline points="14 2 14 8 20 8"/>
-                      <line x1="16" y1="13" x2="8" y2="13"/>
-                      <line x1="16" y1="17" x2="8" y2="17"/>
-                      <polyline points="10 9 9 9 8 9"/>
-                    </svg>
-                  </div>
-                  <div class="subject-tag">methodology</div>
-                </div>
-                <h3>Derivations That Don't Skip Steps</h3>
-                <p>Most notes jump three algebra steps at once, leaving students baffled. We write out intermediate steps so the logic is impossible to misunderstand.</p>
-              </div>
-              <div class="subject-bottom">
-                <span class="subject-meta">Flip to see methodology <span class="arrow">→</span></span>
-                <span class="subject-count">03 / Engineering</span>
-              </div>
-              <span class="flip-hint">insight</span>
-            </div>
-
-            <div class="flip-face flip-back">
-              <div>
-                <div class="back-label">The Step Rule</div>
-                <div class="back-rule">"Every equals sign must earn its place."</div>
-                <p class="back-example">
-                  Whether proving Gauss’s Law, integrating by parts, or calculating reaction rates, we maintain full arithmetic continuity. If an examiner awards step marks, you shouldn't skip them.
-                </p>
-              </div>
-              <span class="subject-meta">Zero skipped logic</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Open Academic Sanctuary -->
-        <div class="flip-card" style="--subject-color: #7a4b8a" tabindex="0" role="button" aria-label="Sanctuary card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <div>
-                <div class="subject-top">
-                  <div class="subject-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="10"/>
-                      <path d="M12 6v6l4 2"/>
-                    </svg>
-                  </div>
-                  <div class="subject-tag">open access</div>
-                </div>
-                <h3>Respecting Student Attention</h3>
-                <p>Your attention is sacred. You shouldn't have to dodge spinning wheels, intrusive popups, or countdown timers just to check a formula before an exam.</p>
-              </div>
-              <div class="subject-bottom">
-                <span class="subject-meta">Flip to read commitment <span class="arrow">→</span></span>
-                <span class="subject-count">04 / Ethics</span>
-              </div>
-              <span class="flip-hint">insight</span>
-            </div>
-
-            <div class="flip-face flip-back">
-              <div>
-                <div class="back-label">Our Oath</div>
-                <div class="back-rule">"Fast to load, pleasant to read, always free."</div>
-                <p class="back-example">
-                  Optimized for budget smartphones on 4G networks. Pages load instantly, text wraps cleanly without sideways scrolling, and night themes protect tired eyes during late-night cram sessions.
-                </p>
-              </div>
-              <span class="subject-meta">Engineered for real study</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ SPLIT SECTION (NOTEBOOK LOOK) ============ -->
-    <section class="section container reveal">
-      <div class="notebook">
-        <figure class="notebook-photo">
+      <div class="portrait-area">
+        <div class="cutout-frame">
           <img
-            src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=80"
-            alt="Study table with notebooks and warm lamp light" loading="lazy" width="1000" height="800">
-          <figcaption>crafted with care, not generated by bots</figcaption>
-        </figure>
-
-        <div class="notebook-copy">
-          <span class="section-eyebrow">behind the pages</span>
-          <h2>A platform built with <em>intent and craft.</em></h2>
-          <p>
-            Shorveer Notes is built by someone who walked through the exact same syllabus, experienced the same board pressure, and spent hours searching for notes that didn't feel robotic or rushed.
-          </p>
-
-          <ul class="checklist">
-            <li><strong>Pedagogical Flow:</strong> Topics strictly mirror the NCERT sequence so your school lessons and self-study stay synchronized.</li>
-            <li><strong>Formulas in Focus:</strong> Crucial formulas, boundary conditions, and SI units are boxed out for effortless revision.</li>
-            <li><strong>Real Life Context:</strong> Science isn't abstract formulas on a blackboard; we show where it runs in engines, circuits, and nature.</li>
-            <li><strong>Clean Engineering:</strong> Lightweight semantic HTML/CSS that consumes minimal phone battery and data.</li>
-          </ul>
-
-          <a class="btn btn-dark" href="about-notes.html">
-            Read note-making guidelines
-            <span class="btn-arrow">→</span>
-          </a>
+            src="./assets/jatin-cutout.png"
+            alt="Jatin Sandilya portrait"
+            class="cutout-img"
+          />
         </div>
       </div>
-    </section>
 
-    <!-- ============ PILLARS (METHOD CARDS) ============ -->
-    <section class="section container reveal">
-      <div class="section-head">
-        <span class="section-eyebrow">the four pillars</span>
-        <h2>How every page is <em>audited and prepared.</em></h2>
+      <div class="right-col">
+        <div id="bookSwitch" class="book-box" data-cursor="book" title="Click to cycle subject">
+          <div class="book-top">
+            <div class="cover-art">
+              <span id="bCoverLines" class="cover-title">CLASS 12<br />PHYSICS<br />NOTES</span>
+              <span id="bCoverSub" class="cover-sub">JATIN SANDILYA</span>
+            </div>
+            <p id="bDesc" class="book-copy">
+              Structured chapter notes, formula sheets, and PYQs for Class 12 revision. Cross-check key formulas and exam rules with official NCERT and CBSE guidelines.
+            </p>
+          </div>
+          <div class="book-caption">
+            <strong id="bLabel">Class 12 Physics</strong>
+            <span id="bTopics" class="book-topics">Physics <span>/</span> Formulas <span>/</span> PYQs</span>
+          </div>
+        </div>
+
+        <section class="letter-pad" aria-label="A letter to tomorrow">
+          <p class="pad-eyebrow">A LETTER TO TOMORROW</p>
+          <span class="pad-stamp">SEAL &amp;<br />SEND</span>
+          <p class="pad-greet">Dear tomorrow,</p>
+          <p id="lBody" class="pad-body" title="Click to switch note"></p>
+          <div class="pad-footer">
+            <span id="lNum">LETTER 01 / 04</span>
+            <button type="button" id="lBtn" class="pad-btn">NEXT -></button>
+          </div>
+        </section>
       </div>
-
-      <div class="real-life">
-
-        <article class="rl-card" style="--rl-color: #bf5a3c">
-          <div class="rl-badge">01</div>
-          <div class="rl-body">
-            <div class="rl-subject">Pillar One · Concept Integrity</div>
-            <div class="rl-title">Zero Unverified Claims</div>
-            <p class="rl-text">
-              Every physics law, chemical reaction mechanism, and mathematical theorem is rigorously cross-checked against standard NCERT textbooks and official CBSE marking blueprints.
-            </p>
-          </div>
-        </article>
-
-        <article class="rl-card" style="--rl-color: #e8b64c">
-          <div class="rl-badge">02</div>
-          <div class="rl-body">
-            <div class="rl-subject">Pillar Two · Visual Hierarchy</div>
-            <div class="rl-title">Clear Reading Typography</div>
-            <p class="rl-text">
-              We choose typefaces and contrast ratios that reduce eye fatigue during 3-hour revision sprints. Headers, formulas, and real-world examples each have distinct visual weights.
-            </p>
-          </div>
-        </article>
-
-        <article class="rl-card" style="--rl-color: #2a7d7a">
-          <div class="rl-badge">03</div>
-          <div class="rl-body">
-            <div class="rl-subject">Pillar Three · High-Yield Focus</div>
-            <div class="rl-title">Board-Exam Alignment</div>
-            <p class="rl-text">
-              No extra college-level fluff just to look fancy. We focus on the high-probability derivations, PYQs, and definition formats that directly earn marks in board evaluations.
-            </p>
-          </div>
-        </article>
-
-        <article class="rl-card" style="--rl-color: #7a4b8a">
-          <div class="rl-badge">04</div>
-          <div class="rl-body">
-            <div class="rl-subject">Pillar Four · Ethical Access</div>
-            <div class="rl-title">Completely Open Study</div>
-            <p class="rl-text">
-              Education should not be locked behind phone-number verifications or recurring subscriptions. If you have an internet browser, you have full access to everything we publish.
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ============ FINAL CTA ============ -->
-    <section class="final-cta container reveal">
-      <div class="cta-content">
-        <h2>Your preparation starts now. <em>Pick a subject.</em></h2>
-        <p>No account required. Jump straight into the chapter you find most challenging and start reading.</p>
-        <a class="btn btn-gold" href="index.html#subjects">
-          Explore Subjects
-          <span class="btn-arrow">→</span>
-        </a>
-      </div>
-    </section>
-
+    </div>
   </main>
 
-  <!-- ============ FOOTER (Matches Index) ============ -->
+  <section class="wrap about-details">
+    <div class="about-grid">
+      <article class="about-card">
+        <p class="about-kicker">01 · About The Platform</p>
+        <h3>Why Shorveer Notes Was Built</h3>
+        <p>
+          Shorveer Notes started in Rohtak with a straightforward aim: give Class 12 CBSE students organized chapter notes,
+          derivations, formula sheets, and practice material in one clean place without unnecessary clutter or paywalls.
+          Each subject hub is designed to help learners review core concepts quickly and return to topics without friction.
+        </p>
+      </article>
 
-  <section class="sn-alerts-bar" id="snAlertsBar" aria-label="Study updates and browser push alerts">
-    <div class="container sn-alerts-inner">
-      <div class="sn-alerts-copy">
-        <span class="sn-alerts-badge">Study Alerts</span>
-        <h3>Get new Class 12 notes, PYQs &amp; exam updates</h3>
-      </div>
-      <form class="sn-alerts-form" id="snAlertForm" novalidate>
-        <label class="sr-only" for="snAlertEmail">Email address</label>
-        <input id="snAlertEmail" type="email" inputmode="email" autocomplete="email" placeholder="Enter your email for updates..." required>
-        <button type="submit" class="sn-alert-sub-btn" id="snAlertSubBtn">Subscribe</button>
-        <button type="button" class="sn-alert-push-btn" id="snPushBtn">Push Alerts</button>
-      </form>
+      <article class="about-card">
+        <p class="about-kicker">02 · Study &amp; Verification Standard</p>
+        <h3>Human-Error &amp; NCERT Check</h3>
+        <p>
+          All notes, summaries, and revision aids on this site are prepared to support student learning, and human errors or
+          typos can occasionally happen. Students should always verify key equations, sign conventions, definitions, and board
+          marking rules directly against official NCERT textbooks and CBSE circulars.
+        </p>
+      </article>
+
+      <article class="about-card">
+        <p class="about-kicker">03 · Creator &amp; Discipline</p>
+        <h3>Beyond Study Notes</h3>
+        <p>
+          Alongside building and maintaining Shorveer Notes, Jatin Sandilya (Jatin Sharma) focuses on disciplined study
+          routines, long-term goals, content creation on YouTube (@JSEDIZ), writing, and music. If you spot a typo or
+          want to suggest an improvement, reach out anytime via the contact page or support email.
+        </p>
+      </article>
     </div>
-    <div class="container"><p class="sn-alerts-status" id="snAlertStatus" aria-live="polite"></p></div>
   </section>
 
-  <footer class="sn-clean-footer">
-    <div class="container sn-f-wrap">
-      <div class="sn-f-grid">
-        <div class="sn-f-col brand-col">
-          <a class="brand" href="index.html" style="margin-bottom: 12px; display: inline-flex;">
-            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M44 20c-2.5-3.5-7-5-12-5-9 0-14 5.5-14 11.5 0 8 7.5 10 14 12 6.5 2 10 3.5 10 7.5 0 5-5 8-11 8-6.5 0-11-3-13.5-7.5l-4 4.5C17 56 23 60 31 60c11 0 18-6.5 18-15 0-9-8-11.5-14.5-13.5-6-2-9.5-3-9.5-6.5 0-4 4-6 9.5-6 4.5 0 8 1.5 10.5 4.5L44 20z" fill="#e8b64c"/></svg></span>
-            <span class="brand-name">Shorveer<em>Notes</em></span>
-          </a>
-          <p class="sn-f-desc">Shorveer Notes — Free CBSE Class 12 Science &amp; English Study Portal</p>
-          <div class="sn-f-author">
-            Direct Support: <a class="sn-f-email" href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a>
-          </div>
-          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
-            <a class="btn btn-dark" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">
-              JS EDIZ on YouTube →
-            </a>
-            <a class="btn btn-light" style="min-height: 38px; padding: 0 14px; font-size: 13px;" href="contact.html">
-              Report a Typo
-            </a>
-          </div>
-        </div>
-
-        <div class="sn-f-col">
-          <h3 class="sn-f-title">Subjects</h3>
-          <ul class="sn-f-links">
-            <li><a href="physics/index.html">Physics</a></li>
-            <li><a href="chemistry/index.html">Chemistry</a></li>
-            <li><a href="mathematics/index.html">Mathematics</a></li>
-            <li><a href="english/index.html">English</a></li>
-          </ul>
-        </div>
-
-        <div class="sn-f-col">
-          <h3 class="sn-f-title">Resources &amp; Legal</h3>
-          <ul class="sn-f-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="about-notes.html">About Notes</a></li>
-            <li><a href="exam-info.html">Exam Info</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="cookies.html">Cookie Policy</a></li>
-          </ul>
-        </div>
+  <footer class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink);">Shorveer Notes</strong> · Jatin Sandilya ·
+        <a href="mailto:support.shorveernotes@gmail.com" class="mail-link">support.shorveernotes@gmail.com</a>
       </div>
-
-      <div class="sn-f-bottom">
-        <p>&copy; <span id="year">2026</span> Shorveer Notes • Founded by <strong>Jatin Sandilya</strong></p>
-        <p>Built with pride in India 🇮🇳 · <a href="mailto:support.shorveernotes@gmail.com" class="sn-f-email">support.shorveernotes@gmail.com</a></p>
-      </div>
+      <nav class="footer-links">
+        <a href="https://shorveernotes.website/">Home</a>
+        <a href="https://shorveernotes.website/contact.html">Contact</a>
+        <a href="https://shorveernotes.website/privacy.html">Privacy Policy</a>
+        <a href="https://shorveernotes.website/terms.html">Terms</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- ============ SEARCH POPUP ============ -->
-    <div class="search-layer" id="searchLayer" aria-hidden="true">
-    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
-      <div class="search-top">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4-4"/>
-        </svg>
-        <input id="searchInput" type="search" placeholder="Search Class 12 chapters, topics, or PYQs (e.g., Solutions, The Rattrap, Integrals)..." autocomplete="off">
-        <button class="search-close" id="searchClose" type="button" aria-label="Close search">✕</button>
-      </div>
-      <div class="search-results" id="searchResults"></div>
-    </div>
-  </div>
+  <script>
+    const heroEl = document.getElementById('snHero');
+    const stageEl = document.getElementById('snStage');
+    const cursorEl = document.getElementById('snCursor');
+    const rootStyle = document.documentElement.style;
 
-  <script src="assets/bg-engine.js" defer></script>
-  <script src="assets/app.js" defer></script>
-  <script src="assets/offline-sync.js" defer></script>
-  <script src="assets/alerts-subscribe.js" defer></script>
-  <script src="floating-ai.js" defer></script>
+    heroEl.addEventListener('pointermove', (e) => {
+      cursorEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+
+      const rect = stageEl.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      rootStyle.setProperty('--spot-x', `${x}px`);
+      rootStyle.setProperty('--spot-y', `${y}px`);
+      rootStyle.setProperty('--spot-r', '135px');
+
+      const target = e.target;
+      cursorEl.classList.remove('is-link', 'is-book');
+      cursorEl.textContent = '';
+
+      if (target.closest('[data-cursor="book"]')) {
+        cursorEl.classList.add('is-book');
+        cursorEl.textContent = 'Click';
+      } else if (target.closest('a, button')) {
+        cursorEl.classList.add('is-link');
+      }
+    });
+
+    heroEl.addEventListener('pointerleave', () => {
+      cursorEl.style.transform = 'translate3d(-100px, -100px, 0)';
+      cursorEl.classList.remove('is-link', 'is-book');
+      cursorEl.textContent = '';
+      rootStyle.setProperty('--spot-r', '0px');
+    });
+
+    const books = [
+      {
+        cover: 'CLASS 12<br />PHYSICS<br />NOTES',
+        sub: 'JATIN SANDILYA',
+        desc: 'Structured chapter notes, formula sheets, and PYQs for Class 12 revision. Cross-check key formulas and exam rules with official NCERT and CBSE guidelines.',
+        label: 'Class 12 Physics',
+        topics: 'Physics <span>/</span> Formulas <span>/</span> PYQs'
+      },
+      {
+        cover: 'CLASS 12<br />CHEMI-<br />STRY',
+        sub: 'JATIN SANDILYA',
+        desc: 'Electrochemistry, kinetics, and organic reactions for quick revision. Cross-check key values and reaction rules with official NCERT.',
+        label: 'Class 12 Chemistry',
+        topics: 'Chemistry <span>/</span> Reactions <span>/</span> Notes'
+      },
+      {
+        cover: 'CLASS 12<br />MATHS<br />PYQS',
+        sub: 'JATIN SANDILYA',
+        desc: 'Integrals, vectors, probability, and previous year questions organized for steady practice. Always verify steps with NCERT.',
+        label: 'Class 12 Mathematics',
+        topics: 'Maths <span>/</span> Calculus <span>/</span> PYQs'
+      },
+      {
+        cover: 'ENGLISH<br />CORE<br />301',
+        sub: 'JATIN SANDILYA',
+        desc: 'Chapter summaries, themes, character sketches, and writing formats for English Core revision aligned with CBSE.',
+        label: 'Class 12 English Core',
+        topics: 'English <span>/</span> Flamingo <span>/</span> Vistas'
+      }
+    ];
+
+    let bIdx = 0;
+    document.getElementById('bookSwitch').addEventListener('click', () => {
+      bIdx = (bIdx + 1) % books.length;
+      const b = books[bIdx];
+      document.getElementById('bCoverLines').innerHTML = b.cover;
+      document.getElementById('bCoverSub').textContent = b.sub;
+      document.getElementById('bDesc').textContent = b.desc;
+      document.getElementById('bLabel').textContent = b.label;
+      document.getElementById('bTopics').innerHTML = b.topics;
+    });
+
+    const letters = [
+      'I will revise one chapter properly today and verify key formulas and derivations with official NCERT textbooks.',
+      'I will keep distractions aside and solve previous year questions with steady focus and discipline.',
+      'I will review every step carefully and report any typo so students get cleaner revision notes.',
+      'I will stay consistent every day and build strong fundamentals step by step.'
+    ];
+
+    let lIdx = 0;
+    let cIdx = 0;
+    let lTimer = null;
+    const lBody = document.getElementById('lBody');
+    const lNum = document.getElementById('lNum');
+
+    function typeLetter() {
+      if (lTimer) clearTimeout(lTimer);
+      const msg = letters[lIdx];
+      lNum.textContent = 'LETTER ' + String(lIdx + 1).padStart(2, '0') + ' / ' + String(letters.length).padStart(2, '0');
+      cIdx = 0;
+      lBody.textContent = '';
+      function step() {
+        cIdx += 1;
+        lBody.textContent = msg.slice(0, cIdx);
+        if (cIdx < msg.length) lTimer = setTimeout(step, 32);
+      }
+      step();
+    }
+
+    document.getElementById('lBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      lIdx = (lIdx + 1) % letters.length;
+      typeLetter();
+    });
+
+    lBody.addEventListener('click', () => {
+      lIdx = (lIdx + 1) % letters.length;
+      typeLetter();
+    });
+
+    typeLetter();
+  </script>
 </body>
 </html>
