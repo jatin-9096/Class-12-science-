@@ -403,12 +403,11 @@
       font-size: clamp(120px, 19vw, 268px);
       white-space: nowrap;
       transform: translate(calc(var(--mx) * -.05), calc(var(--my) * -.05));
-      transition: transform .18s ease-out;
     }
 
     .name-last {
       position: absolute;
-      z-index: 3;
+      z-index: 1;
       top: 325px;
       right: -7px;
       color: var(--ink);
@@ -417,13 +416,12 @@
       white-space: nowrap;
       text-align: right;
       transform: translate(calc(var(--mx) * -.07), calc(var(--my) * -.04));
-      transition: transform .18s ease-out;
     }
 
     /* Centered & balanced cutout portrait */
     .portrait-wrap {
       position: absolute;
-      z-index: 2;
+      z-index: 3;
       bottom: 0;
       left: 50%;
       transform: translateX(-52%);
@@ -445,7 +443,6 @@
       object-position: center bottom;
       filter: saturate(.92) contrast(1.03);
       transform: translateX(calc(var(--mx) * .12));
-      transition: transform .18s ease-out;
     }
 
     .portrait-fallback {
@@ -478,7 +475,7 @@
     .ink-name {
       position: absolute;
       inset: 0;
-      z-index: 2;
+      z-index: 4;
       font-family: var(--display);
       font-weight: 900;
       line-height: .82;
@@ -510,7 +507,7 @@
 
     .ink-layer img {
       position: absolute;
-      z-index: 3;
+      z-index: 2;
       bottom: 0;
       left: 50%;
       width: min(44%, 560px);
