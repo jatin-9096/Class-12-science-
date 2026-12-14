@@ -702,6 +702,10 @@
   }
 
   function init() {
+    if (!document.getElementById("motionToggle")) {
+      document.documentElement.setAttribute("data-motion", "off");
+      return;
+    }
     detectScene();
     parseThemePalette();
     if (getMotionPref() === "on") start();

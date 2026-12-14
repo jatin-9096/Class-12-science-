@@ -58,14 +58,19 @@ img { display: block; max-width: 100%; height: auto; }
 .wrap, .container { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
 
 /* MathJax & responsive horizontal overflow protection */
-mjx-container[display="true"], .MathJax_Display {
+h1, h2, h3, h4, p, li, a, .sn-bp-topic {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+mjx-container[display="true"], .MathJax_Display, .math-display {
+  display: block !important;
   max-width: 100% !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   padding-block: 4px;
   -webkit-overflow-scrolling: touch;
 }
-.formula-box, .sn-table-wrap, pre, table {
+.formula-box, .sn-table-wrap, pre, table, .deriv-steps {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -386,10 +391,16 @@ mjx-container[display="true"], .MathJax_Display {
   color: #171412;
   overflow: hidden;
 }
-.sn-diagram-card img, .hero-visual-frame img, .subject-thumb img, .workflow-frame img {
+.sn-diagram-card img, .sn-diagram-card svg, .hero-visual-frame img, .subject-thumb img, .workflow-frame img {
   pointer-events: none;
   -webkit-user-drag: none;
   user-select: none;
+}
+.sn-diagram-card svg {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
 }
 .sn-diagram-card::after {
   content: "shorveernotes.website";
