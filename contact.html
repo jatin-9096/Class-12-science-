@@ -436,5 +436,44 @@
   <script src="assets/offline-sync.js" defer></script>
   <script src="assets/alerts-subscribe.js" defer></script>
   <script src="floating-ai.js" defer></script>
+
+  <script>
+    const TARGET_EMAIL = "support.shorveernotes@gmail.com";
+
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* Copy Email Button */
+    const copyBtn = document.getElementById("copyEmailBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(TARGET_EMAIL);
+        copyFeedback.textContent = "Email address copied to clipboard!";
+      } catch {
+        copyFeedback.textContent = "Email: " + TARGET_EMAIL;
+      }
+    });
+
+    /* Mailto Form Handler */
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const type = document.getElementById("topicType").value;
+      const page = document.getElementById("pageRef").value.trim();
+      const msg = document.getElementById("msgBody").value.trim();
+
+      const subject = encodeURIComponent(`[Shorveer Notes] ${type}: ${page}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nCategory: ${type}\nPage / Chapter: ${page}\n\nDetails:\n${msg}`
+      );
+      window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    </script>
 </body>
 </html>

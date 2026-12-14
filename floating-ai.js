@@ -1,7 +1,19 @@
 (function () {
   "use strict";
 
-  var AI_PAGE_URL = "shorveer-ai.html";
+  function resolveRoot() {
+    var scripts = document.querySelectorAll("script[src]");
+    for (var i = scripts.length - 1; i >= 0; i--) {
+      var src = scripts[i].getAttribute("src") || "";
+      var m = src.match(/^((?:\.\.\/)+)floating-ai\.js/);
+      if (m) return m[1];
+      if (src.startsWith("floating-ai.js") || src.startsWith("/floating-ai.js")) return "";
+    }
+    return "";
+  }
+
+  var ROOT = resolveRoot();
+  var AI_PAGE_URL = ROOT + "shorveer-ai.html";
   var CACHE_KEY = "shorveer_site_index_v1";
   var KNOWN_ROUTES = [
     "index.html",
@@ -24,18 +36,26 @@
 
   var style = document.createElement("style");
   style.textContent = [
-    ".sn-fab{position:fixed;right:20px;bottom:20px;z-index:9998;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid #C6FF3D;background:#050505;color:#EDEFF2;font:600 .86rem/1 'Inter',system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.65);transition:transform .2s,background .2s,color .2s}",
-    ".sn-fab:hover{transform:translateY(-2px);background:#C6FF3D;color:#050505}",
-    ".sn-fab-dot{width:8px;height:8px;border-radius:50%;background:#C6FF3D;box-shadow:0 0 8px #C6FF3D}",
-    ".sn-fab:hover .sn-fab-dot{background:#050505}",
-    ".sn-float-win{position:fixed;right:20px;bottom:76px;z-index:9999;width:min(430px,calc(100vw - 24px));height:min(620px,calc(100dvh - 104px));display:none;flex-direction:column;background:#050505;border:1px solid rgba(198,255,61,.45);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.85)}",
+    ".sn-fab{position:fixed;right:20px;bottom:20px;z-index:9998;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1.5px solid #ff4829;background:#171412;color:#f6f4f0;font:600 .85rem/1 'Figtree','Inter',system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 32px rgba(23,20,18,.28);transition:transform .2s,background .2s,color .2s,bottom .25s}",
+    ".sn-fab:hover{transform:translateY(-2px);background:#ff4829;color:#fff}",
+    ".sn-fab-dot{width:8px;height:8px;border-radius:50%;background:#ff4829;box-shadow:0 0 8px rgba(255,72,41,.65)}",
+    ".sn-fab:hover .sn-fab-dot{background:#fff}",
+    "body.sn-cookie-open .sn-fab{bottom:205px}",
+    "body.theme-dark .sn-fab{background:#f6f4f0;color:#171412}",
+    "body.theme-dark .sn-fab:hover{background:#ff4829;color:#fff}",
+    ".sn-float-win{position:fixed;right:20px;bottom:76px;z-index:10020;width:min(430px,calc(100vw - 24px));height:min(620px,calc(100dvh - 104px));display:none;flex-direction:column;background:#f6f4f0;border:1px solid rgba(23,20,18,.18);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(23,20,18,.32);transition:width .2s ease,height .2s ease,inset .2s ease,border-radius .2s ease}",
     ".sn-float-win.open{display:flex}",
-    ".sn-float-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#141517;border-bottom:1px solid rgba(237,239,242,.14);color:#EDEFF2;font:500 .75rem/1.2 'IBM Plex Mono',monospace}",
-    ".sn-float-title{color:#C6FF3D;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".sn-float-win.is-expanded{right:16px;bottom:16px;left:16px;top:16px;width:auto;height:auto;max-width:none;max-height:none;border-radius:16px}",
+    "@media(max-width:640px){.sn-float-win{right:12px;left:12px;width:auto;bottom:72px;height:min(560px,calc(100dvh - 96px))}.sn-float-win.is-expanded{inset:0;border-radius:0}body.sn-cookie-open .sn-fab{bottom:215px}}",
+    ".sn-float-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;background:#efe9df;border-bottom:1px solid rgba(23,20,18,.14);color:#171412;font:600 .75rem/1.2 'IBM Plex Mono',monospace}",
+    "body.theme-dark .sn-float-win{background:#0e0d0c;border-color:rgba(245,242,238,.18)}",
+    "body.theme-dark .sn-float-bar{background:#181614;border-bottom-color:rgba(245,242,238,.14);color:#f5f2ee}",
+    ".sn-float-title{color:#ff4829;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".sn-float-actions{display:flex;gap:6px;flex-shrink:0}",
-    ".sn-float-btn{background:#050505;color:#EDEFF2;border:1px solid rgba(237,239,242,.2);border-radius:999px;padding:4px 10px;font-size:.7rem;cursor:pointer}",
-    ".sn-float-btn:hover{border-color:#C6FF3D;color:#C6FF3D}",
-    ".sn-float-frame{flex:1;width:100%;height:100%;border:0;background:#050505}"
+    ".sn-float-btn{background:#fffefa;color:#171412;border:1px solid rgba(23,20,18,.2);border-radius:999px;padding:5px 11px;font:600 .7rem 'IBM Plex Mono',monospace;cursor:pointer;transition:border-color .2s,color .2s,background .2s}",
+    ".sn-float-btn:hover{border-color:#ff4829;color:#ff4829}",
+    "body.theme-dark .sn-float-btn{background:#131210;color:#f5f2ee;border-color:rgba(245,242,238,.2)}",
+    ".sn-float-frame{flex:1;width:100%;height:100%;border:0;background:#0e0d0c}"
   ].join("");
   document.head.appendChild(style);
 
@@ -55,7 +75,7 @@
   bar.innerHTML = [
     '<span class="sn-float-title" id="sn-ctx-label">Shorveer AI · Page Aware</span>',
     '<div class="sn-float-actions">',
-    '<a class="sn-float-btn" href="shorveer-ai.html" title="Open full page" style="text-decoration:none">Full</a>',
+    '<button type="button" class="sn-float-btn" id="sn-expand-btn" aria-label="Expand window">Expand ⤢</button>',
     '<button type="button" class="sn-float-btn" id="sn-close-btn" aria-label="Close">✕</button>',
     '</div>'
   ].join("");
@@ -138,7 +158,7 @@
         return h && !h.startsWith("#") && !h.startsWith("mailto:") && !h.startsWith("http") && !h.startsWith("javascript:");
       });
 
-    var candidates = Array.from(new Set(KNOWN_ROUTES.concat(links))).slice(0, 14);
+    var candidates = Array.from(new Set(KNOWN_ROUTES.map(function (r) { return ROOT + r; }).concat(links))).slice(0, 14);
 
     for (var i = 0; i < candidates.length; i++) {
       try {
@@ -204,11 +224,19 @@
 
   function closeWindow() {
     win.classList.remove("open");
+    win.classList.remove("is-expanded");
+    var expBtn = document.getElementById("sn-expand-btn");
+    if (expBtn) expBtn.textContent = "Expand ⤢";
   }
 
   fab.addEventListener("click", function () {
     if (win.classList.contains("open")) closeWindow();
     else openWindow();
+  });
+
+  document.getElementById("sn-expand-btn").addEventListener("click", function () {
+    var expanded = win.classList.toggle("is-expanded");
+    this.textContent = expanded ? "Restore ⤡" : "Expand ⤢";
   });
 
   document.getElementById("sn-close-btn").addEventListener("click", closeWindow);
