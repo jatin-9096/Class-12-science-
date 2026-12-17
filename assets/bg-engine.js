@@ -702,7 +702,7 @@
   }
 
   function init() {
-    if (!document.getElementById("motionToggle")) {
+    if (!document.getElementById("motionToggle") || window.innerWidth < 768) {
       document.documentElement.setAttribute("data-motion", "off");
       return;
     }
