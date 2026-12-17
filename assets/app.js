@@ -583,11 +583,15 @@
     function setMenu(open) {
       if (!mobileMenu || !menuButton) return;
       mobileMenu.classList.toggle("open", open);
+      mobileMenu.classList.toggle("is-open", open);
       menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open full navigation menu");
     }
     if (menuButton && mobileMenu) {
-      menuButton.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("open")));
+      if (!menuButton.dataset.snMenuBound) {
+        menuButton.dataset.snMenuBound = "1";
+        menuButton.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("is-open") && !mobileMenu.classList.contains("open")));
+      }
       mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
     }
 
@@ -740,7 +744,8 @@
   }
 
   function initPageTransition() {
-    if (document.documentElement.getAttribute('data-motion') === 'off') return;
+    // Disabled intrusive full-screen loading overlay that could block navigation
+    return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var QUOTES = [

@@ -173,14 +173,23 @@ main{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;gap:2
 html[data-sn-anim="off"] *,html[data-sn-anim="off"] *::before,html[data-sn-anim="off"] *::after{animation:none!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 
 /* EMBED MODE (?embed=1) */
+html.embed-mode, html.embed-mode body{background:#f6f4f0;color:#171412;overflow:hidden}
 html.embed-mode header,
 html.embed-mode .hero-head,
 html.embed-mode .starters,
-html.embed-mode .sn-footer{display:none!important}
-html.embed-mode main{padding:10px 12px 12px;gap:10px;max-width:100%}
-html.embed-mode .chat-shell{min-height:300px;height:calc(100dvh - 120px);max-height:none;border-radius:12px}
-html.embed-mode .messages{padding:14px;gap:12px}
+html.embed-mode .sn-footer,
+html.embed-mode .expand-btn{display:none!important}
+html.embed-mode main.wrap{padding:0;gap:0;max-width:none;height:100dvh}
+html.embed-mode .chat-shell{min-height:0;height:100dvh;max-height:none;border:0;border-radius:0;background:#f6f4f0;box-shadow:none}
+html.embed-mode .chat-bar{padding:8px 14px;background:#efe9df;border-bottom:1px solid rgba(23,20,18,.12);color:#171412}
+html.embed-mode .chat-bar .mono{color:#4a443e}
+html.embed-mode .messages{padding:14px;gap:12px;scrollbar-color:rgba(255,72,41,.35) transparent}
 html.embed-mode .msg{max-width:94%;padding:12px 15px;font-size:.91rem}
+html.embed-mode .msg.bot{background:#fffefa;color:#171412;border:1px solid rgba(23,20,18,.12)}
+html.embed-mode .msg.user{background:#171412;color:#f6f4f0;border-color:#171412}
+html.embed-mode .composer{padding:10px 12px;background:#efe9df;border-top:1px solid rgba(23,20,18,.12)}
+html.embed-mode .composer textarea{background:#fffefa;color:#171412;border-color:rgba(23,20,18,.18)}
+html.embed-mode .btn.beam{background:#ff4829;color:#fff}
 </style>
 <script>
 if(new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("embed-mode");}
@@ -1045,7 +1054,7 @@ async function send(q,isRetry){
 
   var timeout = null;
   try{
-    timeout = setTimeout(function(){ controller.abort(); },45000);
+    timeout = setTimeout(function(){ controller.abort(); },18000);
 
     var res = await fetch(WORKER_URL,{
       method:"POST",

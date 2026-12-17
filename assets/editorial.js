@@ -4,10 +4,14 @@
   document.addEventListener("DOMContentLoaded", function () {
     var menuBtn = document.getElementById("menuButton");
     var mobileMenu = document.getElementById("mobileMenu");
-    if (menuBtn && mobileMenu) {
+    if (menuBtn && mobileMenu && !menuBtn.dataset.snMenuBound) {
+      menuBtn.dataset.snMenuBound = "1";
       menuBtn.addEventListener("click", function () {
-        var open = mobileMenu.classList.toggle("is-open");
+        var open = !mobileMenu.classList.contains("is-open");
+        mobileMenu.classList.toggle("is-open", open);
+        mobileMenu.classList.toggle("open", open);
         menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open full navigation menu");
       });
     }
 
@@ -38,12 +42,17 @@
     function stopMixColor() {
       if (mixTimer) { clearInterval(mixTimer); mixTimer = null; }
       document.documentElement.style.removeProperty("--accent");
+      document.documentElement.style.removeProperty("--btn-accent");
+      document.documentElement.style.removeProperty("--accent-ink");
     }
     function startMixColor() {
       stopMixColor();
       mixTimer = setInterval(function () {
         mixIndex = (mixIndex + 1) % mixColors.length;
-        document.documentElement.style.setProperty("--accent", mixColors[mixIndex]);
+        var col = mixColors[mixIndex];
+        document.documentElement.style.setProperty("--accent", col);
+        document.documentElement.style.setProperty("--btn-accent", col);
+        document.documentElement.style.setProperty("--accent-ink", col);
       }, 1000);
     }
 
