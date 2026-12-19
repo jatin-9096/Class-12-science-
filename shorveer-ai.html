@@ -691,6 +691,27 @@ function addActions(body,opts){
       setTimeout(function(){ c.textContent = "Copy"; c.classList.remove("done"); },1800);
     });
     bar.appendChild(c);
+
+    var sv = document.createElement("button");
+    sv.type = "button";
+    sv.className = "act act-save";
+    sv.textContent = "Save";
+    sv.addEventListener("click",function(){
+      try{
+        var list = JSON.parse(localStorage.getItem("sn_saved_ai_v1") || "[]");
+        var txt = (body.dataset.rawText || body.textContent || "").trim();
+        if(txt){
+          list.unshift({ text: txt.slice(0, 1200), savedAt: new Date().toISOString() });
+          localStorage.setItem("sn_saved_ai_v1", JSON.stringify(list.slice(0, 40)));
+        }
+        sv.textContent = "Saved ✓";
+        sv.classList.add("done");
+      }catch(e){
+        sv.textContent = "Save failed";
+      }
+      setTimeout(function(){ sv.textContent = "Save"; sv.classList.remove("done"); },1800);
+    });
+    bar.appendChild(sv);
   }
 
   var r = document.createElement("button");

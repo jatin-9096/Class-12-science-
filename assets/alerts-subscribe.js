@@ -139,6 +139,124 @@
       ma.textContent = "Sign In / Account (2FA)";
       mobileMenu.insertBefore(ma, mobileMenu.firstChild);
     }
+
+    initLeftUserPanel(rootPrefix, href);
+  }
+
+  function initLeftUserPanel(rootPrefix, accountHref) {
+    if (document.getElementById("snUserFab")) return;
+    const style = document.createElement("style");
+    style.textContent = [
+      ".sn-user-fab{position:fixed;left:18px;bottom:20px;z-index:9997;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(15,23,42,.15);background:#ffffff;color:#0f172a;font:600 13px/1 'Inter','Figtree',system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(15,23,42,.16);transition:transform .16s,border-color .16s}",
+      ".sn-user-fab:hover{transform:translateY(-2px);border-color:#047857}",
+      ".sn-user-fab-ico{width:24px;height:24px;border-radius:50%;background:#047857;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}",
+      ".sn-user-drawer{position:fixed;top:0;left:0;bottom:0;width:min(340px,90vw);z-index:10030;background:#ffffff;color:#0f172a;border-right:1px solid #e2e8f0;box-shadow:20px 0 50px rgba(15,23,42,.18);transform:translateX(-105%);transition:transform .24s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;font-family:'Inter','Figtree',system-ui,sans-serif}",
+      ".sn-user-drawer.open{transform:translateX(0)}",
+      ".sn-ud-head{padding:16px 18px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between}",
+      ".sn-ud-body{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}",
+      ".sn-ud-card{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#f8fafc}",
+      ".sn-ud-btn{width:100%;padding:10px 14px;border-radius:10px;border:0;background:#047857;color:#fff;font:600 13px 'Inter',system-ui,sans-serif;cursor:pointer;text-align:center;display:inline-block;text-decoration:none}",
+      ".sn-ud-btn.sec{background:#ffffff;color:#0f172a;border:1px solid #cbd5e1}",
+      ".sn-ud-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}",
+      ".sn-ud-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #e2e8f0;font-size:12.5px}",
+      ".sn-ud-item a{color:#047857;font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+    ].join("");
+    document.head.appendChild(style);
+
+    const fab = document.createElement("button");
+    fab.type = "button";
+    fab.id = "snUserFab";
+    fab.className = "sn-user-fab";
+    fab.setAttribute("aria-label", "Open User Control Panel");
+    fab.innerHTML = '<span class="sn-user-fab-ico" aria-hidden="true">👤</span><span>User Panel</span>';
+
+    const drawer = document.createElement("aside");
+    drawer.id = "snUserDrawer";
+    drawer.className = "sn-user-drawer";
+    drawer.setAttribute("aria-label", "User Control Panel");
+    drawer.innerHTML = [
+      '<div class="sn-ud-head">',
+      '  <div style="display:flex;align-items:center;gap:10px;"><span class="sn-user-fab-ico">👤</span><strong style="font-size:15px;">User Control Panel</strong></div>',
+      '  <button type="button" id="snUdClose" style="background:none;border:0;font-size:18px;cursor:pointer;color:#475569;" aria-label="Close panel">✕</button>',
+      '</div>',
+      '<div class="sn-ud-body">',
+      '  <div class="sn-ud-card">',
+      '    <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;">Account &amp; Sync</div>',
+      '    <p style="font-size:13px;color:#475569;margin:6px 0 10px;">Sign in to sync bookmarks, saved AI answers &amp; encrypted study alerts across devices.</p>',
+      '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">',
+      '      <a class="sn-ud-btn sec" href="' + accountHref + '?mode=signin">Sign in</a>',
+      '      <a class="sn-ud-btn" href="' + accountHref + '">Control Panel</a>',
+      '    </div>',
+      '  </div>',
+      '  <div class="sn-ud-card">',
+      '    <div style="display:flex;align-items:center;justify-content:space-between;">',
+      '      <strong style="font-size:13.5px;">Page Bookmarks</strong>',
+      '      <button type="button" id="snUdBookmarkBtn" style="border:0;background:#047857;color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;">+ Bookmark Page</button>',
+      '    </div>',
+      '    <div id="snUdBookmarks" class="sn-ud-list"></div>',
+      '  </div>',
+      '  <div class="sn-ud-card">',
+      '    <strong style="font-size:13.5px;">Quick Navigation</strong>',
+      '    <div class="sn-ud-list">',
+      '      <div class="sn-ud-item"><a href="' + rootPrefix + 'physics/index.html">Physics (14 Chapters)</a></div>',
+      '      <div class="sn-ud-item"><a href="' + rootPrefix + 'chemistry/index.html">Chemistry (10 Chapters)</a></div>',
+      '      <div class="sn-ud-item"><a href="' + rootPrefix + 'mathematics/index.html">Mathematics (13 Chapters)</a></div>',
+      '      <div class="sn-ud-item"><a href="' + rootPrefix + 'english/index.html">English Core</a></div>',
+      '      <div class="sn-ud-item"><a href="' + rootPrefix + 'shorveer-ai.html">Shorveer AI Assistant</a></div>',
+      '    </div>',
+      '  </div>',
+      '</div>'
+    ].join("");
+
+    document.body.appendChild(fab);
+    document.body.appendChild(drawer);
+
+    const BKEY = "sn_bookmarks_v1";
+    function getBookmarks() {
+      try { return JSON.parse(localStorage.getItem(BKEY) || "[]"); } catch { return []; }
+    }
+    function saveBookmarks(list) {
+      try { localStorage.setItem(BKEY, JSON.stringify(list.slice(0, 60))); } catch {}
+    }
+    function renderBookmarks() {
+      const box = drawer.querySelector("#snUdBookmarks");
+      const list = getBookmarks();
+      if (!list.length) {
+        box.innerHTML = '<span style="font-size:12.5px;color:#64748b;">No bookmarks yet. Click "+ Bookmark Page" on any chapter.</span>';
+        return;
+      }
+      box.innerHTML = list.map((b, idx) =>
+        '<div class="sn-ud-item">' +
+          '<a href="' + b.url + '">' + b.title.replace(/[<>&"]/g, "") + '</a>' +
+          '<button type="button" data-rm-bm="' + idx + '" style="border:0;background:none;color:#94a3b8;cursor:pointer;font-size:13px;" aria-label="Remove bookmark">✕</button>' +
+        '</div>'
+      ).join("");
+      box.querySelectorAll("[data-rm-bm]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cur = getBookmarks();
+          cur.splice(Number(btn.dataset.rmBm), 1);
+          saveBookmarks(cur);
+          renderBookmarks();
+        });
+      });
+    }
+
+    drawer.querySelector("#snUdBookmarkBtn").addEventListener("click", () => {
+      const cur = getBookmarks();
+      const url = window.location.pathname;
+      const title = (document.title || url).split("|")[0].trim();
+      if (!cur.some((b) => b.url === url)) {
+        cur.unshift({ url, title, savedAt: new Date().toISOString() });
+        saveBookmarks(cur);
+      }
+      renderBookmarks();
+    });
+
+    fab.addEventListener("click", () => {
+      renderBookmarks();
+      drawer.classList.toggle("open");
+    });
+    drawer.querySelector("#snUdClose").addEventListener("click", () => drawer.classList.remove("open"));
   }
 
   function initAlertsBar() {

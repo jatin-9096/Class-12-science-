@@ -347,6 +347,16 @@
             </div>
 
             <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[14.5px] font-bold text-slate-900">Encrypted Bookmarks &amp; Saved AI</h2>
+                <button type="button" id="syncVaultBtn" class="text-[12px] font-semibold text-emerald-700 hover:underline">Sync now</button>
+              </div>
+              <p class="text-[12.5px] text-slate-500 mt-1">Stored AES-256 encrypted in your private vault.</p>
+              <div id="vaultBookmarksList" class="mt-3 space-y-1.5 text-[13px]"></div>
+              <div id="vaultAiList" class="mt-3 space-y-1.5 text-[13px]"></div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-4">
               <h2 class="text-[14.5px] font-bold text-slate-900">Optional Authenticator App (2FA)</h2>
               <p class="text-[13px] text-slate-500 mt-1">Email OTP verification is already active. Adding an Authenticator App or Backup Codes is optional and completely up to you.</p>
               <button type="button" id="openProfileBtn" class="sn-social mt-3 w-full rounded-xl border border-slate-200 bg-white py-2.5 text-[13.5px] font-semibold text-slate-800">
@@ -503,6 +513,9 @@
       const profileEmail = document.getElementById("profileEmail");
       const subStatusMsg = document.getElementById("subStatusMsg");
       const toggleAlertsBtn = document.getElementById("toggleAlertsBtn");
+      const syncVaultBtn = document.getElementById("syncVaultBtn");
+      const vaultBookmarksList = document.getElementById("vaultBookmarksList");
+      const vaultAiList = document.getElementById("vaultAiList");
       const openProfileBtn = document.getElementById("openProfileBtn");
       const clerkProfileBox = document.getElementById("clerkProfileBox");
       const signOutBtn = document.getElementById("signOutBtn");
@@ -674,11 +687,92 @@
         `;
 
         showPanel("control");
+        const getLocal = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+        const setLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+        function renderVault(bookmarks, aiSaves) {
+          vaultBookmarksList.innerHTML = bookmarks.length
+            ? '<div class="text-[11.5px] font-semibold uppercase tracking-wider text-slate-400">Bookmarks (' + bookmarks.length + ')</div>' +
+              bookmarks.slice(0, 12).map((b, i) =>
+                `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+                  <a href="${b.url}" class="font-medium text-emerald-700 hover:underline truncate">${String(b.title || b.url).replace(/[<>&"]/g, "")}</a>
+                  <button type="button" data-del-bm="${i}" class="text-slate-400 hover:text-slate-700">✕</button>
+                </div>`
+              ).join("")
+            : '<div class="text-[12.5px] text-slate-400">No bookmarks yet.</div>';
+
+          vaultAiList.innerHTML = aiSaves.length
+            ? '<div class="text-[11.5px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Saved AI Answers (' + aiSaves.length + ')</div>' +
+              aiSaves.slice(0, 8).map((a, i) =>
+                `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+                  <span class="text-slate-700 truncate">${String(a.text || "").slice(0, 70).replace(/[<>&"]/g, "")}…</span>
+                  <button type="button" data-del-ai="${i}" class="text-slate-400 hover:text-slate-700">✕</button>
+                </div>`
+              ).join("")
+            : '<div class="text-[12.5px] text-slate-400">No saved AI responses yet.</div>';
+
+          vaultBookmarksList.querySelectorAll("[data-del-bm]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const cur = getLocal("sn_bookmarks_v1");
+              cur.splice(Number(btn.dataset.delBm), 1);
+              setLocal("sn_bookmarks_v1", cur);
+              await apiCall("/vault", { method: "POST", body: JSON.stringify({ bookmarks: cur }) }).catch(() => {});
+              renderVault(cur, getLocal("sn_saved_ai_v1"));
+            });
+          });
+          vaultAiList.querySelectorAll("[data-del-ai]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const cur = getLocal("sn_saved_ai_v1");
+              cur.splice(Number(btn.dataset.delAi), 1);
+              setLocal("sn_saved_ai_v1", cur);
+              await apiCall("/vault", { method: "POST", body: JSON.stringify({ aiSaves: cur }) }).catch(() => {});
+              renderVault(getLocal("sn_bookmarks_v1"), cur);
+            });
+          });
+        }
+
+        async function syncVault(st) {
+          const localBm = getLocal("sn_bookmarks_v1");
+          const remoteBm = Array.isArray(st?.bookmarks) ? st.bookmarks : [];
+          const mergedBm = [...localBm];
+          remoteBm.forEach((rb) => { if (!mergedBm.some((lb) => lb.url === rb.url)) mergedBm.push(rb); });
+
+          const localAi = getLocal("sn_saved_ai_v1");
+          const remoteAi = Array.isArray(st?.aiSaves) ? st.aiSaves : [];
+          const mergedAi = [...localAi];
+          remoteAi.forEach((ra) => { if (!mergedAi.some((la) => la.savedAt === ra.savedAt)) mergedAi.push(ra); });
+
+          setLocal("sn_bookmarks_v1", mergedBm.slice(0, 60));
+          setLocal("sn_saved_ai_v1", mergedAi.slice(0, 40));
+          renderVault(mergedBm, mergedAi);
+
+          if (mergedBm.length !== remoteBm.length || mergedAi.length !== remoteAi.length) {
+            await apiCall("/vault", {
+              method: "POST",
+              body: JSON.stringify({ bookmarks: mergedBm.slice(0, 60), aiSaves: mergedAi.slice(0, 40) })
+            }).catch(() => {});
+          }
+        }
+
+        syncVaultBtn.addEventListener("click", async () => {
+          syncVaultBtn.textContent = "Syncing…";
+          try {
+            const st = await apiCall("/status", { method: "GET" });
+            await syncVault(st);
+            syncVaultBtn.textContent = "Synced ✓";
+          } catch {
+            syncVaultBtn.textContent = "Sync failed";
+          }
+          setTimeout(() => { syncVaultBtn.textContent = "Sync now"; }, 1800);
+        });
+
         try {
           const st = await apiCall("/status", { method: "GET" });
           renderSub(st.subscribed);
+          await syncVault(st);
         } catch (e) {
           subStatusMsg.textContent = "Could not load alert status: " + e.message;
+          renderVault(getLocal("sn_bookmarks_v1"), getLocal("sn_saved_ai_v1"));
         }
       }
 
