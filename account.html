@@ -1,27 +1,138 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cream" data-subject="general">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sign in securely with Google or verified email and 2-step verification to manage your Shorveer Notes study update alerts.">
+  <meta name="description" content="Sign in securely to Shorveer Notes with Google or email OTP verification and two-factor authentication.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://shorveernotes.website/account.html">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <title>Account &amp; Verified Study Alerts | Shorveer Notes</title>
-  <link rel="stylesheet" href="assets/editorial.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          letterSpacing: { tightest: '-0.04em' },
+          colors: {
+            paper: '#f6f5f2',
+            paper2: '#efeee9',
+            ink: {
+              900: '#1c1c1e',
+              800: '#222224',
+              700: '#2c2c2e',
+              600: '#3a3a3c'
+            },
+            platinum: {
+              DEFAULT: '#c7c7cc',
+              soft: '#d6d6db',
+              dim: '#9a9aa0'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    .acct-grid { display: grid; gap: 24px; margin: 28px 0 48px; }
-    .acct-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-    .acct-status { font: 600 13px var(--mono); color: var(--muted); margin: 10px 0 16px; }
-    .acct-status.is-ok { color: #059669; }
-    .acct-status.is-warn { color: #b45309; }
-    .acct-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .clerk-mount { display: flex; justify-content: center; margin-top: 12px; overflow-x: auto; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      font-feature-settings: 'ss01', 'cv11', 'cv05';
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: linear-gradient(to bottom, #f6f5f2, #f6f5f2 55%, #efeee9);
+      color: #1c1c1e;
+    }
+    .grain {
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(28,28,30,0.04) 0, transparent 42%),
+        radial-gradient(circle at 80% 70%, rgba(28,28,30,0.045) 0, transparent 46%);
+    }
+    .hairline {
+      background: linear-gradient(90deg, transparent, rgba(28,28,30,0.12), transparent);
+    }
+    .accent-rail {
+      background: linear-gradient(90deg, transparent, #c7c7cc, transparent);
+    }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: #1c1c1e;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .22s ease;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .otp {
+      height: 58px;
+      width: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(28,28,30,0.20);
+      background: rgba(255,255,255,0.72);
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1c1c1e;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+      outline: none;
+      transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease, background .16s ease;
+    }
+    @media (min-width: 640px) { .otp { width: 50px; } }
+    .otp:focus {
+      border-color: #1c1c1e;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(28,28,30,0.08), 0 8px 20px -10px rgba(28,28,30,0.35), inset 0 1px 0 rgba(255,255,255,0.95);
+      transform: translateY(-1px);
+    }
+    .otp.filled {
+      border-color: #2c2c2e;
+      background: #fff;
+    }
+    .verify-btn {
+      box-shadow: 0 16px 32px -18px rgba(28,28,30,0.55);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
+    }
+    .verify-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #2c2c2e;
+      box-shadow: 0 22px 42px -18px rgba(28,28,30,0.7);
+    }
+    .verify-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .field-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(28,28,30,0.18);
+      background: rgba(255,255,255,0.75);
+      padding: 13px 14px;
+      font-size: 14.5px;
+      color: #1c1c1e;
+      outline: none;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .field-input:focus {
+      border-color: #1c1c1e;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(28,28,30,0.08);
+    }
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .rise { opacity: 0; animation: floatUp .55s cubic-bezier(.22,1,.36,1) forwards; }
+    .delay-1 { animation-delay: .06s; }
+    .delay-2 { animation-delay: .14s; }
+    .delay-3 { animation-delay: .22s; }
   </style>
   <script
     async
@@ -30,104 +141,329 @@
     src="https://picked-amoeba-8340.clerk.accounts.dev/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"
     type="text/javascript"
   ></script>
+  <title>Verify It's You | Shorveer Notes</title>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <nav class="nav-inner" aria-label="Primary">
-      <a class="wordmark" href="index.html" aria-label="Shorveer Notes home"><span class="sn-badge" aria-hidden="true">S<b>N</b></span>SHORVEER<span>NOTES</span></a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="physics/index.html">Physics</a>
-        <a href="chemistry/index.html">Chemistry</a>
-        <a href="mathematics/index.html">Maths</a>
-        <a href="english/index.html">English</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+<body class="min-h-screen flex flex-col text-ink-900">
+  <!-- Sticky Translucent Nav -->
+  <header class="sticky top-0 z-50 w-full bg-paper/80 backdrop-blur-xl border-b border-ink-900/10">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-ink-900 text-paper grid place-items-center shadow-sm">
+          <iconify-icon icon="ph:shield-check-bold" width="18"></iconify-icon>
+        </span>
+        <span class="text-[15px] font-bold tracking-tightest text-ink-900">Shorveer Notes</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-9 text-[13.5px] font-medium text-ink-700" aria-label="Primary">
+        <a href="physics/index.html" class="nav-link">Physics</a>
+        <a href="chemistry/index.html" class="nav-link">Chemistry</a>
+        <a href="mathematics/index.html" class="nav-link">Maths</a>
+        <a href="english/index.html" class="nav-link">English</a>
+      </nav>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hidden sm:inline text-[13px] font-medium text-ink-700 hover:text-ink-900 transition">Back to notes</a>
+        <a href="contact.html" class="rounded-full bg-ink-900 text-paper text-[13px] font-semibold px-4 py-2 hover:bg-ink-700 transition">Need help</a>
       </div>
-      <div class="nav-actions">
-        <a class="nav-contact-pill" href="contact.html">Contact <span>↗</span></a>
-        <button class="menu-toggle" id="menuButton" type="button" aria-label="Open full navigation menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M3 6h18M3 12h18M3 18h18"/>
-          </svg>
-          <span>Menu</span>
-        </button>
-      </div>
-    </nav>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="index.html">Home</a>
-      <a href="physics/index.html">Physics Hub</a>
-      <a href="chemistry/index.html">Chemistry Hub</a>
-      <a href="mathematics/index.html">Mathematics Hub</a>
-      <a href="english/index.html">English Hub</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy Policy</a>
     </div>
   </header>
 
-  <main id="main" class="container">
-    <section class="ed-hero">
-      <span class="ed-eyebrow">Verified Account · 2-Step Verification</span>
-      <h1>Study Alerts &amp; <span>Account Security</span></h1>
-      <p class="ed-lead">
-        All study notes are 100% free and open without signing in. Sign in here with <strong>Google</strong> or a <strong>verified email</strong> (with mandatory 2-step verification) to subscribe to important updates so nobody else can register your email.
-      </p>
-    </section>
+  <!-- Main Auth Stage -->
+  <main class="relative flex-1 flex items-center justify-center min-h-[calc(100vh-4rem)] px-6 py-14 lg:px-8 overflow-hidden">
+    <!-- Ambient Backdrop -->
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-paper via-paper to-paper2"></div>
+      <div class="absolute top-[-120px] left-1/2 -translate-x-1/2 h-[420px] w-[820px] rounded-full bg-platinum/25 blur-3xl"></div>
+      <div class="absolute inset-0 grain"></div>
+    </div>
 
-    <div class="acct-grid">
-      <section class="acct-card" id="authLoading">
-        <p class="acct-status">Loading secure authentication…</p>
-      </section>
+    <div class="w-full max-w-[440px] mx-auto">
+      <!-- Eyebrow Pill -->
+      <div class="flex justify-center mb-7 rise delay-1">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-ink-900/10 bg-white/70 px-3.5 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-ink-700 shadow-sm">
+          <iconify-icon icon="ph:shield-check-fill" width="14" class="text-ink-900"></iconify-icon>
+          <span id="eyebrowText">Two-factor</span>
+        </span>
+      </div>
 
-      <section class="acct-card" id="signedOutPanel" hidden>
-        <div class="clerk-mount" id="clerkSignIn"></div>
-      </section>
+      <!-- Glass Card -->
+      <section class="relative overflow-hidden rounded-[26px] border border-ink-900/10 bg-white/85 backdrop-blur-sm p-8 sm:p-10 rise delay-2" style="box-shadow: 0 40px 90px -50px rgba(28,28,30,0.55);">
+        <div class="absolute inset-x-0 top-0 h-[3px] accent-rail"></div>
+        <div class="absolute inset-x-0 top-[3px] h-px hairline"></div>
 
-      <section class="acct-card" id="signedInPanel" hidden>
-        <h2>Verified Study Update Alerts</h2>
-        <p id="userEmailLine" class="acct-status"></p>
-        <p id="subStatusLine" class="acct-status"></p>
-        <div class="acct-actions">
-          <button type="button" class="btn btn-dark" id="toggleSubBtn">Enable Study Alerts</button>
-          <button type="button" class="btn btn-light" id="signOutBtn">Sign out</button>
+        <!-- Graphite Icon Tile -->
+        <div class="mx-auto mb-6 w-14 h-14 rounded-2xl bg-gradient-to-b from-ink-900 to-ink-700 text-paper grid place-items-center" style="box-shadow: 0 18px 34px -16px rgba(28,28,30,0.65);">
+          <iconify-icon id="cardIcon" icon="ph:lock-key-fill" width="26"></iconify-icon>
+        </div>
+
+        <!-- Loading View -->
+        <div id="viewLoading" class="text-center py-4">
+          <h1 class="text-[24px] font-extrabold tracking-tightest text-ink-900 leading-tight">Securing session…</h1>
+          <p class="mt-2 text-[14px] text-ink-700/80">Connecting to encrypted verification server.</p>
+        </div>
+
+        <!-- Alert / Error Banner -->
+        <div id="statusBanner" hidden class="mb-5 rounded-xl border border-ink-900/15 bg-paper px-4 py-3 text-[13px] font-medium text-ink-900 text-center"></div>
+
+        <!-- STEP 1: Email / Google Sign-In or Sign-Up -->
+        <div id="viewAuth" hidden>
+          <h1 class="text-center text-[26px] font-extrabold tracking-tightest text-ink-900 leading-tight" id="authTitle">Verify it's you</h1>
+          <p class="mx-auto mt-2.5 max-w-[19rem] text-center text-[14px] leading-relaxed text-ink-700/80" id="authSubtitle">
+            Sign in with Google or enter your email to receive a one-time 6-digit verification code.
+          </p>
+
+          <button type="button" id="googleBtn" class="mt-6 w-full flex items-center justify-center gap-2.5 rounded-2xl border border-ink-900/15 bg-white py-3.5 text-[14px] font-semibold text-ink-900 hover:bg-paper transition">
+            <iconify-icon icon="ph:google-logo-bold" width="18"></iconify-icon>
+            Continue with Google
+          </button>
+
+          <div class="my-5 flex items-center gap-3 text-[11.5px] uppercase tracking-[0.14em] text-platinum-dim">
+            <span class="h-px flex-1 bg-ink-900/10"></span>
+            <span>or email</span>
+            <span class="h-px flex-1 bg-ink-900/10"></span>
+          </div>
+
+          <form id="emailForm" class="space-y-3.5">
+            <div>
+              <label for="emailInput" class="block text-[12px] font-semibold text-ink-700 mb-1.5">Email address</label>
+              <input id="emailInput" type="email" autocomplete="email" required placeholder="student@example.com" class="field-input">
+            </div>
+            <button type="submit" id="sendCodeBtn" class="verify-btn mt-2 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-ink-900 py-4 text-[15px] font-semibold text-paper">
+              <span>Send verification code</span>
+              <iconify-icon icon="ph:arrow-right-bold" width="16"></iconify-icon>
+            </button>
+          </form>
+
+          <p class="mt-5 text-center text-[13px] text-ink-700/80">
+            <span id="modePrompt">New to Shorveer Notes?</span>
+            <button type="button" id="toggleModeBtn" class="ml-1 font-semibold text-ink-900 hover:underline">Create account</button>
+          </p>
+        </div>
+
+        <!-- STEP 2: 6-Digit OTP Verification -->
+        <div id="viewOtp" hidden>
+          <h1 class="text-center text-[26px] font-extrabold tracking-tightest text-ink-900 leading-tight">Verify it's you</h1>
+          <p class="mx-auto mt-2.5 max-w-[19rem] text-center text-[14px] leading-relaxed text-ink-700/80">
+            We sent a 6-digit code to <strong id="maskedDest" class="font-semibold text-ink-900">your email</strong>. Pop it in below and you're through.
+          </p>
+
+          <form id="otpForm">
+            <div role="group" aria-label="One-time passcode" class="mt-8 flex items-center justify-center gap-2.5 sm:gap-3">
+              <input class="otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+              <input class="otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+              <input class="otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+              <span class="mx-0.5 h-px w-3 bg-platinum" aria-hidden="true"></span>
+              <input class="otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+              <input class="otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+              <input class="otp" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+            </div>
+
+            <button type="submit" id="verifyBtn" class="verify-btn mt-8 w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-ink-900 py-4 text-[15px] font-semibold text-paper">
+              <span>Verify code</span>
+              <iconify-icon icon="ph:arrow-right-bold" width="16"></iconify-icon>
+            </button>
+          </form>
+
+          <!-- Progress Dots -->
+          <div class="mt-6 flex items-center justify-center gap-1.5" aria-hidden="true" id="progressDots">
+            <span class="w-1.5 h-1.5 rounded-full bg-platinum transition-colors"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-platinum transition-colors"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-platinum transition-colors"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-platinum transition-colors"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-platinum transition-colors"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-platinum transition-colors"></span>
+          </div>
+
+          <!-- Resend Countdown -->
+          <div class="mt-5 flex items-center justify-center gap-1.5 text-[13.5px] text-ink-700/80">
+            <iconify-icon icon="ph:clock-countdown" width="16" class="text-platinum-dim"></iconify-icon>
+            <span>Didn't get it?</span>
+            <button type="button" id="resendBtn" disabled class="font-semibold text-platinum-dim transition">Resend in 0:30</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Signed In — Encrypted Alerts & 2FA Controls -->
+        <div id="viewSignedIn" hidden class="text-center">
+          <h1 class="text-[26px] font-extrabold tracking-tightest text-ink-900 leading-tight">Verified account</h1>
+          <p id="signedInEmail" class="mt-2.5 text-[14px] text-ink-700/80"></p>
+          <p id="subStatusLine" class="mt-4 rounded-xl border border-ink-900/10 bg-paper px-4 py-3 text-[13px] font-medium text-ink-800">Checking alert status…</p>
+
+          <div class="mt-6 space-y-3">
+            <button type="button" id="toggleSubBtn" class="verify-btn w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-ink-900 py-3.5 text-[14.5px] font-semibold text-paper">
+              <span>Enable Study Alerts</span>
+            </button>
+            <button type="button" id="manage2faBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-ink-900/15 bg-white py-3 text-[13.5px] font-semibold text-ink-900 hover:bg-paper transition">
+              <iconify-icon icon="ph:shield-check-fill" width="16"></iconify-icon>
+              Manage 2FA &amp; Authenticator
+            </button>
+            <button type="button" id="signOutBtn" class="w-full py-2 text-[13px] font-medium text-ink-700 hover:text-ink-900 hover:underline transition">
+              Sign out
+            </button>
+          </div>
         </div>
       </section>
 
-      <section class="acct-card" id="profilePanel" hidden>
-        <h2>Security &amp; 2-Step Verification</h2>
-        <p style="color:var(--muted);font-size:14px;margin-top:6px;">Manage your Authenticator App, Backup Codes, connected Google account, and active sessions below.</p>
-        <div class="clerk-mount" id="clerkUserProfile"></div>
-      </section>
+      <!-- Reassurance Strip -->
+      <div class="mt-7 flex items-center justify-center gap-1.5 text-[12.5px] text-ink-700/60 rise delay-3">
+        <iconify-icon icon="ph:lock-simple" width="14"></iconify-icon>
+        <span>End-to-end encrypted. We never store your codes.</span>
+      </div>
+
+      <!-- Helper Row -->
+      <div class="mt-6 flex items-center justify-center gap-4 text-[12.5px] text-ink-700/70 rise delay-3">
+        <button type="button" id="useAnotherBtn" class="nav-link inline-flex items-center gap-1.5 hover:text-ink-900 transition">
+          <iconify-icon icon="ph:arrow-u-up-left" width="14"></iconify-icon>
+          Use another method
+        </button>
+        <span class="h-3.5 w-px bg-ink-900/15" aria-hidden="true"></span>
+        <a href="contact.html" class="nav-link hover:text-ink-900 transition">Need help?</a>
+      </div>
+
+      <!-- Mount for Clerk UserProfile (when opened) -->
+      <div id="clerkProfileWrap" hidden class="mt-8 overflow-x-auto flex justify-center">
+        <div id="clerkUserProfile"></div>
+      </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <h3>SHORVEER<span>NOTES</span></h3>
-      <p>Free CBSE Class 12 Science &amp; English Study Portal.</p>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Shorveer Notes · Founded by <strong>Jatin Sandilya</strong></span>
-      <span><a href="privacy.html">Privacy Policy</a> · <a href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a></span>
+  <!-- Minimal Footer -->
+  <footer class="w-full border-t border-ink-900/10 bg-paper2/60">
+    <div class="mx-auto max-w-6xl px-6 py-7 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12.5px] text-ink-700/70">
+      <div class="flex items-center gap-2">
+        <iconify-icon icon="ph:shield-check-bold" width="16" class="text-ink-900"></iconify-icon>
+        <span>© <span id="year">2026</span> Shorveer Notes</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="privacy.html" class="nav-link hover:text-ink-900 transition">Privacy</a>
+        <a href="terms.html" class="nav-link hover:text-ink-900 transition">Terms</a>
+        <a href="contact.html" class="nav-link hover:text-ink-900 transition">Status</a>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
       const ALERTS_API = "https://shorveer-alerts-api.jatinsharmasamchana.workers.dev";
-      const loadingEl = document.getElementById("authLoading");
-      const outPanel = document.getElementById("signedOutPanel");
-      const inPanel = document.getElementById("signedInPanel");
-      const profilePanel = document.getElementById("profilePanel");
-      const userEmailLine = document.getElementById("userEmailLine");
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const viewLoading = document.getElementById("viewLoading");
+      const viewAuth = document.getElementById("viewAuth");
+      const viewOtp = document.getElementById("viewOtp");
+      const viewSignedIn = document.getElementById("viewSignedIn");
+      const statusBanner = document.getElementById("statusBanner");
+      const maskedDest = document.getElementById("maskedDest");
+      const eyebrowText = document.getElementById("eyebrowText");
+
+      const authTitle = document.getElementById("authTitle");
+      const authSubtitle = document.getElementById("authSubtitle");
+      const modePrompt = document.getElementById("modePrompt");
+      const toggleModeBtn = document.getElementById("toggleModeBtn");
+      const emailForm = document.getElementById("emailForm");
+      const emailInput = document.getElementById("emailInput");
+      const sendCodeBtn = document.getElementById("sendCodeBtn");
+      const googleBtn = document.getElementById("googleBtn");
+
+      const otpInputs = Array.from(document.querySelectorAll(".otp"));
+      const progressDots = Array.from(document.querySelectorAll("#progressDots span"));
+      const otpForm = document.getElementById("otpForm");
+      const verifyBtn = document.getElementById("verifyBtn");
+      const resendBtn = document.getElementById("resendBtn");
+      const useAnotherBtn = document.getElementById("useAnotherBtn");
+
+      const signedInEmail = document.getElementById("signedInEmail");
       const subStatusLine = document.getElementById("subStatusLine");
       const toggleSubBtn = document.getElementById("toggleSubBtn");
+      const manage2faBtn = document.getElementById("manage2faBtn");
       const signOutBtn = document.getElementById("signOutBtn");
+      const clerkProfileWrap = document.getElementById("clerkProfileWrap");
 
+      let mode = "sign_in"; // "sign_in" | "sign_up"
+      let activeEmail = "";
+      let activeFlow = null; // Clerk signIn or signUp object
       let currentSubscribed = false;
+      let timerId = null;
+
+      function showView(name) {
+        viewLoading.hidden = name !== "loading";
+        viewAuth.hidden = name !== "auth";
+        viewOtp.hidden = name !== "otp";
+        viewSignedIn.hidden = name !== "signed_in";
+        statusBanner.hidden = true;
+      }
+
+      function showBanner(msg) {
+        statusBanner.textContent = msg;
+        statusBanner.hidden = false;
+      }
+
+      function maskEmail(email) {
+        const parts = String(email || "").split("@");
+        if (parts.length !== 2) return email;
+        const name = parts[0];
+        const shown = name.slice(0, Math.min(2, name.length));
+        return shown + "••••@" + parts[1];
+      }
+
+      function syncDots() {
+        otpInputs.forEach((inp, i) => {
+          const has = inp.value.length === 1;
+          inp.classList.toggle("filled", has);
+          progressDots[i].classList.toggle("bg-ink-900", has);
+          progressDots[i].classList.toggle("bg-platinum", !has);
+        });
+      }
+
+      function startCountdown(seconds = 30) {
+        if (timerId) clearInterval(timerId);
+        let left = seconds;
+        resendBtn.disabled = true;
+        resendBtn.className = "font-semibold text-platinum-dim transition";
+        resendBtn.textContent = `Resend in 0:${String(left).padStart(2, "0")}`;
+        timerId = setInterval(() => {
+          left -= 1;
+          if (left <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            resendBtn.disabled = false;
+            resendBtn.className = "font-semibold text-ink-900 hover:underline transition";
+            resendBtn.textContent = "Resend code";
+          } else {
+            resendBtn.textContent = `Resend in 0:${String(left).padStart(2, "0")}`;
+          }
+        }, 1000);
+      }
+
+      function bindOtpEvents() {
+        otpInputs.forEach((inp, idx) => {
+          inp.addEventListener("keydown", (e) => {
+            if (["e", "E", "+", "-", "."].includes(e.key)) {
+              e.preventDefault();
+              return;
+            }
+            if (e.key === "Backspace" && !inp.value && idx > 0) {
+              otpInputs[idx - 1].focus();
+              otpInputs[idx - 1].value = "";
+              syncDots();
+            }
+          });
+          inp.addEventListener("input", () => {
+            inp.value = inp.value.replace(/\D/g, "").slice(0, 1);
+            syncDots();
+            if (inp.value && idx < otpInputs.length - 1) {
+              otpInputs[idx + 1].focus();
+            }
+          });
+          inp.addEventListener("paste", (e) => {
+            e.preventDefault();
+            const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+            digits.split("").forEach((d, i) => {
+              if (otpInputs[i]) otpInputs[i].value = d;
+            });
+            syncDots();
+            const nextIdx = Math.min(digits.length, otpInputs.length - 1);
+            otpInputs[nextIdx].focus();
+          });
+        });
+      }
 
       async function apiCall(path, opts) {
         const token = await window.Clerk.session.getToken();
@@ -146,76 +482,187 @@
 
       function renderSubState(subscribed) {
         currentSubscribed = Boolean(subscribed);
-        toggleSubBtn.textContent = currentSubscribed ? "Unsubscribe from Alerts" : "Subscribe to Study Alerts";
+        toggleSubBtn.querySelector("span").textContent = currentSubscribed
+          ? "Unsubscribe from Study Alerts"
+          : "Enable Study Alerts";
         subStatusLine.textContent = currentSubscribed
-          ? "Status: Subscribed — important Class 12 updates will be sent to your verified email."
-          : "Status: Not subscribed yet.";
-        subStatusLine.className = "acct-status " + (currentSubscribed ? "is-ok" : "is-warn");
+          ? "Subscribed ✓ — important Class 12 updates go to your encrypted verified email."
+          : "Not subscribed yet — enable alerts to receive important updates.";
       }
+
+      async function showSignedIn() {
+        const email = window.Clerk.user.primaryEmailAddress?.emailAddress || "";
+        eyebrowText.textContent = "Verified";
+        signedInEmail.textContent = email;
+        showView("signed_in");
+        try {
+          const st = await apiCall("/status", { method: "GET" });
+          renderSubState(st.subscribed);
+        } catch (e) {
+          subStatusLine.textContent = "Alert status unavailable: " + e.message;
+        }
+      }
+
+      async function startEmailOtp(email) {
+        activeEmail = email;
+        if (mode === "sign_in") {
+          const si = await window.Clerk.client.signIn.create({ identifier: email });
+          const factor = (si.supportedFirstFactors || []).find((f) => f.strategy === "email_code");
+          if (!factor) {
+            throw new Error("Email OTP sign-in is not available for this account. Try Google Sign-In or Create account.");
+          }
+          await si.prepareFirstFactor({ strategy: "email_code", emailAddressId: factor.emailAddressId });
+          activeFlow = { type: "sign_in", obj: si };
+        } else {
+          const su = await window.Clerk.client.signUp.create({ emailAddress: email });
+          await su.prepareEmailAddressVerification({ strategy: "email_code" });
+          activeFlow = { type: "sign_up", obj: su };
+        }
+        maskedDest.textContent = maskEmail(email);
+        otpInputs.forEach((i) => (i.value = ""));
+        syncDots();
+        eyebrowText.textContent = "Two-factor";
+        showView("otp");
+        otpInputs[0].focus();
+        startCountdown(30);
+      }
+
+      bindOtpEvents();
+
+      toggleModeBtn.addEventListener("click", () => {
+        mode = mode === "sign_in" ? "sign_up" : "sign_in";
+        authTitle.textContent = mode === "sign_in" ? "Verify it's you" : "Create your account";
+        authSubtitle.textContent = mode === "sign_in"
+          ? "Sign in with Google or enter your email to receive a one-time 6-digit verification code."
+          : "Verify your email with a server-issued 6-digit code. Two-factor protection is required.";
+        modePrompt.textContent = mode === "sign_in" ? "New to Shorveer Notes?" : "Already have an account?";
+        toggleModeBtn.textContent = mode === "sign_in" ? "Create account" : "Sign in";
+        statusBanner.hidden = true;
+      });
+
+      useAnotherBtn.addEventListener("click", () => {
+        clerkProfileWrap.hidden = true;
+        if (window.Clerk && window.Clerk.user) showSignedIn();
+        else showView("auth");
+      });
+
+      googleBtn.addEventListener("click", async () => {
+        try {
+          await window.Clerk.client.signIn.authenticateWithRedirect({
+            strategy: "oauth_google",
+            redirectUrl: window.location.origin + "/account.html",
+            redirectUrlComplete: window.location.origin + "/account.html"
+          });
+        } catch (err) {
+          showBanner(err.message || "Google sign-in failed.");
+        }
+      });
+
+      emailForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email) return;
+        sendCodeBtn.disabled = true;
+        statusBanner.hidden = true;
+        try {
+          await startEmailOtp(email);
+        } catch (err) {
+          showBanner(err.errors?.[0]?.longMessage || err.message || "Could not send code.");
+        } finally {
+          sendCodeBtn.disabled = false;
+        }
+      });
+
+      resendBtn.addEventListener("click", async () => {
+        if (!activeEmail || resendBtn.disabled) return;
+        try {
+          await startEmailOtp(activeEmail);
+          showBanner("A new 6-digit code has been sent to your email.");
+        } catch (err) {
+          showBanner(err.errors?.[0]?.longMessage || err.message || "Could not resend code.");
+        }
+      });
+
+      otpForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const code = otpInputs.map((i) => i.value).join("");
+        if (code.length !== 6) {
+          showBanner("Enter all 6 digits sent to your email.");
+          return;
+        }
+        if (!activeFlow) return;
+        verifyBtn.disabled = true;
+        statusBanner.hidden = true;
+        try {
+          let result;
+          if (activeFlow.type === "sign_in") {
+            result = await activeFlow.obj.attemptFirstFactor({ strategy: "email_code", code });
+          } else {
+            result = await activeFlow.obj.attemptEmailAddressVerification({ code });
+          }
+          if (result.status === "complete") {
+            await window.Clerk.setActive({ session: result.createdSessionId });
+            await showSignedIn();
+          } else if (result.status === "needs_second_factor") {
+            showBanner("Second factor (Authenticator App / Backup Code) required—redirecting to 2FA verification.");
+            window.Clerk.openSignIn({ redirectUrl: window.location.origin + "/account.html" });
+          } else {
+            showBanner("Additional verification required (" + result.status + ").");
+          }
+        } catch (err) {
+          showBanner(err.errors?.[0]?.longMessage || err.message || "Invalid or expired verification code.");
+        } finally {
+          verifyBtn.disabled = false;
+        }
+      });
+
+      toggleSubBtn.addEventListener("click", async () => {
+        toggleSubBtn.disabled = true;
+        try {
+          const email = window.Clerk.user.primaryEmailAddress?.emailAddress || "";
+          const res = await apiCall("/subscription", {
+            method: "POST",
+            body: JSON.stringify({ email, subscribed: !currentSubscribed })
+          });
+          renderSubState(res.subscribed);
+        } catch (err) {
+          subStatusLine.textContent = "Error: " + err.message;
+        } finally {
+          toggleSubBtn.disabled = false;
+        }
+      });
+
+      manage2faBtn.addEventListener("click", () => {
+        clerkProfileWrap.hidden = false;
+        window.Clerk.mountUserProfile(document.getElementById("clerkUserProfile"));
+        clerkProfileWrap.scrollIntoView({ behavior: "smooth" });
+      });
+
+      signOutBtn.addEventListener("click", async () => {
+        await window.Clerk.signOut();
+        window.location.reload();
+      });
 
       async function boot() {
         if (!window.Clerk) {
-          setTimeout(boot, 150);
+          setTimeout(boot, 120);
           return;
         }
         try {
           await window.Clerk.load();
-          loadingEl.hidden = true;
-
-          if (!window.Clerk.user) {
-            outPanel.hidden = false;
-            inPanel.hidden = true;
-            profilePanel.hidden = true;
-            window.Clerk.mountSignIn(document.getElementById("clerkSignIn"));
-            return;
+          if (window.Clerk.user) {
+            await showSignedIn();
+          } else {
+            showView("auth");
           }
-
-          const email = window.Clerk.user.primaryEmailAddress?.emailAddress || "";
-          const verified = window.Clerk.user.primaryEmailAddress?.verification?.status === "verified";
-          outPanel.hidden = true;
-          inPanel.hidden = false;
-          profilePanel.hidden = false;
-          userEmailLine.textContent = `Signed in as: ${email} (${verified ? "Verified ✓" : "Verification pending"})`;
-          userEmailLine.className = "acct-status " + (verified ? "is-ok" : "is-warn");
-
-          window.Clerk.mountUserProfile(document.getElementById("clerkUserProfile"));
-
-          try {
-            const st = await apiCall("/status", { method: "GET" });
-            renderSubState(st.subscribed);
-          } catch (e) {
-            subStatusLine.textContent = "Could not load alert status: " + e.message;
-            subStatusLine.className = "acct-status is-warn";
-          }
-
-          toggleSubBtn.addEventListener("click", async () => {
-            toggleSubBtn.disabled = true;
-            try {
-              const res = await apiCall("/subscription", {
-                method: "POST",
-                body: JSON.stringify({ email, subscribed: !currentSubscribed })
-              });
-              renderSubState(res.subscribed);
-            } catch (e) {
-              subStatusLine.textContent = "Error: " + e.message;
-              subStatusLine.className = "acct-status is-warn";
-            } finally {
-              toggleSubBtn.disabled = false;
-            }
-          });
-
-          signOutBtn.addEventListener("click", async () => {
-            await window.Clerk.signOut();
-            window.location.reload();
-          });
         } catch (err) {
-          loadingEl.querySelector("p").textContent = "Auth failed to load: " + err.message;
+          showView("auth");
+          showBanner("Could not initialize authentication: " + err.message);
         }
       }
 
       boot();
     })();
   </script>
-  <script src="assets/editorial.js" defer></script>
 </body>
 </html>
