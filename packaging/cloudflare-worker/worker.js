@@ -34,7 +34,7 @@ async function blockIp(ip, reason, message, country) {
     ip,
     country: country || "unknown",
     reason,
-    message: String(message || "").slice(0, 400),
+    messageLength: String(message || "").length,
     blockSeconds: BLOCK_SECONDS,
     timestamp: new Date().toISOString()
   }));
