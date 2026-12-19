@@ -107,16 +107,29 @@
 
     const navActions = document.querySelector(".nav-actions");
     if (navActions) {
-      const a = document.createElement("a");
-      a.id = "snHeaderAccountBtn";
-      a.href = href;
-      a.textContent = "Sign In";
-      a.className = "nav-contact-pill";
-      a.setAttribute("aria-label", "Sign in or manage study alerts account");
-      a.style.cssText = "background:var(--ink,#171412);color:var(--page,#f6f4f0);border-color:var(--ink,#171412);";
+      const wrap = document.createElement("div");
+      wrap.id = "snHeaderAccountBtn";
+      wrap.style.cssText = "display:inline-flex;align-items:center;gap:6px;";
+
+      const loginLink = document.createElement("a");
+      loginLink.href = href + "?mode=signin";
+      loginLink.textContent = "Sign in";
+      loginLink.className = "nav-contact-pill";
+      loginLink.setAttribute("aria-label", "Sign in to Shorveer Notes");
+
+      const signupLink = document.createElement("a");
+      signupLink.href = href;
+      signupLink.textContent = "Sign up";
+      signupLink.className = "nav-contact-pill";
+      signupLink.setAttribute("aria-label", "Create Shorveer Notes account");
+      signupLink.style.cssText = "background:#047857;color:#fff;border-color:#047857;";
+
+      wrap.appendChild(loginLink);
+      wrap.appendChild(signupLink);
+
       const menuBtn = navActions.querySelector("#menuButton, .menu-toggle");
-      if (menuBtn) navActions.insertBefore(a, menuBtn);
-      else navActions.appendChild(a);
+      if (menuBtn) navActions.insertBefore(wrap, menuBtn);
+      else navActions.appendChild(wrap);
     }
 
     const mobileMenu = document.getElementById("mobileMenu");
