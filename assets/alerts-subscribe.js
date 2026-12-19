@@ -96,7 +96,40 @@
     return bar;
   }
 
+  function ensureHeaderAccountButton() {
+    if (document.getElementById("snHeaderAccountBtn")) return;
+    if (/account\.html$/i.test(window.location.pathname)) return;
+    const s = document.querySelector('script[src*="assets/alerts-subscribe.js"]');
+    const src = s ? (s.getAttribute("src") || "") : "";
+    const idx = src.indexOf("assets/alerts-subscribe.js");
+    const rootPrefix = idx >= 0 ? src.slice(0, idx) : "";
+    const href = rootPrefix + "account.html";
+
+    const navActions = document.querySelector(".nav-actions");
+    if (navActions) {
+      const a = document.createElement("a");
+      a.id = "snHeaderAccountBtn";
+      a.href = href;
+      a.textContent = "Sign In";
+      a.className = "nav-contact-pill";
+      a.setAttribute("aria-label", "Sign in or manage study alerts account");
+      a.style.cssText = "background:var(--ink,#171412);color:var(--page,#f6f4f0);border-color:var(--ink,#171412);";
+      const menuBtn = navActions.querySelector("#menuButton, .menu-toggle");
+      if (menuBtn) navActions.insertBefore(a, menuBtn);
+      else navActions.appendChild(a);
+    }
+
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (mobileMenu && !mobileMenu.querySelector('a[href$="account.html"]')) {
+      const ma = document.createElement("a");
+      ma.href = href;
+      ma.textContent = "Sign In / Account (2FA)";
+      mobileMenu.insertBefore(ma, mobileMenu.firstChild);
+    }
+  }
+
   function initAlertsBar() {
+    ensureHeaderAccountButton();
     const bar = ensureBarElement();
     if (!bar) return;
 
