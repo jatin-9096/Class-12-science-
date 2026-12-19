@@ -646,7 +646,8 @@
       store.set(COOKIE_KEY, val);
       try { sessionStorage.setItem(COOKIE_KEY, val); } catch {}
       try {
-        document.cookie = `shorveer_cookie_consent=${encodeURIComponent(val)}; path=/; max-age=31536000; SameSite=Lax`;
+        const sec = (typeof location !== "undefined" && location.protocol === "https:") ? "; Secure" : "";
+        document.cookie = `shorveer_cookie_consent=${encodeURIComponent(val)}; path=/; max-age=31536000; SameSite=Lax${sec}`;
       } catch {}
     }
 
@@ -703,7 +704,10 @@
       reset: () => {
         try { localStorage.removeItem(COOKIE_KEY); } catch {}
         try { sessionStorage.removeItem(COOKIE_KEY); } catch {}
-        try { document.cookie = "shorveer_cookie_consent=; path=/; max-age=0; SameSite=Lax"; } catch {}
+        try {
+          const sec = (typeof location !== "undefined" && location.protocol === "https:") ? "; Secure" : "";
+          document.cookie = `shorveer_cookie_consent=; path=/; max-age=0; SameSite=Lax${sec}`;
+        } catch {}
         showCookieBox();
       }
     };

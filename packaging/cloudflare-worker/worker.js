@@ -59,6 +59,10 @@ async function checkRateLimit(ip) {
   return false;
 }
 
+function neutralizeDelimiters(s, maxLen) {
+  return String(s || "").replace(/\[(?:End )?Reference Context[^\]]*\]/gi, "").slice(0, maxLen);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -109,8 +113,14 @@ export default {
     }
 
     try {
+      const cl = Number(request.headers.get("Content-Length") || "0");
+      if (cl > MAX_BODY_BYTES) {
+        return new Response(JSON.stringify({ error: "Request too large." }), {
+          status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
       const rawText = await request.text();
-      if (rawText.length > MAX_BODY_BYTES) {
+      if (new TextEncoder().encode(rawText).byteLength > MAX_BODY_BYTES) {
         return new Response(JSON.stringify({ error: "Request too large." }), {
           status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" }
         });
@@ -167,11 +177,11 @@ export default {
       ].join("\n");
 
       const refParts = [];
-      if (pageCtx.title) refParts.push("Open Page Title: " + String(pageCtx.title).slice(0, 120));
-      if (pageCtx.text) refParts.push("Open Page Excerpt: " + String(pageCtx.text).slice(0, 1500));
+      if (pageCtx.title) refParts.push("Open Page Title: " + neutralizeDelimiters(pageCtx.title, 120));
+      if (pageCtx.text) refParts.push("Open Page Excerpt: " + neutralizeDelimiters(pageCtx.text, 1500));
       if (siteCtx.length) {
         refParts.push("Verified Site Links:\n" + siteCtx.map((p) =>
-          "- " + String(p.title || "").slice(0, 80) + " (https://shorveernotes.website/" +
+          "- " + neutralizeDelimiters(p.title || "", 80) + " (https://shorveernotes.website/" +
           String(p.url || "").replace(/^https?:\/\/[^/]+/i, "").replace(/^\/+/, "").slice(0, 120) + ")"
         ).join("\n"));
       }
