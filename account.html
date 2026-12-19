@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream" data-subject="general">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in securely with Google or verified email and 2-step verification to manage your Shorveer Notes study update alerts.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://shorveernotes.website/account.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <title>Account &amp; Verified Study Alerts | Shorveer Notes</title>
+  <link rel="stylesheet" href="assets/editorial.css">
+  <style>
+    .acct-grid { display: grid; gap: 24px; margin: 28px 0 48px; }
+    .acct-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .acct-status { font: 600 13px var(--mono); color: var(--muted); margin: 10px 0 16px; }
+    .acct-status.is-ok { color: #059669; }
+    .acct-status.is-warn { color: #b45309; }
+    .acct-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .clerk-mount { display: flex; justify-content: center; margin-top: 12px; overflow-x: auto; }
+  </style>
+  <script
+    async
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_cGlja2VkLWFtb2ViYS04MzQwLmNsZXJrLmFjY291bnRzLmRldiQ"
+    src="https://picked-amoeba-8340.clerk.accounts.dev/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"
+    type="text/javascript"
+  ></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary">
+      <a class="wordmark" href="index.html" aria-label="Shorveer Notes home"><span class="sn-badge" aria-hidden="true">S<b>N</b></span>SHORVEER<span>NOTES</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="physics/index.html">Physics</a>
+        <a href="chemistry/index.html">Chemistry</a>
+        <a href="mathematics/index.html">Maths</a>
+        <a href="english/index.html">English</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-contact-pill" href="contact.html">Contact <span>↗</span></a>
+        <button class="menu-toggle" id="menuButton" type="button" aria-label="Open full navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="physics/index.html">Physics Hub</a>
+      <a href="chemistry/index.html">Chemistry Hub</a>
+      <a href="mathematics/index.html">Mathematics Hub</a>
+      <a href="english/index.html">English Hub</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="ed-hero">
+      <span class="ed-eyebrow">Verified Account · 2-Step Verification</span>
+      <h1>Study Alerts &amp; <span>Account Security</span></h1>
+      <p class="ed-lead">
+        All study notes are 100% free and open without signing in. Sign in here with <strong>Google</strong> or a <strong>verified email</strong> (with mandatory 2-step verification) to subscribe to important updates so nobody else can register your email.
+      </p>
+    </section>
+
+    <div class="acct-grid">
+      <section class="acct-card" id="authLoading">
+        <p class="acct-status">Loading secure authentication…</p>
+      </section>
+
+      <section class="acct-card" id="signedOutPanel" hidden>
+        <div class="clerk-mount" id="clerkSignIn"></div>
+      </section>
+
+      <section class="acct-card" id="signedInPanel" hidden>
+        <h2>Verified Study Update Alerts</h2>
+        <p id="userEmailLine" class="acct-status"></p>
+        <p id="subStatusLine" class="acct-status"></p>
+        <div class="acct-actions">
+          <button type="button" class="btn btn-dark" id="toggleSubBtn">Enable Study Alerts</button>
+          <button type="button" class="btn btn-light" id="signOutBtn">Sign out</button>
+        </div>
+      </section>
+
+      <section class="acct-card" id="profilePanel" hidden>
+        <h2>Security &amp; 2-Step Verification</h2>
+        <p style="color:var(--muted);font-size:14px;margin-top:6px;">Manage your Authenticator App, Backup Codes, connected Google account, and active sessions below.</p>
+        <div class="clerk-mount" id="clerkUserProfile"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <h3>SHORVEER<span>NOTES</span></h3>
+      <p>Free CBSE Class 12 Science &amp; English Study Portal.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Shorveer Notes · Founded by <strong>Jatin Sandilya</strong></span>
+      <span><a href="privacy.html">Privacy Policy</a> · <a href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const ALERTS_API = "https://shorveer-alerts-api.jatinsharmasamchana.workers.dev";
+      const loadingEl = document.getElementById("authLoading");
+      const outPanel = document.getElementById("signedOutPanel");
+      const inPanel = document.getElementById("signedInPanel");
+      const profilePanel = document.getElementById("profilePanel");
+      const userEmailLine = document.getElementById("userEmailLine");
+      const subStatusLine = document.getElementById("subStatusLine");
+      const toggleSubBtn = document.getElementById("toggleSubBtn");
+      const signOutBtn = document.getElementById("signOutBtn");
+
+      let currentSubscribed = false;
+
+      async function apiCall(path, opts) {
+        const token = await window.Clerk.session.getToken();
+        const res = await fetch(ALERTS_API + path, {
+          ...opts,
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+            ...(opts && opts.headers)
+          }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Request failed (" + res.status + ")");
+        return data;
+      }
+
+      function renderSubState(subscribed) {
+        currentSubscribed = Boolean(subscribed);
+        toggleSubBtn.textContent = currentSubscribed ? "Unsubscribe from Alerts" : "Subscribe to Study Alerts";
+        subStatusLine.textContent = currentSubscribed
+          ? "Status: Subscribed — important Class 12 updates will be sent to your verified email."
+          : "Status: Not subscribed yet.";
+        subStatusLine.className = "acct-status " + (currentSubscribed ? "is-ok" : "is-warn");
+      }
+
+      async function boot() {
+        if (!window.Clerk) {
+          setTimeout(boot, 150);
+          return;
+        }
+        try {
+          await window.Clerk.load();
+          loadingEl.hidden = true;
+
+          if (!window.Clerk.user) {
+            outPanel.hidden = false;
+            inPanel.hidden = true;
+            profilePanel.hidden = true;
+            window.Clerk.mountSignIn(document.getElementById("clerkSignIn"));
+            return;
+          }
+
+          const email = window.Clerk.user.primaryEmailAddress?.emailAddress || "";
+          const verified = window.Clerk.user.primaryEmailAddress?.verification?.status === "verified";
+          outPanel.hidden = true;
+          inPanel.hidden = false;
+          profilePanel.hidden = false;
+          userEmailLine.textContent = `Signed in as: ${email} (${verified ? "Verified ✓" : "Verification pending"})`;
+          userEmailLine.className = "acct-status " + (verified ? "is-ok" : "is-warn");
+
+          window.Clerk.mountUserProfile(document.getElementById("clerkUserProfile"));
+
+          try {
+            const st = await apiCall("/status", { method: "GET" });
+            renderSubState(st.subscribed);
+          } catch (e) {
+            subStatusLine.textContent = "Could not load alert status: " + e.message;
+            subStatusLine.className = "acct-status is-warn";
+          }
+
+          toggleSubBtn.addEventListener("click", async () => {
+            toggleSubBtn.disabled = true;
+            try {
+              const res = await apiCall("/subscription", {
+                method: "POST",
+                body: JSON.stringify({ email, subscribed: !currentSubscribed })
+              });
+              renderSubState(res.subscribed);
+            } catch (e) {
+              subStatusLine.textContent = "Error: " + e.message;
+              subStatusLine.className = "acct-status is-warn";
+            } finally {
+              toggleSubBtn.disabled = false;
+            }
+          });
+
+          signOutBtn.addEventListener("click", async () => {
+            await window.Clerk.signOut();
+            window.location.reload();
+          });
+        } catch (err) {
+          loadingEl.querySelector("p").textContent = "Auth failed to load: " + err.message;
+        }
+      }
+
+      boot();
+    })();
+  </script>
+  <script src="assets/editorial.js" defer></script>
+</body>
+</html>

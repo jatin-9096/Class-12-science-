@@ -154,37 +154,25 @@
     syncUiFromPrefs();
 
     if (form && emailInput) {
-      form.addEventListener("submit", async (e) => {
+      const rootPrefix = (function () {
+        const s = document.querySelector('script[src*="assets/alerts-subscribe.js"]');
+        if (!s) return "";
+        const src = s.getAttribute("src") || "";
+        const idx = src.indexOf("assets/alerts-subscribe.js");
+        return idx >= 0 ? src.slice(0, idx) : "";
+      })();
+      if (subBtn) {
+        subBtn.textContent = "Verify & Subscribe →";
+      }
+      emailInput.placeholder = "Verified sign-in required (Google / Email + 2FA)";
+      emailInput.readOnly = true;
+      emailInput.style.cursor = "pointer";
+      emailInput.addEventListener("click", () => {
+        window.location.href = rootPrefix + "account.html";
+      });
+      form.addEventListener("submit", (e) => {
         e.preventDefault();
-        const email = emailInput.value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          setStatus("Please enter a valid email address.", "warn");
-          emailInput.focus();
-          return;
-        }
-
-        if (subBtn) subBtn.disabled = true;
-        savePrefs({ email, emailSubscribed: true });
-
-        try {
-          const res = await postToEndpoint({
-            type: "email",
-            email,
-            source: window.location.pathname,
-            subscribedAt: new Date().toISOString()
-          });
-          syncUiFromPrefs();
-          if (res.skipped) {
-            setStatus(`Study updates saved for ${email}.`, "ok");
-          } else {
-            setStatus(`Subscribed ${email} successfully!`, "ok");
-          }
-        } catch (err) {
-          syncUiFromPrefs();
-          setStatus(`Saved locally for ${email}, but server sync failed (${err.message}).`, "warn");
-        } finally {
-          if (subBtn) subBtn.disabled = false;
-        }
+        window.location.href = rootPrefix + "account.html";
       });
     }
 
