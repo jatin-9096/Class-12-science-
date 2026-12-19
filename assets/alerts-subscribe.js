@@ -218,26 +218,48 @@
     function saveBookmarks(list) {
       try { localStorage.setItem(BKEY, JSON.stringify(list.slice(0, 60))); } catch {}
     }
+    function safeBookmarkUrl(raw) {
+      try {
+        const u = new URL(String(raw || ""), window.location.origin);
+        if ((u.protocol === "https:" || u.protocol === "http:") && u.origin === window.location.origin) {
+          return u.pathname + u.search;
+        }
+      } catch {}
+      return null;
+    }
+
     function renderBookmarks() {
       const box = drawer.querySelector("#snUdBookmarks");
-      const list = getBookmarks();
+      box.replaceChildren();
+      const list = getBookmarks().filter((b) => safeBookmarkUrl(b.url));
       if (!list.length) {
-        box.innerHTML = '<span style="font-size:12.5px;color:#64748b;">No bookmarks yet. Click "+ Bookmark Page" on any chapter.</span>';
+        const empty = document.createElement("span");
+        empty.style.cssText = "font-size:12.5px;color:#64748b;";
+        empty.textContent = 'No bookmarks yet. Click "+ Bookmark Page" on any chapter.';
+        box.appendChild(empty);
         return;
       }
-      box.innerHTML = list.map((b, idx) =>
-        '<div class="sn-ud-item">' +
-          '<a href="' + b.url + '">' + b.title.replace(/[<>&"]/g, "") + '</a>' +
-          '<button type="button" data-rm-bm="' + idx + '" style="border:0;background:none;color:#94a3b8;cursor:pointer;font-size:13px;" aria-label="Remove bookmark">✕</button>' +
-        '</div>'
-      ).join("");
-      box.querySelectorAll("[data-rm-bm]").forEach((btn) => {
+      list.forEach((b, idx) => {
+        const href = safeBookmarkUrl(b.url);
+        if (!href) return;
+        const row = document.createElement("div");
+        row.className = "sn-ud-item";
+        const a = document.createElement("a");
+        a.href = href;
+        a.textContent = String(b.title || href);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.style.cssText = "border:0;background:none;color:#94a3b8;cursor:pointer;font-size:13px;";
+        btn.setAttribute("aria-label", "Remove bookmark");
+        btn.textContent = "✕";
         btn.addEventListener("click", () => {
           const cur = getBookmarks();
-          cur.splice(Number(btn.dataset.rmBm), 1);
+          cur.splice(idx, 1);
           saveBookmarks(cur);
           renderBookmarks();
         });
+        row.append(a, btn);
+        box.appendChild(row);
       });
     }
 

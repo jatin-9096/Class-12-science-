@@ -335,7 +335,7 @@ if(new URLSearchParams(location.search).get("embed")==="1"){document.documentEle
 (function(){
 "use strict";
 
-var WORKER_URL = "https://shorveer-ai-api.jatinsharmasamchana.workers.dev";
+var WORKER_URL = "https://shorveernotes.website/api/ai";
 var STORAGE_KEY = "shorveer_ai_history_v1";
 var BASE_PROMPT =
 "You are Shorveer AI, the study assistant of shorveernotes.website. " +
@@ -533,8 +533,18 @@ function buildLinkButton(rawLabel, rawHref){
   var href = String(rawHref || "").trim();
   if(/^(?:javascript|data|vbscript):/i.test(href)) return escHtml(rawLabel || href);
   var resolvedHref = href;
-  if(!/^https?:\/\//i.test(href) && !href.startsWith("mailto:")){
-    resolvedHref = href.replace(/^\/+/, "");
+  if(href.startsWith("mailto:")){
+    if(href.toLowerCase() !== "mailto:support.shorveernotes@gmail.com") return escHtml(rawLabel || href);
+  } else {
+    try {
+      var parsed = new URL(href, "https://shorveernotes.website/");
+      if(parsed.origin !== "https://shorveernotes.website" && parsed.origin !== "https://www.shorveernotes.website"){
+        return escHtml(rawLabel || href);
+      }
+      resolvedHref = /^https?:\/\//i.test(href) ? parsed.href : href.replace(/^\/+/, "");
+    } catch(e) {
+      return escHtml(rawLabel || href);
+    }
   }
   var label = escHtml(friendlyLinkLabel(rawLabel, /^https?:\/\//i.test(resolvedHref) ? resolvedHref : "https://shorveernotes.website/" + resolvedHref));
   return '<a class="sn-ai-link-btn" href="' + escHtml(resolvedHref) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';

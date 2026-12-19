@@ -29,8 +29,22 @@ function createMainWindow() {
   });
 
   // Open external links (YouTube, mailto:, Ad settings, etc.) in the default OS browser
+  function isAllowedUrl(targetUrl) {
+    try {
+      return new URL(targetUrl).origin === ALLOWED_ORIGIN;
+    } catch {
+      return false;
+    }
+  }
+
+  function escHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (!url.startsWith(ALLOWED_ORIGIN)) {
+    if (!isAllowedUrl(url)) {
       shell.openExternal(url);
       return { action: "deny" };
     }
@@ -38,7 +52,7 @@ function createMainWindow() {
   });
 
   win.webContents.on("will-navigate", (event, url) => {
-    if (!url.startsWith(ALLOWED_ORIGIN)) {
+    if (!isAllowedUrl(url)) {
       event.preventDefault();
       shell.openExternal(url);
     }
@@ -54,7 +68,7 @@ function createMainWindow() {
             encodeURIComponent(
               `<body style="font-family:sans-serif;background:#F4EDE0;color:#1c1c1a;padding:40px;text-align:center;">` +
               `<h2>Shorveer Notes — Offline</h2>` +
-              `<p>Could not load ${validatedURL}. Connect once to download notes for offline use.</p>` +
+              `<p>Could not load ${escHtml(validatedURL)}. Connect once to download notes for offline use.</p>` +
               `<button onclick="location.href='${START_URL}'" style="padding:10px 18px;border-radius:8px;border:0;background:#1c1c1a;color:#F4EDE0;cursor:pointer;">Retry</button>` +
               `</body>`
             )

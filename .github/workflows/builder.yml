@@ -47,18 +47,22 @@ jobs:
       - name: Run smart_agent
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INPUT_LIMIT: ${{ github.event.inputs.limit || '1' }}
+          INPUT_SUBJECT: ${{ github.event.inputs.subject }}
+          INPUT_CHAPTER: ${{ github.event.inputs.chapter }}
+          INPUT_FORCE: ${{ github.event.inputs.force }}
         run: |
-          CMD="python smart_agent.py --limit ${{ github.event.inputs.limit || '1' }}"
-          if [ -n "${{ github.event.inputs.subject }}" ]; then
-            CMD="$CMD --subject ${{ github.event.inputs.subject }}"
+          args=(--limit "$INPUT_LIMIT")
+          if [ -n "$INPUT_SUBJECT" ]; then
+            args+=(--subject "$INPUT_SUBJECT")
           fi
-          if [ -n "${{ github.event.inputs.chapter }}" ]; then
-            CMD="$CMD --chapter ${{ github.event.inputs.chapter }}"
+          if [ -n "$INPUT_CHAPTER" ]; then
+            args+=(--chapter "$INPUT_CHAPTER")
           fi
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
-            CMD="$CMD --force"
+          if [ "$INPUT_FORCE" = "true" ]; then
+            args+=(--force)
           fi
-          $CMD
+          python smart_agent.py "${args[@]}"
 
       - name: Commit and push
         if: always()

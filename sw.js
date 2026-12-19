@@ -185,7 +185,13 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const rawUrl = (event.notification.data && event.notification.data.url) || "/index.html";
-  const targetUrl = new URL(rawUrl, self.location.origin).href;
+  let targetUrl = new URL("/index.html", self.location.origin).href;
+  try {
+    const parsed = new URL(rawUrl, self.location.origin);
+    if (parsed.origin === self.location.origin) {
+      targetUrl = parsed.href;
+    }
+  } catch {}
 
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {

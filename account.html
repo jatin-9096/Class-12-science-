@@ -144,7 +144,7 @@
     async
     crossorigin="anonymous"
     data-clerk-publishable-key="pk_test_cGlja2VkLWFtb2ViYS04MzQwLmNsZXJrLmFjY291bnRzLmRldiQ"
-    src="https://picked-amoeba-8340.clerk.accounts.dev/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"
+    src="https://picked-amoeba-8340.clerk.accounts.dev/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js"
     type="text/javascript"
   ></script>
   <title>Account · Sign In &amp; Create Account | Shorveer Notes</title>
@@ -351,7 +351,7 @@
                 <h2 class="text-[14.5px] font-bold text-slate-900">Encrypted Bookmarks &amp; Saved AI</h2>
                 <button type="button" id="syncVaultBtn" class="text-[12px] font-semibold text-emerald-700 hover:underline">Sync now</button>
               </div>
-              <p class="text-[12.5px] text-slate-500 mt-1">Stored AES-256 encrypted in your private vault.</p>
+              <p class="text-[12.5px] text-slate-500 mt-1">Synced &amp; encrypted (AES-256) at rest on our server.</p>
               <div id="vaultBookmarksList" class="mt-3 space-y-1.5 text-[13px]"></div>
               <div id="vaultAiList" class="mt-3 space-y-1.5 text-[13px]"></div>
             </div>
@@ -470,7 +470,7 @@
 
   <script>
     (function () {
-      const ALERTS_API = "https://shorveer-alerts-api.jatinsharmasamchana.workers.dev";
+      const ALERTS_API = "https://shorveernotes.website/api/alerts";
       const alertBox = document.getElementById("alertBox");
       const panelLoading = document.getElementById("panelLoading");
       const panelAuth = document.getElementById("panelAuth");
@@ -672,68 +672,121 @@
 
         profileName.textContent = fullName;
         profileEmail.textContent = email;
-        if (user.imageUrl) {
-          profileAvatar.innerHTML = `<img src="${user.imageUrl}" alt="" class="h-full w-full object-cover">`;
+        profileAvatar.replaceChildren();
+        if (typeof user.imageUrl === "string" && user.imageUrl.startsWith("https://")) {
+          const img = document.createElement("img");
+          img.src = user.imageUrl;
+          img.alt = "";
+          img.className = "h-full w-full object-cover";
+          profileAvatar.appendChild(img);
         } else {
           profileAvatar.textContent = initials || "SN";
         }
 
-        navAuthArea.innerHTML = `
-          <a href="index.html" class="hidden sm:inline text-[14px] font-medium text-slate-600 hover:text-slate-900">Notes</a>
-          <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[13px] font-semibold text-slate-800">
-            <span class="h-6 w-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold grid place-items-center">${initials}</span>
-            <span>${fullName.split(" ")[0]}</span>
-          </span>
-        `;
+        navAuthArea.replaceChildren();
+        const notesLink = document.createElement("a");
+        notesLink.href = "index.html";
+        notesLink.className = "hidden sm:inline text-[14px] font-medium text-slate-600 hover:text-slate-900";
+        notesLink.textContent = "Notes";
+        const chip = document.createElement("span");
+        chip.className = "inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[13px] font-semibold text-slate-800";
+        const badge = document.createElement("span");
+        badge.className = "h-6 w-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold grid place-items-center";
+        badge.textContent = initials || "SN";
+        const chipLabel = document.createElement("span");
+        chipLabel.textContent = fullName.split(" ")[0];
+        chip.append(badge, chipLabel);
+        navAuthArea.append(notesLink, chip);
 
         showPanel("control");
         const getLocal = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
         const setLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+        const safeBookmarkUrl = (u) => {
+          try {
+            const parsed = new URL(String(u || ""), location.origin);
+            if ((parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.origin === location.origin) {
+              return parsed.pathname + parsed.search;
+            }
+          } catch {}
+          return null;
+        };
 
         function renderVault(bookmarks, aiSaves) {
-          vaultBookmarksList.innerHTML = bookmarks.length
-            ? '<div class="text-[11.5px] font-semibold uppercase tracking-wider text-slate-400">Bookmarks (' + bookmarks.length + ')</div>' +
-              bookmarks.slice(0, 12).map((b, i) =>
-                `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
-                  <a href="${b.url}" class="font-medium text-emerald-700 hover:underline truncate">${String(b.title || b.url).replace(/[<>&"]/g, "")}</a>
-                  <button type="button" data-del-bm="${i}" class="text-slate-400 hover:text-slate-700">✕</button>
-                </div>`
-              ).join("")
-            : '<div class="text-[12.5px] text-slate-400">No bookmarks yet.</div>';
+          vaultBookmarksList.replaceChildren();
+          if (bookmarks.length) {
+            const hdr = document.createElement("div");
+            hdr.className = "text-[11.5px] font-semibold uppercase tracking-wider text-slate-400";
+            hdr.textContent = `Bookmarks (${bookmarks.length})`;
+            vaultBookmarksList.appendChild(hdr);
 
-          vaultAiList.innerHTML = aiSaves.length
-            ? '<div class="text-[11.5px] font-semibold uppercase tracking-wider text-slate-400 pt-2">Saved AI Answers (' + aiSaves.length + ')</div>' +
-              aiSaves.slice(0, 8).map((a, i) =>
-                `<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
-                  <span class="text-slate-700 truncate">${String(a.text || "").slice(0, 70).replace(/[<>&"]/g, "")}…</span>
-                  <button type="button" data-del-ai="${i}" class="text-slate-400 hover:text-slate-700">✕</button>
-                </div>`
-              ).join("")
-            : '<div class="text-[12.5px] text-slate-400">No saved AI responses yet.</div>';
+            bookmarks.slice(0, 12).forEach((b, i) => {
+              const href = safeBookmarkUrl(b.url);
+              if (!href) return;
+              const row = document.createElement("div");
+              row.className = "flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5";
+              const a = document.createElement("a");
+              a.href = href;
+              a.className = "font-medium text-emerald-700 hover:underline truncate";
+              a.textContent = String(b.title || href);
+              const del = document.createElement("button");
+              del.type = "button";
+              del.className = "text-slate-400 hover:text-slate-700";
+              del.textContent = "✕";
+              del.addEventListener("click", async () => {
+                const cur = getLocal("sn_bookmarks_v1");
+                cur.splice(i, 1);
+                setLocal("sn_bookmarks_v1", cur);
+                await apiCall("/vault", { method: "POST", body: JSON.stringify({ bookmarks: cur }) }).catch(() => {});
+                renderVault(cur, getLocal("sn_saved_ai_v1"));
+              });
+              row.append(a, del);
+              vaultBookmarksList.appendChild(row);
+            });
+          } else {
+            const empty = document.createElement("div");
+            empty.className = "text-[12.5px] text-slate-400";
+            empty.textContent = "No bookmarks yet.";
+            vaultBookmarksList.appendChild(empty);
+          }
 
-          vaultBookmarksList.querySelectorAll("[data-del-bm]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const cur = getLocal("sn_bookmarks_v1");
-              cur.splice(Number(btn.dataset.delBm), 1);
-              setLocal("sn_bookmarks_v1", cur);
-              await apiCall("/vault", { method: "POST", body: JSON.stringify({ bookmarks: cur }) }).catch(() => {});
-              renderVault(cur, getLocal("sn_saved_ai_v1"));
+          vaultAiList.replaceChildren();
+          if (aiSaves.length) {
+            const hdr = document.createElement("div");
+            hdr.className = "text-[11.5px] font-semibold uppercase tracking-wider text-slate-400 pt-2";
+            hdr.textContent = `Saved AI Answers (${aiSaves.length})`;
+            vaultAiList.appendChild(hdr);
+
+            aiSaves.slice(0, 8).forEach((a, i) => {
+              const row = document.createElement("div");
+              row.className = "flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5";
+              const sp = document.createElement("span");
+              sp.className = "text-slate-700 truncate";
+              sp.textContent = String(a.text || "").slice(0, 70) + "…";
+              const del = document.createElement("button");
+              del.type = "button";
+              del.className = "text-slate-400 hover:text-slate-700";
+              del.textContent = "✕";
+              del.addEventListener("click", async () => {
+                const cur = getLocal("sn_saved_ai_v1");
+                cur.splice(i, 1);
+                setLocal("sn_saved_ai_v1", cur);
+                await apiCall("/vault", { method: "POST", body: JSON.stringify({ aiSaves: cur }) }).catch(() => {});
+                renderVault(getLocal("sn_bookmarks_v1"), cur);
+              });
+              row.append(sp, del);
+              vaultAiList.appendChild(row);
             });
-          });
-          vaultAiList.querySelectorAll("[data-del-ai]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const cur = getLocal("sn_saved_ai_v1");
-              cur.splice(Number(btn.dataset.delAi), 1);
-              setLocal("sn_saved_ai_v1", cur);
-              await apiCall("/vault", { method: "POST", body: JSON.stringify({ aiSaves: cur }) }).catch(() => {});
-              renderVault(getLocal("sn_bookmarks_v1"), cur);
-            });
-          });
+          } else {
+            const empty = document.createElement("div");
+            empty.className = "text-[12.5px] text-slate-400";
+            empty.textContent = "No saved AI responses yet.";
+            vaultAiList.appendChild(empty);
+          }
         }
 
         async function syncVault(st) {
-          const localBm = getLocal("sn_bookmarks_v1");
-          const remoteBm = Array.isArray(st?.bookmarks) ? st.bookmarks : [];
+          const localBm = getLocal("sn_bookmarks_v1").filter((b) => safeBookmarkUrl(b.url));
+          const remoteBm = Array.isArray(st?.bookmarks) ? st.bookmarks.filter((b) => safeBookmarkUrl(b.url)) : [];
           const mergedBm = [...localBm];
           remoteBm.forEach((rb) => { if (!mergedBm.some((lb) => lb.url === rb.url)) mergedBm.push(rb); });
 
@@ -754,17 +807,7 @@
           }
         }
 
-        syncVaultBtn.addEventListener("click", async () => {
-          syncVaultBtn.textContent = "Syncing…";
-          try {
-            const st = await apiCall("/status", { method: "GET" });
-            await syncVault(st);
-            syncVaultBtn.textContent = "Synced ✓";
-          } catch {
-            syncVaultBtn.textContent = "Sync failed";
-          }
-          setTimeout(() => { syncVaultBtn.textContent = "Sync now"; }, 1800);
-        });
+        window.__snSyncVaultFn = syncVault;
 
         try {
           const st = await apiCall("/status", { method: "GET" });
@@ -884,10 +927,9 @@
       toggleAlertsBtn.addEventListener("click", async () => {
         toggleAlertsBtn.disabled = true;
         try {
-          const email = window.Clerk.user.primaryEmailAddress?.emailAddress || "";
           const res = await apiCall("/subscription", {
             method: "POST",
-            body: JSON.stringify({ email, subscribed: !currentSubscribed })
+            body: JSON.stringify({ subscribed: !currentSubscribed })
           });
           renderSub(res.subscribed);
         } catch (err) {
@@ -895,6 +937,18 @@
         } finally {
           toggleAlertsBtn.disabled = false;
         }
+      });
+
+      syncVaultBtn.addEventListener("click", async () => {
+        syncVaultBtn.textContent = "Syncing…";
+        try {
+          const st = await apiCall("/status", { method: "GET" });
+          if (typeof window.__snSyncVaultFn === "function") await window.__snSyncVaultFn(st);
+          syncVaultBtn.textContent = "Synced ✓";
+        } catch {
+          syncVaultBtn.textContent = "Sync failed";
+        }
+        setTimeout(() => { syncVaultBtn.textContent = "Sync now"; }, 1800);
       });
 
       openProfileBtn.addEventListener("click", () => {
@@ -905,6 +959,11 @@
       });
 
       signOutBtn.addEventListener("click", async () => {
+        try {
+          ["sn_bookmarks_v1", "sn_saved_ai_v1", "shorveer_ai_history_v1", "shorveer-sub-pref"].forEach((k) => {
+            localStorage.removeItem(k);
+          });
+        } catch {}
         await window.Clerk.signOut();
         window.location.reload();
       });
