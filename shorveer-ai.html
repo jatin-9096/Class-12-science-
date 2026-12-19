@@ -1098,7 +1098,7 @@ async function send(q,isRetry){
         siteContext:siteMatches.map(function(m){
           return { title: m.title, subject: m.subject, chapter: m.chapter, url: m.url, description: m.snippet || m.description };
         }),
-        system:buildSystemPrompt(prioritizePage, siteMatches)
+        subject:subject === "All" ? "General" : subject
       })
     });
     clearTimeout(timeout);

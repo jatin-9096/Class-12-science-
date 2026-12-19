@@ -82,6 +82,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never cache account/auth pages or API routes
+  if (url.pathname === "/account.html" || url.pathname.startsWith("/api/")) return;
+
   // Always hit network for version checks
   if (url.pathname.endsWith("/content-version.json")) {
     event.respondWith(

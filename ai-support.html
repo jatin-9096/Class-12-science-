@@ -648,7 +648,7 @@ async function send(q,isRetry){
 
   var timeout = null;
   try{
-    timeout = setTimeout(function(){ controller.abort(); },45000);
+    timeout = setTimeout(function(){ controller.abort(); },18000);
 
     var res = await fetch(WORKER_URL,{
       method:"POST",
@@ -657,7 +657,7 @@ async function send(q,isRetry){
       body:JSON.stringify({
         message:q,
         messages:contextMessages,
-        system:buildSystemPrompt()
+        subject:typeof subject === "string" && subject !== "All" ? subject : "General"
       })
     });
     clearTimeout(timeout);

@@ -12,29 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
-          colors: {
-            slate: {
-              50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1',
-              400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155',
-              800: '#1e293b', 900: '#0f172a', 950: '#020617'
-            },
-            emerald: {
-              50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7',
-              400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857',
-              800: '#065f46', 900: '#064e3b'
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -43,8 +22,157 @@
       -moz-osx-font-smoothing: grayscale;
       background: #ffffff;
       color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .brand-mesh {
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: 0; }
+    [hidden] { display: none !important; }
+
+    /* Sticky Header */
+    .sn-nav {
+      position: sticky; top: 0; z-index: 50; height: 64px; width: 100%;
+      background: rgba(255,255,255,0.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(226,232,240,0.75);
+    }
+    .sn-nav-in {
+      max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .sn-brand { display: flex; align-items: center; gap: 10px; }
+    .sn-logo {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 6px 16px rgba(5,150,105,0.25);
+    }
+    .sn-brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
+    .sn-links { display: none; align-items: center; gap: 36px; font-size: 14px; font-weight: 500; color: #64748b; }
+    .sn-links a:hover { color: #0f172a; }
+    .sn-nav-right { display: flex; align-items: center; gap: 14px; }
+    .sn-signin-ghost { display: none; font-size: 14px; font-weight: 500; color: #475569; }
+    .sn-signin-ghost:hover { color: #0f172a; }
+    .sn-start-btn {
+      border-radius: 8px; background: #0f172a; color: #fff; font-size: 13.5px; font-weight: 600;
+      padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .sn-start-btn:hover { background: #1e293b; }
+
+    /* Two-column split */
+    .sn-split { flex: 1; display: grid; grid-template-columns: 1fr; }
+    .sn-left {
+      display: flex; align-items: center; justify-content: center;
+      padding: 56px 24px; background: #ffffff;
+    }
+    .sn-col { width: 100%; max-width: 420px; }
+    .sn-logo-lg {
+      width: 48px; height: 48px; border-radius: 16px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      display: grid; place-items: center; color: #fff; margin-bottom: 28px;
+      box-shadow: 0 12px 24px -6px rgba(5,150,105,0.3);
+    }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; color: #0f172a; }
+    .subhead { margin-top: 8px; font-size: 15px; line-height: 1.55; color: #64748b; }
+    .alert-box {
+      margin-bottom: 18px; border-radius: 12px; border: 1px solid #e2e8f0;
+      background: #f8fafc; padding: 12px 14px; font-size: 13.5px; font-weight: 500; color: #1e293b;
+    }
+
+    /* Social + Divider + Form */
+    .sn-social {
+      margin-top: 26px; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff;
+      padding: 11px 16px; font-size: 14px; font-weight: 600; color: #334155;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .sn-social:hover { border-color: #cbd5e1; background: #f8fafc; transform: translateY(-1px); }
+    .sn-div { margin: 26px 0; display: flex; align-items: center; gap: 12px; }
+    .sn-div span.line { height: 1px; flex: 1; background: #e2e8f0; }
+    .sn-div span.txt { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; }
+
+    .sn-form { display: flex; flex-direction: column; gap: 18px; }
+    .sn-lbl { display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+    .sn-inp-wrap { position: relative; }
+    .sn-inp-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; }
+    .sn-input {
+      width: 100%; border-radius: 12px; border: 1px solid #e2e8f0;
+      background: rgba(248, 250, 252, 0.65); padding: 12px 14px 12px 44px;
+      font-size: 15px; color: #0f172a; outline: none; font-family: inherit;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .sn-input.has-eye { padding-right: 44px; }
+    .sn-input::placeholder { color: #64748b; }
+    .sn-input:focus { border-color: #10b981; background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .sn-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; padding: 4px; }
+    .sn-eye:hover { color: #475569; }
+
+    .meter-row { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+    .meter-segs { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .meter-seg { height: 4px; border-radius: 999px; background: #e2e8f0; transition: background .2s ease; }
+    .meter-seg.s1 { background: #34d399; }
+    .meter-seg.s2 { background: #6ee7b7; }
+    .meter-seg.s3 { background: #10b981; }
+    .meter-lbl { font-size: 12px; font-weight: 500; color: #64748b; min-width: 72px; text-align: right; }
+
+    .terms-row { display: flex; align-items: flex-start; gap: 10px; padding-top: 2px; }
+    .sn-check {
+      appearance: none; width: 18px; height: 18px; border-radius: 6px; border: 1px solid #cbd5e1;
+      background: #fff; cursor: pointer; flex-shrink: 0; margin-top: 2px;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .sn-check:checked {
+      background: #10b981; border-color: #10b981;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-size: 13px 13px; background-position: center; background-repeat: no-repeat;
+    }
+    .terms-txt { font-size: 13px; color: #64748b; line-height: 1.45; cursor: pointer; }
+    .terms-txt a { font-weight: 600; color: #059669; }
+    .terms-txt a:hover { text-decoration: underline; }
+
+    .sn-cta {
+      width: 100%; border-radius: 12px; background: #047857; padding: 14px; font-size: 15px; font-weight: 600;
+      color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.30);
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease, opacity .16s ease;
+    }
+    .sn-cta:hover:not(:disabled) { transform: translateY(-1px); background: #065f46; box-shadow: 0 14px 30px -5px rgba(4, 120, 87, 0.42); }
+    .sn-cta:disabled { opacity: 0.6; cursor: not-allowed; }
+    .switch-row { margin-top: 26px; text-align: center; font-size: 14px; color: #64748b; }
+    .switch-btn { margin-left: 4px; font-weight: 600; color: #0f172a; text-decoration: underline; text-decoration-color: #10b981; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    /* OTP */
+    .otp-row { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .otp-box {
+      width: 44px; height: 54px; border-radius: 12px; border: 1px solid #e2e8f0;
+      background: rgba(248, 250, 252, 0.75); text-align: center; font-size: 20px; font-weight: 700;
+      color: #0f172a; outline: none; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .otp-box:focus { border-color: #10b981; background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .otp-dash { width: 10px; height: 1px; background: #cbd5e1; }
+    .otp-foot { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; color: #64748b; }
+
+    /* User Control Panel */
+    .ctrl-head { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0; }
+    .ctrl-avatar {
+      width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff; font-weight: 700; font-size: 17px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+    }
+    .ctrl-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .ctrl-card { margin-top: 16px; border-radius: 16px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
+    .ctrl-card.white { background: #fff; }
+    .ctrl-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 7px 12px; font-size: 13px;
+    }
+    .ctrl-item a { font-weight: 500; color: #047857; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ctrl-item a:hover { text-decoration: underline; }
+
+    /* Right Brand Mesh Panel */
+    .sn-right {
+      display: none; position: relative; overflow: hidden; padding: 56px; color: #fff;
+      flex-direction: column; justify-content: space-between;
       background-image:
         radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.30) 0px, transparent 50%),
         radial-gradient(at 85% 20%, rgba(52, 211, 153, 0.18) 0px, transparent 45%),
@@ -52,93 +180,28 @@
         linear-gradient(160deg, #0f172a 0%, #0b1424 55%, #020617 100%);
     }
     .mesh-grid {
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      pointer-events: none; position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px);
       background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
     }
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    .mock-card {
+      position: relative; z-index: 2; width: 100%; max-width: 400px; margin: 0 auto;
+      border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(15,23,42,0.72);
+      backdrop-filter: blur(20px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); animation: floaty 7s ease-in-out infinite;
     }
-    .floaty { animation: floaty 7s ease-in-out infinite; }
-    .sn-input {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      background: rgba(248, 250, 252, 0.6);
-      padding: 12px 14px 12px 44px;
-      font-size: 15px;
-      color: #0f172a;
-      outline: none;
-      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
-    }
-    .sn-input::placeholder { color: #64748b; }
-    .sn-input:focus {
-      border-color: #10b981;
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
-    }
-    .sn-cta {
-      box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.30);
-      transition: transform .16s ease, background .16s ease, box-shadow .16s ease, opacity .16s ease;
-    }
-    .sn-cta:hover:not(:disabled) {
-      transform: translateY(-1px);
-      background: #065f46;
-      box-shadow: 0 14px 30px -5px rgba(4, 120, 87, 0.42);
-    }
-    .sn-cta:disabled { opacity: 0.6; cursor: not-allowed; }
-    .sn-social {
-      transition: border-color .16s ease, background .16s ease, transform .16s ease;
-    }
-    .sn-social:hover {
-      border-color: #cbd5e1;
-      background: #f8fafc;
-      transform: translateY(-1px);
-    }
-    .sn-check {
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: background .15s ease, border-color .15s ease;
-    }
-    .sn-check:checked {
-      background: #10b981;
-      border-color: #10b981;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z' clip-rule='evenodd'/%3E%3C/svg%3E");
-      background-size: 13px 13px;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-    .otp-box {
-      width: 44px;
-      height: 54px;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      background: rgba(248, 250, 252, 0.7);
-      text-align: center;
-      font-size: 20px;
-      font-weight: 700;
-      color: #0f172a;
-      outline: none;
-      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease, transform .15s ease;
-    }
-    .otp-box:focus {
-      border-color: #10b981;
-      background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
-      transform: translateY(-1px);
-    }
+    .mock-hdr { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.75); }
+    .mock-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .mock-quote { border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); padding: 12px; font-size: 12.5px; color: rgba(255,255,255,0.82); line-height: 1.5; }
+    .mock-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mock-tier { border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); padding: 12px; }
+    .mock-tier.hi { border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.12); }
+
+    @media (min-width: 640px) { .sn-signin-ghost { display: inline; } }
+    @media (min-width: 768px) { .sn-links { display: flex; } }
+    @media (min-width: 1024px) { .sn-split { grid-template-columns: 1fr 1.04fr; } .sn-right { display: flex; } }
   </style>
   <script
     async
@@ -149,30 +212,24 @@
   ></script>
   <title>Account · Sign In &amp; Create Account | Shorveer Notes</title>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Sticky Top Nav -->
-  <header class="sticky top-0 z-50 h-16 w-full bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
-    <div class="mx-auto max-w-[1240px] h-full px-6 lg:px-8 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <span class="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 grid place-items-center text-white shadow-md shadow-emerald-600/25">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
-          </svg>
+<body>
+  <header class="sn-nav">
+    <div class="sn-nav-in">
+      <a href="index.html" class="sn-brand">
+        <span class="sn-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
         </span>
-        <span class="text-[17px] font-extrabold tracking-tight text-slate-900">Shorveer Notes</span>
+        <span class="sn-brand-name">Shorveer Notes</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-9 text-[14px] font-medium text-slate-500" aria-label="Primary">
-        <a href="physics/index.html" class="hover:text-slate-900 transition">Physics</a>
-        <a href="chemistry/index.html" class="hover:text-slate-900 transition">Chemistry</a>
-        <a href="mathematics/index.html" class="hover:text-slate-900 transition">Maths</a>
-        <a href="english/index.html" class="hover:text-slate-900 transition">English</a>
+      <nav class="sn-links" aria-label="Primary">
+        <a href="physics/index.html">Physics</a>
+        <a href="chemistry/index.html">Chemistry</a>
+        <a href="mathematics/index.html">Maths</a>
+        <a href="english/index.html">English</a>
       </nav>
-
-      <!-- Top Right: Login / Sign Up (or Profile Chip when signed in) -->
-      <div class="flex items-center gap-4" id="navAuthArea">
-        <button type="button" id="navSignInBtn" class="hidden sm:inline text-[14px] font-medium text-slate-600 hover:text-slate-900 transition">Sign in</button>
-        <button type="button" id="navSignUpBtn" class="rounded-lg bg-slate-900 text-white text-[13.5px] font-semibold px-4 py-2 inline-flex items-center gap-1.5 hover:bg-slate-800 transition">
+      <div class="sn-nav-right" id="navAuthArea">
+        <button type="button" id="navSignInBtn" class="sn-signin-ghost">Sign in</button>
+        <button type="button" id="navSignUpBtn" class="sn-start-btn">
           <span>Get started</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
@@ -180,288 +237,203 @@
     </div>
   </header>
 
-  <!-- Main Two-Column Grid -->
-  <main class="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_1.04fr]">
-    <!-- LEFT COLUMN: Auth Form OR User Control Panel (with Profile Icon) -->
-    <section class="flex items-center justify-center px-6 sm:px-12 py-14 bg-white">
-      <div class="w-full max-w-[420px]">
-        <!-- Status / Error Alert -->
-        <div id="alertBox" hidden class="mb-5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[13.5px] font-medium text-slate-800"></div>
+  <main class="sn-split">
+    <section class="sn-left">
+      <div class="sn-col">
+        <div id="alertBox" hidden class="alert-box"></div>
 
-        <!-- Loading -->
-        <div id="panelLoading" class="py-10">
-          <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 grid place-items-center text-white shadow-lg shadow-emerald-600/25 mb-6 animate-pulse">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
-          </div>
-          <h1 class="text-[28px] font-extrabold tracking-tight text-slate-900">Loading security session…</h1>
-          <p class="mt-2 text-[15px] text-slate-500">Connecting securely to Shorveer Notes verification.</p>
+        <div id="panelLoading" style="padding:36px 0;">
+          <div class="sn-logo-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
+          <h1>Loading security session…</h1>
+          <p class="subhead">Connecting securely to Shorveer Notes verification.</p>
         </div>
 
-        <!-- VIEW 1: Sign Up / Sign In Form -->
         <div id="panelAuth" hidden>
-          <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 grid place-items-center text-white shadow-lg shadow-emerald-600/25 mb-8">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
-          </div>
+          <div class="sn-logo-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
+          <h1 id="formHeading">Create your account</h1>
+          <p id="formSubhead" class="subhead">Email OTP verification is mandatory to create an account. Study notes remain 100% free without sign-in.</p>
 
-          <h1 id="formHeading" class="text-[32px] sm:text-[34px] font-extrabold tracking-tight text-slate-900 leading-tight">Create your account</h1>
-          <p id="formSubhead" class="mt-2 text-[15px] text-slate-500 leading-relaxed">
-            Verify your email via OTP to unlock important Class 12 exam alerts. Notes stay 100% free without sign-in.
-          </p>
+          <button type="button" id="googleAuthBtn" class="sn-social">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
+              <path fill="#34A853" d="M3.6 7.4l3.2 2.3C7.7 7.6 9.7 6 12 6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5c-3.7 0-6.9 2.1-8.4 4.9z"/>
+              <path fill="#FBBC05" d="M12 21.5c2.5 0 4.7-.8 6.3-2.3l-2.9-2.4c-.8.5-1.9.9-3.4.9-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.5c1.5 3 4.7 5.4 8.8 5.4z"/>
+              <path fill="#4285F4" d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.4-2.1 3.1l2.9 2.4c1.7-1.6 2.8-4 2.8-7.8z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
 
-          <!-- Social Buttons -->
-          <div class="mt-7 grid grid-cols-1 gap-3">
-            <button type="button" id="googleAuthBtn" class="sn-social w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[14px] font-semibold text-slate-700 inline-flex items-center justify-center gap-2.5">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
-                <path fill="#34A853" d="M3.6 7.4l3.2 2.3C7.7 7.6 9.7 6 12 6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5c-3.7 0-6.9 2.1-8.4 4.9z"/>
-                <path fill="#FBBC05" d="M12 21.5c2.5 0 4.7-.8 6.3-2.3l-2.9-2.4c-.8.5-1.9.9-3.4.9-2.6 0-4.8-1.7-5.6-4.1l-3.2 2.5c1.5 3 4.7 5.4 8.8 5.4z"/>
-                <path fill="#4285F4" d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.4-2.1 3.1l2.9 2.4c1.7-1.6 2.8-4 2.8-7.8z"/>
-              </svg>
-              <span>Continue with Google</span>
-            </button>
-          </div>
+          <div class="sn-div"><span class="line"></span><span id="dividerText" class="txt">or sign up with email</span><span class="line"></span></div>
 
-          <!-- Divider -->
-          <div class="my-7 flex items-center gap-3">
-            <span class="h-px flex-1 bg-slate-200"></span>
-            <span id="dividerText" class="text-[12px] font-medium uppercase tracking-wider text-slate-400">or sign up with email</span>
-            <span class="h-px flex-1 bg-slate-200"></span>
-          </div>
-
-          <!-- Email + Password Form -->
-          <form id="authForm" class="space-y-5">
+          <form id="authForm" class="sn-form">
             <div id="nameWrap">
-              <label for="fullName" class="block text-[14px] font-semibold text-slate-800 mb-1.5">Full name</label>
-              <div class="relative">
-                <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+              <label for="fullName" class="sn-lbl">Full name</label>
+              <div class="sn-inp-wrap">
+                <svg class="sn-inp-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
                 <input id="fullName" type="text" autocomplete="name" placeholder="Aarav Sharma" class="sn-input">
               </div>
             </div>
 
             <div>
-              <label for="emailInput" class="block text-[14px] font-semibold text-slate-800 mb-1.5">Email</label>
-              <div class="relative">
-                <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <label for="emailInput" class="sn-lbl">Email</label>
+              <div class="sn-inp-wrap">
+                <svg class="sn-inp-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 <input id="emailInput" type="email" autocomplete="email" required placeholder="student@example.com" class="sn-input">
               </div>
             </div>
 
             <div>
-              <label for="passwordInput" class="block text-[14px] font-semibold text-slate-800 mb-1.5">Password</label>
-              <div class="relative">
-                <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
-                <input id="passwordInput" type="password" autocomplete="new-password" required placeholder="At least 8 characters" class="sn-input pr-11">
-                <button type="button" id="togglePwBtn" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition">
+              <label for="passwordInput" class="sn-lbl">Password</label>
+              <div class="sn-inp-wrap">
+                <svg class="sn-inp-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+                <input id="passwordInput" type="password" autocomplete="new-password" required placeholder="At least 8 characters" class="sn-input has-eye">
+                <button type="button" id="togglePwBtn" aria-label="Show password" class="sn-eye">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
-              <!-- Password Strength Meter -->
-              <div id="strengthWrap" class="mt-2.5 flex items-center gap-2">
-                <div class="flex-1 grid grid-cols-4 gap-1.5">
-                  <span class="h-1 rounded-full bg-slate-200 transition-colors" data-seg="0"></span>
-                  <span class="h-1 rounded-full bg-slate-200 transition-colors" data-seg="1"></span>
-                  <span class="h-1 rounded-full bg-slate-200 transition-colors" data-seg="2"></span>
-                  <span class="h-1 rounded-full bg-slate-200 transition-colors" data-seg="3"></span>
+              <div id="strengthWrap" class="meter-row">
+                <div class="meter-segs">
+                  <span class="meter-seg" data-seg="0"></span>
+                  <span class="meter-seg" data-seg="1"></span>
+                  <span class="meter-seg" data-seg="2"></span>
+                  <span class="meter-seg" data-seg="3"></span>
                 </div>
-                <span id="strengthLabel" class="text-[12px] font-medium text-slate-500">Min 8 chars</span>
+                <span id="strengthLabel" class="meter-lbl">Min 8 chars</span>
               </div>
             </div>
 
-            <!-- Terms Checkbox -->
-            <div id="termsWrap" class="flex items-start gap-2.5 pt-1">
-              <input id="termsCheck" type="checkbox" class="sn-check mt-0.5" required>
-              <label for="termsCheck" class="text-[13px] text-slate-500 leading-snug cursor-pointer">
-                I agree to the <a href="terms.html" target="_blank" class="font-semibold text-emerald-600 hover:underline">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" class="font-semibold text-emerald-600 hover:underline">Privacy Policy</a>.
+            <div id="termsWrap" class="terms-row">
+              <input id="termsCheck" type="checkbox" class="sn-check" required>
+              <label for="termsCheck" class="terms-txt">
+                I agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.
               </label>
             </div>
 
-            <button type="submit" id="submitAuthBtn" class="sn-cta w-full rounded-xl bg-emerald-700 py-3.5 text-[15px] font-semibold text-white inline-flex items-center justify-center gap-2">
+            <button type="submit" id="submitAuthBtn" class="sn-cta">
               <span id="submitBtnText">Create account</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </form>
 
-          <p class="mt-7 text-center text-[14px] text-slate-500">
+          <p class="switch-row">
             <span id="switchPrompt">Already have an account?</span>
-            <button type="button" id="switchModeBtn" class="ml-1 font-semibold text-slate-900 underline decoration-emerald-500 decoration-2 underline-offset-4">Sign in</button>
+            <button type="button" id="switchModeBtn" class="switch-btn">Sign in</button>
           </p>
         </div>
 
-        <!-- VIEW 2: Mandatory Server-Side Email OTP Verification -->
         <div id="panelOtp" hidden>
-          <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 grid place-items-center text-white shadow-lg shadow-emerald-600/25 mb-8">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
-          </div>
-          <h1 class="text-[30px] font-extrabold tracking-tight text-slate-900 leading-tight">Check your email</h1>
-          <p class="mt-2 text-[15px] text-slate-500 leading-relaxed">
-            Enter the 6-digit verification code sent to <strong id="otpEmailText" class="text-slate-800">your email</strong>. You cannot access your account without this code.
-          </p>
-
-          <form id="otpForm" class="mt-7">
-            <div class="flex items-center justify-between gap-2" role="group" aria-label="6-digit verification code">
+          <div class="sn-logo-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg></div>
+          <h1>Check your email</h1>
+          <p class="subhead">Enter the 6-digit verification code sent to <strong id="otpEmailText" style="color:#1e293b;">your email</strong>. Verification is required before continuing.</p>
+          <form id="otpForm">
+            <div class="otp-row" role="group" aria-label="6-digit verification code">
               <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
               <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
               <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
-              <span class="h-px w-2.5 bg-slate-300" aria-hidden="true"></span>
+              <span class="otp-dash" aria-hidden="true"></span>
               <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
               <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
               <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
             </div>
-
-            <button type="submit" id="verifyOtpBtn" class="sn-cta mt-7 w-full rounded-xl bg-emerald-700 py-3.5 text-[15px] font-semibold text-white inline-flex items-center justify-center gap-2">
+            <button type="submit" id="verifyOtpBtn" class="sn-cta" style="margin-top:26px;">
               <span>Verify email &amp; continue</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </form>
-
-          <div class="mt-5 flex items-center justify-between text-[13.5px] text-slate-500">
-            <button type="button" id="resendOtpBtn" disabled class="font-semibold text-slate-400">Resend in 0:30</button>
-            <button type="button" id="backToAuthBtn" class="font-medium text-slate-700 hover:text-slate-900 hover:underline">Change email</button>
+          <div class="otp-foot">
+            <button type="button" id="resendOtpBtn" disabled style="font-weight:600;color:#94a3b8;">Resend in 0:30</button>
+            <button type="button" id="backToAuthBtn" style="font-weight:500;color:#334155;">Change email</button>
           </div>
         </div>
 
-        <!-- VIEW 3: User Control Panel (Left Column with Profile Icon) -->
         <div id="panelControl" hidden>
-          <div class="flex items-center gap-3.5 pb-6 border-b border-slate-200">
-            <div id="profileAvatar" class="h-12 w-12 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 text-white font-bold text-[17px] grid place-items-center shadow-md shadow-emerald-600/20 overflow-hidden shrink-0">SN</div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h1 id="profileName" class="text-[20px] font-extrabold tracking-tight text-slate-900 truncate">Student</h1>
-                <span class="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Verified</span>
+          <div class="ctrl-head">
+            <div id="profileAvatar" class="ctrl-avatar">SN</div>
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <h1 id="profileName" style="font-size:20px;">Student</h1>
+                <span style="border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 8px;font-size:11px;font-weight:600;color:#047857;">Verified</span>
               </div>
-              <p id="profileEmail" class="text-[13.5px] text-slate-500 truncate"></p>
+              <p id="profileEmail" style="font-size:13.5px;color:#64748b;margin-top:2px;"></p>
             </div>
           </div>
 
-          <div class="mt-6 space-y-4">
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-              <div class="flex items-center justify-between gap-3">
-                <div>
-                  <h2 class="text-[14.5px] font-bold text-slate-900">Important Study Alerts</h2>
-                  <p id="subStatusMsg" class="text-[13px] text-slate-500 mt-0.5">Checking subscription…</p>
-                </div>
-              </div>
-              <button type="button" id="toggleAlertsBtn" class="sn-cta mt-4 w-full rounded-xl bg-emerald-700 py-3 text-[14px] font-semibold text-white">
-                Enable Study Alerts
-              </button>
-            </div>
+          <div class="ctrl-card">
+            <h2 style="font-size:14.5px;font-weight:700;color:#0f172a;">Important Study Alerts</h2>
+            <p id="subStatusMsg" style="font-size:13px;color:#64748b;margin-top:3px;">Checking subscription…</p>
+            <button type="button" id="toggleAlertsBtn" class="sn-cta" style="margin-top:14px;padding:11px 14px;font-size:14px;">Enable Study Alerts</button>
+          </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-4">
-              <div class="flex items-center justify-between">
-                <h2 class="text-[14.5px] font-bold text-slate-900">Encrypted Bookmarks &amp; Saved AI</h2>
-                <button type="button" id="syncVaultBtn" class="text-[12px] font-semibold text-emerald-700 hover:underline">Sync now</button>
-              </div>
-              <p class="text-[12.5px] text-slate-500 mt-1">Synced &amp; encrypted (AES-256) at rest on our server.</p>
-              <div id="vaultBookmarksList" class="mt-3 space-y-1.5 text-[13px]"></div>
-              <div id="vaultAiList" class="mt-3 space-y-1.5 text-[13px]"></div>
+          <div class="ctrl-card white">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h2 style="font-size:14.5px;font-weight:700;color:#0f172a;">Bookmarks &amp; Saved AI</h2>
+              <button type="button" id="syncVaultBtn" style="font-size:12px;font-weight:600;color:#047857;">Sync now</button>
             </div>
+            <p style="font-size:12.5px;color:#64748b;margin-top:3px;">Synced &amp; encrypted (AES-256) at rest on our server.</p>
+            <div id="vaultBookmarksList" class="ctrl-list"></div>
+            <div id="vaultAiList" class="ctrl-list"></div>
+          </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-4">
-              <h2 class="text-[14.5px] font-bold text-slate-900">Optional Authenticator App (2FA)</h2>
-              <p class="text-[13px] text-slate-500 mt-1">Email OTP verification is already active. Adding an Authenticator App or Backup Codes is optional and completely up to you.</p>
-              <button type="button" id="openProfileBtn" class="sn-social mt-3 w-full rounded-xl border border-slate-200 bg-white py-2.5 text-[13.5px] font-semibold text-slate-800">
-                Manage Security &amp; Authenticator
-              </button>
-            </div>
+          <div class="ctrl-card white">
+            <h2 style="font-size:14.5px;font-weight:700;color:#0f172a;">Optional Authenticator App (2FA)</h2>
+            <p style="font-size:13px;color:#64748b;margin-top:4px;">Adding an Authenticator App or Backup Codes is optional and completely up to you.</p>
+            <button type="button" id="openProfileBtn" class="sn-social" style="margin-top:12px;padding:10px 14px;font-size:13.5px;">Manage Security &amp; Authenticator</button>
+          </div>
 
-            <div id="clerkProfileBox" hidden class="pt-2 overflow-x-auto">
-              <div id="clerkUserProfile"></div>
-            </div>
+          <div id="clerkProfileBox" hidden style="margin-top:12px;overflow-x:auto;"><div id="clerkUserProfile"></div></div>
 
-            <div class="pt-2 flex items-center justify-between text-[13.5px]">
-              <a href="index.html" class="font-semibold text-emerald-700 hover:underline">← Back to Study Notes</a>
-              <button type="button" id="signOutBtn" class="font-semibold text-slate-600 hover:text-slate-900 hover:underline">Sign out</button>
-            </div>
+          <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;">
+            <a href="index.html" style="font-weight:600;color:#047857;">← Back to Study Notes</a>
+            <button type="button" id="signOutBtn" style="font-weight:600;color:#475569;">Sign out</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: Dark Emerald Brand Mesh Panel -->
-    <aside class="hidden lg:flex brand-mesh relative overflow-hidden p-12 xl:p-16 flex-col justify-between text-white">
-      <div class="pointer-events-none absolute inset-0 mesh-grid"></div>
-      <div class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl"></div>
-
-      <!-- Top Brand Chip -->
-      <div class="relative z-10 flex items-center gap-3">
-        <span class="h-9 w-9 rounded-xl bg-white/10 ring-1 ring-white/15 grid place-items-center text-emerald-300">
+    <aside class="sn-right">
+      <div class="mesh-grid"></div>
+      <div style="position:relative;z-index:2;display:flex;align-items:center;gap:12px;">
+        <span style="width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);display:grid;place-items:center;color:#6ee7b7;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
         </span>
-        <span class="text-[15px] font-semibold text-white/90">Shorveer Notes Studio</span>
+        <span style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.92);">Shorveer Notes Studio</span>
       </div>
 
-      <!-- Middle Floating Mock Card -->
-      <div class="relative z-10 mx-auto w-full max-w-[400px] floaty">
-        <div class="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-xl ring-1 ring-white/5 shadow-2xl overflow-hidden">
-          <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="h-6 w-6 rounded-lg bg-emerald-500/20 text-emerald-300 grid place-items-center">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
-              </span>
-              <span class="text-[12px] font-medium text-white/70">CBSE Class 12 · Live Alerts</span>
-            </div>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              encrypted
-            </span>
+      <div class="mock-card">
+        <div class="mock-hdr">
+          <span>CBSE Class 12 · Live Alerts</span>
+          <span style="border-radius:999px;background:rgba(16,185,129,0.16);color:#6ee7b7;padding:2px 10px;font-size:11px;font-weight:600;">encrypted</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-quote">"Verified account with encrypted bookmarks, saved AI explanations, and important exam updates."</div>
+          <div class="mock-tiers">
+            <div class="mock-tier"><div style="font-size:11px;color:rgba(255,255,255,0.55);">Physics</div><div style="font-size:14px;font-weight:700;margin-top:2px;">14 Ch</div></div>
+            <div class="mock-tier hi"><div style="font-size:11px;color:#6ee7b7;">Chemistry</div><div style="font-size:14px;font-weight:700;margin-top:2px;">10 Ch</div></div>
+            <div class="mock-tier"><div style="font-size:11px;color:rgba(255,255,255,0.55);">Maths</div><div style="font-size:14px;font-weight:700;margin-top:2px;">13 Ch</div></div>
           </div>
-
-          <div class="p-5 space-y-3">
-            <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-[12.5px] text-white/80 leading-relaxed">
-              "Verified OTP sign-in with AES-256 encrypted email alerts for Physics, Chemistry, Maths &amp; English."
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="rounded-xl border border-white/10 bg-white/5 p-3">
-                <div class="text-[11px] text-white/50">Physics</div>
-                <div class="text-[14px] font-bold text-white mt-0.5">14 Ch</div>
-              </div>
-              <div class="rounded-xl border border-emerald-400/40 ring-1 ring-emerald-400/30 bg-emerald-500/10 p-3">
-                <div class="text-[11px] text-emerald-300">Chemistry</div>
-                <div class="text-[14px] font-bold text-white mt-0.5">10 Ch</div>
-              </div>
-              <div class="rounded-xl border border-white/10 bg-white/5 p-3">
-                <div class="text-[11px] text-white/50">Maths</div>
-                <div class="text-[14px] font-bold text-white mt-0.5">13 Ch</div>
-              </div>
-            </div>
-
-            <div class="pt-1 flex items-center justify-between text-[12px] text-white/60">
-              <span>349 NCERT &amp; PYQ pages</span>
-              <span class="rounded-lg bg-emerald-500/20 text-emerald-300 px-2.5 py-1 font-semibold">100% Free</span>
-            </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.6);">
+            <span>349 NCERT &amp; PYQ pages</span>
+            <span style="border-radius:8px;background:rgba(16,185,129,0.2);color:#6ee7b7;padding:4px 10px;font-weight:600;">100% Free</span>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Testimonial -->
-      <div class="relative z-10 max-w-[460px]">
-        <div class="flex items-center gap-1 text-emerald-400 mb-3" aria-label="5 out of 5 stars">
+      <div style="position:relative;z-index:2;max-width:460px;">
+        <div style="display:flex;gap:4px;color:#34d399;margin-bottom:12px;" aria-label="5 out of 5 stars">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
         </div>
-        <blockquote class="text-[19px] font-medium text-white/95 leading-snug">
+        <blockquote style="font-size:19px;font-weight:500;line-height:1.4;color:rgba(255,255,255,0.95);">
           "Clean chapter notes, solved numericals, and instant board exam alerts without clutter or paywalls."
         </blockquote>
-        <div class="mt-5 flex items-center gap-4">
-          <div class="flex items-center gap-3">
-            <span class="h-11 w-11 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 grid place-items-center text-[13px] font-bold text-slate-950">JS</span>
-            <div>
-              <div class="text-[14px] font-semibold text-white">Jatin Sandilya</div>
-              <div class="text-[13px] text-white/55">Founder · Shorveer Notes</div>
-            </div>
-          </div>
-          <div class="hidden xl:flex items-center gap-2.5 pl-4 border-l border-white/15">
-            <div class="flex -space-x-2">
-              <span class="h-7 w-7 rounded-full bg-emerald-500/30 ring-2 ring-slate-900 grid place-items-center text-[10px] font-bold">AV</span>
-              <span class="h-7 w-7 rounded-full bg-emerald-600/40 ring-2 ring-slate-900 grid place-items-center text-[10px] font-bold">RK</span>
-              <span class="h-7 w-7 rounded-full bg-slate-700 ring-2 ring-slate-900 grid place-items-center text-[10px] font-bold">+9</span>
-            </div>
-            <span class="text-[12px] text-white/60">13k+ students</span>
+        <div style="margin-top:20px;display:flex;align-items:center;gap:14px;">
+          <span style="width:44px;height:44px;border-radius:999px;background:linear-gradient(135deg,#34d399,#059669);display:grid;place-items:center;font-size:13px;font-weight:700;color:#020617;">JS</span>
+          <div>
+            <div style="font-size:14px;font-weight:600;">Jatin Sandilya</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.58);">Founder · Shorveer Notes</div>
           </div>
         </div>
       </div>
@@ -522,7 +494,6 @@
 
       let mode = new URLSearchParams(location.search).get("mode") === "signin" ? "sign_in" : "sign_up";
       let activeFlow = null;
-      let activeEmail = "";
       let currentSubscribed = false;
       let countdownTimer = null;
 
@@ -543,8 +514,8 @@
         const isUp = mode === "sign_up";
         formHeading.textContent = isUp ? "Create your account" : "Welcome back";
         formSubhead.textContent = isUp
-          ? "Verify your email via OTP to unlock important Class 12 exam alerts. Notes stay 100% free without sign-in."
-          : "Sign in with Google or your email + password + OTP verification.";
+          ? "Email OTP verification is mandatory to create an account. Study notes remain 100% free without sign-in."
+          : "Sign in with Google or your email and password.";
         dividerText.textContent = isUp ? "or sign up with email" : "or sign in with email";
         nameWrap.hidden = !isUp;
         strengthWrap.hidden = !isUp;
@@ -563,15 +534,10 @@
         if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
         if (/[0-9]/.test(v)) score++;
         if (/[^A-Za-z0-9]/.test(v)) score++;
-
         const labels = ["Too short", "Weak", "Fair", "Strong", "Very strong"];
         strengthLabel.textContent = v.length ? labels[score] : "Min 8 chars";
         segs.forEach((s, i) => {
-          s.className = "h-1 rounded-full transition-colors " + (
-            i < score
-              ? (score >= 3 ? (i === 2 && score === 3 ? "bg-emerald-300" : "bg-emerald-500") : "bg-emerald-400")
-              : "bg-slate-200"
-          );
+          s.className = "meter-seg" + (i < score ? (score >= 3 ? (i === 2 && score === 3 ? " s2" : " s3") : " s1") : "");
         });
       }
 
@@ -579,7 +545,7 @@
         if (countdownTimer) clearInterval(countdownTimer);
         let left = sec;
         resendOtpBtn.disabled = true;
-        resendOtpBtn.className = "font-semibold text-slate-400";
+        resendOtpBtn.style.color = "#94a3b8";
         resendOtpBtn.textContent = `Resend in 0:${String(left).padStart(2, "0")}`;
         countdownTimer = setInterval(() => {
           left--;
@@ -587,7 +553,7 @@
             clearInterval(countdownTimer);
             countdownTimer = null;
             resendOtpBtn.disabled = false;
-            resendOtpBtn.className = "font-semibold text-emerald-700 hover:underline";
+            resendOtpBtn.style.color = "#047857";
             resendOtpBtn.textContent = "Resend code";
           } else {
             resendOtpBtn.textContent = `Resend in 0:${String(left).padStart(2, "0")}`;
@@ -629,16 +595,8 @@
         alertBox.hidden = true;
       });
 
-      navSignInBtn.addEventListener("click", () => {
-        mode = "sign_in";
-        applyModeUI();
-        showPanel("auth");
-      });
-      navSignUpBtn.addEventListener("click", () => {
-        mode = "sign_up";
-        applyModeUI();
-        showPanel("auth");
-      });
+      navSignInBtn.addEventListener("click", () => { mode = "sign_in"; applyModeUI(); showPanel("auth"); });
+      navSignUpBtn.addEventListener("click", () => { mode = "sign_up"; applyModeUI(); showPanel("auth"); });
       backToAuthBtn.addEventListener("click", () => showPanel("auth"));
 
       async function apiCall(path, opts) {
@@ -660,8 +618,103 @@
         currentSubscribed = Boolean(subscribed);
         toggleAlertsBtn.textContent = currentSubscribed ? "Unsubscribe from Alerts" : "Enable Study Alerts";
         subStatusMsg.textContent = currentSubscribed
-          ? "Active — important updates go to your encrypted verified email."
+          ? "Active — important updates go to your verified email."
           : "Inactive — click below to receive important Class 12 updates.";
+      }
+
+      const getLocal = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+      const setLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const safeBookmarkUrl = (u) => {
+        try {
+          const parsed = new URL(String(u || ""), location.origin);
+          if ((parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.origin === location.origin) {
+            return parsed.pathname + parsed.search;
+          }
+        } catch {}
+        return null;
+      };
+
+      function renderVault(bookmarks, aiSaves) {
+        vaultBookmarksList.replaceChildren();
+        if (bookmarks.length) {
+          bookmarks.slice(0, 12).forEach((b) => {
+            const href = safeBookmarkUrl(b.url);
+            if (!href) return;
+            const row = document.createElement("div");
+            row.className = "ctrl-item";
+            const a = document.createElement("a");
+            a.href = href;
+            a.textContent = String(b.title || href);
+            const del = document.createElement("button");
+            del.type = "button";
+            del.style.color = "#94a3b8";
+            del.textContent = "✕";
+            del.addEventListener("click", async () => {
+              const cur = getLocal("sn_bookmarks_v1").filter((item) => item.url !== b.url);
+              setLocal("sn_bookmarks_v1", cur);
+              await apiCall("/vault", { method: "POST", body: JSON.stringify({ bookmarks: cur }) }).catch(() => {});
+              renderVault(cur, getLocal("sn_saved_ai_v1"));
+            });
+            row.append(a, del);
+            vaultBookmarksList.appendChild(row);
+          });
+        } else {
+          const empty = document.createElement("div");
+          empty.style.cssText = "font-size:12.5px;color:#94a3b8;";
+          empty.textContent = "No bookmarks yet.";
+          vaultBookmarksList.appendChild(empty);
+        }
+
+        vaultAiList.replaceChildren();
+        if (aiSaves.length) {
+          aiSaves.slice(0, 8).forEach((a) => {
+            const row = document.createElement("div");
+            row.className = "ctrl-item";
+            const sp = document.createElement("span");
+            sp.style.cssText = "color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+            sp.textContent = String(a.text || "").slice(0, 70) + "…";
+            const del = document.createElement("button");
+            del.type = "button";
+            del.style.color = "#94a3b8";
+            del.textContent = "✕";
+            del.addEventListener("click", async () => {
+              const cur = getLocal("sn_saved_ai_v1").filter((item) => item.savedAt !== a.savedAt);
+              setLocal("sn_saved_ai_v1", cur);
+              await apiCall("/vault", { method: "POST", body: JSON.stringify({ aiSaves: cur }) }).catch(() => {});
+              renderVault(getLocal("sn_bookmarks_v1"), cur);
+            });
+            row.append(sp, del);
+            vaultAiList.appendChild(row);
+          });
+        } else {
+          const empty = document.createElement("div");
+          empty.style.cssText = "font-size:12.5px;color:#94a3b8;";
+          empty.textContent = "No saved AI responses yet.";
+          vaultAiList.appendChild(empty);
+        }
+      }
+
+      async function syncVault(st) {
+        const localBm = getLocal("sn_bookmarks_v1").filter((b) => safeBookmarkUrl(b.url));
+        const remoteBm = Array.isArray(st?.bookmarks) ? st.bookmarks.filter((b) => safeBookmarkUrl(b.url)) : [];
+        const mergedBm = [...localBm];
+        remoteBm.forEach((rb) => { if (!mergedBm.some((lb) => lb.url === rb.url)) mergedBm.push(rb); });
+
+        const localAi = getLocal("sn_saved_ai_v1");
+        const remoteAi = Array.isArray(st?.aiSaves) ? st.aiSaves : [];
+        const mergedAi = [...localAi];
+        remoteAi.forEach((ra) => { if (!mergedAi.some((la) => la.savedAt === ra.savedAt)) mergedAi.push(ra); });
+
+        setLocal("sn_bookmarks_v1", mergedBm.slice(0, 60));
+        setLocal("sn_saved_ai_v1", mergedAi.slice(0, 40));
+        renderVault(mergedBm, mergedAi);
+
+        if (mergedBm.length !== remoteBm.length || mergedAi.length !== remoteAi.length) {
+          await apiCall("/vault", {
+            method: "POST",
+            body: JSON.stringify({ bookmarks: mergedBm.slice(0, 60), aiSaves: mergedAi.slice(0, 40) })
+          }).catch(() => {});
+        }
       }
 
       async function enterControlPanel() {
@@ -677,7 +730,6 @@
           const img = document.createElement("img");
           img.src = user.imageUrl;
           img.alt = "";
-          img.className = "h-full w-full object-cover";
           profileAvatar.appendChild(img);
         } else {
           profileAvatar.textContent = initials || "SN";
@@ -686,12 +738,12 @@
         navAuthArea.replaceChildren();
         const notesLink = document.createElement("a");
         notesLink.href = "index.html";
-        notesLink.className = "hidden sm:inline text-[14px] font-medium text-slate-600 hover:text-slate-900";
+        notesLink.style.cssText = "font-size:14px;font-weight:500;color:#475569;";
         notesLink.textContent = "Notes";
         const chip = document.createElement("span");
-        chip.className = "inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[13px] font-semibold text-slate-800";
+        chip.style.cssText = "display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;padding:5px 12px;font-size:13px;font-weight:600;color:#1e293b;";
         const badge = document.createElement("span");
-        badge.className = "h-6 w-6 rounded-full bg-emerald-600 text-white text-[11px] font-bold grid place-items-center";
+        badge.style.cssText = "width:24px;height:24px;border-radius:999px;background:#059669;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;";
         badge.textContent = initials || "SN";
         const chipLabel = document.createElement("span");
         chipLabel.textContent = fullName.split(" ")[0];
@@ -699,116 +751,6 @@
         navAuthArea.append(notesLink, chip);
 
         showPanel("control");
-        const getLocal = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
-        const setLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-        const safeBookmarkUrl = (u) => {
-          try {
-            const parsed = new URL(String(u || ""), location.origin);
-            if ((parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.origin === location.origin) {
-              return parsed.pathname + parsed.search;
-            }
-          } catch {}
-          return null;
-        };
-
-        function renderVault(bookmarks, aiSaves) {
-          vaultBookmarksList.replaceChildren();
-          if (bookmarks.length) {
-            const hdr = document.createElement("div");
-            hdr.className = "text-[11.5px] font-semibold uppercase tracking-wider text-slate-400";
-            hdr.textContent = `Bookmarks (${bookmarks.length})`;
-            vaultBookmarksList.appendChild(hdr);
-
-            bookmarks.slice(0, 12).forEach((b, i) => {
-              const href = safeBookmarkUrl(b.url);
-              if (!href) return;
-              const row = document.createElement("div");
-              row.className = "flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5";
-              const a = document.createElement("a");
-              a.href = href;
-              a.className = "font-medium text-emerald-700 hover:underline truncate";
-              a.textContent = String(b.title || href);
-              const del = document.createElement("button");
-              del.type = "button";
-              del.className = "text-slate-400 hover:text-slate-700";
-              del.textContent = "✕";
-              del.addEventListener("click", async () => {
-                const cur = getLocal("sn_bookmarks_v1");
-                cur.splice(i, 1);
-                setLocal("sn_bookmarks_v1", cur);
-                await apiCall("/vault", { method: "POST", body: JSON.stringify({ bookmarks: cur }) }).catch(() => {});
-                renderVault(cur, getLocal("sn_saved_ai_v1"));
-              });
-              row.append(a, del);
-              vaultBookmarksList.appendChild(row);
-            });
-          } else {
-            const empty = document.createElement("div");
-            empty.className = "text-[12.5px] text-slate-400";
-            empty.textContent = "No bookmarks yet.";
-            vaultBookmarksList.appendChild(empty);
-          }
-
-          vaultAiList.replaceChildren();
-          if (aiSaves.length) {
-            const hdr = document.createElement("div");
-            hdr.className = "text-[11.5px] font-semibold uppercase tracking-wider text-slate-400 pt-2";
-            hdr.textContent = `Saved AI Answers (${aiSaves.length})`;
-            vaultAiList.appendChild(hdr);
-
-            aiSaves.slice(0, 8).forEach((a, i) => {
-              const row = document.createElement("div");
-              row.className = "flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5";
-              const sp = document.createElement("span");
-              sp.className = "text-slate-700 truncate";
-              sp.textContent = String(a.text || "").slice(0, 70) + "…";
-              const del = document.createElement("button");
-              del.type = "button";
-              del.className = "text-slate-400 hover:text-slate-700";
-              del.textContent = "✕";
-              del.addEventListener("click", async () => {
-                const cur = getLocal("sn_saved_ai_v1");
-                cur.splice(i, 1);
-                setLocal("sn_saved_ai_v1", cur);
-                await apiCall("/vault", { method: "POST", body: JSON.stringify({ aiSaves: cur }) }).catch(() => {});
-                renderVault(getLocal("sn_bookmarks_v1"), cur);
-              });
-              row.append(sp, del);
-              vaultAiList.appendChild(row);
-            });
-          } else {
-            const empty = document.createElement("div");
-            empty.className = "text-[12.5px] text-slate-400";
-            empty.textContent = "No saved AI responses yet.";
-            vaultAiList.appendChild(empty);
-          }
-        }
-
-        async function syncVault(st) {
-          const localBm = getLocal("sn_bookmarks_v1").filter((b) => safeBookmarkUrl(b.url));
-          const remoteBm = Array.isArray(st?.bookmarks) ? st.bookmarks.filter((b) => safeBookmarkUrl(b.url)) : [];
-          const mergedBm = [...localBm];
-          remoteBm.forEach((rb) => { if (!mergedBm.some((lb) => lb.url === rb.url)) mergedBm.push(rb); });
-
-          const localAi = getLocal("sn_saved_ai_v1");
-          const remoteAi = Array.isArray(st?.aiSaves) ? st.aiSaves : [];
-          const mergedAi = [...localAi];
-          remoteAi.forEach((ra) => { if (!mergedAi.some((la) => la.savedAt === ra.savedAt)) mergedAi.push(ra); });
-
-          setLocal("sn_bookmarks_v1", mergedBm.slice(0, 60));
-          setLocal("sn_saved_ai_v1", mergedAi.slice(0, 40));
-          renderVault(mergedBm, mergedAi);
-
-          if (mergedBm.length !== remoteBm.length || mergedAi.length !== remoteAi.length) {
-            await apiCall("/vault", {
-              method: "POST",
-              body: JSON.stringify({ bookmarks: mergedBm.slice(0, 60), aiSaves: mergedAi.slice(0, 40) })
-            }).catch(() => {});
-          }
-        }
-
-        window.__snSyncVaultFn = syncVault;
-
         try {
           const st = await apiCall("/status", { method: "GET" });
           renderSub(st.subscribed);
@@ -840,11 +782,8 @@
           showAlert("Please agree to the Terms & Conditions and Privacy Policy.");
           return;
         }
-
         submitAuthBtn.disabled = true;
         alertBox.hidden = true;
-        activeEmail = email;
-
         try {
           if (mode === "sign_up") {
             const parts = fullNameInput.value.trim().split(/\s+/);
@@ -868,7 +807,6 @@
             await si.prepareFirstFactor({ strategy: "email_code", emailAddressId: factor.emailAddressId });
             activeFlow = { type: "sign_in", obj: si };
           }
-
           otpEmailText.textContent = email;
           otpBoxes.forEach((b) => (b.value = ""));
           showPanel("otp");
@@ -884,11 +822,10 @@
       otpForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const code = otpBoxes.map((b) => b.value).join("");
-        if (code.length !== 6) {
+        if (code.length !== 6 || !activeFlow) {
           showAlert("Enter the full 6-digit code sent to your email.");
           return;
         }
-        if (!activeFlow) return;
         verifyOtpBtn.disabled = true;
         alertBox.hidden = true;
         try {
@@ -943,7 +880,7 @@
         syncVaultBtn.textContent = "Syncing…";
         try {
           const st = await apiCall("/status", { method: "GET" });
-          if (typeof window.__snSyncVaultFn === "function") await window.__snSyncVaultFn(st);
+          await syncVault(st);
           syncVaultBtn.textContent = "Synced ✓";
         } catch {
           syncVaultBtn.textContent = "Sync failed";
@@ -953,16 +890,16 @@
 
       openProfileBtn.addEventListener("click", () => {
         clerkProfileBox.hidden = !clerkProfileBox.hidden;
-        if (!clerkProfileBox.hidden) {
-          window.Clerk.mountUserProfile(document.getElementById("clerkUserProfile"));
-        }
+        if (!clerkProfileBox.hidden) window.Clerk.mountUserProfile(document.getElementById("clerkUserProfile"));
       });
 
       signOutBtn.addEventListener("click", async () => {
         try {
-          ["sn_bookmarks_v1", "sn_saved_ai_v1", "shorveer_ai_history_v1", "shorveer-sub-pref"].forEach((k) => {
+          ["sn_bookmarks_v1", "sn_saved_ai_v1", "shorveer_ai_history_v1", "shorveer-sub-pref", "shorveer_ai_abuse_v1", "shorveer_site_index_v1"].forEach((k) => {
             localStorage.removeItem(k);
           });
+          const sec = location.protocol === "https:" ? "; Secure" : "";
+          document.cookie = "sn_sub_pref=; path=/; max-age=0; SameSite=Lax" + sec;
         } catch {}
         await window.Clerk.signOut();
         window.location.reload();
@@ -970,15 +907,21 @@
 
       applyModeUI();
 
+      let bootTries = 0;
       async function boot() {
-        if (!window.Clerk) { setTimeout(boot, 120); return; }
+        if (!window.Clerk) {
+          if (++bootTries > 40) {
+            showPanel("auth");
+            showAlert("Authentication script could not load. Please disable content blockers for this page and reload.");
+            return;
+          }
+          setTimeout(boot, 120);
+          return;
+        }
         try {
           await window.Clerk.load();
-          if (window.Clerk.user) {
-            await enterControlPanel();
-          } else {
-            showPanel("auth");
-          }
+          if (window.Clerk.user) await enterControlPanel();
+          else showPanel("auth");
         } catch (err) {
           showPanel("auth");
           showAlert("Could not load authentication: " + err.message);

@@ -37,6 +37,15 @@ function createMainWindow() {
     }
   }
 
+  function safeOpenExternal(targetUrl) {
+    try {
+      const parsed = new URL(targetUrl);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:" || parsed.protocol === "mailto:") {
+        shell.openExternal(parsed.href);
+      }
+    } catch {}
+  }
+
   function escHtml(s) {
     return String(s || "").replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
@@ -45,7 +54,7 @@ function createMainWindow() {
 
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (!isAllowedUrl(url)) {
-      shell.openExternal(url);
+      safeOpenExternal(url);
       return { action: "deny" };
     }
     return { action: "allow" };
@@ -54,7 +63,7 @@ function createMainWindow() {
   win.webContents.on("will-navigate", (event, url) => {
     if (!isAllowedUrl(url)) {
       event.preventDefault();
-      shell.openExternal(url);
+      safeOpenExternal(url);
     }
   });
 

@@ -22,7 +22,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: site-builder
@@ -52,6 +51,9 @@ jobs:
           INPUT_CHAPTER: ${{ github.event.inputs.chapter }}
           INPUT_FORCE: ${{ github.event.inputs.force }}
         run: |
+          if ! [[ "$INPUT_LIMIT" =~ ^[0-9]+$ ]]; then
+            INPUT_LIMIT=1
+          fi
           args=(--limit "$INPUT_LIMIT")
           if [ -n "$INPUT_SUBJECT" ]; then
             args+=(--subject "$INPUT_SUBJECT")

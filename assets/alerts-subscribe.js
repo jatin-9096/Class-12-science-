@@ -21,7 +21,8 @@
   function writeCookie(name, obj) {
     try {
       const val = encodeURIComponent(JSON.stringify(obj));
-      document.cookie = `${name}=${val}; path=/; max-age=31536000; SameSite=Lax`;
+      const sec = (typeof location !== "undefined" && location.protocol === "https:") ? "; Secure" : "";
+      document.cookie = `${name}=${val}; path=/; max-age=31536000; SameSite=Lax${sec}`;
     } catch {}
   }
 
@@ -239,7 +240,7 @@
         box.appendChild(empty);
         return;
       }
-      list.forEach((b, idx) => {
+      list.forEach((b) => {
         const href = safeBookmarkUrl(b.url);
         if (!href) return;
         const row = document.createElement("div");
@@ -253,8 +254,7 @@
         btn.setAttribute("aria-label", "Remove bookmark");
         btn.textContent = "✕";
         btn.addEventListener("click", () => {
-          const cur = getBookmarks();
-          cur.splice(idx, 1);
+          const cur = getBookmarks().filter((item) => item.url !== b.url);
           saveBookmarks(cur);
           renderBookmarks();
         });
