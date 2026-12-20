@@ -73,34 +73,40 @@
   }
 
   function mountClerkAuth() {
-    if (!window.Clerk || !clerkAuthMount) return;
-    try { window.Clerk.unmountSignIn(clerkAuthMount); } catch {}
-    try { window.Clerk.unmountSignUp(clerkAuthMount); } catch {}
+    if (!clerkAuthMount) return;
     clerkAuthMount.replaceChildren();
 
-    const appearance = {
-      variables: {
-        colorPrimary: "#047857",
-        colorText: "#0f172a",
-        borderRadius: "12px",
-        fontFamily: "'Inter', system-ui, sans-serif"
+    const box = document.createElement("div");
+    box.style.cssText = "padding:8px 0;";
+
+    const h = document.createElement("h1");
+    h.textContent = mode === "sign_in" ? "Sign in to Shorveer Notes" : "Create your student account";
+
+    const p = document.createElement("p");
+    p.className = "subhead";
+    p.textContent = "Continue securely with Google or Email + 6-digit OTP verification.";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sn-cta";
+    btn.style.marginTop = "22px";
+    btn.textContent = mode === "sign_in" ? "Continue to Sign In →" : "Create Verified Account →";
+    btn.addEventListener("click", () => {
+      const target = window.location.origin + "/account.html";
+      if (mode === "sign_in") {
+        window.Clerk.redirectToSignIn({ signInFallbackRedirectUrl: target, fallbackRedirectUrl: target });
+      } else {
+        window.Clerk.redirectToSignUp({ signUpFallbackRedirectUrl: target, fallbackRedirectUrl: target });
       }
-    };
+    });
+
+    box.append(h, p, btn);
+    clerkAuthMount.appendChild(box);
 
     if (mode === "sign_in") {
-      window.Clerk.mountSignIn(clerkAuthMount, {
-        appearance,
-        fallbackRedirectUrl: window.location.origin + "/account.html",
-        signUpFallbackRedirectUrl: window.location.origin + "/account.html"
-      });
       switchPrompt.textContent = "New to Shorveer Notes?";
       switchModeBtn.textContent = "Create account";
     } else {
-      window.Clerk.mountSignUp(clerkAuthMount, {
-        appearance,
-        fallbackRedirectUrl: window.location.origin + "/account.html",
-        signInFallbackRedirectUrl: window.location.origin + "/account.html"
-      });
       switchPrompt.textContent = "Already have an account?";
       switchModeBtn.textContent = "Sign in";
     }
