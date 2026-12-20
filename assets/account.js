@@ -277,6 +277,13 @@
   }
 
   async function enterControlPanel() {
+    const nextParam = new URLSearchParams(location.search).get("next");
+    const safeNext = nextParam ? safeBookmarkUrl(nextParam) : null;
+    if (safeNext && safeNext !== "/account.html") {
+      window.location.replace(safeNext);
+      return;
+    }
+
     const user = window.Clerk.user;
     const email = user.primaryEmailAddress?.emailAddress || "";
     const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ") || email.split("@")[0] || "Student";
