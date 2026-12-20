@@ -8,41 +8,14 @@
   const authSplit = document.getElementById("authSplit");
   const panelLoading = document.getElementById("panelLoading");
   const panelAuth = document.getElementById("panelAuth");
-  const panelOtp = document.getElementById("panelOtp");
   const panelDashboard = document.getElementById("panelDashboard");
+  const clerkAuthMount = document.getElementById("clerkAuthMount");
 
   const navAuthArea = document.getElementById("navAuthArea");
   const navSignInBtn = document.getElementById("navSignInBtn");
   const navSignUpBtn = document.getElementById("navSignUpBtn");
-
-  const formHeading = document.getElementById("formHeading");
-  const formSubhead = document.getElementById("formSubhead");
-  const dividerText = document.getElementById("dividerText");
-  const nameWrap = document.getElementById("nameWrap");
-  const fullNameInput = document.getElementById("fullName");
-  const emailInput = document.getElementById("emailInput");
-  const passwordWrap = document.getElementById("passwordWrap");
-  const passwordInput = document.getElementById("passwordInput");
-  const togglePwBtn = document.getElementById("togglePwBtn");
-  const strengthWrap = document.getElementById("strengthWrap");
-  const strengthLabel = document.getElementById("strengthLabel");
-  const segs = Array.from(document.querySelectorAll("[data-seg]"));
-  const otpOnlyToggleBtn = document.getElementById("otpOnlyToggleBtn");
-  const termsWrap = document.getElementById("termsWrap");
-  const termsCheck = document.getElementById("termsCheck");
-  const submitAuthBtn = document.getElementById("submitAuthBtn");
-  const submitBtnText = document.getElementById("submitBtnText");
   const switchPrompt = document.getElementById("switchPrompt");
   const switchModeBtn = document.getElementById("switchModeBtn");
-  const googleAuthBtn = document.getElementById("googleAuthBtn");
-  const authForm = document.getElementById("authForm");
-
-  const otpEmailText = document.getElementById("otpEmailText");
-  const otpBoxes = Array.from(document.querySelectorAll(".otp-box"));
-  const otpForm = document.getElementById("otpForm");
-  const verifyOtpBtn = document.getElementById("verifyOtpBtn");
-  const resendOtpBtn = document.getElementById("resendOtpBtn");
-  const backToAuthBtn = document.getElementById("backToAuthBtn");
 
   const profileAvatar = document.getElementById("profileAvatar");
   const profileName = document.getElementById("profileName");
@@ -64,10 +37,7 @@
   const signOutBtn = document.getElementById("signOutBtn");
 
   let mode = new URLSearchParams(location.search).get("mode") === "signin" ? "sign_in" : "sign_up";
-  let otpOnlySignIn = false;
-  let activeFlow = null;
   let currentSubscribed = false;
-  let countdownTimer = null;
 
   const safeLocalUrl = (u) => {
     try {
@@ -79,7 +49,6 @@
     return null;
   };
 
-  // Preserve safe ?next= across OAuth redirect
   const urlNext = new URLSearchParams(location.search).get("next");
   if (urlNext) {
     const safeNext = safeLocalUrl(urlNext);
@@ -94,116 +63,55 @@
     panelDashboard.hidden = !isDash;
     panelLoading.hidden = which !== "loading";
     panelAuth.hidden = which !== "auth";
-    panelOtp.hidden = which !== "otp";
     alertBox.hidden = true;
   }
 
-  function showAlert(msg, isOk = false) {
+  function showAlert(msg) {
     alertBox.textContent = msg;
-    alertBox.className = isOk ? "alert-box ok" : "alert-box";
+    alertBox.className = "alert-box";
     alertBox.hidden = false;
   }
 
-  function applyModeUI() {
-    const isUp = mode === "sign_up";
-    formHeading.textContent = isUp ? "Create your account" : "Welcome back";
-    formSubhead.textContent = isUp
-      ? "Email OTP verification protects every account. Study notes stay 100% free without login."
-      : "Sign in with Google, Email + Password, or a 6-digit Email OTP code.";
-    dividerText.textContent = isUp ? "or sign up with email" : "or sign in with email";
-    nameWrap.hidden = !isUp;
-    strengthWrap.hidden = !isUp;
-    termsWrap.hidden = !isUp;
-    termsCheck.required = isUp;
+  function mountClerkAuth() {
+    if (!window.Clerk || !clerkAuthMount) return;
+    try { window.Clerk.unmountSignIn(clerkAuthMount); } catch {}
+    try { window.Clerk.unmountSignUp(clerkAuthMount); } catch {}
+    clerkAuthMount.replaceChildren();
 
-    otpOnlyToggleBtn.hidden = isUp;
-    if (isUp) otpOnlySignIn = false;
-    passwordWrap.hidden = !isUp && otpOnlySignIn;
-    passwordInput.required = isUp || !otpOnlySignIn;
-    otpOnlyToggleBtn.textContent = otpOnlySignIn ? "Use password instead →" : "Sign in with 6-digit Email Code instead →";
-
-    passwordInput.autocomplete = isUp ? "new-password" : "current-password";
-    submitBtnText.textContent = isUp ? "Create account" : (otpOnlySignIn ? "Send 6-digit code" : "Sign in");
-    switchPrompt.textContent = isUp ? "Already have an account?" : "New to Shorveer Notes?";
-    switchModeBtn.textContent = isUp ? "Sign in" : "Create account";
-  }
-
-  function updateStrength() {
-    const v = passwordInput.value;
-    let score = 0;
-    if (v.length >= 8) score++;
-    if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
-    if (/[0-9]/.test(v)) score++;
-    if (/[^A-Za-z0-9]/.test(v)) score++;
-    const labels = ["Too short", "Weak", "Fair", "Strong", "Very strong"];
-    strengthLabel.textContent = v.length ? labels[score] : "Min 8 chars";
-    segs.forEach((s, i) => {
-      s.className = "meter-seg" + (i < score ? (score >= 3 ? (i === 2 && score === 3 ? " s2" : " s3") : " s1") : "");
-    });
-  }
-
-  function startCountdown(sec = 30) {
-    if (countdownTimer) clearInterval(countdownTimer);
-    let left = sec;
-    resendOtpBtn.disabled = true;
-    resendOtpBtn.style.color = "#94a3b8";
-    resendOtpBtn.textContent = `Resend in 0:${String(left).padStart(2, "0")}`;
-    countdownTimer = setInterval(() => {
-      left--;
-      if (left <= 0) {
-        clearInterval(countdownTimer);
-        countdownTimer = null;
-        resendOtpBtn.disabled = false;
-        resendOtpBtn.style.color = "#047857";
-        resendOtpBtn.textContent = "Resend code";
-      } else {
-        resendOtpBtn.textContent = `Resend in 0:${String(left).padStart(2, "0")}`;
+    const appearance = {
+      variables: {
+        colorPrimary: "#047857",
+        colorText: "#0f172a",
+        borderRadius: "12px",
+        fontFamily: "'Inter', system-ui, sans-serif"
       }
-    }, 1000);
+    };
+
+    if (mode === "sign_in") {
+      window.Clerk.mountSignIn(clerkAuthMount, {
+        appearance,
+        fallbackRedirectUrl: window.location.origin + "/account.html",
+        signUpFallbackRedirectUrl: window.location.origin + "/account.html"
+      });
+      switchPrompt.textContent = "New to Shorveer Notes?";
+      switchModeBtn.textContent = "Create account";
+    } else {
+      window.Clerk.mountSignUp(clerkAuthMount, {
+        appearance,
+        fallbackRedirectUrl: window.location.origin + "/account.html",
+        signInFallbackRedirectUrl: window.location.origin + "/account.html"
+      });
+      switchPrompt.textContent = "Already have an account?";
+      switchModeBtn.textContent = "Sign in";
+    }
   }
-
-  otpBoxes.forEach((box, idx) => {
-    box.addEventListener("keydown", (e) => {
-      if (["e", "E", "+", "-", "."].includes(e.key)) { e.preventDefault(); return; }
-      if (e.key === "Backspace" && !box.value && idx > 0) {
-        otpBoxes[idx - 1].focus();
-        otpBoxes[idx - 1].value = "";
-      }
-    });
-    box.addEventListener("input", () => {
-      box.value = box.value.replace(/\D/g, "").slice(0, 1);
-      if (box.value && idx < otpBoxes.length - 1) otpBoxes[idx + 1].focus();
-    });
-    box.addEventListener("paste", (e) => {
-      e.preventDefault();
-      const digits = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
-      digits.split("").forEach((d, i) => { if (otpBoxes[i]) otpBoxes[i].value = d; });
-      otpBoxes[Math.min(digits.length, otpBoxes.length - 1)].focus();
-    });
-  });
-
-  togglePwBtn.addEventListener("click", () => {
-    const show = passwordInput.type === "password";
-    passwordInput.type = show ? "text" : "password";
-    togglePwBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
-  });
-
-  passwordInput.addEventListener("input", updateStrength);
-
-  otpOnlyToggleBtn.addEventListener("click", () => {
-    otpOnlySignIn = !otpOnlySignIn;
-    applyModeUI();
-  });
 
   switchModeBtn.addEventListener("click", () => {
     mode = mode === "sign_up" ? "sign_in" : "sign_up";
-    applyModeUI();
-    alertBox.hidden = true;
+    mountClerkAuth();
   });
-
-  navSignInBtn.addEventListener("click", () => { mode = "sign_in"; applyModeUI(); showPanel("auth"); });
-  navSignUpBtn.addEventListener("click", () => { mode = "sign_up"; applyModeUI(); showPanel("auth"); });
-  backToAuthBtn.addEventListener("click", () => showPanel("auth"));
+  navSignInBtn.addEventListener("click", () => { mode = "sign_in"; showPanel("auth"); mountClerkAuth(); });
+  navSignUpBtn.addEventListener("click", () => { mode = "sign_up"; showPanel("auth"); mountClerkAuth(); });
 
   async function apiCall(baseUrl, path, opts) {
     const token = await window.Clerk.session.getToken();
@@ -248,7 +156,6 @@
         const del = document.createElement("button");
         del.type = "button";
         del.className = "vault-del";
-        del.setAttribute("aria-label", "Remove bookmark");
         del.textContent = "✕";
         del.addEventListener("click", async () => {
           const cur = getLocal("sn_bookmarks_v1").filter((item) => item.url !== b.url);
@@ -277,7 +184,6 @@
         const del = document.createElement("button");
         del.type = "button";
         del.className = "vault-del";
-        del.setAttribute("aria-label", "Remove saved AI response");
         del.textContent = "✕";
         del.addEventListener("click", async () => {
           const cur = getLocal("sn_saved_ai_v1").filter((item) => item.savedAt !== a.savedAt);
@@ -346,7 +252,6 @@
       profileAvatar.textContent = initials || "SN";
     }
 
-    // Replace top-right login/signup buttons with signed-in navigation & profile chip
     navAuthArea.replaceChildren();
     const quizLink = document.createElement("a");
     quizLink.href = "quiz.html";
@@ -365,7 +270,6 @@
 
     showPanel("dashboard");
 
-    // Load Alerts + Vault + Quiz Stats concurrently
     apiCall(ALERTS_API, "/status", { method: "GET" })
       .then(async (st) => {
         renderSub(st.subscribed);
@@ -389,181 +293,6 @@
       })
       .catch(() => {});
   }
-
-  googleAuthBtn.addEventListener("click", async () => {
-    googleAuthBtn.disabled = true;
-    alertBox.hidden = true;
-    try {
-      try { sessionStorage.setItem("sn_oauth_pending", "1"); } catch {}
-      await window.Clerk.client.signIn.authenticateWithRedirect({
-        strategy: "oauth_google",
-        redirectUrl: window.location.origin + "/account.html",
-        redirectUrlComplete: window.location.origin + "/account.html"
-      });
-    } catch (err) {
-      try { sessionStorage.removeItem("sn_oauth_pending"); } catch {}
-      googleAuthBtn.disabled = false;
-      showAlert(err.errors?.[0]?.longMessage || err.message || "Google sign-in failed.");
-    }
-  });
-
-  async function prepareSignInVerification(si) {
-    if (si.status === "complete") {
-      await window.Clerk.setActive({ session: si.createdSessionId });
-      await enterDashboard();
-      return true;
-    }
-    if (si.status === "needs_first_factor") {
-      const factor = (si.supportedFirstFactors || []).find((f) => f.strategy === "email_code");
-      if (!factor) throw new Error("Email verification code is unavailable for this account.");
-      await si.prepareFirstFactor({ strategy: "email_code", emailAddressId: factor.emailAddressId });
-      activeFlow = { type: "sign_in_first", obj: si };
-      return false;
-    }
-    if (si.status === "needs_second_factor") {
-      const secondFactors = si.supportedSecondFactors || [];
-      const emailFactor = secondFactors.find((f) => f.strategy === "email_code");
-      const totpFactor = secondFactors.find((f) => f.strategy === "totp");
-      if (emailFactor) {
-        await si.prepareSecondFactor({ strategy: "email_code", emailAddressId: emailFactor.emailAddressId });
-        activeFlow = { type: "sign_in_second", obj: si, strategy: "email_code" };
-        return false;
-      }
-      if (totpFactor) {
-        activeFlow = { type: "sign_in_second", obj: si, strategy: "totp" };
-        return false;
-      }
-      throw new Error("Unsupported second-factor verification step.");
-    }
-    throw new Error("Sign-in requires additional step: " + si.status);
-  }
-
-  authForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (!email) return;
-    if (mode === "sign_up" && password.length < 8) {
-      showAlert("Password must be at least 8 characters long.");
-      return;
-    }
-    if (mode === "sign_up" && !termsCheck.checked) {
-      showAlert("Please agree to the Terms & Conditions and Privacy Policy.");
-      return;
-    }
-
-    submitAuthBtn.disabled = true;
-    alertBox.hidden = true;
-
-    try {
-      if (mode === "sign_up") {
-        const parts = fullNameInput.value.trim().split(/\s+/).filter(Boolean);
-        const su = await window.Clerk.client.signUp.create({
-          emailAddress: email,
-          password,
-          ...(parts[0] ? { firstName: parts[0] } : {}),
-          ...(parts.length > 1 ? { lastName: parts.slice(1).join(" ") } : {})
-        });
-        if (su.status === "complete") {
-          await window.Clerk.setActive({ session: su.createdSessionId });
-          await enterDashboard();
-          return;
-        }
-        await su.prepareEmailAddressVerification({ strategy: "email_code" });
-        activeFlow = { type: "sign_up", obj: su };
-      } else {
-        let si;
-        if (otpOnlySignIn) {
-          si = await window.Clerk.client.signIn.create({ identifier: email });
-        } else {
-          try {
-            si = await window.Clerk.client.signIn.create({ identifier: email, password });
-          } catch (pwErr) {
-            // If account was created via Google/OTP without password, gracefully fall back to email_code
-            const code = pwErr.errors?.[0]?.code || "";
-            if (/strategy|password_not_set|no_second_factor/i.test(code)) {
-              si = await window.Clerk.client.signIn.create({ identifier: email });
-            } else {
-              throw pwErr;
-            }
-          }
-        }
-        const completed = await prepareSignInVerification(si);
-        if (completed) return;
-      }
-
-      otpEmailText.textContent = activeFlow?.strategy === "totp" ? "your Authenticator app" : email;
-      otpBoxes.forEach((b) => (b.value = ""));
-      showPanel("otp");
-      otpBoxes[0].focus();
-      startCountdown(30);
-    } catch (err) {
-      showAlert(err.errors?.[0]?.longMessage || err.message || "Authentication failed.");
-    } finally {
-      submitAuthBtn.disabled = false;
-    }
-  });
-
-  otpForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const code = otpBoxes.map((b) => b.value).join("");
-    if (code.length !== 6 || !activeFlow) {
-      showAlert("Enter the full 6-digit verification code.");
-      return;
-    }
-    verifyOtpBtn.disabled = true;
-    alertBox.hidden = true;
-    try {
-      let res;
-      if (activeFlow.type === "sign_up") {
-        res = await activeFlow.obj.attemptEmailAddressVerification({ code });
-      } else if (activeFlow.type === "sign_in_first") {
-        res = await activeFlow.obj.attemptFirstFactor({ strategy: "email_code", code });
-        if (res.status === "needs_second_factor") {
-          const done = await prepareSignInVerification(res);
-          if (!done) {
-            otpEmailText.textContent = activeFlow?.strategy === "totp" ? "your Authenticator app" : emailInput.value.trim();
-            otpBoxes.forEach((b) => (b.value = ""));
-            otpBoxes[0].focus();
-            showAlert("One more step: enter the second verification code.", true);
-          }
-          return;
-        }
-      } else if (activeFlow.type === "sign_in_second") {
-        res = await activeFlow.obj.attemptSecondFactor({ strategy: activeFlow.strategy || "email_code", code });
-      }
-
-      if (res && res.status === "complete") {
-        await window.Clerk.setActive({ session: res.createdSessionId });
-        await enterDashboard();
-      } else {
-        showAlert("Verification incomplete (" + (res?.status || "unknown") + "). Please try again.");
-      }
-    } catch (err) {
-      showAlert(err.errors?.[0]?.longMessage || err.message || "Invalid or expired verification code.");
-    } finally {
-      verifyOtpBtn.disabled = false;
-    }
-  });
-
-  resendOtpBtn.addEventListener("click", async () => {
-    if (resendOtpBtn.disabled || !activeFlow) return;
-    try {
-      if (activeFlow.type === "sign_up") {
-        await activeFlow.obj.prepareEmailAddressVerification({ strategy: "email_code" });
-      } else if (activeFlow.type === "sign_in_first") {
-        const factor = (activeFlow.obj.supportedFirstFactors || []).find((f) => f.strategy === "email_code");
-        if (factor) await activeFlow.obj.prepareFirstFactor({ strategy: "email_code", emailAddressId: factor.emailAddressId });
-      } else if (activeFlow.type === "sign_in_second" && activeFlow.strategy === "email_code") {
-        const factor = (activeFlow.obj.supportedSecondFactors || []).find((f) => f.strategy === "email_code");
-        if (factor) await activeFlow.obj.prepareSecondFactor({ strategy: "email_code", emailAddressId: factor.emailAddressId });
-      }
-      startCountdown(30);
-      showAlert("A new 6-digit code has been sent to your email.", true);
-    } catch (err) {
-      showAlert(err.errors?.[0]?.longMessage || err.message || "Could not resend code.");
-    }
-  });
 
   toggleAlertsBtn.addEventListener("click", async () => {
     toggleAlertsBtn.disabled = true;
@@ -609,8 +338,6 @@
     window.location.replace("account.html?mode=signin");
   });
 
-  applyModeUI();
-
   let bootTries = 0;
   async function boot() {
     if (!window.Clerk) {
@@ -624,36 +351,11 @@
     }
     try {
       await window.Clerk.load();
-
-      // Handle Google OAuth redirect callback cleanly before deciding auth vs dashboard
-      let oauthFlag = false;
-      try {
-        oauthFlag = sessionStorage.getItem("sn_oauth_pending") === "1";
-        sessionStorage.removeItem("sn_oauth_pending");
-      } catch {}
-      const isOAuthCallback =
-        oauthFlag ||
-        location.search.includes("__clerk") ||
-        location.hash.includes("sso-callback");
-
-      if (isOAuthCallback) {
-        try {
-          await window.Clerk.handleRedirectCallback({
-            afterSignInUrl: window.location.origin + "/account.html",
-            afterSignUpUrl: window.location.origin + "/account.html"
-          });
-        } catch (cbErr) {
-          console.warn("OAuth callback note:", cbErr?.message || cbErr);
-        }
-      }
-
       if (window.Clerk.user) {
         await enterDashboard();
       } else {
         showPanel("auth");
-        if (isOAuthCallback) {
-          showAlert("Google sign-in did not complete. Please click Continue with Google once more or sign in with Email + OTP.");
-        }
+        mountClerkAuth();
       }
     } catch (err) {
       showPanel("auth");
