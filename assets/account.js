@@ -394,13 +394,14 @@
     googleAuthBtn.disabled = true;
     alertBox.hidden = true;
     try {
-      const flow = mode === "sign_up" ? window.Clerk.client.signUp : window.Clerk.client.signIn;
-      await flow.authenticateWithRedirect({
+      try { sessionStorage.setItem("sn_oauth_pending", "1"); } catch {}
+      await window.Clerk.client.signIn.authenticateWithRedirect({
         strategy: "oauth_google",
-        redirectUrl: window.location.origin + "/account.html?sso_callback=1",
+        redirectUrl: window.location.origin + "/account.html",
         redirectUrlComplete: window.location.origin + "/account.html"
       });
     } catch (err) {
+      try { sessionStorage.removeItem("sn_oauth_pending"); } catch {}
       googleAuthBtn.disabled = false;
       showAlert(err.errors?.[0]?.longMessage || err.message || "Google sign-in failed.");
     }
@@ -625,8 +626,13 @@
       await window.Clerk.load();
 
       // Handle Google OAuth redirect callback cleanly before deciding auth vs dashboard
+      let oauthFlag = false;
+      try {
+        oauthFlag = sessionStorage.getItem("sn_oauth_pending") === "1";
+        sessionStorage.removeItem("sn_oauth_pending");
+      } catch {}
       const isOAuthCallback =
-        location.search.includes("sso_callback=1") ||
+        oauthFlag ||
         location.search.includes("__clerk") ||
         location.hash.includes("sso-callback");
 
@@ -637,10 +643,8 @@
             afterSignUpUrl: window.location.origin + "/account.html"
           });
         } catch (cbErr) {
-          // If handleRedirectCallback already settled or threw transferable, still check user below
           console.warn("OAuth callback note:", cbErr?.message || cbErr);
         }
-        try { history.replaceState(null, "", window.location.pathname); } catch {}
       }
 
       if (window.Clerk.user) {
