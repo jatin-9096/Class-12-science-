@@ -344,11 +344,14 @@
     window.location.replace("account.html?mode=signin");
   });
 
+  // Show auth panel immediately so page never hangs on "Checking your session..."
+  showPanel("auth");
+  mountClerkAuth();
+
   let bootTries = 0;
   async function boot() {
     if (!window.Clerk) {
       if (++bootTries > 45) {
-        showPanel("auth");
         showAlert("Authentication script could not load. Please disable content blockers for this page and reload.");
         return;
       }
@@ -359,12 +362,8 @@
       await window.Clerk.load();
       if (window.Clerk.user) {
         await enterDashboard();
-      } else {
-        showPanel("auth");
-        mountClerkAuth();
       }
     } catch (err) {
-      showPanel("auth");
       showAlert("Could not load authentication: " + err.message);
     }
   }
