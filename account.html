@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sign in or create your verified Shorveer Notes account with Google or Email OTP verification.">
+  <meta name="description" content="Sign in, verify your account, and manage your Shorveer Notes Student Control Panel — synced bookmarks, saved AI explanations, Quiz Arena stats, and study alerts.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://shorveernotes.website/account.html">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -20,7 +20,7 @@
       font-feature-settings: 'cv11', 'ss01';
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      background: #ffffff;
+      background: #f8fafc;
       color: #0f172a;
       min-height: 100vh;
       display: flex;
@@ -33,8 +33,8 @@
     /* Sticky Header */
     .sn-nav {
       position: sticky; top: 0; z-index: 50; height: 64px; width: 100%;
-      background: rgba(255,255,255,0.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(226,232,240,0.75);
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid #e2e8f0;
     }
     .sn-nav-in {
       max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 24px;
@@ -44,132 +44,119 @@
     .sn-logo {
       width: 36px; height: 36px; border-radius: 12px;
       background: linear-gradient(135deg, #10b981, #047857);
+      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45);
       display: grid; place-items: center; color: #fff;
-      box-shadow: 0 6px 16px rgba(5,150,105,0.25);
     }
     .sn-brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
-    .sn-links { display: none; align-items: center; gap: 36px; font-size: 14px; font-weight: 500; color: #64748b; }
+    .sn-links { display: none; gap: 28px; font-size: 14px; font-weight: 500; color: #64748b; }
     .sn-links a:hover { color: #0f172a; }
-    .sn-nav-right { display: flex; align-items: center; gap: 14px; }
-    .sn-signin-ghost { display: none; font-size: 14px; font-weight: 500; color: #475569; }
+    .sn-nav-right { display: flex; align-items: center; gap: 12px; }
+    .sn-signin-ghost { display: none; font-size: 14px; font-weight: 600; color: #475569; padding: 6px 10px; }
     .sn-signin-ghost:hover { color: #0f172a; }
     .sn-start-btn {
-      border-radius: 8px; background: #0f172a; color: #fff; font-size: 13.5px; font-weight: 600;
-      padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0f172a; color: #fff; border-radius: 10px;
+      padding: 8px 15px; font-size: 13.5px; font-weight: 600;
+      transition: background 0.18s;
     }
     .sn-start-btn:hover { background: #1e293b; }
 
-    /* Two-column split */
-    .sn-split { flex: 1; display: grid; grid-template-columns: 1fr; }
+    /* Auth Split Layout */
+    .sn-split {
+      flex: 1; display: grid; grid-template-columns: 1fr; background: #ffffff;
+    }
     .sn-left {
       display: flex; align-items: center; justify-content: center;
-      padding: 56px 24px; background: #ffffff;
+      padding: 44px 24px;
     }
     .sn-col { width: 100%; max-width: 420px; }
     .sn-logo-lg {
-      width: 48px; height: 48px; border-radius: 16px;
+      width: 48px; height: 48px; border-radius: 16px; margin-bottom: 24px;
       background: linear-gradient(135deg, #10b981, #047857);
-      display: grid; place-items: center; color: #fff; margin-bottom: 28px;
-      box-shadow: 0 12px 24px -6px rgba(5,150,105,0.3);
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.48);
+      display: grid; place-items: center; color: #fff;
     }
-    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; color: #0f172a; }
-    .subhead { margin-top: 8px; font-size: 15px; line-height: 1.55; color: #64748b; }
-    .alert-box {
-      margin-bottom: 18px; border-radius: 12px; border: 1px solid #e2e8f0;
-      background: #f8fafc; padding: 12px 14px; font-size: 13.5px; font-weight: 500; color: #1e293b;
-    }
+    h1 { font-size: 31px; font-weight: 800; letter-spacing: -0.03em; color: #0f172a; line-height: 1.15; }
+    .subhead { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: #64748b; }
 
-    /* Social + Divider + Form */
+    .alert-box {
+      margin-bottom: 20px; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.45;
+      border: 1px solid #fecaca; background: #fef2f2; color: #991b1b;
+    }
+    .alert-box.ok { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+
     .sn-social {
-      margin-top: 26px; width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff;
+      margin-top: 24px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 12px; border: 1px solid #e2e8f0; background: #fff;
       padding: 11px 16px; font-size: 14px; font-weight: 600; color: #334155;
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
     .sn-social:hover { border-color: #cbd5e1; background: #f8fafc; transform: translateY(-1px); }
-    .sn-div { margin: 26px 0; display: flex; align-items: center; gap: 12px; }
-    .sn-div span.line { height: 1px; flex: 1; background: #e2e8f0; }
-    .sn-div span.txt { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; }
 
-    .sn-form { display: flex; flex-direction: column; gap: 18px; }
-    .sn-lbl { display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+    .sn-div { margin: 22px 0; display: flex; align-items: center; gap: 12px; }
+    .sn-div .line { flex: 1; height: 1px; background: #e2e8f0; }
+    .sn-div .txt { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+
+    .sn-form { display: flex; flex-direction: column; gap: 16px; }
+    .sn-lbl { display: block; font-size: 13.5px; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
     .sn-inp-wrap { position: relative; }
     .sn-inp-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; }
     .sn-input {
-      width: 100%; border-radius: 12px; border: 1px solid #e2e8f0;
-      background: rgba(248, 250, 252, 0.65); padding: 12px 14px 12px 44px;
-      font-size: 15px; color: #0f172a; outline: none; font-family: inherit;
-      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+      width: 100%; border-radius: 12px; border: 1px solid #e2e8f0; background: rgba(248, 250, 252, 0.7);
+      padding: 12px 14px 12px 42px; font-size: 14.5px; color: #0f172a; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
-    .sn-input.has-eye { padding-right: 44px; }
-    .sn-input::placeholder { color: #64748b; }
-    .sn-input:focus { border-color: #10b981; background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .sn-input.has-eye { padding-right: 42px; }
+    .sn-input::placeholder { color: #94a3b8; }
+    .sn-input:focus { outline: none; border-color: #10b981; background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
     .sn-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; padding: 4px; }
     .sn-eye:hover { color: #475569; }
 
-    .meter-row { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+    .meter-row { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
     .meter-segs { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .meter-seg { height: 4px; border-radius: 999px; background: #e2e8f0; transition: background .2s ease; }
-    .meter-seg.s1 { background: #34d399; }
+    .meter-seg { height: 4px; border-radius: 999px; background: #e2e8f0; transition: background 0.2s; }
+    .meter-seg.s1 { background: #f87171; }
     .meter-seg.s2 { background: #6ee7b7; }
     .meter-seg.s3 { background: #10b981; }
-    .meter-lbl { font-size: 12px; font-weight: 500; color: #64748b; min-width: 72px; text-align: right; }
+    .meter-lbl { font-size: 12px; font-weight: 500; color: #64748b; }
 
-    .terms-row { display: flex; align-items: flex-start; gap: 10px; padding-top: 2px; }
+    .terms-row { display: flex; align-items: flex-start; gap: 10px; }
     .sn-check {
-      appearance: none; width: 18px; height: 18px; border-radius: 6px; border: 1px solid #cbd5e1;
-      background: #fff; cursor: pointer; flex-shrink: 0; margin-top: 2px;
-      transition: background .15s ease, border-color .15s ease;
+      appearance: none; -webkit-appearance: none; flex-shrink: 0; margin-top: 2px;
+      width: 18px; height: 18px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer;
     }
     .sn-check:checked {
-      background: #10b981; border-color: #10b981;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z' clip-rule='evenodd'/%3E%3C/svg%3E");
-      background-size: 13px 13px; background-position: center; background-repeat: no-repeat;
+      border-color: #10b981; background-color: #10b981;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      background-size: 14px; background-position: center; background-repeat: no-repeat;
     }
-    .terms-txt { font-size: 13px; color: #64748b; line-height: 1.45; cursor: pointer; }
+    .terms-txt { font-size: 13px; line-height: 1.5; color: #64748b; }
     .terms-txt a { font-weight: 600; color: #059669; }
     .terms-txt a:hover { text-decoration: underline; }
 
     .sn-cta {
-      width: 100%; border-radius: 12px; background: #047857; padding: 14px; font-size: 15px; font-weight: 600;
-      color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.30);
-      transition: transform .16s ease, background .16s ease, box-shadow .16s ease, opacity .16s ease;
+      width: 100%; border-radius: 12px; background: #047857; color: #fff; padding: 13px 16px;
+      font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 10px 24px -6px rgba(4, 120, 87, 0.35); transition: transform 0.15s, background 0.15s;
     }
-    .sn-cta:hover:not(:disabled) { transform: translateY(-1px); background: #065f46; box-shadow: 0 14px 30px -5px rgba(4, 120, 87, 0.42); }
-    .sn-cta:disabled { opacity: 0.6; cursor: not-allowed; }
-    .switch-row { margin-top: 26px; text-align: center; font-size: 14px; color: #64748b; }
-    .switch-btn { margin-left: 4px; font-weight: 600; color: #0f172a; text-decoration: underline; text-decoration-color: #10b981; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .sn-cta:hover { background: #065f46; transform: translateY(-1px); }
+    .sn-cta:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .sn-link-muted { font-size: 13px; font-weight: 600; color: #047857; text-align: left; }
+    .sn-link-muted:hover { text-decoration: underline; }
 
-    /* OTP */
-    .otp-row { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .auth-foot { margin-top: 22px; text-align: center; font-size: 14px; color: #64748b; }
+    .auth-foot button { font-weight: 600; color: #0f172a; text-decoration: underline; text-decoration-color: #10b981; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    /* OTP Boxes */
+    .otp-row { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .otp-box {
-      width: 44px; height: 54px; border-radius: 12px; border: 1px solid #e2e8f0;
-      background: rgba(248, 250, 252, 0.75); text-align: center; font-size: 20px; font-weight: 700;
-      color: #0f172a; outline: none; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+      width: 48px; height: 56px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc;
+      text-align: center; font-size: 21px; font-weight: 700; color: #0f172a; transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .otp-box:focus { border-color: #10b981; background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .otp-box:focus { border-color: #10b981; background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); outline: none; }
     .otp-dash { width: 10px; height: 1px; background: #cbd5e1; }
     .otp-foot { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; color: #64748b; }
 
-    /* User Control Panel */
-    .ctrl-head { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0; }
-    .ctrl-avatar {
-      width: 48px; height: 48px; border-radius: 999px; background: linear-gradient(135deg, #10b981, #047857);
-      color: #fff; font-weight: 700; font-size: 17px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
-    }
-    .ctrl-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .ctrl-card { margin-top: 16px; border-radius: 16px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 16px; }
-    .ctrl-card.white { background: #fff; }
-    .ctrl-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-    .ctrl-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border-radius: 8px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 7px 12px; font-size: 13px;
-    }
-    .ctrl-item a { font-weight: 500; color: #047857; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ctrl-item a:hover { text-decoration: underline; }
-
-    /* Right Brand Mesh Panel */
+    /* Right Brand Mesh Panel (Login/Signup Only) */
     .sn-right {
       display: none; position: relative; overflow: hidden; padding: 56px; color: #fff;
       flex-direction: column; justify-content: space-between;
@@ -199,8 +186,86 @@
     .mock-tier { border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); padding: 12px; }
     .mock-tier.hi { border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.12); }
 
+    /* ============================================================
+       BRAND NEW FULL-WIDTH STUDENT DASHBOARD (Signed-In User Panel)
+       ============================================================ */
+    .dash-wrap {
+      flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px;
+    }
+    .dash-hero {
+      position: relative; overflow: hidden; border-radius: 24px; padding: 28px 30px; color: #fff;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.34) 0px, transparent 52%),
+        radial-gradient(at 88% 85%, rgba(5, 150, 105, 0.28) 0px, transparent 48%),
+        linear-gradient(145deg, #0f172a 0%, #0b1424 60%, #020617 100%);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+      box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.35);
+      margin-bottom: 24px;
+    }
+    .dash-profile { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .dash-avatar {
+      width: 68px; height: 68px; border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #020617; font-weight: 800; font-size: 24px;
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+    }
+    .dash-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .dash-badge {
+      display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7; padding: 3px 10px; font-size: 11.5px; font-weight: 600;
+    }
+    .dash-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .dash-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px;
+      background: #10b981; color: #022c22; font-size: 14px; font-weight: 700; transition: 0.15s;
+    }
+    .dash-btn-primary:hover { background: #34d399; }
+    .dash-btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc; font-size: 13.5px; font-weight: 600; transition: 0.15s;
+    }
+    .dash-btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .dash-kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 24px;
+    }
+    .dash-kpi {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 18px 20px;
+      box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.06);
+    }
+    .dash-kpi small { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
+    .dash-kpi strong { display: block; margin-top: 6px; font-size: 26px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+
+    .dash-bento { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .dash-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px;
+      box-shadow: 0 6px 24px -12px rgba(15, 23, 42, 0.08);
+    }
+    .dash-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .dash-card h2 { font-size: 17px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+    .dash-card p.desc { font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5; }
+
+    .vault-list { display: flex; flex-direction: column; gap: 8px; }
+    .vault-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; padding: 10px 14px; font-size: 13.5px;
+    }
+    .vault-row a { font-weight: 600; color: #047857; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .vault-row a:hover { text-decoration: underline; }
+    .vault-del { color: #94a3b8; font-size: 14px; padding: 2px 6px; border-radius: 6px; }
+    .vault-del:hover { color: #dc2626; background: #fee2e2; }
+
+    .dash-sec-btn {
+      width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc;
+      padding: 11px 16px; font-size: 14px; font-weight: 600; color: #0f172a; transition: 0.15s;
+    }
+    .dash-sec-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+
     @media (min-width: 640px) { .sn-signin-ghost { display: inline; } }
-    @media (min-width: 768px) { .sn-links { display: flex; } }
+    @media (min-width: 768px) { .sn-links { display: flex; } .dash-bento { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .sn-split { grid-template-columns: 1fr 1.04fr; } .sn-right { display: flex; } }
   </style>
   <script
@@ -210,7 +275,7 @@
     src="https://picked-amoeba-8340.clerk.accounts.dev/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js"
     type="text/javascript"
   ></script>
-  <title>Account · Sign In &amp; Create Account | Shorveer Notes</title>
+  <title>Student Dashboard &amp; Account | Shorveer Notes</title>
 </head>
 <body>
   <header class="sn-nav">
@@ -238,21 +303,22 @@
     </div>
   </header>
 
-  <main class="sn-split">
+  <!-- SIGNED-OUT / AUTH SPLIT -->
+  <main class="sn-split" id="authSplit">
     <section class="sn-left">
       <div class="sn-col">
         <div id="alertBox" hidden class="alert-box"></div>
 
         <div id="panelLoading" style="padding:36px 0;">
           <div class="sn-logo-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
-          <h1>Loading security session…</h1>
+          <h1>Checking your session…</h1>
           <p class="subhead">Connecting securely to Shorveer Notes verification.</p>
         </div>
 
         <div id="panelAuth" hidden>
           <div class="sn-logo-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
           <h1 id="formHeading">Create your account</h1>
-          <p id="formSubhead" class="subhead">Email OTP verification is mandatory to create an account. Study notes remain 100% free without sign-in.</p>
+          <p id="formSubhead" class="subhead">Email OTP verification protects every account. Study notes stay 100% free without login.</p>
 
           <button type="button" id="googleAuthBtn" class="sn-social">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -283,7 +349,7 @@
               </div>
             </div>
 
-            <div>
+            <div id="passwordWrap">
               <label for="passwordInput" class="sn-lbl">Password</label>
               <div class="sn-inp-wrap">
                 <svg class="sn-inp-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
@@ -303,6 +369,8 @@
               </div>
             </div>
 
+            <button type="button" id="otpOnlyToggleBtn" class="sn-link-muted" hidden>Sign in with 6-digit Email Code instead →</button>
+
             <div id="termsWrap" class="terms-row">
               <input id="termsCheck" type="checkbox" class="sn-check" required>
               <label for="termsCheck" class="terms-txt">
@@ -316,79 +384,36 @@
             </button>
           </form>
 
-          <p class="switch-row">
+          <p class="auth-foot">
             <span id="switchPrompt">Already have an account?</span>
-            <button type="button" id="switchModeBtn" class="switch-btn">Sign in</button>
+            <button type="button" id="switchModeBtn">Sign in</button>
           </p>
         </div>
 
         <div id="panelOtp" hidden>
-          <div class="sn-logo-lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg></div>
-          <h1>Check your email</h1>
-          <p class="subhead">Enter the 6-digit verification code sent to <strong id="otpEmailText" style="color:#1e293b;">your email</strong>. Verification is required before continuing.</p>
+          <div class="sn-logo-lg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+          </div>
+          <h1>Verify it's you</h1>
+          <p class="subhead">Enter the 6-digit verification code sent to <strong id="otpEmailText" style="color:#0f172a;">your email</strong>.</p>
           <form id="otpForm">
-            <div class="otp-row" role="group" aria-label="6-digit verification code">
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <div class="otp-row" role="group" aria-label="One-time passcode">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
               <span class="otp-dash" aria-hidden="true"></span>
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
-              <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
             </div>
-            <button type="submit" id="verifyOtpBtn" class="sn-cta" style="margin-top:26px;">
-              <span>Verify email &amp; continue</span>
+            <button type="submit" id="verifyOtpBtn" class="sn-cta" style="margin-top:24px;">
+              <span>Verify code &amp; continue</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </form>
           <div class="otp-foot">
             <button type="button" id="resendOtpBtn" disabled style="font-weight:600;color:#94a3b8;">Resend in 0:30</button>
-            <button type="button" id="backToAuthBtn" style="font-weight:500;color:#334155;">Change email</button>
-          </div>
-        </div>
-
-        <div id="panelControl" hidden>
-          <div class="ctrl-head">
-            <div id="profileAvatar" class="ctrl-avatar">SN</div>
-            <div style="min-width:0;">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <h1 id="profileName" style="font-size:20px;">Student</h1>
-                <span style="border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 8px;font-size:11px;font-weight:600;color:#047857;">Verified</span>
-              </div>
-              <p id="profileEmail" style="font-size:13.5px;color:#64748b;margin-top:2px;"></p>
-            </div>
-          </div>
-
-          <div class="ctrl-card">
-            <h2 style="font-size:14.5px;font-weight:700;color:#0f172a;">Important Study Alerts</h2>
-            <p id="subStatusMsg" style="font-size:13px;color:#64748b;margin-top:3px;">Checking subscription…</p>
-            <button type="button" id="toggleAlertsBtn" class="sn-cta" style="margin-top:14px;padding:11px 14px;font-size:14px;">Enable Study Alerts</button>
-          </div>
-
-          <div class="ctrl-card white">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <h2 style="font-size:14.5px;font-weight:700;color:#0f172a;">Bookmarks &amp; Saved AI</h2>
-              <button type="button" id="syncVaultBtn" style="font-size:12px;font-weight:600;color:#047857;">Sync now</button>
-            </div>
-            <p style="font-size:12.5px;color:#64748b;margin-top:3px;">Synced &amp; encrypted (AES-256) at rest on our server.</p>
-            <div id="vaultBookmarksList" class="ctrl-list"></div>
-            <div id="vaultAiList" class="ctrl-list"></div>
-          </div>
-
-          <div class="ctrl-card white">
-            <h2 style="font-size:14.5px;font-weight:700;color:#0f172a;">Optional Authenticator App (2FA)</h2>
-            <p style="font-size:13px;color:#64748b;margin-top:4px;">Adding an Authenticator App or Backup Codes is optional and completely up to you.</p>
-            <button type="button" id="openProfileBtn" class="sn-social" style="margin-top:12px;padding:10px 14px;font-size:13.5px;">Manage Security &amp; Authenticator</button>
-          </div>
-
-          <div id="clerkProfileBox" hidden style="margin-top:12px;overflow-x:auto;"><div id="clerkUserProfile"></div></div>
-
-          <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;">
-            <div style="display:flex;gap:14px;align-items:center;">
-              <a href="index.html" style="font-weight:600;color:#047857;">← Back to Study Notes</a>
-              <a href="quiz.html" style="font-weight:600;color:#0f172a;">Quiz Arena →</a>
-            </div>
-            <button type="button" id="signOutBtn" style="font-weight:600;color:#475569;">Sign out</button>
+            <button type="button" id="backToAuthBtn" style="font-weight:500;color:#334155;">← Change email</button>
           </div>
         </div>
       </div>
@@ -400,40 +425,29 @@
         <span style="width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);display:grid;place-items:center;color:#6ee7b7;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
         </span>
-        <span style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.92);">Shorveer Notes Studio</span>
+        <span style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.92);">Shorveer Notes Student Hub</span>
       </div>
 
       <div class="mock-card">
         <div class="mock-hdr">
-          <span>CBSE Class 12 · Live Alerts</span>
-          <span style="border-radius:999px;background:rgba(16,185,129,0.16);color:#6ee7b7;padding:2px 10px;font-size:11px;font-weight:600;">encrypted</span>
+          <span>CBSE Class 12 · Encrypted Vault</span>
+          <span style="border-radius:999px;background:rgba(16,185,129,0.16);color:#6ee7b7;padding:2px 10px;font-size:11px;font-weight:600;">protected</span>
         </div>
         <div class="mock-body">
-          <div class="mock-quote">"Verified account with encrypted bookmarks, saved AI explanations, and important exam updates."</div>
+          <div class="mock-quote">"One verified account unlocks encrypted bookmarks, saved AI explanations, Quiz Arena XP, and instant CBSE alerts."</div>
           <div class="mock-tiers">
-            <div class="mock-tier"><div style="font-size:11px;color:rgba(255,255,255,0.55);">Physics</div><div style="font-size:14px;font-weight:700;margin-top:2px;">14 Ch</div></div>
-            <div class="mock-tier hi"><div style="font-size:11px;color:#6ee7b7;">Chemistry</div><div style="font-size:14px;font-weight:700;margin-top:2px;">10 Ch</div></div>
-            <div class="mock-tier"><div style="font-size:11px;color:rgba(255,255,255,0.55);">Maths</div><div style="font-size:14px;font-weight:700;margin-top:2px;">13 Ch</div></div>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.6);">
-            <span>349 NCERT &amp; PYQ pages</span>
-            <span style="border-radius:8px;background:rgba(16,185,129,0.2);color:#6ee7b7;padding:4px 10px;font-weight:600;">100% Free</span>
+            <div class="mock-tier"><div style="font-size:11px;color:rgba(255,255,255,0.55);">Question Bank</div><div style="font-size:14px;font-weight:700;margin-top:2px;">1,283+</div></div>
+            <div class="mock-tier hi"><div style="font-size:11px;color:#6ee7b7;">Quiz Arena</div><div style="font-size:14px;font-weight:700;margin-top:2px;">Live XP</div></div>
+            <div class="mock-tier"><div style="font-size:11px;color:rgba(255,255,255,0.55);">Security</div><div style="font-size:14px;font-weight:700;margin-top:2px;">AES-256</div></div>
           </div>
         </div>
       </div>
 
       <div style="position:relative;z-index:2;max-width:460px;">
-        <div style="display:flex;gap:4px;color:#34d399;margin-bottom:12px;" aria-label="5 out of 5 stars">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
-        </div>
-        <blockquote style="font-size:19px;font-weight:500;line-height:1.4;color:rgba(255,255,255,0.95);">
-          "Clean chapter notes, solved numericals, and instant board exam alerts without clutter or paywalls."
+        <blockquote style="font-size:18px;font-weight:500;line-height:1.45;color:rgba(255,255,255,0.94);">
+          "Clean chapter notes, solved numericals, and zero-repeat CBSE quizzes without clutter or paywalls."
         </blockquote>
-        <div style="margin-top:20px;display:flex;align-items:center;gap:14px;">
+        <div style="margin-top:18px;display:flex;align-items:center;gap:14px;">
           <span style="width:44px;height:44px;border-radius:999px;background:linear-gradient(135deg,#34d399,#059669);display:grid;place-items:center;font-size:13px;font-weight:700;color:#020617;">JS</span>
           <div>
             <div style="font-size:14px;font-weight:600;">Jatin Sandilya</div>
@@ -443,6 +457,77 @@
       </div>
     </aside>
   </main>
+
+  <!-- SIGNED-IN FULL STUDENT DASHBOARD (Redesigned From Scratch) -->
+  <section id="panelDashboard" class="dash-wrap" hidden aria-label="Student User Control Panel">
+    <div class="dash-hero">
+      <div class="dash-profile">
+        <div id="profileAvatar" class="dash-avatar">SN</div>
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 id="profileName" style="font-size:24px;color:#fff;">Student</h1>
+            <span class="dash-badge">✓ Verified Student</span>
+          </div>
+          <p id="profileEmail" style="font-size:14px;color:rgba(255,255,255,0.72);margin-top:4px;"></p>
+        </div>
+      </div>
+      <div class="dash-actions">
+        <a href="quiz.html" class="dash-btn-primary">Open Quiz Arena →</a>
+        <a href="index.html" class="dash-btn-ghost">Browse Notes</a>
+        <button type="button" id="signOutBtn" class="dash-btn-ghost">Sign out</button>
+      </div>
+    </div>
+
+    <div class="dash-kpis">
+      <div class="dash-kpi"><small>Quizzes Solved</small><strong id="dashQuizzes">0</strong></div>
+      <div class="dash-kpi"><small>Quiz Accuracy</small><strong id="dashAcc">0%</strong></div>
+      <div class="dash-kpi"><small>Total XP</small><strong id="dashXp" style="color:#047857;">0</strong></div>
+      <div class="dash-kpi"><small>Daily Streak</small><strong id="dashStreak">0d</strong></div>
+      <div class="dash-kpi"><small>1v1 Battles (W / L / D)</small><strong id="dashBattles">0 / 0 / 0</strong></div>
+    </div>
+
+    <div class="dash-bento">
+      <!-- Bookmarks Vault -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h2>Saved Page Bookmarks</h2>
+          <button type="button" id="syncVaultBtn" style="font-size:12.5px;font-weight:700;color:#047857;">Sync now</button>
+        </div>
+        <p class="desc">AES-256 encrypted on our server and synced across your devices.</p>
+        <div id="vaultBookmarksList" class="vault-list"></div>
+      </div>
+
+      <!-- Saved AI Responses -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h2>Saved AI Explanations</h2>
+          <a href="shorveer-ai.html" style="font-size:12.5px;font-weight:700;color:#047857;">Ask Shorveer AI →</a>
+        </div>
+        <p class="desc">Important derivations and answers you starred in Shorveer AI.</p>
+        <div id="vaultAiList" class="vault-list"></div>
+      </div>
+
+      <!-- Study Alerts -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h2>Important Study &amp; Exam Alerts</h2>
+          <span id="subPillBadge" style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#475569;">Checking…</span>
+        </div>
+        <p id="subStatusMsg" class="desc">Checking your subscription status…</p>
+        <button type="button" id="toggleAlertsBtn" class="sn-cta" style="padding:11px 16px;font-size:14px;">Enable Study Alerts</button>
+      </div>
+
+      <!-- Security & 2FA -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h2>Account Security &amp; Optional 2FA</h2>
+        </div>
+        <p class="desc">Manage your password, connected Google account, or optional Authenticator App (2FA).</p>
+        <button type="button" id="openProfileBtn" class="dash-sec-btn">Manage Security &amp; Authenticator App</button>
+        <div id="clerkProfileBox" hidden style="margin-top:14px;overflow-x:auto;"><div id="clerkUserProfile"></div></div>
+      </div>
+    </div>
+  </section>
 
   <script src="assets/account.js" defer></script>
 </body>
