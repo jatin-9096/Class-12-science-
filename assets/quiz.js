@@ -16,10 +16,32 @@
   const heroStrip = document.getElementById("heroStrip");
   const hubTabs = document.getElementById("hubTabs");
   const tabSetup = document.getElementById("tabSetup");
+  const tabBattle = document.getElementById("tabBattle");
   const tabLeaderboard = document.getElementById("tabLeaderboard");
+  const tabCertificates = document.getElementById("tabCertificates");
   const tabProfile = document.getElementById("tabProfile");
   const quizArena = document.getElementById("quizArena");
   const quizReview = document.getElementById("quizReview");
+
+  const battleLobby = document.getElementById("battleLobby");
+  const battleWaiting = document.getElementById("battleWaiting");
+  const battleSubjectChips = document.getElementById("battleSubjectChips");
+  const battleMatchBtn = document.getElementById("battleMatchBtn");
+  const battleCreateRoomBtn = document.getElementById("battleCreateRoomBtn");
+  const battleJoinCode = document.getElementById("battleJoinCode");
+  const battleJoinBtn = document.getElementById("battleJoinBtn");
+  const battleRoomCodeText = document.getElementById("battleRoomCodeText");
+  const battleWaitStatus = document.getElementById("battleWaitStatus");
+  const battleCopyCodeBtn = document.getElementById("battleCopyCodeBtn");
+  const battleCancelBtn = document.getElementById("battleCancelBtn");
+
+  const claimMonthInput = document.getElementById("claimMonthInput");
+  const claimCertBtn = document.getElementById("claimCertBtn");
+  const myCertsList = document.getElementById("myCertsList");
+  const verifyCertInput = document.getElementById("verifyCertInput");
+  const verifyCertBtn = document.getElementById("verifyCertBtn");
+  const verifyCertResult = document.getElementById("verifyCertResult");
+  const certCanvas = document.getElementById("certCanvas");
 
   const navAuthArea = document.getElementById("navAuthArea");
   const kpiTotalBank = document.getElementById("kpiTotalBank");
@@ -72,8 +94,11 @@
   let selectedCount = 10;
   let activePeriod = "daily";
 
-  let activeQuiz = null; // { attemptId, expiresAt, questions, answers, currentIdx, tabSwitches, submitting }
+  let activeQuiz = null; // { mode: 'solo'|'battle', attemptId, battleId, expiresAt, questions, answers, currentIdx, tabSwitches, submitting }
   let timerInterval = null;
+  let battlePollTimer = null;
+  let activeWaitingBattleId = null;
+  let battleSubject = "physics";
   let lastTabEventAt = 0;
 
   function showBanner(msg, kind = "warn") {
@@ -123,7 +148,9 @@
     hubTabs.hidden = false;
 
     tabSetup.hidden = tabName !== "setup";
+    tabBattle.hidden = tabName !== "battle";
     tabLeaderboard.hidden = tabName !== "leaderboard";
+    tabCertificates.hidden = tabName !== "certificates";
     tabProfile.hidden = tabName !== "profile";
 
     hubTabs.querySelectorAll(".qz-tab").forEach((btn) => {
@@ -132,6 +159,7 @@
 
     if (tabName === "leaderboard") loadLeaderboard(activePeriod);
     if (tabName === "profile") loadProfile();
+    if (tabName === "certificates") loadCertificatesTab();
   }
 
   function rebuildChapterOptions() {
@@ -473,10 +501,15 @@
     if (now - lastTabEventAt < 1200) return;
     lastTabEventAt = now;
 
+    const endpoint = activeQuiz.mode === "battle" ? "/battle/tab-event" : "/tab-event";
+    const bodyPayload = activeQuiz.mode === "battle"
+      ? { battleId: activeQuiz.battleId, event: reason }
+      : { attemptId: activeQuiz.attemptId, event: reason };
+
     try {
-      const res = await apiFetch("/tab-event", {
+      const res = await apiFetch(endpoint, {
         method: "POST",
-        body: JSON.stringify({ attemptId: activeQuiz.attemptId, event: reason })
+        body: JSON.stringify(bodyPayload)
       }, true);
       if (!activeQuiz) return;
       activeQuiz.tabSwitches = Number(res.tabSwitches || 0);
@@ -505,6 +538,18 @@
     } catch {}
 
     try {
+      if (activeQuiz.mode === "battle") {
+        const bId = activeQuiz.battleId;
+        await apiFetch("/battle/submit", {
+          method: "POST",
+          body: JSON.stringify({ battleId: bId, answers: activeQuiz.answers })
+        }, true);
+        activeQuiz = null;
+        showBanner("Answers submitted! Waiting for opponent / final score…", "info");
+        pollBattleCompletion(bId);
+        return;
+      }
+
       const res = await apiFetch("/submit", {
         method: "POST",
         body: JSON.stringify({
@@ -825,6 +870,306 @@
     } catch {}
     loadMeta();
   }
+
+  // ======================== 1v1 BATTLE ARENA ========================
+  function stopBattlePolling() {
+    if (battlePollTimer) {
+      clearInterval(battlePollTimer);
+      battlePollTimer = null;
+    }
+  }
+
+  function launchBattleQuiz(battleData) {
+    stopBattlePolling();
+    battleLobby.hidden = false;
+    battleWaiting.hidden = true;
+    activeWaitingBattleId = null;
+
+    activeQuiz = {
+      mode: "battle",
+      battleId: battleData.battleId,
+      expiresAt: battleData.expiresAt,
+      questions: battleData.questions || [],
+      answers: {},
+      currentIdx: 0,
+      tabSwitches: 0,
+      submitting: false
+    };
+
+    heroStrip.hidden = true;
+    hubTabs.hidden = true;
+    tabSetup.hidden = true;
+    tabBattle.hidden = true;
+    tabLeaderboard.hidden = true;
+    tabCertificates.hidden = true;
+    tabProfile.hidden = true;
+    quizReview.hidden = true;
+    quizArena.hidden = false;
+    submitQuizBtn.disabled = false;
+    submitQuizBtn.textContent = "Finish & Submit";
+
+    showBanner(`1v1 Battle Live! Opponent: ${battleData.role === "p1" ? battleData.p2Name : battleData.p1Name}`, "info");
+    try {
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    } catch {}
+    updateWarnPill();
+    renderActiveQuestion();
+    startCountdownLoop();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function pollBattleUntilActive(battleId) {
+    stopBattlePolling();
+    battlePollTimer = setInterval(async () => {
+      try {
+        const b = await apiFetch("/battle?id=" + encodeURIComponent(battleId), { method: "GET" }, true);
+        if (b.status === "active" && b.questions) {
+          launchBattleQuiz(b);
+        } else if (b.status === "cancelled") {
+          stopBattlePolling();
+          battleLobby.hidden = false;
+          battleWaiting.hidden = true;
+          showBanner("Battle room was cancelled.", "warn");
+        }
+      } catch {}
+    }, 2500);
+  }
+
+  function pollBattleCompletion(battleId) {
+    stopBattlePolling();
+    const check = async () => {
+      try {
+        const b = await apiFetch("/battle?id=" + encodeURIComponent(battleId), { method: "GET" }, true);
+        if (b.status === "completed") {
+          stopBattlePolling();
+          const outcome = b.isDraw ? "Match Draw! (+15 XP)" : b.didWin ? "You Won the 1v1 Battle! (+30 XP)" : "Opponent Won (+5 XP)";
+          showBanner(`${outcome} · Score: ${b.p1Name} (${b.p1Score}) vs ${b.p2Name} (${b.p2Score})`, b.didWin ? "info" : "warn");
+          const myScore = b.role === "p1" ? b.p1Score : b.p2Score;
+          showReviewScreen({
+            attemptId: "Battle " + b.roomCode,
+            score: myScore,
+            maxScore: (b.results || []).length,
+            correctCount: myScore,
+            totalCount: (b.results || []).length,
+            xpEarned: (b.isDraw ? 15 : b.didWin ? 30 : 5) + myScore * 10,
+            tabSwitches: 0,
+            cheatFlagged: false,
+            results: b.results || []
+          });
+        }
+      } catch {}
+    };
+    check();
+    battlePollTimer = setInterval(check, 2500);
+  }
+
+  async function startBattleMatch(modeType) {
+    if (!window.Clerk?.user) {
+      window.location.href = "account.html?mode=signin&next=" + encodeURIComponent("/quiz.html");
+      return;
+    }
+    showBanner("", "info");
+    try {
+      const u = window.Clerk.user;
+      const displayName = u.fullName || u.firstName || (u.primaryEmailAddress?.emailAddress || "").split("@")[0];
+      const res = await apiFetch("/battle/matchmake", {
+        method: "POST",
+        body: JSON.stringify({ subject: battleSubject, mode: modeType, displayName })
+      }, true);
+
+      if (res.status === "active") {
+        const b = await apiFetch("/battle?id=" + encodeURIComponent(res.battleId), { method: "GET" }, true);
+        launchBattleQuiz(b);
+      } else {
+        activeWaitingBattleId = res.battleId;
+        battleRoomCodeText.textContent = res.roomCode;
+        battleLobby.hidden = true;
+        battleWaiting.hidden = false;
+        pollBattleUntilActive(res.battleId);
+      }
+    } catch (err) {
+      showBanner("Battle error: " + err.message, "err");
+    }
+  }
+
+  battleSubjectChips.querySelectorAll(".qz-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      battleSubjectChips.querySelectorAll(".qz-chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      battleSubject = btn.dataset.bsubj;
+    });
+  });
+
+  battleMatchBtn.addEventListener("click", () => startBattleMatch("public"));
+  battleCreateRoomBtn.addEventListener("click", () => startBattleMatch("invite"));
+
+  battleJoinBtn.addEventListener("click", async () => {
+    if (!window.Clerk?.user) {
+      window.location.href = "account.html?mode=signin&next=" + encodeURIComponent("/quiz.html");
+      return;
+    }
+    const code = battleJoinCode.value.trim().toUpperCase();
+    if (!code) return;
+    try {
+      const u = window.Clerk.user;
+      const displayName = u.fullName || u.firstName || (u.primaryEmailAddress?.emailAddress || "").split("@")[0];
+      const res = await apiFetch("/battle/join", {
+        method: "POST",
+        body: JSON.stringify({ roomCode: code, displayName })
+      }, true);
+      const b = await apiFetch("/battle?id=" + encodeURIComponent(res.battleId), { method: "GET" }, true);
+      launchBattleQuiz(b);
+    } catch (err) {
+      showBanner(err.message, "err");
+    }
+  });
+
+  battleCopyCodeBtn.addEventListener("click", () => {
+    navigator.clipboard?.writeText(battleRoomCodeText.textContent || "");
+    battleCopyCodeBtn.textContent = "Copied ✓";
+    setTimeout(() => { battleCopyCodeBtn.textContent = "Copy Room Code"; }, 1500);
+  });
+
+  battleCancelBtn.addEventListener("click", async () => {
+    stopBattlePolling();
+    if (activeWaitingBattleId) {
+      await apiFetch("/battle/cancel", { method: "POST", body: JSON.stringify({ battleId: activeWaitingBattleId }) }, true).catch(() => {});
+    }
+    activeWaitingBattleId = null;
+    battleLobby.hidden = false;
+    battleWaiting.hidden = true;
+  });
+
+  // ======================== CERTIFICATES ========================
+  function downloadCertificatePng(cert) {
+    const ctx = certCanvas.getContext("2d");
+    const W = certCanvas.width, H = certCanvas.height;
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#047857";
+    ctx.lineWidth = 18;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(62, 62, W - 124, H - 124);
+
+    ctx.fillStyle = "#047857";
+    ctx.font = "bold 30px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("SHORVEER NOTES · CLASS 12 SCIENCE", W / 2, 165);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 66px Inter, sans-serif";
+    ctx.fillText("CERTIFICATE OF MERIT", W / 2, 260);
+
+    ctx.fillStyle = "#475569";
+    ctx.font = "500 28px Inter, sans-serif";
+    ctx.fillText("This verified award is proudly presented to", W / 2, 355);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 62px Inter, sans-serif";
+    ctx.fillText(String(cert.display_name || "Student"), W / 2, 460);
+
+    ctx.fillStyle = "#047857";
+    ctx.font = "700 32px Inter, sans-serif";
+    ctx.fillText(`Rank #${cert.rank} · Monthly Leaderboard (${cert.month_key})`, W / 2, 545);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "500 26px Inter, sans-serif";
+    ctx.fillText(`Earned ${cert.xp} XP with ${cert.accuracy}% accuracy in CBSE Class 12 Quizzes`, W / 2, 625);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "700 24px Inter, sans-serif";
+    ctx.fillText("Jatin Sandilya", 160, 920);
+    ctx.fillStyle = "#64748b";
+    ctx.font = "500 20px Inter, sans-serif";
+    ctx.fillText("Founder · Shorveer Notes", 160, 955);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "700 22px monospace";
+    ctx.fillText("ID: " + cert.cert_id, W - 160, 920);
+    ctx.fillStyle = "#64748b";
+    ctx.font = "500 18px Inter, sans-serif";
+    ctx.fillText("Verify at shorveernotes.website/quiz.html", W - 160, 955);
+
+    const a = document.createElement("a");
+    a.download = `ShorveerNotes-Certificate-${cert.month_key}.png`;
+    a.href = certCanvas.toDataURL("image/png");
+    a.click();
+  }
+
+  async function loadCertificatesTab() {
+    myCertsList.textContent = "";
+    if (!window.Clerk?.user) {
+      const p = document.createElement("p");
+      p.style.cssText = "font-size:13.5px;color:var(--muted);";
+      p.textContent = "Sign in with Google to view or claim your Monthly Top-3 Certificates.";
+      myCertsList.appendChild(p);
+      return;
+    }
+    try {
+      const data = await apiFetch("/profile", { method: "GET" }, true);
+      const certs = data.certificates || [];
+      if (certs.length === 0) {
+        const p = document.createElement("p");
+        p.style.cssText = "font-size:13.5px;color:var(--muted);";
+        p.textContent = "No certificates claimed yet. Finish in the Top 3 of a Monthly Leaderboard to earn yours!";
+        myCertsList.appendChild(p);
+        return;
+      }
+      for (const c of certs) {
+        const row = document.createElement("div");
+        row.className = "qz-rule-item";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "center";
+        row.style.marginBottom = "8px";
+        const info = document.createElement("div");
+        const t = document.createElement("strong");
+        t.style.color = "var(--ink)";
+        t.textContent = `${c.month_key} · Rank #${c.rank} (${c.xp} XP)`;
+        const sub = document.createElement("div");
+        sub.style.fontSize = "12px";
+        sub.textContent = `ID: ${c.cert_id}`;
+        info.append(t, sub);
+
+        const dl = document.createElement("button");
+        dl.type = "button";
+        dl.className = "qz-pill-btn primary";
+        dl.textContent = "Download PNG";
+        dl.addEventListener("click", () => downloadCertificatePng(c));
+        row.append(info, dl);
+        myCertsList.appendChild(row);
+      }
+    } catch {}
+  }
+
+  claimCertBtn.addEventListener("click", async () => {
+    const m = claimMonthInput.value;
+    if (!m) return;
+    try {
+      const res = await apiFetch("/certificate/claim", { method: "POST", body: JSON.stringify({ monthKey: m }) }, true);
+      showBanner(`Certificate ${res.certificate.cert_id} claimed!`, "info");
+      loadCertificatesTab();
+    } catch (err) {
+      showBanner(err.message, "err");
+    }
+  });
+
+  verifyCertBtn.addEventListener("click", async () => {
+    const id = verifyCertInput.value.trim().toUpperCase();
+    if (!id) return;
+    try {
+      const res = await apiFetch("/certificate/verify?certId=" + encodeURIComponent(id), { method: "GET" }, false);
+      const c = res.certificate;
+      verifyCertResult.style.color = "var(--emerald-dark)";
+      verifyCertResult.textContent = `✓ Verified Genuine: ${c.display_name} · Rank #${c.rank} (${c.month_key}) · ${c.xp} XP · ${c.accuracy}% accuracy`;
+    } catch {
+      verifyCertResult.style.color = "var(--crimson)";
+      verifyCertResult.textContent = "✕ Certificate ID not found.";
+    }
+  });
 
   bootClerk();
 })();

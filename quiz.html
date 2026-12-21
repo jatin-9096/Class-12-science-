@@ -312,7 +312,9 @@
     <!-- Hub Navigation Tabs -->
     <div class="qz-tabs" id="hubTabs" role="tablist">
       <button type="button" class="qz-tab active" data-tab="setup" role="tab">Start Quiz</button>
+      <button type="button" class="qz-tab" data-tab="battle" role="tab">1v1 Live Battle</button>
       <button type="button" class="qz-tab" data-tab="leaderboard" role="tab">Leaderboards</button>
+      <button type="button" class="qz-tab" data-tab="certificates" role="tab">Certificates</button>
       <button type="button" class="qz-tab" data-tab="profile" role="tab">My Profile &amp; History</button>
     </div>
 
@@ -366,6 +368,84 @@
           <div class="qz-rule-item"><span class="qz-rule-dot">05</span><span><strong>1v1 Battles Coming Next:</strong> Solo quizzes build your XP, Streak &amp; Leaderboard rank; Win/Loss/Draw records only count real 1v1 opponents on different IPs.</span></div>
         </div>
       </aside>
+    </section>
+
+    <!-- TAB 2: 1V1 LIVE BATTLE -->
+    <section id="tabBattle" hidden>
+      <div id="battleLobby" class="qz-grid-2">
+        <div class="qz-card">
+          <h2 class="qz-card-title">1v1 Real-Person Battle</h2>
+          <p class="qz-card-sub">5 fast CBSE questions · Same-IP / same-Wi-Fi accounts are blocked from matching to keep Wins/Losses/Draws 100% fair.</p>
+
+          <label class="qz-field-label">Battle Subject</label>
+          <div class="qz-chip-row" id="battleSubjectChips">
+            <button type="button" class="qz-chip active" data-bsubj="physics">Physics</button>
+            <button type="button" class="qz-chip" data-bsubj="chemistry">Chemistry</button>
+            <button type="button" class="qz-chip" data-bsubj="mathematics">Mathematics</button>
+            <button type="button" class="qz-chip" data-bsubj="english">English</button>
+            <button type="button" class="qz-chip" data-bsubj="all">All 4 Mixed</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+            <button type="button" class="qz-cta" id="battleMatchBtn">Find Random Opponent</button>
+            <button type="button" class="qz-btn dark" id="battleCreateRoomBtn" style="border-radius:14px;">Create Friend Room</button>
+          </div>
+
+          <div style="border-top:1px solid var(--line);padding-top:16px;">
+            <label class="qz-field-label" for="battleJoinCode">Join by 6-Character Room Code</label>
+            <div style="display:flex;gap:10px;">
+              <input id="battleJoinCode" type="text" maxlength="6" placeholder="e.g. SN74K2" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--page);font-family:var(--mono);font-weight:700;text-transform:uppercase;">
+              <button type="button" class="qz-btn emerald" id="battleJoinBtn">Join Room →</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="qz-card">
+          <h2 class="qz-card-title">Battle Fair-Play Rules</h2>
+          <p class="qz-card-sub">Only real 1v1 matches count toward your W / L / D record.</p>
+          <div class="qz-rules">
+            <div class="qz-rule-item"><span class="qz-rule-dot">01</span><span><strong>Different-IP Enforcement:</strong> Opponents on the same Wi-Fi/IP cannot battle each other.</span></div>
+            <div class="qz-rule-item"><span class="qz-rule-dot">02</span><span><strong>Rewards:</strong> Win = <strong>+30 XP</strong> · Draw = <strong>+15 XP</strong> · Finish = <strong>+5 XP</strong> (+10 XP per correct answer).</span></div>
+            <div class="qz-rule-item"><span class="qz-rule-dot">03</span><span><strong>Anti-Cheat:</strong> 3 focus/tab-switch warnings forfeit your battle score to 0.</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="battleWaiting" class="qz-card" hidden style="text-align:center;max-width:540px;margin:0 auto;">
+        <span class="qz-eyebrow">Waiting for Opponent…</span>
+        <h2 class="qz-card-title" style="font-size:24px;margin-top:6px;">Room Code: <span id="battleRoomCodeText" style="font-family:var(--mono);color:var(--emerald);">------</span></h2>
+        <p class="qz-card-sub" id="battleWaitStatus">Share this code with a friend on a different network, or wait for a random student to join.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="qz-btn emerald" id="battleCopyCodeBtn">Copy Room Code</button>
+          <button type="button" class="qz-btn" id="battleCancelBtn">Cancel Battle</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CERTIFICATES -->
+    <section id="tabCertificates" hidden>
+      <div class="qz-grid-2">
+        <div class="qz-card">
+          <h2 class="qz-card-title">Monthly Top-3 Certificates</h2>
+          <p class="qz-card-sub">Top 3 students on the Monthly Leaderboard earn a D1-verified Shorveer Notes Certificate (PNG download).</p>
+          <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+            <input id="claimMonthInput" type="month" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--page);font-weight:600;">
+            <button type="button" class="qz-btn emerald" id="claimCertBtn">Claim Past Month Certificate</button>
+          </div>
+          <div id="myCertsList"></div>
+        </div>
+
+        <div class="qz-card">
+          <h2 class="qz-card-title">Verify Any Certificate ID</h2>
+          <p class="qz-card-sub">Check if a Shorveer Notes certificate ID is genuine directly against our database.</p>
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <input id="verifyCertInput" type="text" placeholder="SN-202612-XXXXXX" style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--page);font-family:var(--mono);text-transform:uppercase;">
+            <button type="button" class="qz-btn dark" id="verifyCertBtn">Verify</button>
+          </div>
+          <div id="verifyCertResult" style="font-size:13.5px;color:var(--muted);"></div>
+        </div>
+      </div>
+      <canvas id="certCanvas" width="1600" height="1130" hidden></canvas>
     </section>
 
     <!-- TAB 2: LEADERBOARD -->
