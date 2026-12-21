@@ -123,5 +123,28 @@
 
     var yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Subject filter pills on PYQ and Study Material hub pages
+    var filterBars = document.querySelectorAll(".ed-filter-bar");
+    filterBars.forEach(function (bar) {
+      var pills = bar.querySelectorAll(".ed-pill[data-filter]");
+      var grid = bar.nextElementSibling;
+      if (!grid || !pills.length) return;
+      var cards = grid.querySelectorAll("[data-subj]");
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          var target = pill.getAttribute("data-filter") || "all";
+          pills.forEach(function (p) {
+            var active = p === pill;
+            p.classList.toggle("active", active);
+            p.setAttribute("aria-pressed", String(active));
+          });
+          cards.forEach(function (card) {
+            var match = target === "all" || card.getAttribute("data-subj") === target;
+            card.hidden = !match;
+          });
+        });
+      });
+    });
   });
 })();
