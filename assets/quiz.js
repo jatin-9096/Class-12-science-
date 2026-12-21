@@ -259,8 +259,27 @@
         tdRank.textContent = e.rank <= 3 ? ["🥇 #1", "🥈 #2", "🥉 #3"][e.rank - 1] : "#" + e.rank;
 
         const tdName = document.createElement("td");
-        tdName.style.fontWeight = "700";
-        tdName.textContent = e.displayName;
+        tdName.style.cssText = "display:flex;align-items:center;gap:10px;";
+        const avSpan = document.createElement("span");
+        avSpan.className = "sn-lb-av" + (e.isGoldElite ? " gold" : "");
+        if (typeof e.customAvatar === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(e.customAvatar)) {
+          const img = document.createElement("img");
+          img.src = e.customAvatar;
+          img.alt = "";
+          avSpan.appendChild(img);
+        } else {
+          avSpan.textContent = e.avatarIcon || "🎓";
+        }
+        const nameWrap = document.createElement("div");
+        const nm = document.createElement("div");
+        nm.style.fontWeight = "700";
+        if (e.isGoldElite) nm.className = "sn-gold-name";
+        nm.textContent = e.displayName;
+        const lv = document.createElement("div");
+        lv.style.cssText = "font-size:11px;color:var(--muted);";
+        lv.textContent = `Lvl ${e.level || 1} · ${e.levelTitle || "Scholar"}`;
+        nameWrap.append(nm, lv);
+        tdName.append(avSpan, nameWrap);
 
         const tdQ = document.createElement("td");
         tdQ.textContent = String(e.quizzes);
@@ -558,7 +577,13 @@
         })
       }, true);
       activeQuiz = null;
-      showBanner(autoTriggered && res.cheatFlagged ? "Quiz auto-submitted due to focus/time limit violation (0 XP)." : "", res.cheatFlagged ? "err" : "info");
+      if (autoTriggered && res.cheatFlagged) {
+        showBanner("Quiz auto-submitted due to focus/time limit violation (0 XP).", "err");
+      } else if (res.leveledUp && res.levelInfo) {
+        showBanner(`Level Up! You reached Level ${res.levelInfo.level} (${res.levelInfo.title}) — check your Student Dashboard to equip newly unlocked avatars!`, "info");
+      } else {
+        showBanner("", "info");
+      }
       showReviewScreen(res);
       loadMeta();
     } catch (err) {

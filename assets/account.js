@@ -4,40 +4,66 @@
   const ALERTS_API = "https://shorveernotes.website/api/alerts";
   const QUIZ_API = "https://shorveernotes.website/api/quiz";
 
-  const alertBox = document.getElementById("alertBox");
-  const authSplit = document.getElementById("authSplit");
-  const panelLoading = document.getElementById("panelLoading");
-  const panelAuth = document.getElementById("panelAuth");
-  const panelDashboard = document.getElementById("panelDashboard");
-  const clerkAuthMount = document.getElementById("clerkAuthMount");
+  const authShell = document.getElementById("authShell");
+  const authAlert = document.getElementById("authAlert");
+  const googleSignInBtn = document.getElementById("googleSignInBtn");
+  const googleSignUpBtn = document.getElementById("googleSignUpBtn");
+  const appDashboard = document.getElementById("appDashboard");
 
-  const navAuthArea = document.getElementById("navAuthArea");
-  const navSignInBtn = document.getElementById("navSignInBtn");
-  const navSignUpBtn = document.getElementById("navSignUpBtn");
-  const switchPrompt = document.getElementById("switchPrompt");
-  const switchModeBtn = document.getElementById("switchModeBtn");
+  const sidebar = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const miniAvatar = document.getElementById("miniAvatar");
+  const miniName = document.getElementById("miniName");
+  const heroAvatar = document.getElementById("heroAvatar");
+  const tierEyebrow = document.getElementById("tierEyebrow");
+  const levelProgressSub = document.getElementById("levelProgressSub");
+  const welcomeTag = document.getElementById("welcomeTag");
+  const studentName = document.getElementById("studentName");
+  const welcomeEmailLine = document.getElementById("welcomeEmailLine");
+  const rankStatusText = document.getElementById("rankStatusText");
 
-  const profileAvatar = document.getElementById("profileAvatar");
-  const profileName = document.getElementById("profileName");
-  const profileEmail = document.getElementById("profileEmail");
-  const dashQuizzes = document.getElementById("dashQuizzes");
-  const dashAcc = document.getElementById("dashAcc");
-  const dashXp = document.getElementById("dashXp");
-  const dashStreak = document.getElementById("dashStreak");
-  const dashBattles = document.getElementById("dashBattles");
+  const stQuizzes = document.getElementById("stQuizzes");
+  const stBattles = document.getElementById("stBattles");
+  const stAcc = document.getElementById("stAcc");
+  const stXp = document.getElementById("stXp");
+  const stNextLvl = document.getElementById("stNextLvl");
+  const stStreak = document.getElementById("stStreak");
 
+  const bookmarkList = document.getElementById("bookmarkList");
+  const syncVaultBtn = document.getElementById("syncVaultBtn");
+  const recentActivityList = document.getElementById("recentActivityList");
+
+  const lvlBarTitle = document.getElementById("lvlBarTitle");
+  const lvlBarXp = document.getElementById("lvlBarXp");
+  const lvlBarFill = document.getElementById("lvlBarFill");
+  const avatarGrid = document.getElementById("avatarGrid");
+  const avatarUploadInput = document.getElementById("avatarUploadInput");
+
+  const subjectProgressList = document.getElementById("subjectProgressList");
+  const savedAiList = document.getElementById("savedAiList");
   const subPillBadge = document.getElementById("subPillBadge");
   const subStatusMsg = document.getElementById("subStatusMsg");
   const toggleAlertsBtn = document.getElementById("toggleAlertsBtn");
-  const syncVaultBtn = document.getElementById("syncVaultBtn");
-  const vaultBookmarksList = document.getElementById("vaultBookmarksList");
-  const vaultAiList = document.getElementById("vaultAiList");
-  const openProfileBtn = document.getElementById("openProfileBtn");
+  const openSecurityBtn = document.getElementById("openSecurityBtn");
+  const sideSecurityBtn = document.getElementById("sideSecurityBtn");
   const clerkProfileBox = document.getElementById("clerkProfileBox");
   const signOutBtn = document.getElementById("signOutBtn");
+  const toastEl = document.getElementById("toast");
 
-  let mode = new URLSearchParams(location.search).get("mode") === "signin" ? "sign_in" : "sign_up";
   let currentSubscribed = false;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function showAuthAlert(msg) {
+    authAlert.textContent = msg;
+    authAlert.hidden = false;
+  }
 
   const safeLocalUrl = (u) => {
     try {
@@ -57,69 +83,8 @@
     }
   }
 
-  function showPanel(which) {
-    const isDash = which === "dashboard";
-    authSplit.hidden = isDash;
-    panelDashboard.hidden = !isDash;
-    panelLoading.hidden = which !== "loading";
-    panelAuth.hidden = which !== "auth";
-    alertBox.hidden = true;
-  }
-
-  function showAlert(msg) {
-    alertBox.textContent = msg;
-    alertBox.className = "alert-box";
-    alertBox.hidden = false;
-  }
-
-  function mountClerkAuth() {
-    if (!clerkAuthMount) return;
-    clerkAuthMount.replaceChildren();
-
-    const box = document.createElement("div");
-    box.style.cssText = "padding:8px 0;";
-
-    const h = document.createElement("h1");
-    h.textContent = mode === "sign_in" ? "Sign in to Shorveer Notes" : "Create your student account";
-
-    const p = document.createElement("p");
-    p.className = "subhead";
-    p.textContent = "Continue securely with Google or Email + 6-digit OTP verification.";
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "sn-cta";
-    btn.style.marginTop = "22px";
-    btn.textContent = mode === "sign_in" ? "Continue to Sign In →" : "Create Verified Account →";
-    btn.addEventListener("click", () => {
-      const target = window.location.origin + "/account.html";
-      if (mode === "sign_in") {
-        window.Clerk.redirectToSignIn({ signInFallbackRedirectUrl: target, fallbackRedirectUrl: target });
-      } else {
-        window.Clerk.redirectToSignUp({ signUpFallbackRedirectUrl: target, fallbackRedirectUrl: target });
-      }
-    });
-
-    box.append(h, p, btn);
-    clerkAuthMount.appendChild(box);
-
-    if (mode === "sign_in") {
-      switchPrompt.textContent = "New to Shorveer Notes?";
-      switchModeBtn.textContent = "Create account";
-    } else {
-      switchPrompt.textContent = "Already have an account?";
-      switchModeBtn.textContent = "Sign in";
-    }
-  }
-
-  switchModeBtn.addEventListener("click", () => {
-    mode = mode === "sign_up" ? "sign_in" : "sign_up";
-    mountClerkAuth();
-  });
-  navSignInBtn.addEventListener("click", () => { mode = "sign_in"; showPanel("auth"); mountClerkAuth(); });
-  navSignUpBtn.addEventListener("click", () => { mode = "sign_up"; showPanel("auth"); mountClerkAuth(); });
-
   async function apiCall(baseUrl, path, opts) {
+    if (!window.Clerk?.session) throw new Error("Not signed in");
     const token = await window.Clerk.session.getToken();
     const res = await fetch(baseUrl + path, {
       ...opts,
@@ -134,78 +99,95 @@
     return data;
   }
 
-  function renderSub(subscribed) {
-    currentSubscribed = Boolean(subscribed);
-    toggleAlertsBtn.textContent = currentSubscribed ? "Unsubscribe from Alerts" : "Enable Study Alerts";
-    subPillBadge.textContent = currentSubscribed ? "Active ✓" : "Off";
-    subPillBadge.style.background = currentSubscribed ? "#ecfdf5" : "#f1f5f9";
-    subPillBadge.style.color = currentSubscribed ? "#047857" : "#475569";
-    subStatusMsg.textContent = currentSubscribed
-      ? "Active — important Class 12 exam updates go straight to your verified email."
-      : "Inactive — click below to receive Class 12 CBSE updates & notes alerts.";
-  }
-
   const getLocal = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
   const setLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-  function renderVault(bookmarks, aiSaves) {
-    vaultBookmarksList.replaceChildren();
-    if (bookmarks.length) {
-      bookmarks.slice(0, 12).forEach((b) => {
-        const href = safeLocalUrl(b.url);
-        if (!href) return;
-        const row = document.createElement("div");
-        row.className = "vault-row";
-        const a = document.createElement("a");
-        a.href = href;
-        a.textContent = String(b.title || href);
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "vault-del";
-        del.textContent = "✕";
-        del.addEventListener("click", async () => {
-          const cur = getLocal("sn_bookmarks_v1").filter((item) => item.url !== b.url);
-          setLocal("sn_bookmarks_v1", cur);
-          await apiCall(ALERTS_API, "/vault", { method: "POST", body: JSON.stringify({ bookmarks: cur }) }).catch(() => {});
-          renderVault(cur, getLocal("sn_saved_ai_v1"));
-        });
-        row.append(a, del);
-        vaultBookmarksList.appendChild(row);
-      });
-    } else {
-      const empty = document.createElement("div");
-      empty.style.cssText = "font-size:13px;color:#94a3b8;padding:8px 0;";
-      empty.textContent = 'No bookmarks saved yet. Use "+ Bookmark Page" from any chapter.';
-      vaultBookmarksList.appendChild(empty);
-    }
+  function renderAvatarElement(el, customAvatar, iconOrInitial, level, isGoldElite) {
+    el.replaceChildren();
+    el.classList.remove("lvl-2", "lvl-3", "lvl-4", "gold");
+    if (isGoldElite) el.classList.add("gold");
+    else if (level >= 4) el.classList.add("lvl-4");
+    else if (level === 3) el.classList.add("lvl-3");
+    else if (level === 2) el.classList.add("lvl-2");
 
-    vaultAiList.replaceChildren();
-    if (aiSaves.length) {
-      aiSaves.slice(0, 8).forEach((a) => {
-        const row = document.createElement("div");
-        row.className = "vault-row";
-        const sp = document.createElement("span");
-        sp.style.cssText = "color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-        sp.textContent = String(a.text || "").slice(0, 80) + (String(a.text || "").length > 80 ? "…" : "");
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "vault-del";
-        del.textContent = "✕";
-        del.addEventListener("click", async () => {
-          const cur = getLocal("sn_saved_ai_v1").filter((item) => item.savedAt !== a.savedAt);
-          setLocal("sn_saved_ai_v1", cur);
-          await apiCall(ALERTS_API, "/vault", { method: "POST", body: JSON.stringify({ aiSaves: cur }) }).catch(() => {});
-          renderVault(getLocal("sn_bookmarks_v1"), cur);
-        });
-        row.append(sp, del);
-        vaultAiList.appendChild(row);
-      });
+    if (typeof customAvatar === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(customAvatar)) {
+      const img = document.createElement("img");
+      img.src = customAvatar;
+      img.alt = "Student avatar";
+      el.appendChild(img);
     } else {
-      const empty = document.createElement("div");
-      empty.style.cssText = "font-size:13px;color:#94a3b8;padding:8px 0;";
-      empty.textContent = "No saved AI responses yet.";
-      vaultAiList.appendChild(empty);
+      el.textContent = iconOrInitial || "🎓";
     }
+  }
+
+  function renderBookmarks(bookmarks) {
+    bookmarkList.replaceChildren();
+    const valid = (bookmarks || []).filter((b) => safeLocalUrl(b.url));
+    if (!valid.length) {
+      const p = document.createElement("p");
+      p.style.cssText = "font-size:12.5px;color:var(--muted);padding:6px 0;";
+      p.textContent = 'No saved bookmarks yet. Click "+ Bookmark Page" in the floating Student Panel on any chapter.';
+      bookmarkList.appendChild(p);
+      return;
+    }
+    valid.slice(0, 12).forEach((b) => {
+      const href = safeLocalUrl(b.url);
+      const row = document.createElement("div");
+      row.className = "saved-item";
+
+      const ico = document.createElement("div");
+      ico.className = "file-icon";
+      ico.textContent = "☆";
+
+      const info = document.createElement("div");
+      info.className = "file-info";
+      const a = document.createElement("a");
+      a.href = href;
+      const strong = document.createElement("strong");
+      strong.textContent = String(b.title || href);
+      a.appendChild(strong);
+      const sm = document.createElement("small");
+      sm.textContent = href;
+      info.append(a, sm);
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "remove-btn";
+      del.setAttribute("aria-label", "Remove bookmark");
+      del.textContent = "×";
+      del.addEventListener("click", async () => {
+        const cur = getLocal("sn_bookmarks_v1").filter((item) => item.url !== b.url);
+        setLocal("sn_bookmarks_v1", cur);
+        await apiCall(ALERTS_API, "/vault", { method: "POST", body: JSON.stringify({ bookmarks: cur }) }).catch(() => {});
+        renderBookmarks(cur);
+        showToast("Bookmark removed.");
+      });
+
+      row.append(ico, info, del);
+      bookmarkList.appendChild(row);
+    });
+  }
+
+  function renderSavedAi(aiSaves) {
+    savedAiList.replaceChildren();
+    if (!aiSaves || !aiSaves.length) {
+      const p = document.createElement("p");
+      p.style.cssText = "font-size:12.5px;color:var(--muted);";
+      p.textContent = "No saved AI explanations yet.";
+      savedAiList.appendChild(p);
+      return;
+    }
+    aiSaves.slice(0, 5).forEach((a) => {
+      const card = document.createElement("div");
+      card.className = "ai-card";
+      const lbl = document.createElement("div");
+      lbl.className = "ai-label";
+      lbl.textContent = "SAVED AI EXPLANATION";
+      const p = document.createElement("p");
+      p.textContent = String(a.text || "").slice(0, 180) + (String(a.text || "").length > 180 ? "…" : "");
+      card.append(lbl, p);
+      savedAiList.appendChild(card);
+    });
   }
 
   async function syncVault(st) {
@@ -221,7 +203,8 @@
 
     setLocal("sn_bookmarks_v1", mergedBm.slice(0, 60));
     setLocal("sn_saved_ai_v1", mergedAi.slice(0, 40));
-    renderVault(mergedBm, mergedAi);
+    renderBookmarks(mergedBm);
+    renderSavedAi(mergedAi);
 
     if (mergedBm.length !== remoteBm.length || mergedAi.length !== remoteAi.length) {
       await apiCall(ALERTS_API, "/vault", {
@@ -231,7 +214,134 @@
     }
   }
 
-  async function enterDashboard() {
+  function renderSub(subscribed) {
+    currentSubscribed = Boolean(subscribed);
+    toggleAlertsBtn.textContent = currentSubscribed ? "Unsubscribe from Alerts" : "Enable Study Alerts";
+    subPillBadge.textContent = currentSubscribed ? "Active ✓" : "Off";
+    subPillBadge.style.color = currentSubscribed ? "#047857" : "#89877f";
+    subStatusMsg.textContent = currentSubscribed
+      ? "Active — important Class 12 CBSE updates go to your verified email."
+      : "Inactive — click below to receive important exam & notes alerts.";
+  }
+
+  function renderQuizAndAvatars(qData) {
+    const st = qData.stats || {};
+    const lvl = qData.levelInfo || { level: 1, title: "Scholar", xp: 0, nextLevelXp: 150, progressPct: 0 };
+    const isGold = Boolean(qData.isGoldElite);
+    const avatars = qData.avatars || [];
+    const selectedAv = avatars.find((a) => a.id === st.avatar_id) || avatars[0] || { icon: "🎓" };
+
+    // Apply Gold Name & Ring if Top 3 Monthly or Level 5-7
+    studentName.classList.toggle("sn-gold-name", isGold);
+    miniName.classList.toggle("sn-gold-name", isGold);
+    renderAvatarElement(heroAvatar, st.custom_avatar_data, selectedAv.icon, lvl.level, isGold);
+    renderAvatarElement(miniAvatar, st.custom_avatar_data, selectedAv.icon, lvl.level, isGold);
+
+    const rankTxt = qData.monthlyRank ? ` · Monthly Rank #${qData.monthlyRank}` : "";
+    tierEyebrow.textContent = `LEVEL ${lvl.level} · ${lvl.title.toUpperCase()}${isGold ? " · ★ GOLD ELITE" : ""}`;
+    welcomeTag.textContent = `SHORVEER NOTES · LEVEL ${lvl.level} ${lvl.title.toUpperCase()}${rankTxt}`;
+    rankStatusText.textContent = isGold ? "Gold Elite Status Active" : `Level ${lvl.level} (${lvl.title})`;
+
+    const ans = Number(st.questions_answered || 0);
+    const cor = Number(st.questions_correct || 0);
+    stQuizzes.textContent = String(st.quizzes_completed || 0);
+    stBattles.textContent = `${st.battles_won || 0}W · ${st.battles_lost || 0}L · ${st.battles_drawn || 0}D`;
+    stAcc.textContent = (ans > 0 ? Math.round((cor / ans) * 100) : 0) + "%";
+    stXp.textContent = String(lvl.xp);
+    stNextLvl.textContent = lvl.nextLevelXp ? `Next level at ${lvl.nextLevelXp} XP` : "Max Sovereign Level!";
+    stStreak.textContent = `${st.current_streak || 0}d`;
+
+    lvlBarTitle.textContent = `Level ${lvl.level} · ${lvl.title}`;
+    lvlBarXp.textContent = lvl.nextLevelXp ? `${lvl.xp} / ${lvl.nextLevelXp} XP` : `${lvl.xp} XP (MAX)`;
+    lvlBarFill.style.width = `${lvl.progressPct}%`;
+    levelProgressSub.textContent = lvl.nextLevelXp
+      ? `Earn ${Math.max(0, lvl.nextLevelXp - lvl.xp)} more XP in ranked quizzes to reach Level ${lvl.level + 1}.`
+      : "You achieved the highest Shorveer Sovereign rank!";
+
+    // Avatar grid (unlock check enforced strictly server-side too)
+    avatarGrid.replaceChildren();
+    avatars.forEach((av) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "av-tile" + (!av.unlocked ? " locked" : "") + (!st.custom_avatar_data && st.avatar_id === av.id ? " selected" : "");
+      btn.disabled = !av.unlocked;
+      const ico = document.createElement("span");
+      ico.className = "av-ico";
+      ico.textContent = av.icon;
+      const lbl = document.createElement("span");
+      lbl.className = "av-lbl";
+      lbl.textContent = av.label;
+      const lv = document.createElement("span");
+      lv.className = "av-lvl";
+      lv.textContent = av.unlocked ? "Unlocked" : `Lvl ${av.minLevel}`;
+      btn.append(ico, lbl, lv);
+      btn.addEventListener("click", async () => {
+        try {
+          await apiCall(QUIZ_API, "/avatar", { method: "POST", body: JSON.stringify({ avatarId: av.id }) });
+          showToast(`Avatar updated to ${av.label}!`);
+          const fresh = await apiCall(QUIZ_API, "/profile", { method: "GET" });
+          renderQuizAndAvatars(fresh);
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+      avatarGrid.appendChild(btn);
+    });
+
+    // Recent activity
+    recentActivityList.replaceChildren();
+    const recent = qData.recentAttempts || [];
+    if (!recent.length) {
+      const p = document.createElement("p");
+      p.style.cssText = "font-size:12px;color:var(--muted);";
+      p.textContent = "Complete your first ranked quiz to see activity here.";
+      recentActivityList.appendChild(p);
+    } else {
+      recent.slice(0, 5).forEach((a) => {
+        const item = document.createElement("div");
+        item.className = "activity-item";
+        const dot = document.createElement("div");
+        dot.className = "activity-dot";
+        const txt = document.createElement("div");
+        txt.className = "activity-text";
+        const stg = document.createElement("strong");
+        stg.textContent = `${a.subject.toUpperCase()} Quiz (${a.score}/${a.max_score})`;
+        const p = document.createElement("p");
+        p.textContent = `${a.xp_earned} XP · ${new Date(a.started_at).toLocaleDateString()}`;
+        txt.append(stg, p);
+        item.append(dot, txt);
+        recentActivityList.appendChild(item);
+      });
+    }
+
+    // Subject progress bars
+    const subjMap = JSON.parse(st.subject_stats_json || "{}");
+    subjectProgressList.replaceChildren();
+    const subjects = ["physics", "chemistry", "mathematics", "english"];
+    subjects.forEach((s) => {
+      const d = subjMap[s] || { correct: 0, total: 0 };
+      const pct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+      const box = document.createElement("div");
+      box.className = "progress-subject";
+      const lbl = document.createElement("div");
+      lbl.className = "progress-label";
+      const n = document.createElement("span");
+      n.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+      const val = document.createElement("span");
+      val.textContent = d.total > 0 ? `${pct}% (${d.correct}/${d.total})` : "No quizzes yet";
+      lbl.append(n, val);
+      const trk = document.createElement("div");
+      trk.className = "progress-track";
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      fill.style.width = `${pct}%`;
+      trk.appendChild(fill);
+      box.append(lbl, trk);
+      subjectProgressList.appendChild(box);
+    });
+  }
+
+  async function enterVerifiedDashboard() {
     try {
       const nextSaved = sessionStorage.getItem("sn_auth_next");
       if (nextSaved && safeLocalUrl(nextSaved) && nextSaved !== "/account.html") {
@@ -244,37 +354,14 @@
     const user = window.Clerk.user;
     const email = user.primaryEmailAddress?.emailAddress || "";
     const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ") || email.split("@")[0] || "Student";
-    const initials = fullName.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
-    profileName.textContent = fullName;
-    profileEmail.textContent = email;
-    profileAvatar.replaceChildren();
-    if (typeof user.imageUrl === "string" && user.imageUrl.startsWith("https://")) {
-      const img = document.createElement("img");
-      img.src = user.imageUrl;
-      img.alt = "";
-      profileAvatar.appendChild(img);
-    } else {
-      profileAvatar.textContent = initials || "SN";
-    }
+    studentName.textContent = fullName.split(" ")[0];
+    miniName.textContent = fullName;
+    welcomeEmailLine.textContent = email;
 
-    navAuthArea.replaceChildren();
-    const quizLink = document.createElement("a");
-    quizLink.href = "quiz.html";
-    quizLink.style.cssText = "font-size:13.5px;font-weight:700;color:#047857;padding:6px 10px;";
-    quizLink.textContent = "Quiz Arena";
-
-    const chip = document.createElement("span");
-    chip.style.cssText = "display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;padding:4px 12px 4px 5px;font-size:13px;font-weight:600;color:#0f172a;";
-    const badge = document.createElement("span");
-    badge.style.cssText = "width:26px;height:26px;border-radius:999px;background:#047857;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;";
-    badge.textContent = initials || "SN";
-    const chipLabel = document.createElement("span");
-    chipLabel.textContent = fullName.split(" ")[0];
-    chip.append(badge, chipLabel);
-    navAuthArea.append(quizLink, chip);
-
-    showPanel("dashboard");
+    // Reveal dashboard strictly ONLY after verified Clerk session
+    authShell.hidden = true;
+    appDashboard.hidden = false;
 
     apiCall(ALERTS_API, "/status", { method: "GET" })
       .then(async (st) => {
@@ -283,53 +370,93 @@
       })
       .catch((e) => {
         subStatusMsg.textContent = "Could not load alert status: " + e.message;
-        renderVault(getLocal("sn_bookmarks_v1"), getLocal("sn_saved_ai_v1"));
+        renderBookmarks(getLocal("sn_bookmarks_v1"));
+        renderSavedAi(getLocal("sn_saved_ai_v1"));
       });
 
     apiCall(QUIZ_API, "/profile", { method: "GET" })
-      .then((qData) => {
-        const st = qData.stats || {};
-        const ans = Number(st.questions_answered || 0);
-        const cor = Number(st.questions_correct || 0);
-        dashQuizzes.textContent = String(st.quizzes_completed || 0);
-        dashAcc.textContent = (ans > 0 ? Math.round((cor / ans) * 100) : 0) + "%";
-        dashXp.textContent = String(st.total_xp || 0);
-        dashStreak.textContent = (st.current_streak || 0) + "d";
-        dashBattles.textContent = `${st.battles_won || 0} / ${st.battles_lost || 0} / ${st.battles_drawn || 0}`;
-      })
+      .then(renderQuizAndAvatars)
       .catch(() => {});
   }
+
+  // Custom avatar upload (resized cleanly to 128x128 WebP/JPEG on Canvas before sending to server)
+  avatarUploadInput.addEventListener("change", () => {
+    const file = avatarUploadInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("Please select a valid PNG, JPG, or WebP image.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = async () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 128;
+        canvas.height = 128;
+        const ctx = canvas.getContext("2d");
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 128, 128);
+        const dataUrl = canvas.toDataURL("image/webp", 0.78);
+        try {
+          await apiCall(QUIZ_API, "/avatar", {
+            method: "POST",
+            body: JSON.stringify({ customAvatar: dataUrl })
+          });
+          showToast("Custom profile avatar uploaded!");
+          const fresh = await apiCall(QUIZ_API, "/profile", { method: "GET" });
+          renderQuizAndAvatars(fresh);
+        } catch (err) {
+          showToast("Upload failed: " + err.message);
+        }
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Mobile sidebar
+  menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+  document.addEventListener("click", (e) => {
+    if (window.innerWidth <= 760 && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+      sidebar.classList.remove("open");
+    }
+  });
 
   toggleAlertsBtn.addEventListener("click", async () => {
     toggleAlertsBtn.disabled = true;
     try {
-      const res = await apiCall(ALERTS_API, "/subscription", {
-        method: "POST",
-        body: JSON.stringify({ subscribed: !currentSubscribed })
-      });
+      const res = await apiCall(ALERTS_API, "/subscription", { method: "POST", body: JSON.stringify({ subscribed: !currentSubscribed }) });
       renderSub(res.subscribed);
+      showToast(res.subscribed ? "Study alerts enabled!" : "Unsubscribed from alerts.");
     } catch (err) {
-      subStatusMsg.textContent = "Error: " + err.message;
+      showToast("Error: " + err.message);
     } finally {
       toggleAlertsBtn.disabled = false;
     }
   });
 
   syncVaultBtn.addEventListener("click", async () => {
-    syncVaultBtn.textContent = "Syncing…";
     try {
       const st = await apiCall(ALERTS_API, "/status", { method: "GET" });
       await syncVault(st);
-      syncVaultBtn.textContent = "Synced ✓";
+      showToast("Bookmarks synced ✓");
     } catch {
-      syncVaultBtn.textContent = "Sync failed";
+      showToast("Sync failed.");
     }
-    setTimeout(() => { syncVaultBtn.textContent = "Sync now"; }, 1800);
   });
 
-  openProfileBtn.addEventListener("click", () => {
-    clerkProfileBox.hidden = !clerkProfileBox.hidden;
-    if (!clerkProfileBox.hidden) window.Clerk.mountUserProfile(document.getElementById("clerkUserProfile"));
+  function openSecurity() {
+    if (window.Clerk?.redirectToUserProfile) {
+      window.Clerk.redirectToUserProfile();
+    }
+  }
+  openSecurityBtn.addEventListener("click", openSecurity);
+  sideSecurityBtn.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    openSecurity();
   });
 
   signOutBtn.addEventListener("click", async () => {
@@ -340,19 +467,26 @@
       const sec = location.protocol === "https:" ? "; Secure" : "";
       document.cookie = "sn_sub_pref=; path=/; max-age=0; SameSite=Lax" + sec;
     } catch {}
-    await window.Clerk.signOut();
-    window.location.replace("account.html?mode=signin");
+    if (window.Clerk) await window.Clerk.signOut();
+    window.location.replace("account.html");
   });
 
-  // Show auth panel immediately so page never hangs on "Checking your session..."
-  showPanel("auth");
-  mountClerkAuth();
+  googleSignInBtn.addEventListener("click", () => {
+    if (!window.Clerk) return;
+    const target = window.location.origin + "/account.html";
+    window.Clerk.redirectToSignIn({ signInFallbackRedirectUrl: target, fallbackRedirectUrl: target });
+  });
+  googleSignUpBtn.addEventListener("click", () => {
+    if (!window.Clerk) return;
+    const target = window.location.origin + "/account.html";
+    window.Clerk.redirectToSignUp({ signUpFallbackRedirectUrl: target, fallbackRedirectUrl: target });
+  });
 
   let bootTries = 0;
   async function boot() {
     if (!window.Clerk) {
       if (++bootTries > 45) {
-        showAlert("Authentication script could not load. Please disable content blockers for this page and reload.");
+        showAuthAlert("Authentication script could not load. Please disable content blockers for this page and reload.");
         return;
       }
       setTimeout(boot, 120);
@@ -361,10 +495,13 @@
     try {
       await window.Clerk.load();
       if (window.Clerk.user) {
-        await enterDashboard();
+        await enterVerifiedDashboard();
+      } else {
+        appDashboard.hidden = true;
+        authShell.hidden = false;
       }
     } catch (err) {
-      showAlert("Could not load authentication: " + err.message);
+      showAuthAlert("Could not initialize sign-in: " + err.message);
     }
   }
 

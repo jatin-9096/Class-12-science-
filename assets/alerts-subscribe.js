@@ -259,30 +259,36 @@
       accountBox.append(top, grid, signOutBtn);
     } else {
       fabLabel.textContent = "User Panel";
+      fabIco.className = "sn-user-fab-ico";
       fabIco.textContent = "👤";
 
       const badge = document.createElement("div");
       badge.style.cssText = "font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#047857;";
-      badge.textContent = "Student Account";
+      badge.textContent = "Student Access";
 
       const desc = document.createElement("p");
       desc.style.cssText = "font-size:13px;color:#475569;margin:6px 0 12px;line-height:1.45;";
-      desc.textContent = "Sign in to sync bookmarks, saved AI explanations, Quiz Arena XP & study alerts.";
+      desc.textContent = "Sign in with Google to open your Student Dashboard, unlock level avatars & earn official Quiz XP.";
 
       const row = document.createElement("div");
-      row.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;";
+      row.style.cssText = "display:flex;flex-direction:column;gap:8px;";
 
       const siBtn = document.createElement("a");
-      siBtn.className = "sn-ud-btn sec";
-      siBtn.href = accountHref + "?mode=signin";
-      siBtn.textContent = "Sign in";
+      siBtn.className = "sn-ud-btn";
+      siBtn.href = accountHref;
+      siBtn.textContent = "Sign In / Sign Up with Google →";
 
-      const suBtn = document.createElement("a");
-      suBtn.className = "sn-ud-btn";
-      suBtn.href = accountHref;
-      suBtn.textContent = "Create Account";
+      const qzBtn = document.createElement("a");
+      qzBtn.className = "sn-ud-btn sec";
+      qzBtn.href = rootPrefix + "quiz.html";
+      qzBtn.textContent = "Quiz Arena";
 
-      row.append(siBtn, suBtn);
+      const aiBtn = document.createElement("a");
+      aiBtn.className = "sn-ud-btn sec";
+      aiBtn.href = rootPrefix + "shorveer-ai.html";
+      aiBtn.textContent = "Shorveer AI Assistant";
+
+      row.append(siBtn, qzBtn, aiBtn);
       accountBox.append(badge, desc, row);
     }
   }
@@ -294,6 +300,8 @@
       ".sn-user-fab{position:fixed;left:18px;bottom:20px;z-index:9997;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(15,23,42,.15);background:#ffffff;color:#0f172a;font:700 13px/1 'Inter','Figtree',system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(15,23,42,.16);transition:transform .16s,border-color .16s}",
       ".sn-user-fab:hover{transform:translateY(-2px);border-color:#047857}",
       ".sn-user-fab-ico{width:26px;height:26px;border-radius:50%;background:#047857;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;overflow:hidden}",
+      ".sn-user-fab-ico.gold{box-shadow:0 0 0 2px #d8a441,0 0 10px rgba(216,164,65,.6)}",
+      ".sn-gold-name{background:linear-gradient(90deg,#b8860b,#d8a441,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}",
       ".sn-user-drawer{position:fixed;top:0;left:0;bottom:0;width:min(360px,92vw);z-index:10030;background:#f8fafc;color:#0f172a;border-right:1px solid #e2e8f0;box-shadow:20px 0 50px rgba(15,23,42,.22);transform:translateX(-105%);transition:transform .24s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;font-family:'Inter','Figtree',system-ui,sans-serif}",
       ".sn-user-drawer.open{transform:translateX(0)}",
       ".sn-ud-head{padding:16px 18px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:space-between}",
@@ -447,7 +455,7 @@
   function syncGlobalClerkAuth(rootPrefix, accountHref) {
     if (/account\.html$/i.test(window.location.pathname)) return;
 
-    function applyUser() {
+    async function applyUser() {
       const user = window.Clerk?.user || null;
       renderHeaderAuthState(rootPrefix, accountHref, user);
       renderDrawerAccountCard(rootPrefix, accountHref, user);
@@ -455,6 +463,36 @@
         const email = user.primaryEmailAddress?.emailAddress || "";
         if (footerRefs.emailInput && email) footerRefs.emailInput.value = email;
         if (footerRefs.subBtn) footerRefs.subBtn.textContent = "Manage Alerts →";
+      }
+      if (user && window.Clerk?.session && drawerRefs) {
+        try {
+          const token = await window.Clerk.session.getToken();
+          if (token) {
+            const res = await fetch("https://shorveernotes.website/api/quiz/profile", {
+              headers: { "Authorization": "Bearer " + token }
+            });
+            if (res.ok) {
+              const p = await res.json();
+              const isGold = Boolean(p.isGoldElite);
+              const lvl = p.levelInfo || { level: 1, title: "Scholar" };
+              const st = p.stats || {};
+              const avObj = (p.avatars || []).find((a) => a.id === st.avatar_id);
+              drawerRefs.fabIco.classList.toggle("gold", isGold);
+              if (typeof st.custom_avatar_data === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(st.custom_avatar_data)) {
+                drawerRefs.fabIco.textContent = "";
+                const im = document.createElement("img");
+                im.src = st.custom_avatar_data;
+                im.alt = "";
+                im.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:999px;";
+                drawerRefs.fabIco.appendChild(im);
+              } else if (avObj?.icon) {
+                drawerRefs.fabIco.textContent = avObj.icon;
+              }
+              drawerRefs.fabLabel.classList.toggle("sn-gold-name", isGold);
+              drawerRefs.fabLabel.textContent = `Lvl ${lvl.level}${isGold ? " ★" : ""}`;
+            }
+          }
+        } catch {}
       }
     }
 
