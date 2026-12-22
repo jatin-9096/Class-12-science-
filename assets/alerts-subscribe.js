@@ -370,14 +370,80 @@
     };
     renderDrawerAccountCard(rootPrefix, accountHref, null);
 
+    function isSignedInStudent() {
+      try {
+        return Boolean(window.Clerk && window.Clerk.user);
+      } catch {
+        return false;
+      }
+    }
+
+    function captureExactBookmarkSpot() {
+      const scrollY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+      const docH = Math.max(1, (document.documentElement.scrollHeight || 1) - (window.innerHeight || 0));
+      const scrollPct = Math.max(0, Math.min(100, Math.round((scrollY / docH) * 100)));
+      const candidates = Array.from(document.querySelectorAll("main h1, main h2, main h3, main h4, h1, h2, h3"));
+      let bestHeading = null;
+      for (const el of candidates) {
+        const txt = String(el.textContent || "").trim();
+        if (!txt) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 160) bestHeading = el;
+      }
+      const sectionTitle = bestHeading
+        ? String(bestHeading.textContent || "").replace(/\s+/g, " ").trim().slice(0, 52)
+        : "";
+      const hash = bestHeading && bestHeading.id ? String(bestHeading.id).replace(/[^a-zA-Z0-9_-]/g, "") : "";
+      const baseTitle = (document.title || window.location.pathname).split("|")[0].trim();
+      const label = sectionTitle ? `${baseTitle} — ${sectionTitle} (${scrollPct}%)` : `${baseTitle} (${scrollPct}%)`;
+      const path = window.location.pathname;
+      const exactUrl = `${path}?sn_bm=${scrollY}${hash ? "#" + hash : ""}`;
+      return { url: exactUrl, basePath: path, scrollY, scrollPct, sectionTitle, title: label, savedAt: new Date().toISOString() };
+    }
+
+    function showBmToast(msg) {
+      let t = document.getElementById("snBmToast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "snBmToast";
+        t.style.cssText = "position:fixed;bottom:76px;left:18px;z-index:10050;background:#191917;color:#fff;padding:10px 14px;border-radius:10px;font:600 12px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:300px;transition:opacity .2s;";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = "1";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.opacity = "0"; }, 2600);
+    }
+
+    function saveCurrentSpotBookmark() {
+      if (!isSignedInStudent()) {
+        showBmToast("Sign in with Google on your Account page to save exact-spot bookmarks.");
+        setTimeout(() => { window.location.href = accountHref; }, 900);
+        return;
+      }
+      const spot = captureExactBookmarkSpot();
+      const cur = getBookmarks().filter((b) => b.url !== spot.url);
+      cur.unshift(spot);
+      saveBookmarks(cur);
+      renderBookmarks();
+      showBmToast(`Bookmarked spot: ${spot.sectionTitle || spot.title} (${spot.scrollPct}%)`);
+    }
+
     function renderBookmarks() {
       const box = drawer.querySelector("#snUdBookmarks");
       box.replaceChildren();
+      if (!isSignedInStudent()) {
+        const empty = document.createElement("span");
+        empty.style.cssText = "font-size:12.5px;color:#64748b;";
+        empty.textContent = "Sign in with Google to save & jump to exact study spots.";
+        box.appendChild(empty);
+        return;
+      }
       const list = getBookmarks().filter((b) => safeBookmarkUrl(b.url));
       if (!list.length) {
         const empty = document.createElement("span");
         empty.style.cssText = "font-size:12.5px;color:#64748b;";
-        empty.textContent = 'No bookmarks yet. Click "+ Bookmark Page" on any chapter.';
+        empty.textContent = 'No bookmarks yet. Click "+ Bookmark Spot" at any section.';
         box.appendChild(empty);
         return;
       }
@@ -404,16 +470,38 @@
       });
     }
 
-    drawer.querySelector("#snUdBookmarkBtn").addEventListener("click", () => {
-      const cur = getBookmarks();
-      const url = window.location.pathname;
-      const title = (document.title || url).split("|")[0].trim();
-      if (!cur.some((b) => b.url === url)) {
-        cur.unshift({ url, title, savedAt: new Date().toISOString() });
-        saveBookmarks(cur);
+    // Update drawer button label to reflect exact-spot bookmarking
+    const bmBtn = drawer.querySelector("#snUdBookmarkBtn");
+    if (bmBtn) {
+      bmBtn.textContent = "+ Bookmark Spot";
+      bmBtn.addEventListener("click", saveCurrentSpotBookmark);
+    }
+
+    // Quick floating 1-click exact-spot Bookmark button (does not overlap account FAB)
+    if (!document.getElementById("snBmQuickFab") && !/\/account\.html$/i.test(window.location.pathname)) {
+      const qFab = document.createElement("button");
+      qFab.id = "snBmQuickFab";
+      qFab.type = "button";
+      qFab.title = "Bookmark exact study spot (signed-in students)";
+      qFab.setAttribute("aria-label", "Bookmark exact study spot");
+      qFab.textContent = "🔖";
+      qFab.style.cssText = "position:fixed;bottom:18px;left:18px;z-index:9990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(216,164,65,.55);background:#191917;color:#ffe2a0;font-size:18px;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);";
+      qFab.addEventListener("click", saveCurrentSpotBookmark);
+      document.body.appendChild(qFab);
+    }
+
+    // Restore exact saved scroll position when opening a ?sn_bm=<scrollY> link
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const bmRaw = params.get("sn_bm");
+      if (bmRaw !== null && /^\d{1,6}$/.test(bmRaw)) {
+        const targetY = Math.min(200000, Math.max(0, parseInt(bmRaw, 10)));
+        setTimeout(() => {
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+          showBmToast("Jumped to your bookmarked spot.");
+        }, 280);
       }
-      renderBookmarks();
-    });
+    } catch {}
 
     fab.addEventListener("click", () => {
       renderBookmarks();
