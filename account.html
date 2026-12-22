@@ -165,12 +165,32 @@
       border-radius: 50%; right: -80px; top: -190px;
       box-shadow: 0 0 0 35px rgba(216,164,65,.025), 0 0 0 75px rgba(216,164,65,.025); pointer-events: none;
     }
-    .welcome-info { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; }
+    .welcome-info { position: relative; z-index: 2; display: flex; align-items: center; gap: 26px; }
+    .avatar-shell { width: 100px; height: 100px; position: relative; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; isolation: isolate; overflow: visible; }
+    #avatarFxCanvas { position: absolute; width: 170px; height: 170px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; pointer-events: none; }
     .hero-avatar {
-      width: 68px; height: 68px; border-radius: 50%; background: #2c2b26; color: #e4bd76;
-      display: grid; place-items: center; font-size: 28px; font-weight: 800; overflow: hidden; flex-shrink: 0;
+      width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #2a3346, #141925 58%, #07090f);
+      color: #f4dca8; border: 1.5px solid rgba(255,255,255,.18);
+      display: grid; place-items: center; font-size: 28px; font-weight: 800; overflow: hidden; flex-shrink: 0; position: relative; z-index: 2;
     }
     .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-frame-svg {
+      position: absolute; width: 142px; height: 142px; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      z-index: 3; pointer-events: none; overflow: visible;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.88)) drop-shadow(0 0 12px var(--rankGlow, rgba(227,173,68,.4)));
+    }
+    .svg-spin-slow { transform-origin: 150px 150px; animation: snSvgSpin 24s linear infinite; }
+    .svg-spin-rev  { transform-origin: 150px 150px; animation: snSvgSpin 18s linear infinite reverse; }
+    .svg-sparkle   { transform-box: fill-box; transform-origin: center; animation: snSparklePop 2.4s ease-in-out infinite; }
+    .svg-sparkle.d2 { animation-delay: .8s; }
+    @keyframes snSvgSpin { to { transform: rotate(360deg); } }
+    @keyframes snSparklePop { 0%,100% { opacity: .2; transform: scale(.65) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(18deg); } }
+    .rank-pill { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rank, #c89437); background: rgba(255,255,255,.06); color: var(--rank2, #ffe2a0); font-size: 9px; letter-spacing: 1.2px; font-weight: 800; }
+    .verified-tick {
+      display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 8px;
+      border-radius: 999px; background: rgba(56,189,248,.16); border: 1px solid rgba(56,189,248,.55);
+      color: #7dd3fc; font: 700 10px 'DM Sans', sans-serif; letter-spacing: .04em; vertical-align: middle;
+    }
     .welcome-tag { color: #d8b979; font-size: 10px; letter-spacing: 1.7px; font-weight: 800; }
     .welcome h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px,3vw,30px); font-weight: 500; margin-top: 7px; }
     .welcome p { color: #aaa99f; font-size: 12px; margin-top: 6px; }
@@ -376,13 +396,20 @@
         <h1 class="page-heading">Student Dashboard.</h1>
         <p class="page-subtitle" id="levelProgressSub">Earn ranked Quiz XP to level up and unlock premium avatars &amp; Golden Status.</p>
 
-        <!-- WELCOME HERO -->
-        <section class="welcome">
+        <!-- WELCOME HERO (Server-locked animated SVG profile frame + verified badge) -->
+        <section class="welcome" id="welcomeBanner">
           <div class="welcome-info">
-            <div class="hero-avatar sn-avatar-ring" id="heroAvatar">🎓</div>
+            <div class="avatar-shell">
+              <canvas id="avatarFxCanvas"></canvas>
+              <div class="hero-avatar" id="heroAvatar">🎓</div>
+              <svg class="avatar-frame-svg" id="avatarFrameSvg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
             <div>
-              <div class="welcome-tag" id="welcomeTag">SHORVEER NOTES · VERIFIED STUDENT</div>
-              <h2>Welcome back, <span id="studentName">Student</span>.</h2>
+              <div class="welcome-tag" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="welcomeTag">SHORVEER NOTES · VERIFIED STUDENT</span>
+                <span class="rank-pill" id="rankBadge">BRONZE</span>
+              </div>
+              <h2>Welcome back, <span id="studentName">Student</span><span id="verifiedBadge" class="verified-tick" hidden>✓ Verified</span>.</h2>
               <p id="welcomeEmailLine">Loading your verified profile…</p>
             </div>
           </div>
@@ -530,6 +557,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/rank-frames.js" defer></script>
   <script src="assets/account.js" defer></script>
 </body>
 </html>

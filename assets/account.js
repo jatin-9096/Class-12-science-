@@ -231,11 +231,24 @@
     const avatars = qData.avatars || [];
     const selectedAv = avatars.find((a) => a.id === st.avatar_id) || avatars[0] || { icon: "🎓" };
 
-    // Apply Gold Name & Ring if Top 3 Monthly or Level 5-7
+    // Apply Gold Name & Server-Locked Sculpted SVG Frame (NO client dropdown override)
     studentName.classList.toggle("sn-gold-name", isGold);
     miniName.classList.toggle("sn-gold-name", isGold);
     renderAvatarElement(heroAvatar, st.custom_avatar_data, selectedAv.icon, lvl.level, isGold);
     renderAvatarElement(miniAvatar, st.custom_avatar_data, selectedAv.icon, lvl.level, isGold);
+    if (typeof window.applyShorveerRankFrame === "function") {
+      window.applyShorveerRankFrame(lvl.level);
+    }
+
+    // Verified Contributor tick badge — strictly server-controlled from D1!
+    const vBadge = document.getElementById("verifiedBadge");
+    if (vBadge) {
+      const isVerified = Boolean(qData.isVerified || st.is_verified);
+      vBadge.hidden = !isVerified;
+      if (isVerified && st.verified_label) {
+        vBadge.title = String(st.verified_label);
+      }
+    }
 
     const rankTxt = qData.monthlyRank ? ` · Monthly Rank #${qData.monthlyRank}` : "";
     tierEyebrow.textContent = `LEVEL ${lvl.level} · ${lvl.title.toUpperCase()}${isGold ? " · ★ GOLD ELITE" : ""}`;
