@@ -186,10 +186,41 @@
     @keyframes snSvgSpin { to { transform: rotate(360deg); } }
     @keyframes snSparklePop { 0%,100% { opacity: .2; transform: scale(.65) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(18deg); } }
     .rank-pill { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rank, #c89437); background: rgba(255,255,255,.06); color: var(--rank2, #ffe2a0); font-size: 9px; letter-spacing: 1.2px; font-weight: 800; }
-    .verified-tick {
-      display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 8px;
-      border-radius: 999px; background: rgba(56,189,248,.16); border: 1px solid rgba(56,189,248,.55);
-      color: #7dd3fc; font: 700 10px 'DM Sans', sans-serif; letter-spacing: .04em; vertical-align: middle;
+    /* Premium Metallic Blue Verified Badge (Server-Controlled) */
+    .meta-badge {
+      position: relative; width: 26px; height: 26px; display: inline-grid; place-items: center;
+      margin-left: 8px; vertical-align: middle; isolation: isolate;
+      animation: snBadgePop .7s cubic-bezier(.2,1.7,.4,1) both;
+    }
+    .meta-badge::before {
+      content: ""; position: absolute; inset: -7px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,149,255,.38), rgba(0,100,255,.12) 45%, transparent 72%);
+      filter: blur(5px); z-index: -1; animation: snGlowBreath 3s ease-in-out infinite alternate;
+    }
+    .meta-badge::after {
+      content: ""; position: absolute; inset: 1px; border: 1.5px solid rgba(80,185,255,.6);
+      border-radius: 50%; animation: snBadgeRipple 2.5s ease-out infinite; z-index: -1;
+    }
+    .meta-badge svg {
+      width: 100%; height: 100%; overflow: visible;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,.7)) drop-shadow(0 0 8px rgba(0,145,255,.45));
+      transition: transform .3s ease, filter .3s ease;
+    }
+    .meta-badge .badge-shape { fill: url(#snMetalBlue); stroke: url(#snEdgeMetal); stroke-width: 2; stroke-linejoin: round; }
+    .meta-badge .badge-highlight { fill: none; stroke: rgba(255,255,255,.65); stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
+    .meta-badge .badge-check {
+      fill: none; stroke: url(#snChromeWhite); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 65; stroke-dashoffset: 65; animation: snDrawCheck .55s ease-out .35s forwards;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,.35));
+    }
+    .meta-badge:hover svg { transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(0,170,255,.8)); }
+    @keyframes snBadgePop { 0% { transform: scale(0) rotate(-35deg); opacity: 0; } 75% { transform: scale(1.13) rotate(5deg); } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+    @keyframes snDrawCheck { to { stroke-dashoffset: 0; } }
+    @keyframes snGlowBreath { from { transform: scale(.85); opacity: .55; } to { transform: scale(1.2); opacity: 1; } }
+    @keyframes snBadgeRipple { 0% { transform: scale(.85); opacity: .8; } 100% { transform: scale(1.9); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .meta-badge, .meta-badge::before, .meta-badge::after, .meta-badge .badge-check { animation: none !important; transition: none !important; }
+      .meta-badge .badge-check { stroke-dashoffset: 0; }
     }
     .welcome-tag { color: #d8b979; font-size: 10px; letter-spacing: 1.7px; font-weight: 800; }
     .welcome h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px,3vw,30px); font-weight: 500; margin-top: 7px; }
@@ -409,7 +440,7 @@
                 <span id="welcomeTag">SHORVEER NOTES · VERIFIED STUDENT</span>
                 <span class="rank-pill" id="rankBadge">BRONZE</span>
               </div>
-              <h2>Welcome back, <span id="studentName">Student</span><span id="verifiedBadge" class="verified-tick" hidden>✓ Verified</span>.</h2>
+              <h2>Welcome back, <span id="studentName">Student</span><span id="verifiedBadge" class="meta-badge" title="Verified" aria-label="Verified" hidden><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="snMetalBlue" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#b9eaff"/><stop offset="16%" stop-color="#399ff0"/><stop offset="35%" stop-color="#0874d5"/><stop offset="52%" stop-color="#004a9e"/><stop offset="72%" stop-color="#168ee8"/><stop offset="88%" stop-color="#004b9b"/><stop offset="100%" stop-color="#a8e4ff"/></linearGradient><linearGradient id="snEdgeMetal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#7bcfff"/><stop offset="65%" stop-color="#0755a3"/><stop offset="100%" stop-color="#e4f8ff"/></linearGradient><linearGradient id="snChromeWhite" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#d9f3ff"/><stop offset="65%" stop-color="#ffffff"/><stop offset="100%" stop-color="#a9dfff"/></linearGradient></defs><path class="badge-shape" d="M50 4 C56 4 59 10 65 11 C71 12 76 9 81 14 C86 19 83 25 85 31 C87 37 94 40 94 46 C94 52 87 56 85 62 C83 68 86 74 81 79 C76 84 70 81 65 83 C59 84 56 94 50 94 C44 94 41 84 35 83 C29 81 24 84 19 79 C14 74 17 68 15 62 C13 56 6 52 6 46 C6 40 13 37 15 31 C17 25 14 19 19 14 C24 9 29 12 35 11 C41 10 44 4 50 4 Z"/><path class="badge-highlight" d="M27 24 Q50 10 73 24"/><path class="badge-check" d="M29 50 L44 65 L72 36"/></svg></span>.</h2>
               <p id="welcomeEmailLine">Loading your verified profile…</p>
             </div>
           </div>
