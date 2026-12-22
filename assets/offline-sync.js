@@ -1,8 +1,10 @@
-/* Shorveer Notes — Offline-First PWA & Auto-Update Sync */
+/* Shorveer Notes — Automatic Live Content Refresh & Update Sync */
 (function () {
   "use strict";
 
   const VERSION_KEY = "shorveer-content-version";
+  const RELOAD_GUARD_KEY = "shorveer-reloaded-version";
+  const POLL_INTERVAL_MS = 5 * 60 * 1000;
   let syncInFlight = false;
 
   function resolveRoot() {
@@ -42,60 +44,40 @@
       offlinePill.className = "sn-offline-pill";
       offlinePill.setAttribute("role", "status");
       offlinePill.setAttribute("aria-live", "polite");
-      offlinePill.innerHTML = '<span class="sn-offline-dot" aria-hidden="true"></span><span>Offline Mode — Saved Notes Ready</span>';
+      const dot = document.createElement("span");
+      dot.className = "sn-offline-dot";
+      dot.setAttribute("aria-hidden", "true");
+      const msg = document.createElement("span");
+      msg.textContent = "Offline — reconnect to load latest updates";
+      offlinePill.append(dot, msg);
       document.body.appendChild(offlinePill);
     }
     if (offlinePill) offlinePill.classList.add("show");
   }
 
-  function showUpdateToast(summary) {
-    if (!document.body || document.getElementById("snUpdateToast")) return;
-    const toast = document.createElement("div");
-    toast.id = "snUpdateToast";
-    toast.className = "sn-update-toast";
-    toast.setAttribute("role", "status");
-    toast.setAttribute("aria-live", "polite");
-    toast.innerHTML =
-      '<div class="sn-update-text">' +
-        '<strong>New notes &amp; fixes downloaded — Reload to apply</strong>' +
-        (summary ? `<small>${String(summary).replace(/[<>&"]/g, "")}</small>` : "") +
-      '</div>' +
-      '<div class="sn-update-actions">' +
-        '<button type="button" class="sn-update-reload">Reload</button>' +
-        '<button type="button" class="sn-update-close" aria-label="Dismiss update notice">✕</button>' +
-      '</div>';
-    document.body.appendChild(toast);
-    requestAnimationFrame(() => toast.classList.add("show"));
-
-    toast.querySelector(".sn-update-reload").addEventListener("click", () => {
-      window.location.reload();
-    });
-    toast.querySelector(".sn-update-close").addEventListener("click", () => {
-      toast.classList.remove("show");
-      setTimeout(() => toast.remove(), 250);
-    });
-  }
-
-  async function refreshRevisedCaches(paths) {
-    if (!Array.isArray(paths) || !paths.length) return;
-    if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
-      navigator.serviceWorker.controller.postMessage({ type: "REFRESH_PATHS", paths });
-    }
+  async function clearAllCaches() {
     if ("caches" in window) {
       try {
         const keys = await caches.keys();
-        for (const key of keys) {
-          const cache = await caches.open(key);
-          for (const rawPath of paths) {
-            const norm = rawPath.startsWith("/") ? rawPath : "/" + rawPath;
-            await cache.delete(norm, { ignoreSearch: true }).catch(() => {});
-          }
-        }
-        await Promise.allSettled(
-          paths.map((rawPath) => fetch(toUrl(rawPath), { cache: "no-store" }).catch(() => null))
-        );
+        await Promise.allSettled(keys.map((k) => caches.delete(k)));
       } catch {}
     }
+  }
+
+  function showUpdatingNotice() {
+    if (!document.body || document.getElementById("snUpdateToast")) return;
+    const toast = document.createElement("div");
+    toast.id = "snUpdateToast";
+    toast.className = "sn-update-toast show";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    const txt = document.createElement("div");
+    txt.className = "sn-update-text";
+    const strong = document.createElement("strong");
+    strong.textContent = "New content available — refreshing…";
+    txt.appendChild(strong);
+    toast.appendChild(txt);
+    document.body.appendChild(toast);
   }
 
   async function syncContentVersion() {
@@ -112,19 +94,28 @@
       const data = await resp.json();
       if (!data || !data.version) return;
 
+      const latest = String(data.version);
       const prev = getSavedVersion();
+
       if (!prev) {
-        setSavedVersion(data.version);
+        setSavedVersion(latest);
         return;
       }
 
-      if (data.version !== prev) {
-        await refreshRevisedCaches(data.revisedPaths || []);
-        setSavedVersion(data.version);
-        showUpdateToast(data.summary || "");
+      if (latest !== prev) {
+        await clearAllCaches();
+        setSavedVersion(latest);
+        // Prevent any reload loop for the same version in this tab
+        let alreadyReloaded = "";
+        try { alreadyReloaded = sessionStorage.getItem(RELOAD_GUARD_KEY) || ""; } catch {}
+        if (alreadyReloaded !== latest) {
+          try { sessionStorage.setItem(RELOAD_GUARD_KEY, latest); } catch {}
+          showUpdatingNotice();
+          setTimeout(() => window.location.reload(), 650);
+        }
       }
     } catch {
-      // Offline or unreachable — stay silent and let cached content work
+      // Offline or unreachable — stay silent
     } finally {
       syncInFlight = false;
     }
@@ -137,21 +128,25 @@
     }).catch(() => {});
   }
 
-  function initOfflineSync() {
+  function initAutoSync() {
     updateOfflinePill();
     unregisterServiceWorkers();
     syncContentVersion();
 
+    setInterval(syncContentVersion, POLL_INTERVAL_MS);
     window.addEventListener("offline", updateOfflinePill);
     window.addEventListener("online", () => {
       updateOfflinePill();
       syncContentVersion();
     });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncContentVersion();
+    });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initOfflineSync);
+    document.addEventListener("DOMContentLoaded", initAutoSync);
   } else {
-    initOfflineSync();
+    initAutoSync();
   }
 })();

@@ -451,7 +451,9 @@
     b2.textContent = q.qType === "assertion_reason" ? "Assertion–Reason (1M)" : q.qType === "short_answer" ? `Short Answer (${q.maxMarks}M)` : "MCQ (1M)";
     const b3 = document.createElement("span");
     b3.className = "qz-badge " + (q.verified ? "ver" : "ai");
-    b3.textContent = q.verified ? "Verified CBSE Bank" : "AI-Checked Question";
+    b3.textContent = String(q.source || "").startsWith("cbse_sqp_")
+      ? "Official CBSE SQP"
+      : (q.verified ? "Shorveer Question Bank" : "AI-Checked Question");
     arenaMeta.append(b1, b2, b3);
 
     arenaPrompt.textContent = q.prompt;
@@ -637,7 +639,9 @@
 
       const srcBadge = document.createElement("span");
       srcBadge.className = "qz-badge " + (item.verified ? "ver" : "ai");
-      srcBadge.textContent = item.verified ? "Verified CBSE" : "AI-Checked";
+      srcBadge.textContent = String(item.source || "").startsWith("cbse_sqp_")
+        ? "Official CBSE SQP"
+        : (item.verified ? "Shorveer Question Bank" : "AI-Checked");
       badgeWrap.append(qBadge, srcBadge);
 
       const flagBtn = document.createElement("button");
