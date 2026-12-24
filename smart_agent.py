@@ -19,7 +19,7 @@ DOMAIN = "https://shorveernotes.website"
 BRAND = "Shorveer Notes"
 AUTHOR = "Jatin Sandilya"
 SUPPORT_EMAIL = "support.shorveernotes@gmail.com"
-ADSENSE_ID = "ca-pub-9688496231973353"
+ADSENSE_ID = "ca-pub-8204708707252703"
 
 MODELS = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant"]
 MAX_OUT_TOKENS = 4096
