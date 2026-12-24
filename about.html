@@ -1574,7 +1574,23 @@
       transition: color .2s ease;
     }
     .full-menu-drawer a:hover, .full-menu-drawer a[aria-current="page"] { color: var(--accent); }
-  </style>
+  
+.site-footer{margin-top:64px;padding:48px 0 36px;border-top:1px solid var(--line,rgba(23,20,18,.13));display:grid;grid-template-columns:1.2fr 2fr;gap:40px;align-items:start}
+.footer-brand h3{font-family:var(--display,'Inter',sans-serif);font-size:20px;font-weight:900;letter-spacing:-.03em;margin:0 0 10px;color:var(--ink,#171412)}
+.footer-brand h3 span{color:var(--accent,#ff4829)}
+.footer-brand p{font-size:13.5px;line-height:1.6;color:var(--muted,#5a534d);margin:0 0 14px;max-width:340px}
+.footer-highlight{font-size:12.5px;color:var(--ink,#171412);margin-bottom:16px}
+.footer-highlight mark{background:rgba(255,72,41,.14);color:var(--accent,#ff4829);padding:2px 6px;border-radius:4px;font-weight:600}
+.footer-links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.footer-col-title{font-family:var(--mono,'IBM Plex Mono',monospace);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#5a534d);margin:0 0 12px}
+.footer-col-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer-col-links a{font-size:13.5px;color:var(--ink,#171412);text-decoration:none;transition:color .15s}
+.footer-col-links a:hover{color:var(--accent,#ff4829)}
+.footer-bottom{grid-column:1/-1;padding-top:24px;border-top:1px solid var(--line,rgba(23,20,18,.13));display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted,#5a534d)}
+@media(max-width:860px){.site-footer{grid-template-columns:1fr}.footer-links-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.footer-links-grid{grid-template-columns:1fr}}
+
+</style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171412'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23ff4829'/%3E%3Ctext x='31' y='43' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='28' letter-spacing='-2' fill='%23f6f4f0'%3ES%3Ctspan fill='%23ff4829'%3EN%3C/tspan%3E%3C/text%3E%3C/svg%3E">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/favicon.png">
@@ -1796,10 +1812,54 @@
     </section>
 
     <footer class="site-footer wrap">
-      <p>SHORVEER NOTES · FOUNDED BY JATIN SANDILYA · VERIFY KEY FORMULAS WITH NCERT &amp; CBSE.</p>
-      <a href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com <span>↗</span></a>
-      <span class="copyright">© <span id="year"></span> JATIN SANDILYA</span>
-    </footer>
+    <div class="footer-brand">
+      <h3>SHORVEER<span>NOTES</span></h3>
+      <p>Free CBSE Class 12 Science &amp; English Study Portal — structured chapter notes, formula sheets, and PYQs for focused revision.</p>
+      <div class="footer-highlight">
+        Founded and Maintained by <mark>Jatin Sandilya</mark> · Rohtak, Haryana
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a class="btn-primary" style="padding:9px 15px; font-size:11px;" href="https://www.youtube.com/@JSEDIZ" target="_blank" rel="noopener noreferrer">JS EDIZ on YouTube →</a>
+        <a class="btn-secondary" style="padding:9px 15px; font-size:11px;" href="contact.html">Report a Typo</a>
+      </div>
+    </div>
+
+    <div class="footer-links-grid">
+      <div>
+        <h4 class="footer-col-title">Subjects</h4>
+        <ul class="footer-col-links">
+          <li><a href="physics/index.html">Physics</a></li>
+          <li><a href="chemistry/index.html">Chemistry</a></li>
+          <li><a href="mathematics/index.html">Mathematics</a></li>
+          <li><a href="english/index.html">English</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Guides &amp; Info</h4>
+        <ul class="footer-col-links">
+          <li><a href="exam-info.html">Exam Info</a></li>
+          <li><a href="about-notes.html">About Notes</a></li>
+          <li><a href="about.html">About Jatin Sandilya</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Legal</h4>
+        <ul class="footer-col-links">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="cookies.html">Cookie Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Shorveer Notes · Founded by <strong>Jatin Sandilya</strong></span>
+      <span><a href="mailto:support.shorveernotes@gmail.com">support.shorveernotes@gmail.com</a></span>
+    </div>
+  </footer>
   </div>
 
   <script>
