@@ -103,6 +103,7 @@
   const setLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
   function renderAvatarElement(el, customAvatar, iconOrInitial, level, isGoldElite) {
+    if (!el) return;
     el.replaceChildren();
     el.classList.remove("lvl-2", "lvl-3", "lvl-4", "gold");
     if (isGoldElite) el.classList.add("gold");
@@ -232,8 +233,8 @@
     const selectedAv = avatars.find((a) => a.id === st.avatar_id) || avatars[0] || { icon: "🎓" };
 
     // Apply Gold Name & Server-Locked Sculpted SVG Frame (NO client dropdown override)
-    studentName.classList.toggle("sn-gold-name", isGold);
-    miniName.classList.toggle("sn-gold-name", isGold);
+    if (studentName) studentName.classList.toggle("sn-gold-name", isGold);
+    if (miniName) miniName.classList.toggle("sn-gold-name", isGold);
     renderAvatarElement(heroAvatar, st.custom_avatar_data, selectedAv.icon, lvl.level, isGold);
     renderAvatarElement(miniAvatar, st.custom_avatar_data, selectedAv.icon, lvl.level, isGold);
     if (typeof window.applyShorveerRankFrame === "function") {
@@ -368,9 +369,9 @@
     const email = user.primaryEmailAddress?.emailAddress || "";
     const fullName = [user.firstName, user.lastName].filter(Boolean).join(" ") || email.split("@")[0] || "Student";
 
-    studentName.textContent = fullName.split(" ")[0];
-    miniName.textContent = fullName;
-    welcomeEmailLine.textContent = email;
+    if (studentName) studentName.textContent = fullName.split(" ")[0];
+    if (miniName) miniName.textContent = fullName;
+    if (welcomeEmailLine) welcomeEmailLine.textContent = email;
 
     // Reveal dashboard strictly ONLY after verified Clerk session
     authShell.hidden = true;
@@ -430,13 +431,15 @@
     reader.readAsDataURL(file);
   });
 
-  // Mobile sidebar
-  menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
-  document.addEventListener("click", (e) => {
-    if (window.innerWidth <= 760 && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
-      sidebar.classList.remove("open");
-    }
-  });
+  // Mobile sidebar (null-safe so UI changes can never break auth)
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.addEventListener("click", (e) => {
+      if (window.innerWidth <= 760 && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove("open");
+      }
+    });
+  }
 
   toggleAlertsBtn.addEventListener("click", async () => {
     toggleAlertsBtn.disabled = true;
@@ -484,16 +487,40 @@
     window.location.replace("account.html");
   });
 
-  googleSignInBtn.addEventListener("click", () => {
-    if (!window.Clerk) return;
+  function clearLocalUserData() {
+    try {
+      ["sn_bookmarks_v1", "sn_saved_ai_v1", "shorveer_ai_history_v1", "shorveer-sub-pref", "shorveer_ai_abuse_v1", "shorveer_site_index_v1"].forEach((k) => {
+        localStorage.removeItem(k);
+      });
+      const sec = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = "sn_sub_pref=; path=/; max-age=0; SameSite=Lax" + sec;
+    } catch {}
+  }
+
+  let clerkReady = false;
+  function handleGoogleAuth(mode) {
+    const btn = mode === "signup" ? googleSignUpBtn : googleSignInBtn;
+    if (!window.Clerk || !clerkReady) {
+      showAuthAlert("Secure login is still loading. Please wait a second and click again.");
+      return;
+    }
+    if (btn) btn.disabled = true;
+    authAlert.hidden = true;
     const target = window.location.origin + "/account.html";
-    window.Clerk.redirectToSignIn({ signInFallbackRedirectUrl: target, fallbackRedirectUrl: target });
-  });
-  googleSignUpBtn.addEventListener("click", () => {
-    if (!window.Clerk) return;
-    const target = window.location.origin + "/account.html";
-    window.Clerk.redirectToSignUp({ signUpFallbackRedirectUrl: target, fallbackRedirectUrl: target });
-  });
+    try {
+      if (mode === "signup") {
+        window.Clerk.redirectToSignUp({ signUpFallbackRedirectUrl: target, fallbackRedirectUrl: target });
+      } else {
+        window.Clerk.redirectToSignIn({ signInFallbackRedirectUrl: target, fallbackRedirectUrl: target });
+      }
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      showAuthAlert("Could not open Google sign-in: " + (err?.message || "Please try again."));
+    }
+  }
+
+  googleSignInBtn.addEventListener("click", () => handleGoogleAuth("signin"));
+  googleSignUpBtn.addEventListener("click", () => handleGoogleAuth("signup"));
 
   let bootTries = 0;
   async function boot() {
@@ -507,9 +534,11 @@
     }
     try {
       await window.Clerk.load();
+      clerkReady = true;
       if (window.Clerk.user) {
         await enterVerifiedDashboard();
       } else {
+        clearLocalUserData();
         appDashboard.hidden = true;
         authShell.hidden = false;
       }

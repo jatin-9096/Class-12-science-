@@ -547,6 +547,16 @@
       const user = window.Clerk?.user || null;
       renderHeaderAuthState(rootPrefix, accountHref, user);
       renderDrawerAccountCard(rootPrefix, accountHref, user);
+      if (!user) {
+        try {
+          ["sn_bookmarks_v1", "sn_saved_ai_v1", "shorveer_ai_history_v1", "shorveer-sub-pref", "shorveer_ai_abuse_v1", "shorveer_site_index_v1"].forEach((k) => {
+            localStorage.removeItem(k);
+          });
+          const sec = location.protocol === "https:" ? "; Secure" : "";
+          document.cookie = "sn_sub_pref=; path=/; max-age=0; SameSite=Lax" + sec;
+        } catch {}
+        return;
+      }
       if (user && footerRefs) {
         const email = user.primaryEmailAddress?.emailAddress || "";
         if (footerRefs.emailInput && email) footerRefs.emailInput.value = email;
