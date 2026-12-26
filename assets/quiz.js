@@ -25,11 +25,14 @@
 
   const battleLobby = document.getElementById("battleLobby");
   const battleWaiting = document.getElementById("battleWaiting");
+  const battleSlotChips = document.getElementById("battleSlotChips");
+  const battleSlotDesc = document.getElementById("battleSlotDesc");
   const battleSubjectChips = document.getElementById("battleSubjectChips");
   const battleMatchBtn = document.getElementById("battleMatchBtn");
   const battleCreateRoomBtn = document.getElementById("battleCreateRoomBtn");
   const battleJoinCode = document.getElementById("battleJoinCode");
   const battleJoinBtn = document.getElementById("battleJoinBtn");
+  const battleWaitEyebrow = document.getElementById("battleWaitEyebrow");
   const battleRoomCodeText = document.getElementById("battleRoomCodeText");
   const battleWaitStatus = document.getElementById("battleWaitStatus");
   const battleCopyCodeBtn = document.getElementById("battleCopyCodeBtn");
@@ -99,6 +102,7 @@
   let battlePollTimer = null;
   let activeWaitingBattleId = null;
   let battleSubject = "physics";
+  let battleSlot = "ranked"; // "ranked" | "friendly"
   let lastTabEventAt = 0;
 
   function showBanner(msg, kind = "warn") {
@@ -914,8 +918,10 @@
     battleWaiting.hidden = true;
     activeWaitingBattleId = null;
 
+    const isFriendly = battleData.isRanked === 0 || battleData.isRanked === false || battleData.matchType === "friendly";
     activeQuiz = {
       mode: "battle",
+      isRanked: !isFriendly,
       battleId: battleData.battleId,
       expiresAt: battleData.expiresAt,
       questions: battleData.questions || [],
@@ -937,7 +943,7 @@
     submitQuizBtn.disabled = false;
     submitQuizBtn.textContent = "Finish & Submit";
 
-    showBanner(`1v1 Battle Live! Opponent: ${battleData.role === "p1" ? battleData.p2Name : battleData.p1Name}`, "info");
+    showBanner(`${isFriendly ? "Friendly 1v1 (Unranked · No XP)" : "Ranked 1v1 Battle"} Live! Opponent: ${battleData.role === "p1" ? battleData.p2Name : battleData.p1Name}`, "info");
     try {
       if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
     } catch {}
@@ -971,16 +977,19 @@
         const b = await apiFetch("/battle?id=" + encodeURIComponent(battleId), { method: "GET" }, true);
         if (b.status === "completed") {
           stopBattlePolling();
-          const outcome = b.isDraw ? "Match Draw! (+15 XP)" : b.didWin ? "You Won the 1v1 Battle! (+30 XP)" : "Opponent Won (+5 XP)";
+          const isFriendly = b.isRanked === 0 || b.isRanked === false || b.matchType === "friendly";
+          const outcome = isFriendly
+            ? (b.isDraw ? "Friendly Match Draw! (Unranked)" : b.didWin ? "You Won the Friendly Match! (Unranked)" : "Friendly Match Finished (Unranked)")
+            : (b.isDraw ? "Match Draw! (+15 XP)" : b.didWin ? "You Won the 1v1 Battle! (+30 XP)" : "Opponent Won (+5 XP)");
           showBanner(`${outcome} · Score: ${b.p1Name} (${b.p1Score}) vs ${b.p2Name} (${b.p2Score})`, b.didWin ? "info" : "warn");
           const myScore = b.role === "p1" ? b.p1Score : b.p2Score;
           showReviewScreen({
-            attemptId: "Battle " + b.roomCode,
+            attemptId: (isFriendly ? "Friendly " : "Battle ") + b.roomCode,
             score: myScore,
             maxScore: (b.results || []).length,
             correctCount: myScore,
             totalCount: (b.results || []).length,
-            xpEarned: (b.isDraw ? 15 : b.didWin ? 30 : 5) + myScore * 10,
+            xpEarned: isFriendly ? 0 : ((b.isDraw ? 15 : b.didWin ? 30 : 5) + myScore * 10),
             tabSwitches: 0,
             cheatFlagged: false,
             results: b.results || []
@@ -1001,9 +1010,16 @@
     try {
       const u = window.Clerk.user;
       const displayName = u.fullName || u.firstName || (u.primaryEmailAddress?.emailAddress || "").split("@")[0];
+      const isRanked = battleSlot === "ranked";
       const res = await apiFetch("/battle/matchmake", {
         method: "POST",
-        body: JSON.stringify({ subject: battleSubject, mode: modeType, displayName })
+        body: JSON.stringify({
+          subject: battleSubject,
+          mode: modeType,
+          matchType: battleSlot,
+          isRanked,
+          displayName
+        })
       }, true);
 
       if (res.status === "active") {
@@ -1012,6 +1028,12 @@
       } else {
         activeWaitingBattleId = res.battleId;
         battleRoomCodeText.textContent = res.roomCode;
+        if (battleWaitEyebrow) {
+          battleWaitEyebrow.textContent = isRanked ? "Waiting for Ranked Opponent…" : "Waiting for Friendly Opponent (Any IP)…";
+        }
+        battleWaitStatus.textContent = isRanked
+          ? "Share this code with an opponent (same Wi-Fi allowed up to 3 Ranked matches/day), or wait for a random student."
+          : "Friendly Match (Unranked): share this code with any classmate — same Wi-Fi/IP allowed with no limit!";
         battleLobby.hidden = true;
         battleWaiting.hidden = false;
         pollBattleUntilActive(res.battleId);
@@ -1019,6 +1041,29 @@
     } catch (err) {
       showBanner("Battle error: " + err.message, "err");
     }
+  }
+
+  function updateBattleSlotUi() {
+    const isRanked = battleSlot === "ranked";
+    battleMatchBtn.textContent = isRanked ? "Find Ranked Opponent" : "Find Friendly Opponent";
+    battleCreateRoomBtn.textContent = isRanked ? "Create Ranked Room" : "Create Friendly Room";
+    if (battleSlotDesc) {
+      battleSlotDesc.textContent = isRanked
+        ? "Ranked 1v1: earns XP, W/L/D & Leaderboard rank. Same-Wi-Fi/IP students can play up to 3 Ranked matches per day together."
+        : "Friendly 1v1 (Unranked): completely separate from Ranked — no IP limit, unlimited same-Wi-Fi play, 0 XP & no Leaderboard change.";
+    }
+  }
+
+  if (battleSlotChips) {
+    battleSlotChips.querySelectorAll(".qz-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        battleSlotChips.querySelectorAll(".qz-chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        battleSlot = btn.dataset.bslot === "friendly" ? "friendly" : "ranked";
+        updateBattleSlotUi();
+      });
+    });
+    updateBattleSlotUi();
   }
 
   battleSubjectChips.querySelectorAll(".qz-chip").forEach((btn) => {
@@ -1044,7 +1089,7 @@
       const displayName = u.fullName || u.firstName || (u.primaryEmailAddress?.emailAddress || "").split("@")[0];
       const res = await apiFetch("/battle/join", {
         method: "POST",
-        body: JSON.stringify({ roomCode: code, displayName })
+        body: JSON.stringify({ roomCode: code, matchType: battleSlot, isRanked: battleSlot === "ranked", displayName })
       }, true);
       const b = await apiFetch("/battle?id=" + encodeURIComponent(res.battleId), { method: "GET" }, true);
       launchBattleQuiz(b);

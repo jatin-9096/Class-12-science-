@@ -391,7 +391,7 @@
           <div class="qz-rule-item"><span class="qz-rule-dot">02</span><span><strong>Zero Browser Cheating:</strong> Answers stay on the server until you submit, option order is shuffled, copy/paste is disabled, and Shorveer AI overlay is turned off here.</span></div>
           <div class="qz-rule-item"><span class="qz-rule-dot">03</span><span><strong>Tab-Switch Guard:</strong> Switching tabs or minimizing the quiz counts as a warning. At <strong>3 warnings</strong>, the quiz auto-submits with <strong>0 XP</strong>.</span></div>
           <div class="qz-rule-item"><span class="qz-rule-dot">04</span><span><strong>Full CBSE Review + Flagging:</strong> After submitting, view step-by-step solutions for every question and flag any mistake with 1 click.</span></div>
-          <div class="qz-rule-item"><span class="qz-rule-dot">05</span><span><strong>1v1 Battles Coming Next:</strong> Solo quizzes build your XP, Streak &amp; Leaderboard rank; Win/Loss/Draw records only count real 1v1 opponents on different IPs.</span></div>
+          <div class="qz-rule-item"><span class="qz-rule-dot">05</span><span><strong>1v1 Ranked &amp; Friendly Slots:</strong> Solo quizzes build your XP, Streak &amp; Leaderboard rank. Ranked 1v1 allows up to 3 same-Wi-Fi matches/day; Friendly 1v1 has no IP limit and does not affect rank.</span></div>
         </div>
       </aside>
     </section>
@@ -401,7 +401,13 @@
       <div id="battleLobby" class="qz-grid-2">
         <div class="qz-card">
           <h2 class="qz-card-title">1v1 Real-Person Battle</h2>
-          <p class="qz-card-sub">5 fast CBSE questions · Same-IP / same-Wi-Fi accounts are blocked from matching to keep Wins/Losses/Draws 100% fair.</p>
+          <p class="qz-card-sub" id="battleSlotDesc">Choose <strong>Ranked</strong> (counts for XP &amp; Leaderboard, up to 3 same-Wi-Fi matches/day) or <strong>Friendly</strong> (unlimited same-Wi-Fi play, unranked).</p>
+
+          <label class="qz-field-label">Battle Slot</label>
+          <div class="qz-chip-row" id="battleSlotChips">
+            <button type="button" class="qz-chip emerald active" data-bslot="ranked">🏆 Ranked 1v1 (XP &amp; Rank)</button>
+            <button type="button" class="qz-chip" data-bslot="friendly">🤝 Friendly 1v1 (Any IP · Unranked)</button>
+          </div>
 
           <label class="qz-field-label">Battle Subject</label>
           <div class="qz-chip-row" id="battleSubjectChips">
@@ -413,8 +419,8 @@
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
-            <button type="button" class="qz-cta" id="battleMatchBtn">Find Random Opponent</button>
-            <button type="button" class="qz-btn dark" id="battleCreateRoomBtn" style="border-radius:14px;">Create Friend Room</button>
+            <button type="button" class="qz-cta" id="battleMatchBtn">Find Ranked Opponent</button>
+            <button type="button" class="qz-btn dark" id="battleCreateRoomBtn" style="border-radius:14px;">Create Ranked Room</button>
           </div>
 
           <div style="border-top:1px solid var(--line);padding-top:16px;">
@@ -428,19 +434,20 @@
 
         <aside class="qz-card">
           <h2 class="qz-card-title">Battle Fair-Play Rules</h2>
-          <p class="qz-card-sub">Only real 1v1 matches count toward your W / L / D record.</p>
+          <p class="qz-card-sub">Two separate slots so friends on the same Wi-Fi can always play fairly.</p>
           <div class="qz-rules">
-            <div class="qz-rule-item"><span class="qz-rule-dot">01</span><span><strong>Different-IP Enforcement:</strong> Opponents on the same Wi-Fi/IP cannot battle each other.</span></div>
-            <div class="qz-rule-item"><span class="qz-rule-dot">02</span><span><strong>Rewards:</strong> Win = <strong>+30 XP</strong> · Draw = <strong>+15 XP</strong> · Finish = <strong>+5 XP</strong> (+10 XP per correct answer).</span></div>
-            <div class="qz-rule-item"><span class="qz-rule-dot">03</span><span><strong>Anti-Cheat:</strong> 3 focus/tab-switch warnings forfeit your battle score to 0.</span></div>
+            <div class="qz-rule-item"><span class="qz-rule-dot">01</span><span><strong>Ranked 1v1 (Same-IP Cap):</strong> Students on the same Wi-Fi/IP can play <strong>up to 3 Ranked matches per day</strong> together. After 3/day, switch to Friendly.</span></div>
+            <div class="qz-rule-item"><span class="qz-rule-dot">02</span><span><strong>Friendly 1v1 (No IP Limit):</strong> Separate unranked slot for classmates, hostels &amp; friends on the same Wi-Fi. Unlimited matches, <strong>0 XP</strong>, no W/L/D or Leaderboard impact.</span></div>
+            <div class="qz-rule-item"><span class="qz-rule-dot">03</span><span><strong>Ranked Rewards:</strong> Win = <strong>+30 XP</strong> · Draw = <strong>+15 XP</strong> · Finish = <strong>+5 XP</strong> (+10 XP per correct answer).</span></div>
+            <div class="qz-rule-item"><span class="qz-rule-dot">04</span><span><strong>Anti-Cheat:</strong> 3 focus/tab-switch warnings forfeit your battle score to 0.</span></div>
           </div>
         </aside>
       </div>
 
       <div id="battleWaiting" class="qz-card" hidden style="text-align:center;max-width:540px;margin:0 auto;">
-        <span class="qz-eyebrow">Waiting for Opponent…</span>
+        <span class="qz-eyebrow" id="battleWaitEyebrow">Waiting for Ranked Opponent…</span>
         <h2 class="qz-card-title" style="font-size:24px;margin-top:6px;">Room Code: <span id="battleRoomCodeText" style="font-family:var(--mono);color:var(--emerald);">------</span></h2>
-        <p class="qz-card-sub" id="battleWaitStatus">Share this code with a friend on a different network, or wait for a random student to join.</p>
+        <p class="qz-card-sub" id="battleWaitStatus">Share this code with a friend or wait for an opponent to join.</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
           <button type="button" class="qz-btn emerald" id="battleCopyCodeBtn">Copy Room Code</button>
           <button type="button" class="qz-btn" id="battleCancelBtn">Cancel Battle</button>
