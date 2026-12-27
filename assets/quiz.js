@@ -51,6 +51,8 @@
   const kpiUnseen = document.getElementById("kpiUnseen");
 
   const subjectChips = document.getElementById("subjectChips");
+  const quizModeChips = document.getElementById("quizModeChips");
+  const setupModeSub = document.getElementById("setupModeSub");
   const chapterSelect = document.getElementById("chapterSelect");
   const formatChips = document.getElementById("formatChips");
   const countChips = document.getElementById("countChips");
@@ -91,13 +93,22 @@
   const reviewCards = document.getElementById("reviewCards");
 
   let metaRows = [];
+  let rankedMetaRows = [];
+  let inbuiltMetaRows = [];
+  let rankedTotalBank = 0;
+  let rankedSeenCount = 0;
+  let inbuiltTotalBank = 0;
+  let quizPlayMode = "inbuilt"; // "inbuilt" (no API) | "ranked" (Cloudflare)
+  const inbuiltCache = {};
+  const INBUILT_SEEN_KEY = "sn_inbuilt_seen_v1";
+
   let selectedSubject = "physics";
   let selectedChapter = "all";
   let selectedTypes = new Set(["mcq"]);
   let selectedCount = 10;
   let activePeriod = "daily";
 
-  let activeQuiz = null; // { mode: 'solo'|'battle', attemptId, battleId, expiresAt, questions, answers, currentIdx, tabSwitches, submitting }
+  let activeQuiz = null; // { mode: 'inbuilt'|'solo'|'battle', attemptId, battleId, expiresAt, questions, answers, currentIdx, tabSwitches, submitting }
   let timerInterval = null;
   let battlePollTimer = null;
   let activeWaitingBattleId = null;
@@ -198,6 +209,52 @@
     updateAvailabilityText();
   }
 
+  function getInbuiltSeenSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(INBUILT_SEEN_KEY) || "[]")); } catch { return new Set(); }
+  }
+  function saveInbuiltSeen(ids) {
+    try {
+      const s = getInbuiltSeenSet();
+      ids.forEach((id) => s.add(id));
+      localStorage.setItem(INBUILT_SEEN_KEY, JSON.stringify(Array.from(s).slice(-3000)));
+    } catch {}
+  }
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  async function loadInbuiltManifest() {
+    try {
+      const res = await fetch("assets/quiz-bank/manifest.json");
+      if (!res.ok) return;
+      const m = await res.json();
+      inbuiltMetaRows = m.rows || [];
+      inbuiltTotalBank = Number(m.total || 0);
+      if (quizPlayMode === "inbuilt") {
+        metaRows = inbuiltMetaRows;
+        updateKpis();
+        rebuildChapterOptions();
+      }
+    } catch {}
+  }
+
+  function updateKpis() {
+    if (quizPlayMode === "inbuilt") {
+      const total = inbuiltTotalBank || inbuiltMetaRows.reduce((a, r) => a + Number(r.cnt || 0), 0);
+      kpiTotalBank.textContent = String(total || "—");
+      kpiUnseen.textContent = total ? String(Math.max(0, total - getInbuiltSeenSet().size)) : "—";
+    } else {
+      kpiTotalBank.textContent = String(rankedTotalBank || "—");
+      kpiUnseen.textContent = rankedTotalBank ? String(Math.max(0, rankedTotalBank - rankedSeenCount)) : "—";
+    }
+  }
+
   function updateAvailabilityText() {
     let totalMatching = 0;
     const byType = { mcq: 0, assertion_reason: 0, short_answer: 0 };
@@ -208,26 +265,52 @@
       byType[r.q_type] = (byType[r.q_type] || 0) + c;
       if (selectedTypes.has(r.q_type)) totalMatching += c;
     }
-    setupAvailability.textContent = `Verified bank in selection: ${totalMatching} questions (MCQ: ${byType.mcq}, Assertion–Reason: ${byType.assertion_reason}, Short Answer: ${byType.short_answer}). If you finish them all, fresh AI-verified questions auto-fill!`;
+    if (quizPlayMode === "inbuilt") {
+      setupAvailability.textContent = `Inbuilt bank (No API · Offline): ${totalMatching} questions in selection (MCQ: ${byType.mcq}, Assertion–Reason: ${byType.assertion_reason}, Short Answer: ${byType.short_answer}). Scores & explanations run 100% locally in your browser.`;
+    } else {
+      setupAvailability.textContent = `Online Ranked bank in selection: ${totalMatching} questions (MCQ: ${byType.mcq}, Assertion–Reason: ${byType.assertion_reason}, Short Answer: ${byType.short_answer}). Unseen questions auto-refill online.`;
+    }
+  }
+
+  function updateQuizModeUi() {
+    const isInbuilt = quizPlayMode === "inbuilt";
+    metaRows = isInbuilt ? inbuiltMetaRows : (rankedMetaRows.length ? rankedMetaRows : inbuiltMetaRows);
+    if (!startQuizBtn.disabled) {
+      startQuizBtn.textContent = isInbuilt ? "Start Inbuilt Practice (No API) →" : "Start Ranked Quiz →";
+    }
+    if (setupModeSub) {
+      setupModeSub.textContent = isInbuilt
+        ? "Inbuilt Practice (No API · No Cloudflare · Works Offline): instant scoring & detailed review in your browser (0 Ranked XP, no Certificate)."
+        : "Online Ranked Mode: Cloudflare-verified quizzes that award Ranked XP, Leaderboard rank, and Monthly Top-3 Certificates.";
+    }
+    updateKpis();
+    rebuildChapterOptions();
   }
 
   async function loadMeta() {
+    loadInbuiltManifest();
     try {
       const data = await apiFetch("/meta", { method: "GET" }, false);
-      metaRows = data.rows || [];
-      const total = metaRows.reduce((acc, r) => acc + Number(r.cnt || 0), 0);
-      kpiTotalBank.textContent = String(total);
-      if (window.Clerk?.user) {
-        kpiUnseen.textContent = String(Math.max(0, total - Number(data.seenCount || 0)));
-      } else {
-        kpiUnseen.textContent = String(total);
+      rankedMetaRows = data.rows || [];
+      rankedTotalBank = rankedMetaRows.reduce((acc, r) => acc + Number(r.cnt || 0), 0);
+      rankedSeenCount = window.Clerk?.user ? Number(data.seenCount || 0) : 0;
+      if (quizPlayMode === "ranked") {
+        metaRows = rankedMetaRows;
+        updateKpis();
+        rebuildChapterOptions();
       }
       if (data.proxyWarning) {
-        showBanner("Proxy or VPN detected on your connection. Please disable VPN/Proxy before starting ranked quizzes or 1v1 battles.", "warn");
+        showBanner("Proxy or VPN detected on your connection. Please disable VPN/Proxy before starting online ranked quizzes or 1v1 ranked battles.", "warn");
       }
-      rebuildChapterOptions();
     } catch (err) {
-      showBanner("Could not load question bank: " + err.message, "err");
+      if (quizPlayMode === "ranked") {
+        showBanner("Could not reach online quiz API (" + err.message + "). Switched to Inbuilt Practice mode (works offline!).", "warn");
+        quizPlayMode = "inbuilt";
+        if (quizModeChips) {
+          quizModeChips.querySelectorAll(".qz-chip").forEach((c) => c.classList.toggle("active", c.dataset.qmode === "inbuilt"));
+        }
+        updateQuizModeUi();
+      }
     }
   }
 
@@ -521,7 +604,7 @@
   }
 
   async function recordFocusViolation(reason) {
-    if (!activeQuiz || activeQuiz.submitting) return;
+    if (!activeQuiz || activeQuiz.submitting || activeQuiz.mode === "inbuilt") return;
     const now = Date.now();
     if (now - lastTabEventAt < 1200) return;
     lastTabEventAt = now;
@@ -563,6 +646,76 @@
     } catch {}
 
     try {
+      if (activeQuiz.mode === "inbuilt") {
+        const questions = activeQuiz.questions;
+        const answers = activeQuiz.answers;
+        let score = 0;
+        let maxScore = 0;
+        let correctCount = 0;
+        const results = questions.map((q) => {
+          maxScore += Number(q.maxMarks || 1);
+          const ans = answers[String(q.id)];
+          if (q.qType === "short_answer") {
+            const wrote = String(ans || "").trim();
+            return {
+              id: q.id,
+              qType: q.qType,
+              prompt: q.prompt,
+              yourAnswer: wrote || "(No answer written)",
+              correctAnswer: q.modelAnswer,
+              explanation: q.explanation || q.modelAnswer,
+              isCorrect: wrote.length >= 8,
+              marksAwarded: 0,
+              maxMarks: q.maxMarks || 2,
+              feedback: "Inbuilt Practice self-check — compare your response with the Model Answer below (AI grading runs only in Online Ranked mode).",
+              source: "verified_bank",
+              verified: 1,
+              inbuilt: true
+            };
+          }
+          const hasAns = typeof ans === "number";
+          const pickedText = hasAns ? (q.options[ans] || "—") : "(Not answered)";
+          const correctIdx = q.shuffledCorrectIdx;
+          const isCorrect = hasAns && ans === correctIdx;
+          if (isCorrect) {
+            score += Number(q.maxMarks || 1);
+            correctCount++;
+          }
+          return {
+            id: q.id,
+            qType: q.qType,
+            prompt: q.prompt,
+            yourAnswer: pickedText,
+            correctAnswer: q.options[correctIdx],
+            explanation: q.explanation,
+            isCorrect,
+            marksAwarded: isCorrect ? Number(q.maxMarks || 1) : 0,
+            maxMarks: q.maxMarks || 1,
+            source: "verified_bank",
+            verified: 1,
+            inbuilt: true
+          };
+        });
+        saveInbuiltSeen(questions.map((q) => q.id));
+        activeQuiz = null;
+        const accPct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+        showBanner(`🎉 Inbuilt Practice Complete! Scored ${score}/${maxScore} (${accPct}%) locally — 0 Ranked XP & no Certificate (sign in & pick Online Ranked for XP).`, "info");
+        showReviewScreen({
+          attemptId: "Inbuilt Practice (Local)",
+          score,
+          maxScore,
+          correctCount,
+          totalCount: questions.length,
+          xpEarned: 0,
+          inbuilt: true,
+          tabSwitches: 0,
+          cheatFlagged: false,
+          results
+        });
+        updateKpis();
+        return;
+      }
+
       if (activeQuiz.mode === "battle") {
         const bId = activeQuiz.battleId;
         await apiFetch("/battle/submit", {
@@ -615,8 +768,8 @@
 
     revScore.textContent = `${data.score} / ${data.maxScore}`;
     revAcc.textContent = `${acc}%`;
-    revXp.textContent = data.cheatFlagged ? "0 XP (Flagged)" : `+${data.xpEarned} XP`;
-    revWarn.textContent = `${data.tabSwitches || 0} / 3`;
+    revXp.textContent = data.inbuilt ? "0 XP (Inbuilt Practice)" : (data.cheatFlagged ? "0 XP (Flagged)" : `+${data.xpEarned} XP`);
+    revWarn.textContent = data.inbuilt ? "Practice Mode" : `${data.tabSwitches || 0} / 3`;
     reviewSubtitle.textContent = `Attempt ID: ${data.attemptId} · ${correctQ} of ${totalQ} full-credit answers`;
 
     reviewCards.textContent = "";
@@ -653,6 +806,7 @@
       flagBtn.className = "qz-pill-btn";
       flagBtn.style.fontSize = "12px";
       flagBtn.textContent = "Report Error";
+      if (item.inbuilt) flagBtn.hidden = true;
       flagBtn.addEventListener("click", async () => {
         flagBtn.disabled = true;
         try {
@@ -754,7 +908,98 @@
     btn.addEventListener("click", () => loadLeaderboard(btn.dataset.period));
   });
 
+  if (quizModeChips) {
+    quizModeChips.querySelectorAll(".qz-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        quizModeChips.querySelectorAll(".qz-chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        quizPlayMode = btn.dataset.qmode === "ranked" ? "ranked" : "inbuilt";
+        updateQuizModeUi();
+      });
+    });
+  }
+
+  async function loadInbuiltSubject(sub) {
+    if (inbuiltCache[sub]) return inbuiltCache[sub];
+    const res = await fetch(`assets/quiz-bank/${sub}.json`);
+    if (!res.ok) throw new Error(`Could not load inbuilt ${sub} quiz bank.`);
+    const arr = await res.json();
+    inbuiltCache[sub] = arr;
+    return arr;
+  }
+
   startQuizBtn.addEventListener("click", async () => {
+    if (quizPlayMode === "inbuilt") {
+      startQuizBtn.disabled = true;
+      startQuizBtn.textContent = "Loading Inbuilt Questions…";
+      showBanner("", "info");
+      purgeAiOverlays();
+      try {
+        const subs = selectedSubject === "all" ? ["physics", "chemistry", "mathematics", "english"] : [selectedSubject];
+        const lists = await Promise.all(subs.map(loadInbuiltSubject));
+        const pool = lists.flat().filter((q) => {
+          if (selectedChapter !== "all" && q.chapterSlug !== selectedChapter) return false;
+          return selectedTypes.has(q.qType);
+        });
+        if (!pool.length) {
+          showBanner("No inbuilt questions match that exact filter yet — try selecting MCQ or All Chapters.", "warn");
+          return;
+        }
+        const seen = getInbuiltSeenSet();
+        const unseen = shuffleArray(pool.filter((q) => !seen.has(q.id)));
+        const repeat = shuffleArray(pool.filter((q) => seen.has(q.id)));
+        const picked = unseen.concat(repeat).slice(0, selectedCount);
+
+        const prepared = picked.map((q) => {
+          if (q.qType === "short_answer") {
+            return { ...q, verified: 1, source: "verified_bank" };
+          }
+          const idxs = shuffleArray([0, 1, 2, 3]);
+          const shuffledOptions = idxs.map((i) => q.options[i]);
+          const shuffledCorrectIdx = idxs.indexOf(q.answer);
+          return {
+            ...q,
+            options: shuffledOptions,
+            shuffledCorrectIdx,
+            verified: 1,
+            source: "verified_bank"
+          };
+        });
+
+        activeQuiz = {
+          mode: "inbuilt",
+          attemptId: "inbuilt-" + Date.now(),
+          expiresAt: Date.now() + (prepared.length * 45 + 30) * 1000,
+          questions: prepared,
+          answers: {},
+          currentIdx: 0,
+          tabSwitches: 0,
+          submitting: false
+        };
+
+        heroStrip.hidden = true;
+        hubTabs.hidden = true;
+        tabSetup.hidden = true;
+        tabLeaderboard.hidden = true;
+        tabProfile.hidden = true;
+        quizReview.hidden = true;
+        quizArena.hidden = false;
+        submitQuizBtn.disabled = false;
+        submitQuizBtn.textContent = "Finish & Submit";
+        arenaWarnPill.textContent = "Inbuilt · No API";
+        arenaWarnPill.classList.remove("danger");
+        renderActiveQuestion();
+        startCountdownLoop();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        showBanner("Inbuilt quiz error: " + err.message, "err");
+      } finally {
+        startQuizBtn.disabled = false;
+        updateQuizModeUi();
+      }
+      return;
+    }
+
     if (!window.Clerk?.user) {
       window.location.href = "account.html?mode=signin&next=" + encodeURIComponent("/quiz.html");
       return;
@@ -816,7 +1061,7 @@
       showBanner("Could not start quiz: " + err.message, "err");
     } finally {
       startQuizBtn.disabled = false;
-      startQuizBtn.textContent = "Start Ranked Quiz →";
+      updateQuizModeUi();
     }
   });
 
@@ -1245,5 +1490,6 @@
     }
   });
 
+  updateQuizModeUi();
   bootClerk();
 })();
