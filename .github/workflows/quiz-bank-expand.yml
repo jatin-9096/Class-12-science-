@@ -1,0 +1,77 @@
+name: Expand Quiz Bank (Generator + Critic)
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: 'Subject filter (all, physics, chemistry, mathematics, english)'
+        required: false
+        default: 'all'
+      max_batches:
+        description: 'Number of chapter batches to generate this run (1-40)'
+        required: false
+        default: '10'
+      batch_size:
+        description: 'Questions per chapter batch (4-20)'
+        required: false
+        default: '12'
+      target_per_chapter:
+        description: 'Target questions per chapter'
+        required: false
+        default: '500'
+
+permissions:
+  contents: write
+
+jobs:
+  expand-quiz-bank:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Generator + Critic pipeline
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SHORVEER_SEED_KEY: ${{ secrets.SHORVEER_SEED_KEY }}
+          INPUT_SUBJECT: ${{ inputs.subject || 'all' }}
+          INPUT_MAX_BATCHES: ${{ inputs.max_batches || '10' }}
+          INPUT_BATCH_SIZE: ${{ inputs.batch_size || '12' }}
+          INPUT_TARGET: ${{ inputs.target_per_chapter || '500' }}
+        run: |
+          if [ -z "$GROQ_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "Neither GROQ_API_KEY nor GEMINI_API_KEY secret is configured; skipping."
+            exit 0
+          fi
+
+          args=(
+            "--subject=${INPUT_SUBJECT}"
+            "--max-batches=${INPUT_MAX_BATCHES}"
+            "--batch-size=${INPUT_BATCH_SIZE}"
+            "--target-per-chapter=${INPUT_TARGET}"
+          )
+          if [ -n "$SHORVEER_SEED_KEY" ]; then
+            args+=("--push-d1")
+          fi
+
+          node scripts/quiz-generator.mjs "${args[@]}"
+
+      - name: Commit and push new verified questions
+        run: |
+          if git diff --quiet assets/quiz-bank/ content-version.json; then
+            echo "No new quiz bank changes to commit."
+            exit 0
+          fi
+          git config user.name "shorveer-quiz-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/quiz-bank/ content-version.json
+          git commit -m "chore(quiz): add Critic-verified Class 12 questions"
+          git push
