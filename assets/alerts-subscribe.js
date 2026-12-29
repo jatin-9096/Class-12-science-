@@ -8,8 +8,8 @@
     SUBSCRIBE_ENDPOINT: String(USER_CFG.SUBSCRIBE_ENDPOINT || "").trim()
   };
 
-  const CLERK_SRC = "https://picked-amoeba-8340.clerk.accounts.dev/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js";
-  const CLERK_PK = "pk_test_cGlja2VkLWFtb2ViYS04MzQwLmNsZXJrLmFjY291bnRzLmRldiQ";
+  const CLERK_SRC = "https://clerk.shorveernotes.website/npm/@clerk/clerk-js@6.50.6/dist/clerk.browser.js";
+  const CLERK_PK = "pk_live_Y2xlcmsuc2hvcnZlZXJub3Rlcy53ZWJzaXRlJA";
   const COOKIE_NAME = "sn_sub_pref";
   const STORAGE_KEY = "shorveer-sub-pref";
 
